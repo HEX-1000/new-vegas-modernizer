@@ -51,6 +51,10 @@ Not done:
      send two JIP LN console commands (`SetRefName`, `TravelToRef`), so the plan's "looks up no command of
      another plugin" does not hold for them; the README names JIP LN as optional for the rivals' names and
      approach. To check on the form: the xNVSE requirement's Nexus ID (67883) and the category.
+   - Step 6 done on 2026-12-10: commit 0a6d005 on `main`, tag `v0.37.0`, release
+     https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.37.0 with `NVCombat-0.37.0.zip`, 284160
+     bytes; the downloaded zip's sha256 is the tool's. The repository README links the release.
+   - Step 7: the Nexus form at https://www.nexusmods.com/newvegas/mods/add; the user logs in first.
    - Step 4: the zip's DLL is byte-equal to the copy's; both tables are equal from line 3 on (line 2 holds the
      old folder path in the copy); the INI differs only as step 1's check allows.
 3. Nexus page, the facts behind the plan: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
