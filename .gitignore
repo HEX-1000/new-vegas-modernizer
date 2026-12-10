@@ -11,6 +11,11 @@
 !/baseline-downloads.md
 !/feature3-downloads.md
 
+# GitHub settings: only the funding file
+!/.github/
+/.github/*
+!/.github/FUNDING.yml
+
 # Code
 !/plugin/
 /plugin/build/
