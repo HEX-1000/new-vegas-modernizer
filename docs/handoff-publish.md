@@ -128,7 +128,21 @@ into `../showcase/play-20261210/` (take1 15:42:41, take2 15:57:58; NVCombat.log 
 From them: README clips `night-fight` (take2 336 s, the rival and flank notices on the HUD) and `cover-aim`
 (take1 421 s), and three Nexus stills (take2 338.8 s and 351.0 s, take1 425.3 s); the gallery has 7 images.
 
-Open: nothing. The plan in `docs/release-plan.md` is carried out in full. A fault report from a Nexus or
-GitHub user goes to the middle lane, as the plan's last paragraph says.
+Comments and names, 2026-12-10 evening. Answered from the user's account at the user's request:
+mercenariomuerto (18:12, "crash on startup"; asked whether the game starts without NVCombat, for `NVCombat.log`,
+game version and store, xNVSE version, a crash log, other camera mods), Zoluro (19:15, "video ?"; pointed to the
+GitHub README clips) and markoridisanta123 (18:56, a camera for New Vegas Driveables when riding a horse or a car;
+answered that riding and driving are on the list, that the driving camera will be measured against driving games
+installed here (Assetto Corsa, Forza Horizon 6, GTA IV) as the aim camera was against Mafia: DE, no date). The
+Nexus account was renamed from blueschamploo to `HEX1OOO` (letter O: Nexus refused a dot, `hex1000` was taken);
+the page's Author ("Created by") reads `HEX 1000`. A HEX 1000 episode about NVCombat is planned in
+`docs/video-plan.md`.
+
+Open:
+- mercenariomuerto's crash: waiting for their answer. A log or crash report goes to the middle lane.
+- Vehicles: `SPEC.md` still says "parked", while the Nexus answer says riding and driving are on the list. Whether
+  and how to reopen them is a heavy-lane decision, to be written into `SPEC.md`.
+- Not done, suggested to the user: links to YouTube (@hex.1000) and GitHub (HEX-1000) in the Nexus profile, so the
+  letter-O account name can be checked against them.
 
 Publish nothing without the user's approval.

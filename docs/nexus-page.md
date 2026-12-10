@@ -10,7 +10,7 @@ user's yes. Nothing here is uploaded yet.
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
 | Version | 0.37.0 |
-| Author | HEX-1000 |
+| Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
 | Main file | `NVCombat-0.37.0.zip` from the GitHub release `v0.37.0` (step 6), name "NVCombat 0.37.0", description "The DLL, the INI, the two tables and the Stewie's Tweaks fragment." |
 | Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
