@@ -54,7 +54,17 @@ Not done:
    - Step 6 done on 2026-12-10: commit 0a6d005 on `main`, tag `v0.37.0`, release
      https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.37.0 with `NVCombat-0.37.0.zip`, 284160
      bytes; the downloaded zip's sha256 is the tool's. The repository README links the release.
-   - Step 7: the Nexus form at https://www.nexusmods.com/newvegas/mods/add; the user logs in first.
+   - Step 7 done on 2026-12-10: published https://www.nexusmods.com/newvegas/mods/100983 under the user's
+     account (author shown: blueschamploo). Filled as `docs/nexus-page.md`, with these choices on the form:
+     main file "NVCombat 0.37.0" (the zip downloaded from the GitHub release, same sha), version 0.37.0;
+     file-to-file requirement New Vegas Script Extender (xNVSE), minimum 6.3.10b (the form's search found it);
+     tags AI-Generated Content, AI Media, Gameplay; third-party content "No" with a credits line (Modern
+     Camera MIT notice, xNVSE and JIP LN read for facts, the Wild Card authors); permissions picked to match
+     MIT: re-upload, conversion, modification, asset use, AI training and forks allowed with credit,
+     monetisation allowed (MIT allows commercial use), donation points allowed. Media: Nexus takes only
+     jpg/png/gif up to 8 MB and the clips' GIFs were 4.6 to 61 MB, so the gallery has one PNG still per clip
+     (hero-gecko-fight first); no header image. Right after publishing the file showed "virus scan in
+     progress", which Nexus clears by itself.
    - Step 4: the zip's DLL is byte-equal to the copy's; both tables are equal from line 3 on (line 2 holds the
      old folder path in the copy); the INI differs only as step 1's check allows.
 3. Nexus page, the facts behind the plan: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
