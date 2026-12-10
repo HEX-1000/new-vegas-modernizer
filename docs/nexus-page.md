@@ -92,5 +92,8 @@ the decisions and played every in-game test. This page text was written by Claud
 **Source.** https://github.com/HEX-1000/new-vegas-modernizer (MIT). The designs, measurements and the full work
 log are there.
 
+**Support.** If you want to support the work: https://buymeacoffee.com/hex.1000 (added to the live page on
+2026-12-10, after the first publish).
+
 **Credits.** Modern Camera (xNVSE) 2.1 (MIT) for engine facts and two techniques; xNVSE and JIP LN NVSE, read for
 engine facts; the authors of the FNV Wild Card list and its mods.

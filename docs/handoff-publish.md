@@ -114,6 +114,11 @@ Not done:
      session: both tables read with 0 lines not understood and 0 of plugins not loaded, the guard installed.
      No crash log of 2026-12-10 in either crash log folder and no dump in `%LOCALAPPDATA%\CrashDumps`.
 
+Support links, 2026-12-10, at the user's request: `.github/FUNDING.yml` (`buy_me_a_coffee: hex.1000`, the link
+of the user's GitHub profile) and the repository's Sponsorships feature turned on in Settings; the repository
+page shows "Sponsor" and "Sponsor this project". The Nexus description has a "Support" section before
+"Credits" with https://buymeacoffee.com/hex.1000 (saved in the form's BBCode view; the live page shows the link).
+
 Open: nothing. The plan in `docs/release-plan.md` is carried out in full. A fault report from a Nexus or
 GitHub user goes to the middle lane, as the plan's last paragraph says.
 
