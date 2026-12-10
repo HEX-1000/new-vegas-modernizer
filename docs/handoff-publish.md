@@ -102,7 +102,8 @@ Not done:
      installed, and "exit message 1: 173285 camera frames, 0 faults" after 7093 s; no crash log of 2026-12-10.
      The four crash logs of 2026-12-08 and 2026-12-09 are read in `MODLOG.md`.
    - Read at 15:00 on 2026-12-10: the error lines of `nvse.log` against `RESULT.md`, rule 5. The log is the
-     session started at 13:47 (the game was still running; `NVCombat.log` at 3981 s, no exit line yet).
+     session started at 13:47. The user closed the game and MO2 at about 15:04; `NVCombat.log` then ends with
+     "exit message 1: 183217 camera frames, 0 faults" after 4585 s, and `nvse.log` did not change after 14:54.
      `error|fail|cannot|unable` matches 13 lines, the same count as each start in rule 5, with 7 distinct texts:
      the MAPMO `MAPMOCallbackMenuModeSCRIPT` error ("Error in script", "Operator $ failed", "Script line
      approximation", three times each), one "Error on line 1" (a mismatched parenthesis before the UDF
@@ -110,7 +111,7 @@ Not done:
      `SetJohnnyOnFailQuestEventHandler`. S0's `nvse.log` itself is gone (deleted in the media cleanup), so the
      comparison is against rule 5's text, which names the same set. No new error text. `NVCombat.log` of this
      session: both tables read with 0 lines not understood and 0 of plugins not loaded, the guard installed.
-     No crash log of 2026-12-10 in either crash log folder.
+     No crash log of 2026-12-10 in either crash log folder and no dump in `%LOCALAPPDATA%\CrashDumps`.
 
 Open: nothing. The plan in `docs/release-plan.md` is carried out in full. A fault report from a Nexus or
 GitHub user goes to the middle lane, as the plan's last paragraph says.
