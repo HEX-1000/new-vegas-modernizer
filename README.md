@@ -15,7 +15,7 @@ other authors' mods that you need to own and install yourself.
 
 ## In the game
 
-All clips are from test sessions in the modlist copy, cut without sound. `tools/make_readme_media.sh` makes them
+All clips are from test and play sessions in the modlist copy, cut without sound. `tools/make_readme_media.sh` makes them
 from the original captures, which are not in the repository.
 
 **Over-the-shoulder aim (NVCombat).** Walk, draw the pistol, aim, swap the shoulder.
@@ -26,6 +26,18 @@ from the original captures, which are not in the repository.
 against the other side's; when the ratio drops under the threshold, the group falls back.
 
 ![Powder Gangers fall back from two NCR troopers](docs/media/squad-fallback.webp)
+
+**Night fight (NVCombat).** A trailer park at night, an assault rifle against fire geckos and other creatures,
+played on a pad. The two lines at the top left are NVCombat's: a Fiend who got away will come back as a rival
+("A Fiend got away from you. This is not over."), and a group has started to move round the player's flank
+("They are moving to flank you.").
+
+![Night fight in a trailer park with the rival and flank notices](docs/media/night-fight.webp)
+
+**From cover (NVCombat).** Crouched behind a boxcar with a rifle, aiming over the shoulder at Fiends across the
+tracks; the stealth indicator goes from HIDDEN to CAUTION to DANGER as they spot the player.
+
+![Rifle aim from behind a boxcar](docs/media/cover-aim.webp)
 
 **Power armor camera (NVCombat).** T-45d on the left, the jumpsuit on the right. In power armor the aim camera
 moves farther out to the side and back, so the shoulder plate no longer covers the picture.

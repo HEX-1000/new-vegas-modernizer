@@ -27,6 +27,9 @@ clip aim-camera reference/wildcard/s2b/clip/S2b-clip.mp4 9 15 1280 82
 # NPC squad behaviour (F10): a ganger group weighs its odds and falls back.
 # The review video has captions in the top 120 px; they are cropped away.
 clip squad-fallback reference/wildcard/f3/step6b/review_step6.mp4 27 10 1280 82 "crop=1920:960:0:120"
+# Play session of 2026-12-10 (pad): a night fight with the rival and flank notices, and a rifle from cover.
+clip night-fight play-20261210/take2.mkv 336 12 1280 82
+clip cover-aim play-20261210/take1.mkv 421 15 1280 82
 # Reach light for Pointlight Pip-Light at night.
 clip flashlight-reach reference/wildcard/f9/reach/take/3g-turn.mp4 0 12 1280 82
 # Power armor camera (left) against the vault suit camera (right).
