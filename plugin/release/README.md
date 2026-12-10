@@ -1,0 +1,89 @@
+# NVCombat release files
+
+`NVCombat.ini` here is the INI of the packaged release (`docs/release-plan.md`, decision 3, step 1). It has the
+comments of `plugin/NVCombat.ini` (the stage 0 file, which `install_mo2.py --ini` and the host test use and which is
+not changed) and the values of the INI the user played with: `C:\Modlists\FNV Wild Card\mods\[NoDelete] MU
+NVCombat\NVSE\Plugins\NVCombat.ini`, read on 2026-12-10 (last written 2026-12-09 21:06; the session of 2026-12-10
+12:48 ran 7093 s with it). Comments that named another value or said "the take decides" were rewritten to say
+where the value came from.
+
+Check: `python tools/release_ini_check.py "<the copy's NVCombat.ini>"`. On 2026-12-10 it printed 218 keys, no
+unknown key, no reader limit broken, and only the 29 lines below marked "start value"; `release_ini_check: passed`.
+
+## The rule
+
+A feature is on only if it is on in the copy's INI and `docs/feature-plan.md` or `MODLOG.md` records an in-game
+take that passed or the user's verdict for it. Every log (`[Debug]`, `[Probe]`, each section's `bLog`) is off. On
+2026-12-10 every switch that is on in the copy has such a record, so the release turns nothing off.
+
+## The features
+
+FP is `docs/feature-plan.md`, ML is `MODLOG.md`.
+
+| Feature | Switch | Release | Record |
+|---|---|---|---|
+| Third-person rest camera | `[Camera] bEnable` | on | ML "2026-11-26 (night, light lane): port step S2b, camera at FOV 90 and crosshair, done and judged"; pose C: FP P4, "The verdict (2026-11-29, the user, after the review video)"; FOV 81: ML "2026-12-09 (medium lane, Opus 5.5): the in-game test list for the open items" |
+| Shot limit 60 degrees | `[Camera] fShotMaxDegrees` | 60 | ML "2026-11-27 (night, light lane): version 10's take; the shot lands on the crosshair in all six cases; `fShotMaxDegrees` stays 60" |
+| Aim camera, heights by weapon class | `[Aim] bEnable` | on | ML "port step S2b" (above); FP P3, "The verdict (2026-11-29, the user, after the review clip)"; ML "2026-11-29 (night, the user): verdict on version 19; all right, nothing to build" |
+| Speeds of people (M1) | `[Move] bEnable` | on | ML "## Log", 2026-11-25 night: "the user watched the M1 review video. Verdict: the speeds walk 119, run 266 and sprint 431 are right" |
+| Start and stop weight (M2) | `[Weight] bEnable` | on | ML "2026-11-26 (night, light lane): S3's halved weight checked in the game and judged right" |
+| Speed by Agility | `[Agility] bEnable` | on | ML "2026-11-27 (night, light lane): port step S3b, speed by Agility and the shoulder swap, done; ..." (the user's verdict in it) |
+| Power armor aim camera (P1) | `[PowerArmor] bEnable` | on | FP "P1. Third person in power armor (plugin version 9)"; ML "2026-11-28 (light lane): the user's verdict on P1's picture; P1 done" |
+| Turn toward travel (M3) | `[Turn] bEnable` | on | ML "2026-11-28 (night, light lane): P2 items 5 to 7 for version 14; ..." (the user's play: "natural"); pad: ML "2026-11-30 (light lane): version 20's take on the pad passed, ..." |
+| View kept at getting up | `[Turn] bGetUpKeepsView` | on | ML "2026-11-29 (evening, light lane): version 17's take; the getting up holds the view; ..." (a take that passed) |
+| Dynamic camera (P4) | `[Dynamic] bEnable` | on | FP P4, "The verdict (2026-11-29, the user, after the review video)" (strength 2); FP P4, "The verdict on version 19"; sprint values: ML "2026-12-08 night (medium lane, Opus 5.5): ..." and the user's "the sprint camera is right" in ML of 2026-12-09 |
+| Engine squad layer, flank, flank notice, weighing at sight, memory of a flight, flight home, `fHelpless` 0.5, rally (F3) | `[Squad] bEnable`, `bFlank`, `bFlankFirst`, `bFlankNotice`, `bWeighOnSight`, `bFledRemember`, `bFleeHome`, `fHelpless`, `bRally` | on | FP F3, "F3 closed (2026-12-03, the user's decision; ...)": "everything built in F3 stays" |
+| Scripted fights left to the game | `[Squad] bScriptFight` | on | `docs/f10-take/J1-jacklyn-results.md` (2026-12-03): "So `bScriptFight` 1 is right" |
+| Ambush | `[Squad] bAmbush` | off | off in the copy; FP F3, "F3 closed": "Not tried and off: ambush" |
+| No flight without a place | `[Squad] bNoPlaceFight` | off | off in the copy; FP F3, "F3 closed": "Built and not proven in the game" |
+| NPC sight by light (F8) | `[Sight] bOn`, `bSneaking` | on | FP F8, "The play with `[Sight]` on, and the decision (2026-12-04; ...)": "everything was fine" |
+| Flight decision (F10), known value, fled men hold, fire hold | `[F10] bOn`, `iKnownValue`, `bFledHolds`, `bFireHold` | on | FP F10, "Version 33's take, done (light lane, 2026-12-04; ...)": the user's verdict and "the take's keys stay as the setting" |
+| Pad rumble by kind | `[Rumble] bOn` | on | FP F6, "Rumble, read and designed (2026-12-04, ...)": "it rumbles, good", then 1.5 |
+| Rivals (F7) | `[Rival] bOn`, `bParented` | on | `reference/wildcard/f7/take35/results.md`, "Sixth sitting, closed (2026-12-06, ...)": "The user's answer ...: `Rival.bOn` 1, `Rival.bParented` 1" |
+| Rival escape note | `[Rival] bNoteEscape` | on | on (the code's start value) in the takes of the line above; no verdict of its own |
+| Set3D guard (load crash) | `[Fix] bSet3DGuard` | on | FP F7, "The load crash, closed (2026-12-07, heavy lane, Fable 5.2; ...)": sitting 7 passed three starts of three; `reference/wildcard/final/RESULT.md`, rule 5 |
+
+Not an NVCombat feature: the camera shake on a hit is the separate mod Dynamic Camera Shake (FP P4, "The verdict on
+the shake").
+
+## Keys at the code's start value
+
+The copy has no line for these 29 keys, so the game ran with the code's start values; the release INI writes those
+values (read in `plugin/src/camera_math.h` `DynCfg`, `plugin/src/move_math.h` `TurnCfg`, `plugin/src/config.h`
+`Settings`):
+
+- `[Dynamic]`: the five `fDrawn*` and five `fSneak*` keys, `fSprintSide`, `fSprintHeight`, `fSprintTime`,
+  `fSprintFrom`, `fSprintFull`, `fTrailBackward`, `fTrailSide`, `fTrailTime`, `fTrailMaxSide`, `fTrailMaxIn`.
+- `[Turn]`: `fTurnTauRun`, `fTurnTauStand`, `fAimTurnTime`, `fPivotAngle`, `fAttackHold`, `iStates`, `bStick`.
+- `[Squad]`: `fNoticeCooldown`, `sNoticeText`.
+
+## Values outside the design ranges
+
+`[Camera] fRestFOV` 81 is outside `kDesignRanges` (90 only), so `NVCombat.log` writes one note for it at each read of
+the INI. The value still applies; it is the user's choice of 2026-12-09.
+
+## Sources of the texts
+
+Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and the file that holds it.
+
+| Claim | Source |
+|---|---|
+| Game 1.4.0.525 only; the plugin does not load on another runtime | `plugin/src/main.cpp`, `NVSEPlugin_Query` (`runtimeVersion == kRuntime_1_4_0_525`) |
+| xNVSE 6.3.10 or later | `plugin/src/main.cpp` near line 423 (interfaces laid out as 6.3.10's); `docs/release-plan.md` (xNVSE 6.3.10 in the list's game folder) |
+| Played only in the author's copy of FNV Wild Card, 239 plugins; not run without it | `docs/release-plan.md`, "What was read" and decision 6 |
+| Rivals use JIP LN's `SetRefName` and `TravelToRef`; without them no name and no walk order | `plugin/src/main.cpp`, `RivalLine` calls (`SetRefName`, `TravelToRef player 1`), return values not used; `docs/feature-plan.md` F7, "Version 34, to build", item 1 |
+| The Stewie's Tweaks fragment stops the wheel from changing distance or view | `plugin/NVCombat_Tweaks.ini`; `docs/camera-design.md` (the fragment) |
+| The sprint pose needs speeds above the run speed (a sprint mod) | `plugin/release/NVCombat.ini`, `[Dynamic]` sprint comment; `plugin/src/camera_math.h` `DynCfg` |
+| Each part's behaviour and values | the comments and values of `plugin/release/NVCombat.ini`; `NVCombat.log` of 2026-12-10 ("settings:" lines) |
+| Robots and turrets always fight | `plugin/release/NVCombat.ini`, `[F10]` comment (mode "none") |
+| Sight: 5 times by day, 2 at night, outdoors, line of sight | `plugin/release/NVCombat.ini`, `[Sight]` comment and values |
+| Rumble kinds and strengths; the game's Rumble setting | `plugin/release/NVCombat.ini`, `[Rumble]` |
+| The Set3D guard | `plugin/release/NVCombat.ini`, `[Fix]` comment; `plugin/src/set3d_guard.h` |
+| Rows of plugins not loaded are skipped and counted; defaults for the rest | `plugin/src/f10_math.h` and `plugin/src/rival_math.h` `ParseTable`; the table's `D` line |
+| 7135 base rows, 6454 in the game and story DLCs; 707 rows of 21 other plugins; their names | `tools/make_release.py` output; `plugin/test/release_tables.cpp` output; `docs/release-plan.md`, "What was read" |
+| A3PC writes the same camera settings | `docs/wildcard-port.md` (the camera row and the rest camera row) |
+| The patched places; chaining to another plugin's hook; not patched when not as expected | `plugin/src/main.cpp` `Chain`; `NVCombat.log` of 2026-12-10 (the "site" lines) |
+| `NVCombat.log` in the game folder | `plugin/README.md`, "Logs (game folder)"; `plugin/src/main.cpp` `g_dir` |
+| Rivals in the co-save record; disabled put-aways; the name set again after each load | `plugin/src/main.cpp` `RivalSave`, `RivalLoad`, `RivalPutAwaySend`, the `SetRefName` after a load; `docs/feature-plan.md` F7 (JIP's name map keyed by address) |
+| Credits, AI disclosure, licence | `README.md`, `plugin/THIRD_PARTY.md`, `LICENSE` |
+| Nexus tags and permission fields | `docs/handoff-publish.md` (articles 28 and 180, read again on 2026-12-10); `docs/release-plan.md` decision 9 |

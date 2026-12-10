@@ -7,9 +7,10 @@ Fallout: New Vegas 1.4.0.525 (Steam, x86). The aim is in `SPEC.md`: the best New
 third and first person. Other games (Mafia: Definitive Edition among them) were measured as references for
 single mechanics; none is copied.
 
-Everything here was made for and tested in that one modlist copy. It is not a packaged release yet: there is no
-installer and no Nexus page, and several parts patch other authors' mods that you need to own and install
-yourself.
+Everything here was made for and tested in that one modlist copy. NVCombat, the xNVSE plugin in `plugin/`, is
+packaged: [NVCombat 0.37.0](https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.37.0) (the DLL, its
+INI and tables; install notes in the zip's `NVCombat_README.md`). The other parts are source only: several patch
+other authors' mods that you need to own and install yourself.
 
 ## In the game
 

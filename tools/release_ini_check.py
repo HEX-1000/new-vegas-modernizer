@@ -1,0 +1,138 @@
+"""Release check of plugin/release/NVCombat.ini (docs/release-plan.md, step 1).
+
+    python tools/release_ini_check.py <the copy's NVCombat.ini>
+
+Reads the release INI and the INI the user played with by the rules of the plugin's reader (plugin/src/config.h,
+cfg::Ini: ';' and '#' start a comment, names without case, at most 256 keys, lines of at most 255 characters,
+values of at most 47). Prints:
+- every key of the release INI that the plugin does not read (an unknown key), and the reader's limits it breaks;
+- every key whose value differs from the copy's, or that only one of the two files has.
+The keys that decision 3 of the plan turns off (OFF_KEYS) and the keys the copy leaves to the code's start value
+(START_VALUES) are allowed; any other difference is printed as UNEXPECTED. Exit code 0 when there is no unknown key, no limit
+broken and no UNEXPECTED line.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RELEASE = ROOT / "plugin" / "release" / "NVCombat.ini"
+SRC = ROOT / "plugin" / "src"
+
+# Differences the plan allows. START_VALUES: the copy has no line, so the game ran with the code's start value; the
+# release INI writes that value (read in plugin/src/camera_math.h DynCfg, move_math.h TurnCfg, config.h Settings).
+START_VALUES = {
+    ("dynamic", "fdrawnside"): "6", ("dynamic", "fdrawnheight"): "-3", ("dynamic", "fdrawndistance"): "-15",
+    ("dynamic", "fdrawnfov"): "0", ("dynamic", "fdrawntime"): "0.6",
+    ("dynamic", "fsneakside"): "4", ("dynamic", "fsneakheight"): "0", ("dynamic", "fsneakdistance"): "-15",
+    ("dynamic", "fsneakfov"): "0", ("dynamic", "fsneaktime"): "0.6",
+    ("dynamic", "fsprintside"): "0", ("dynamic", "fsprintheight"): "-2", ("dynamic", "fsprinttime"): "0.8",
+    ("dynamic", "fsprintfrom"): "1.05", ("dynamic", "fsprintfull"): "1.30",
+    ("dynamic", "ftrailbackward"): "6", ("dynamic", "ftrailside"): "6", ("dynamic", "ftrailtime"): "0.25",
+    ("dynamic", "ftrailmaxside"): "10", ("dynamic", "ftrailmaxin"): "10",
+    ("turn", "fturntaurun"): "0.29", ("turn", "fturntaustand"): "0.14", ("turn", "faimturntime"): "0.1",
+    ("turn", "fpivotangle"): "135", ("turn", "fattackhold"): "1.0", ("turn", "istates"): "1", ("turn", "bstick"): "1",
+    ("squad", "fnoticecooldown"): "20", ("squad", "snoticetext"): "They are moving to flank you.",
+}
+# Decision 3: switches on in the copy that the release turns off, as (section, key): release value. Empty on
+# 2026-12-10: every switch on in the copy has its record (plugin/release/README.md).
+OFF_KEYS = {}
+
+
+def parse(path: Path):
+    """Entries in file order as the plugin's reader keeps them, plus the reader's limits broken."""
+    entries, problems = [], []
+    section = ""
+    for number, raw in enumerate(path.read_bytes().decode("utf-8").split("\n"), 1):
+        if len(raw.rstrip("\r")) > 255:
+            problems.append(f"line {number} is longer than 255 characters")
+        line = re.split(r"[;#]", raw, maxsplit=1)[0].strip(" \t\r")
+        if line.startswith("["):
+            if "]" in line:
+                section = line[1:line.index("]")].strip(" \t\r")
+            continue
+        if "=" not in line:
+            continue
+        key, value = (part.strip(" \t\r") for part in line.split("=", 1))
+        if not key or not value:
+            continue
+        if len(value) > 47:
+            problems.append(f"line {number}: the value of {key} is longer than 47 characters")
+        entries.append((section.lower(), key.lower(), value))
+    if len(entries) > 256:
+        problems.append(f"{len(entries)} keys; the reader keeps 256")
+    return entries, problems
+
+
+def known_keys():
+    """Every (section, key) the plugin's Load reads, from plugin/src/config.h and the key tables it loops over."""
+    text = (SRC / "config.h").read_text(encoding="utf-8")
+    keys = {(s.lower(), k.lower()) for s, k in re.findall(r'ini\.(?:Float|Bool|Int|Text)\("(\w+)", "(\w+)"', text)}
+    load = text[text.index("inline Settings Load"):]
+    for name in re.findall(r'"(f(?:Drawn|Sneak|Sprint)\w+)"', load):
+        keys.add(("dynamic", name.lower()))
+    for name in re.findall(r'"(fConf\d)"', load):
+        keys.add(("f10", name.lower()))
+    for name in re.findall(r'"(iEscorts\d)"', load):
+        keys.add(("rival", name.lower()))
+    rumble = (SRC / "rumble_math.h").read_text(encoding="utf-8")
+    found = re.search(r"kKeys\[kKinds\] = \{([^}]*)\}", rumble)
+    if not found:
+        raise SystemExit("rumble_math.h: kKeys not found")
+    block = found.group(1)
+    for name in re.findall(r'"(\w+)"', block):
+        keys.add(("rumble", name.lower()))
+    return keys
+
+
+def main():
+    if len(sys.argv) != 2:
+        print(__doc__)
+        return 2
+    copy_path = Path(sys.argv[1])
+    release, problems = parse(RELEASE)
+    copy, _ = parse(copy_path)
+    known = known_keys()
+    failures = 0
+    for p in problems:
+        print("LIMIT", p)
+        failures += 1
+    seen = {}
+    for sec, key, value in release:
+        if (sec, key) in seen:
+            print(f"DUPLICATE [{sec}] {key}: the reader takes the first, {seen[(sec, key)]}")
+            failures += 1
+            continue
+        seen[(sec, key)] = value
+        if (sec, key) not in known:
+            print(f"UNKNOWN [{sec}] {key} = {value}")
+            failures += 1
+    copied = {}
+    for sec, key, value in copy:
+        copied.setdefault((sec, key), value)
+    print(f"release INI: {len(release)} keys, {len(known)} keys known to the plugin; the copy's INI: {len(copied)} keys")
+    for k in sorted(set(seen) | set(copied)):
+        r, c = seen.get(k), copied.get(k)
+        if r is not None and c is not None and float_or_text(r) == float_or_text(c):
+            continue
+        name = f"[{k[0]}] {k[1]}: release {r if r is not None else '(no line)'}, copy {c if c is not None else '(no line)'}"
+        if k in OFF_KEYS and r == OFF_KEYS[k] and c is not None:
+            print("off (decision 3)    ", name)
+        elif c is None and k in START_VALUES and r == START_VALUES[k]:
+            print("start value         ", name)
+        else:
+            print("UNEXPECTED          ", name)
+            failures += 1
+    print("release_ini_check:", "FAILED" if failures else "passed", f"({failures} problems)")
+    return 1 if failures else 0
+
+
+def float_or_text(v):
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
+
+if __name__ == "__main__":
+    sys.exit(main())

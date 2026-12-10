@@ -17,12 +17,70 @@ Done on 2026-12-10:
 
 Not done:
 1. Done: the repo is public (2026-12-10).
-2. GitHub Release with the built `NVCombat.dll` (`plugin\build.cmd`), if the user wants one.
-3. Nexus page: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
+2. GitHub Release and 3. Nexus page: planned on 2026-12-10 in `docs/release-plan.md` (heavy lane). NVCombat
+   alone, one zip for both sites. The user's answers of 2026-12-10: no run without the list, publish directly;
+   Nexus permissions as recommended; the name left to Claude (Nexus page "New Vegas Modernizer - NVCombat").
+   Next: middle lane, steps 1 to 5 of that plan (the release INI, the rule and the zip, the texts, the byte
+   check, the user's one yes), then the GitHub Release and the Nexus page.
+   Steps 1 to 4 done on 2026-12-10 (middle lane, Opus 5.5). Step 5: the user's yes of 2026-12-10, with the
+   tables whole ("evet, tablolar tam kalsın, devam et"), for the commit, the tag, the GitHub Release and the
+   Nexus page:
+   - Step 1: `plugin/release/NVCombat.ini` and `plugin/release/README.md` (the feature table with each record).
+     Every switch on in the copy has a record, so nothing is turned off. `tools/release_ini_check.py`: 218 keys,
+     no unknown key, only the 29 keys the copy leaves to the code's start value differ; passed.
+   - Step 2, decision 4: articles 28 (updated 2026-11-22) and 180 (updated 2026-11-29) read again. The sentence
+     that decides it, article 28: "User-submitted content that is predominantly intended to interact with
+     existing user-submitted content is subject to the approval of all parties involved and may be removed at
+     the request of the author of the original content." NVCombat is not predominantly meant to interact with
+     other mods: of its 7135 F10 base rows 6454 are the game's and the story DLCs', the other 707 rows (682 F10,
+     25 rivals) name records of 21 plugins by file name and form ID only, and none of them is needed. So the
+     tables ship whole and the README lists the 21 plugins. If an author asks, the filtered tables (the ten
+     ESMs only) are decision 4's fallback. Changes against the notes below: the approval rule says
+     "predominantly"; "AI Assisted" now also asks for the tools used and evidence of expertise; article 180
+     names the AI-training and fork permission fields at upload but no field called "AI disclosure"; basic AI
+     disclosure is already required, the new rules from 2027-01-02.
+   - Step 2, the zip: `python tools/make_release.py --copy-ini "<copy's NVCombat.ini>"` writes
+     `plugin/dist/NVCombat-0.37.0.zip`, 284160 bytes, sha256
+     `c723f0b1bae290741a73be6d01d057d3f17c64e1727af8b12ba95989382ec9de`, 8 files; DLL sha256 as in the plan.
+     The tables read on the host with `plugin/test/release_tables.cpp` (the plugin's parsers): 0 lines not
+     understood. `um publish check` on the unpacked zip with the stock game folder: 0 failures, 1 warning ("no
+     README"): the README is `NVCombat_README.md`, named so that an install by hand into `Data` does not
+     overwrite another mod's README.
+   - Step 3: `plugin/release/NVCombat_README.md`, `docs/nexus-page.md`; the source of each claim is in
+     `plugin/release/README.md`, "Sources of the texts". write-guard scan clean. Found while writing: the rivals
+     send two JIP LN console commands (`SetRefName`, `TravelToRef`), so the plan's "looks up no command of
+     another plugin" does not hold for them; the README names JIP LN as optional for the rivals' names and
+     approach. To check on the form: the xNVSE requirement's Nexus ID (67883) and the category.
+   - Step 4: the zip's DLL is byte-equal to the copy's; both tables are equal from line 3 on (line 2 holds the
+     old folder path in the copy); the INI differs only as step 1's check allows.
+3. Nexus page, the facts behind the plan: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
    with approval of the page before it goes up. No YouTube: the user's YouTube (HEX) account stays out of this
    project (decided 2026-12-10); a long showcase video only if the project grows a lot, under other terms.
    Media for the page: `docs/media` (README clips, made by `tools/make_readme_media.sh` from `showcase`).
-4. From earlier: Part F steps 3 and 4 of `docs/final-pass.md`; the Another Millenia balance UDF precompile
-   problem (`.claude/handoffs/20261209-medium-am-balance-compile.md`).
+   Nexus rules read on 2026-12-10 (help.nexusmods.com articles 28 "File Submission Guidelines" and 180 "AI
+   Policy Changes 2026"):
+   - Tag: "AI-Generated Content" (AI wrote most of the code). "AI Assisted" does not fit. Add "AI Media" if
+     Claude writes the page text. New uploads must fill the AI disclosure and the new AI-training and fork
+     permission fields at upload; the rules are enforced for all mods from 2027-01-02.
+   - No placeholder pages: a public page needs a working file with its requirements stated. So a Nexus page
+     needs a packaged release first; today there is none (README: "not a packaged release yet").
+   - Mods meant to work with other users' mods need those authors' approval and may be removed at their
+     request; their AI permission defaults to "Ask Me", which forbids putting their files into AI editing
+     workflows without written permission. This hits MU Flashlight, the glove meshes, the Pip-Boy clock fix and
+     both fixes. NVCombat alone is the candidate, but its F10 and rivals tables come from the Wild Card copy's
+     roster and load order, and it was never run outside that copy.
+   - The Nexus tab in Chrome was not logged in; the user logs in themselves.
+4. Closed on 2026-12-10 (heavy lane), both overtaken:
+   - The Another Millenia balance function compiles and runs since 2026-12-09 (`MODLOG.md`, the entry "the
+     in-game test list": the console line "MU AM balance: 40 guns cut, 6 shop entries removed"; the cause was
+     short variable names).
+   - Part F steps 3 and 4 of `docs/final-pass.md` were not run as written. The user plays the new character in
+     the needs-on profile, not in the copy as decision 21 said: 11 saves there, the newest of 2026-12-10 12:48;
+     the copy's and the original profile's `saves` folders are empty; `selected_profile` names the needs-on
+     profile. Read on 2026-12-10: `nvse.log` has "NVCombat; version 37 ... loaded correctly"; `NVCombat.log` of
+     the 12:48 session has both tables read with 0 lines not understood and 0 of plugins not loaded, the guard
+     installed, and "exit message 1: 173285 camera frames, 0 faults" after 7093 s; no crash log of 2026-12-10.
+     The four crash logs of 2026-12-08 and 2026-12-09 are read in `MODLOG.md`. Not read: the error lines of
+     `nvse.log` against the seven texts of `RESULT.md`, rule 5.
 
 Publish nothing without the user's approval.
