@@ -72,3 +72,8 @@ __pycache__/
 *.raw
 *.wav
 *.csv
+
+# README media (made by tools/make_readme_media.sh), after the media rules above so it wins
+!/docs/media/
+!/docs/media/*.webp
+!/docs/media/*.jpg

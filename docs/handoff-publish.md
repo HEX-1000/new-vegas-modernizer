@@ -18,8 +18,10 @@ Done on 2026-12-10:
 Not done:
 1. Make the repo public: the user's call, after reading the repo on GitHub.
 2. GitHub Release with the built `NVCombat.dll` (`plugin\build.cmd`), if the user wants one.
-3. Nexus page: read the site's current AI-content rule first; clips from `showcase` go to YouTube or the
-   Release (files under 100 MB there).
+3. Nexus page: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
+   with approval of the page before it goes up. No YouTube: the user's YouTube (HEX) account stays out of this
+   project (decided 2026-12-10); a long showcase video only if the project grows a lot, under other terms.
+   Media for the page: `docs/media` (README clips, made by `tools/make_readme_media.sh` from `showcase`).
 4. From earlier: Part F steps 3 and 4 of `docs/final-pass.md`; the Another Millenia balance UDF precompile
    problem (`.claude/handoffs/20261209-medium-am-balance-compile.md`).
 

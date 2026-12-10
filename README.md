@@ -1,5 +1,7 @@
 # New Vegas Modernizer
 
+![Third-person fight with three geckos: run, aim over the shoulder, shoot](docs/media/hero-gecko-fight.webp)
+
 Mods and tools built for one copy of the FNV Wild Card modlist for
 Fallout: New Vegas 1.4.0.525 (Steam, x86). The aim is in `SPEC.md`: the best New Vegas the engine allows, in
 third and first person. Other games (Mafia: Definitive Edition among them) were measured as references for
@@ -8,6 +10,34 @@ single mechanics; none is copied.
 Everything here was made for and tested in that one modlist copy. It is not a packaged release yet: there is no
 installer and no Nexus page, and several parts patch other authors' mods that you need to own and install
 yourself.
+
+## In the game
+
+All clips are from test sessions in the modlist copy, cut without sound. `tools/make_readme_media.sh` makes them
+from the original captures, which are not in the repository.
+
+**Over-the-shoulder aim (NVCombat).** Walk, draw the pistol, aim, swap the shoulder.
+
+![Over-the-shoulder aim with a pistol](docs/media/aim-camera.webp)
+
+**NPC squads (NVCombat, F10).** Four Powder Gangers against two NCR troopers. The gang weighs its side's strength
+against the other side's; when the ratio drops under the threshold, the group falls back.
+
+![Powder Gangers fall back from two NCR troopers](docs/media/squad-fallback.webp)
+
+**Power armor camera (NVCombat).** T-45d on the left, the jumpsuit on the right. In power armor the aim camera
+moves farther out to the side and back, so the shoulder plate no longer covers the picture.
+
+![Power armor camera next to the jumpsuit camera](docs/media/power-armor-camera.webp)
+
+**MU Flashlight.** The reach light added to Pointlight Pip-Light, at night in first person.
+
+![Reach light at night](docs/media/flashlight-reach.webp)
+
+**Left glove in first person.** Before and after, with the handheld Pip-Boy raised. The armor's own glove fills
+the left of the picture; the new first-person meshes draw the bare hand.
+
+![Left glove before and after for four outfits](docs/media/glove-before-after.jpg)
 
 ## What is here
 
@@ -28,7 +58,7 @@ yourself.
 
 Files of the game and of other authors' mods are left out on purpose: the original and edited
 `RoniPiplight.esp` and `pointlight.nif`, the Pip-Boy 2500 script, the edited Fast Travel Expenses script, the
-edited Another Millenia and controller configs, and every capture, log and save used in testing. Where a part
+edited Another Millenia and controller configs, and every capture, log and save used in testing, apart from the short clips in `docs/media`. Where a part
 changes another mod, its generator (`make_esp.py`, `make_nif.py`, `build.py`, `make_ini.py`,
 `make_balance.py`) reads your own installed copy and writes the changed file.
 
