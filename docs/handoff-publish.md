@@ -12,7 +12,8 @@ Done on 2026-12-10:
 - Media cleanup: 22 showcase files (1.5 GB) moved to `D:\Projects\New Vegas Mods\showcase`, same relative paths.
   Every other mp4, mkv, png, jpg, raw, csv, log, gz and npy under `reference` and `docs` was deleted (12,432 files,
   69.4 GB); list in `showcase\deleted-files.txt`. Kept csv: `reference/weapons`, `reference/consumables`.
-  mash-ups is now 158 MB. Docs that name deleted clips or pngs now point at missing files.
+  mash-ups is now 158 MB. Docs that name deleted clips or pngs now point at missing files; `reference/DELETED.md`
+  (2026-12-10) says so and lists the moved files, and `pad-tap/model.py` runs without its deleted csv.
 - `NVCombat-archive` stays next to mash-ups, outside the repo.
 
 Not done:

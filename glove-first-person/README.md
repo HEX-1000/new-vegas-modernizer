@@ -2,9 +2,10 @@
 
 An MO2 mod of mesh files, `[NoDelete] MU First Person Left Glove`, for the profile copy of FNV Wild Card. It
 replaces the left gloves that fill the picture's left side in first person when the handheld Pip-Boy is raised:
-Leather Armor's first (`reference/wildcard/s4/arm/on_leather_compare.png`), and since the sweep of 2026-11-29
-every armor glove of the game's own files that does so, power armor left out
-(`reference/wildcard/g1/sweep_before_after.png`). The test called them "blown up"; they are not (see "Why the
+Leather Armor's first (`reference/wildcard/s4/arm/on_leather_compare.png`, deleted), and since the sweep of
+2026-11-29 every armor glove of the game's own files that does so, power armor left out
+(`reference/wildcard/g1/sweep_before_after.png`, moved; see `reference/DELETED.md`). The README's
+glove picture is `docs/media/glove-before-after.jpg`. The test called them "blown up"; they are not (see "Why the
 gloves look that way"). Step G1 of `docs/feature-plan.md`. Private use.
 
 ## The rule it uses

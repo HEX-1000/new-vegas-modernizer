@@ -35,7 +35,8 @@ calls the function JAM calls for its own bullet time key.
 - `make_ini.py`: builds the two INI copies from the scheme's files (never edited) and stops if a source is not
   the file read for the design. `python pad-tap/make_ini.py "C:\Modlists\FNV Wild Card\mods"`.
 - `model.py`: Dynamic Controller Mod's tap and hold rule and the frame function's rule, with the taps measured
-  in the try (`reference/wildcard/f6/r1/rb_pad.csv`). `python pad-tap/model.py`.
+  in the try (`reference/wildcard/f6/r1/rb_pad.csv`, deleted on 2026-12-10, see `reference/DELETED.md`;
+  without it the script skips the measured taps and runs the model checks). `python pad-tap/model.py`.
 - `check_names.py`: every function name of the four scripts against the installed DLLs.
   `python pad-tap/check_names.py "C:\Modlists\FNV Wild Card\mods"`.
 

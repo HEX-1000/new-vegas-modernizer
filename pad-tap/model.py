@@ -90,33 +90,37 @@ def main():
 
     # ---- the user's measured taps against each Button_Timer
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent.parent / "reference/wildcard/f6/r1/rb_pad.csv"
-    taps = presses(path)
-    print(f"{len(taps)} presses of RB in {path.name}, all meant as taps: "
-          f"{min(taps):.3f} to {max(taps):.3f} s ({min(taps) / FRAME:.1f} to {max(taps) / FRAME:.1f} frames)")
-    print("Button_Timer   hold begins after     cases read as a hold   presses that can be read as a hold")
-    table = {}
-    for timer in range(10, 16):
-        cases = wrong = 0
-        at_risk = set()
-        for i, d in enumerate(taps):
-            for dd in (d - LOG_STEP, d, d + LOG_STEP):
-                for p in range(20):
-                    for first in (True, False):
-                        cases += 1
-                        if dcm(frames_down(dd, p / 20), timer, first)[0] == "hold":
-                            wrong += 1
-                            at_risk.add(i)
-        table[timer] = (wrong, len(at_risk))
-        lo, hi = timer * FRAME, (timer + 2) * FRAME
-        print(f"{timer:12d}   {lo:.3f} to {hi:.3f} s   {wrong:5d} of {cases:5d}         {len(at_risk)} of {len(taps)}")
-    check(table[10][1] > 0, "with the scheme's 10 some measured taps can be read as holds")
-    check(table[13] == (0, 0), "with 13 no measured tap is read as a hold")
-    check(table[12] == (0, 0), "with 12 no measured tap is read as a hold")
-    longest = max(taps) + LOG_STEP
-    margin = 13 * FRAME - longest   # the earliest a hold can begin with 13, less the longest tap
-    print(f"with 13: the longest measured tap ({longest:.3f} s with the log's step) ends {margin * 1000:.0f} ms "
-          f"({margin / FRAME:.1f} frames) before a hold can begin")
-    check(margin / FRAME >= 2, "two frames of room above the longest tap")
+    if not path.exists():
+        # The measured file was deleted on 2026-12-10 (reference/DELETED.md); the model checks still run.
+        print(f"{path} is gone: the measured taps are not checked")
+    else:
+        taps = presses(path)
+        print(f"{len(taps)} presses of RB in {path.name}, all meant as taps: "
+              f"{min(taps):.3f} to {max(taps):.3f} s ({min(taps) / FRAME:.1f} to {max(taps) / FRAME:.1f} frames)")
+        print("Button_Timer   hold begins after     cases read as a hold   presses that can be read as a hold")
+        table = {}
+        for timer in range(10, 16):
+            cases = wrong = 0
+            at_risk = set()
+            for i, d in enumerate(taps):
+                for dd in (d - LOG_STEP, d, d + LOG_STEP):
+                    for p in range(20):
+                        for first in (True, False):
+                            cases += 1
+                            if dcm(frames_down(dd, p / 20), timer, first)[0] == "hold":
+                                wrong += 1
+                                at_risk.add(i)
+            table[timer] = (wrong, len(at_risk))
+            lo, hi = timer * FRAME, (timer + 2) * FRAME
+            print(f"{timer:12d}   {lo:.3f} to {hi:.3f} s   {wrong:5d} of {cases:5d}         {len(at_risk)} of {len(taps)}")
+        check(table[10][1] > 0, "with the scheme's 10 some measured taps can be read as holds")
+        check(table[13] == (0, 0), "with 13 no measured tap is read as a hold")
+        check(table[12] == (0, 0), "with 12 no measured tap is read as a hold")
+        longest = max(taps) + LOG_STEP
+        margin = 13 * FRAME - longest   # the earliest a hold can begin with 13, less the longest tap
+        print(f"with 13: the longest measured tap ({longest:.3f} s with the log's step) ends {margin * 1000:.0f} ms "
+              f"({margin / FRAME:.1f} frames) before a hold can begin")
+        check(margin / FRAME >= 2, "two frames of room above the longest tap")
 
     # ---- part 2: the bridge
     check(bridge([0, 0, 1, 0, 0]) == 1, "a tap of one frame: one call")

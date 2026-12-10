@@ -54,7 +54,7 @@ the left of the picture; the new first-person meshes draw the bare hand.
 | `fixes/` | Another Millenia balance (no AM gun above 1.15x the DPS of its vanilla peer) and a map-menu crash fix for Fast Travel Expenses. |
 | `tools/` | Python and PowerShell tools used during development: ESP/NIF/BSA readers, measurement and video review scripts, game drivers, table generators. Many are one-off and tied to a step of the work. |
 | `playthrough/` | Item, perk and conflict lists for the current character. |
-| `docs/`, `reference/` | Designs, decisions, measurements and results. `MODLOG.md` is the full work log; `NOTES.md` holds engine and modlist facts. |
+| `docs/`, `reference/` | Designs, decisions, measurements and results. `MODLOG.md` is the full work log; `NOTES.md` holds engine and modlist facts. The captures and logs they name are not in the repository (`reference/DELETED.md`). |
 
 ## What is not here
 
