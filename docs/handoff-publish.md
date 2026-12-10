@@ -1,21 +1,26 @@
-﻿# Handoff: publish prep (GitHub repo and Nexus page), state on 2026-12-07
+﻿# Handoff: publish, state on 2026-12-10
 
-Project is finished (verdict in `reference/wildcard/final/RESULT.md`). The user will do publishing later, in a new
-middle lane chat (Opus 5.5, high), using the `publish-mod` skill.
+Project is finished (verdict in `reference/wildcard/final/RESULT.md`).
 
-Done: raw capture masters (`raw\` mkv and audio .raw) and all .dmp crash dumps deleted, list in the old session's
-scratchpad (`deleted.txt`, may be gone). mash-ups is 71 GB, D: has 187 GB free.
-The NVCombat archive (source 7z, lab-backup, 0.08 GB) lives in `D:\Projects\New Vegas Mods\NVCombat-archive`, next to `mash-ups` (which moves to `D:\Projects\New Vegas Mods\mash-ups`). Keep it out of the repo. After the move, 98 files in `tools` and `plugin` still hold the old path `D:\Projects\New Vegas Mods\mash-ups` and need a text replace (skip .pyc and .obj).
+Done on 2026-12-10:
+- GitHub repo `HEX-1000/new-vegas-modernizer`, private, branch `main`. Commits use the GitHub noreply
+  address (set in this repo's local git config only). Content is chosen by the allowlist in `.gitignore`;
+  `README.md` and an MIT `LICENSE` are in the repo. `um publish check` passed (0 failures).
+- Left out on purpose: other authors' files (RoniPiplight.esp, pointlight.nif, the Pip-Boy 2500 script, the
+  edited Fast Travel Expenses script, the edited Another Millenia and controller configs), build output and DLLs.
+- Old path `D:\Projects\mash-ups` replaced in tools, plugin txt files and docs.
+- Media cleanup: 22 showcase files (1.5 GB) moved to `D:\Projects\New Vegas Mods\showcase`, same relative paths.
+  Every other mp4, mkv, png, jpg, raw, csv, log, gz and npy under `reference` and `docs` was deleted (12,432 files,
+  69.4 GB); list in `showcase\deleted-files.txt`. Kept csv: `reference/weapons`, `reference/consumables`.
+  mash-ups is now 158 MB. Docs that name deleted clips or pngs now point at missing files.
+- `NVCombat-archive` stays next to mash-ups, outside the repo.
 
-Not done, in order:
-1. Pick showcase clips: keep chosen .mp4 and .png, delete the rest of `reference` and `docs` media. Also decide the
-   44 mkv outside `raw\` (14.7 GB, mostly `reference\wildcard\lod-pop`); check each has an mp4 first.
-2. Repo content: `plugin`, `tools`, feature folders (`aim-assist`, `flashlight`, `pad-tap`, `pipboy-clock-fix`,
-   `glove-first-person`), SPEC.md, NOTES.md, MODLOG.md, `docs\*.md`, `*-measurements.md`, `*-movement.md`.
-3. Before publishing: scan for game files (esm, bsa, anything from `reference\fnv\probe` or `raw`), the user's name,
-   email and `C:\Users\Nika` paths; add a license; README states that code and docs were written with Claude.
-4. Nexus: read the current AI-content rule on the site first. Clips go to YouTube or GitHub Releases (file under
-   100 MB, repo under about 1 GB).
+Not done:
+1. Make the repo public: the user's call, after reading the repo on GitHub.
+2. GitHub Release with the built `NVCombat.dll` (`plugin\build.cmd`), if the user wants one.
+3. Nexus page: read the site's current AI-content rule first; clips from `showcase` go to YouTube or the
+   Release (files under 100 MB there).
+4. From earlier: Part F steps 3 and 4 of `docs/final-pass.md`; the Another Millenia balance UDF precompile
+   problem (`.claude/handoffs/20261209-medium-am-balance-compile.md`).
 
-Open: Part F steps 3 and 4 of `docs/final-pass.md` (the user's new-character sitting, then the log check) may still
-be pending; see `docs/handoff-final-pass.md`. Publish nothing without the user's approval.
+Publish nothing without the user's approval.
