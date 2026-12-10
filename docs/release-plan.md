@@ -1,6 +1,6 @@
 # Release plan: NVCombat as a packaged mod
 
-Written 2026-12-10 by the heavy lane (Fable 5.2). It answers items 2 and 3 of `docs/handoff-publish.md`: a GitHub
+Written 2026-12-10 by the heavy lane (Fable 5.2); carried out in full the same day (`docs/handoff-publish.md`). It answers items 2 and 3 of `docs/handoff-publish.md`: a GitHub
 Release and a Nexus page. Changed the same day after the user's answers ("The user's answers"): no run without
 the list, and both sites go ahead. Nothing is published before the user's one yes in step 5.
 

@@ -65,6 +65,12 @@ Not done:
      jpg/png/gif up to 8 MB and the clips' GIFs were 4.6 to 61 MB, so the gallery has one PNG still per clip
      (hero-gecko-fight first); no header image. Right after publishing the file showed "virus scan in
      progress", which Nexus clears by itself.
+     Checked on the live page at 15:00 on 2026-12-10 (not logged-in view of the public page): virus scan "Safe
+     to use"; category "Gameplay Effects and Changes"; version 0.37.0; tags AI-Generated Content, AI Media,
+     Gameplay; the requirement card "NVCombat 0.37.0 requires (1)" opens
+     https://www.nexusmods.com/newvegas/mods/67883 (xNVSE). The card prints "6.4.9", the current version of
+     the xNVSE page's file, not a minimum; the description's requirement line still says "xNVSE 6.3.10 or
+     later". Nothing on the page needs a change.
    - Step 4: the zip's DLL is byte-equal to the copy's; both tables are equal from line 3 on (line 2 holds the
      old folder path in the copy); the INI differs only as step 1's check allows.
 3. Nexus page, the facts behind the plan: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
@@ -94,7 +100,19 @@ Not done:
      profile. Read on 2026-12-10: `nvse.log` has "NVCombat; version 37 ... loaded correctly"; `NVCombat.log` of
      the 12:48 session has both tables read with 0 lines not understood and 0 of plugins not loaded, the guard
      installed, and "exit message 1: 173285 camera frames, 0 faults" after 7093 s; no crash log of 2026-12-10.
-     The four crash logs of 2026-12-08 and 2026-12-09 are read in `MODLOG.md`. Not read: the error lines of
-     `nvse.log` against the seven texts of `RESULT.md`, rule 5.
+     The four crash logs of 2026-12-08 and 2026-12-09 are read in `MODLOG.md`.
+   - Read at 15:00 on 2026-12-10: the error lines of `nvse.log` against `RESULT.md`, rule 5. The log is the
+     session started at 13:47 (the game was still running; `NVCombat.log` at 3981 s, no exit line yet).
+     `error|fail|cannot|unable` matches 13 lines, the same count as each start in rule 5, with 7 distinct texts:
+     the MAPMO `MAPMOCallbackMenuModeSCRIPT` error ("Error in script", "Operator $ failed", "Script line
+     approximation", three times each), one "Error on line 1" (a mismatched parenthesis before the UDF
+     precompile lines), and the three `RegisterCommand` lines `FailQuest`, `GetQuestFailed`,
+     `SetJohnnyOnFailQuestEventHandler`. S0's `nvse.log` itself is gone (deleted in the media cleanup), so the
+     comparison is against rule 5's text, which names the same set. No new error text. `NVCombat.log` of this
+     session: both tables read with 0 lines not understood and 0 of plugins not loaded, the guard installed.
+     No crash log of 2026-12-10 in either crash log folder.
+
+Open: nothing. The plan in `docs/release-plan.md` is carried out in full. A fault report from a Nexus or
+GitHub user goes to the middle lane, as the plan's last paragraph says.
 
 Publish nothing without the user's approval.
