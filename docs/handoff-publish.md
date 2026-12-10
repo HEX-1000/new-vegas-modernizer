@@ -119,6 +119,15 @@ of the user's GitHub profile) and the repository's Sponsorships feature turned o
 page shows "Sponsor" and "Sponsor this project". The Nexus description has a "Support" section before
 "Credits" with https://buymeacoffee.com/hex.1000 (saved in the form's BBCode view; the live page shows the link).
 
+Media, 2026-12-10 afternoon. A Nexus comment (PepperDelRoni, 15:06) called the gallery blurry: the four stills
+were 720 to 960 px frames of the downscaled README clips. Replaced by full-resolution frames of the showcase
+captures (1920x1080, 1920x1080, 1920x960, 1920x540; thumbnail the gecko aim), the old four deleted, and the
+comment answered from the user's account at the user's request. The README clips were cut again at 1280 px
+(power armor 1920). While the user played on a pad, `tools/capture_clip.py rec` recorded two 15-minute takes
+into `../showcase/play-20261210/` (take1 15:42:41, take2 15:57:58; NVCombat.log time = PC time - 15:09:27.7).
+From them: README clips `night-fight` (take2 336 s, the rival and flank notices on the HUD) and `cover-aim`
+(take1 421 s), and three Nexus stills (take2 338.8 s and 351.0 s, take1 425.3 s); the gallery has 7 images.
+
 Open: nothing. The plan in `docs/release-plan.md` is carried out in full. A fault report from a Nexus or
 GitHub user goes to the middle lane, as the plan's last paragraph says.
 

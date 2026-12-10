@@ -18,7 +18,7 @@ user's yes. Nothing here is uploaded yet.
 | AI training / tool use permission | Allowed (decision 9) |
 | Forks and parallel versions | Allowed, with credit (decision 9) |
 | Other permissions | MIT licence: upload, modify and convert allowed with credit; asset use allowed with credit |
-| Media | `docs/media/hero-gecko-fight.webp` (main image), `aim-camera.webp`, `squad-fallback.webp`, `power-armor-camera.webp` |
+| Media | `docs/media/hero-gecko-fight.webp` (main image), `aim-camera.webp`, `squad-fallback.webp`, `power-armor-camera.webp`. Live gallery since 2026-12-10 afternoon: full-resolution stills of those captures and of the play session (`docs/handoff-publish.md`, "Media") |
 
 The requirement entry for xNVSE uses the Nexus mod ID 67883; check it on the form, which offers a search.
 `flashlight-reach.webp` and `glove-before-after.jpg` show other parts of the repository, not NVCombat, so they
