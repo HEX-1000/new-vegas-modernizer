@@ -1,0 +1,34 @@
+Begin Function {}
+
+	; MU Pad Tap, the frame function. Design: docs/feature-plan.md, F6, "R1 on the pad, decided".
+	; Registered by gr_MUPadTap.txt as a main loop callback, every frame of game mode.
+	; Dynamic Controller Mod taps the key "*_MUPT_Key" for one frame when RB is let go before its hold time.
+	; The first frame that sees the key down calls JAM's bullet time key function, as JAM does for its own
+	; pad button. The key must be seen up again before the next call.
+
+	int iMUPTDown = 0
+	int iMUPTKey = 0
+	ref rMUPTFn
+
+	iMUPTKey = Player.AuxVarGetFlt "*_MUPT_Key"
+	iMUPTDown = IsKeyPressed iMUPTKey
+	if iMUPTDown == 0
+		if Player.AuxVarGetFlt "*_MUPT_Last"
+			Player.AuxVarSetFlt "*_MUPT_Last" 0
+		endif
+		return
+	endif
+	if Player.AuxVarGetFlt "*_MUPT_Last"
+		return
+	endif
+	Player.AuxVarSetFlt "*_MUPT_Last" 1
+
+	rMUPTFn = Player.AuxVarGetRef "*_MUPT_Fn"
+	iMUPTKey = Player.AuxVarGetFlt "*_MUPT_JamKey"
+	Call rMUPTFn iMUPTKey
+
+	if Player.AuxVarGetFlt "*_MUPT_Debug"
+		PrintC "MUPT: tap"
+	endif
+
+End

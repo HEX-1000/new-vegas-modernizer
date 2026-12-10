@@ -1,0 +1,2566 @@
+type	id	name	editor_id	plugin
+WEAP	000001F6	GasTrap Dummy	GasTrapDummy	FalloutNV.esm
+WEAP	0000421C	Baseball Bat	WeapBaseballBat	FalloutNV.esm
+WEAP	00004321	10mm Submachine Gun	Weap10mmSubmachineGun	FalloutNV.esm
+WEAP	00004322	Alien Blaster	WeapAlienBlaster	FalloutNV.esm
+WEAP	00004323	BB Gun	WeapBBGun	FalloutNV.esm
+WEAP	00004324	Brass Knuckles	WeapBrassKnuckles	FalloutNV.esm
+WEAP	00004326	Combat Knife	WeapKnifeCombat	FalloutNV.esm
+WEAP	00004328	Tire Iron	WeapTireIron	FalloutNV.esm
+WEAP	0000432B	Deathclaw Gauntlet	WeapDeathclawGauntlet	FalloutNV.esm
+WEAP	0000432C	Fat Man	WeapFatman	FalloutNV.esm
+WEAP	0000432D	Flamer	WeapFlamer	FalloutNV.esm
+WEAP	0000432E	Gatling Laser	WeapGatlingLaser	FalloutNV.esm
+WEAP	00004330	Frag Grenade	WeapGrenadeFrag	FalloutNV.esm
+WEAP	00004331	Pulse Grenade	WeapGrenadePulse	FalloutNV.esm
+WEAP	00004332	Plasma Grenade	WeapGrenadePlasma	FalloutNV.esm
+WEAP	00004333	Hunting Rifle	WeapHuntingRifle	FalloutNV.esm
+WEAP	00004334	Knife	WeapKnife	FalloutNV.esm
+WEAP	00004335	Laser Pistol	WeapLaserPistol	FalloutNV.esm
+WEAP	00004336	Laser Rifle	WeapLaserRifle	FalloutNV.esm
+WEAP	00004337	Lead Pipe	WeapLeadPipe	FalloutNV.esm
+WEAP	0000433A	Bottlecap Mine	WeapMineBottlecap	FalloutNV.esm
+WEAP	0000433C	Frag Mine	WeapMineFrag	FalloutNV.esm
+WEAP	0000433D	Plasma Mine	WeapMinePlasma	FalloutNV.esm
+WEAP	0000433E	Pulse Mine	WeapMinePulse	FalloutNV.esm
+WEAP	0000433F	Minigun	WeapMinigun	FalloutNV.esm
+WEAP	00004340	Missile Launcher	WeapMissileLauncher	FalloutNV.esm
+WEAP	00004343	Plasma Pistol	WeapPlasmaPistol	FalloutNV.esm
+WEAP	00004344	Plasma Rifle	WeapPlasmaRifle	FalloutNV.esm
+WEAP	00004345	Police Baton	WeapPoliceBaton	FalloutNV.esm
+WEAP	00004346	Pool Cue	WeapPoolCue	FalloutNV.esm
+WEAP	00004347	Power Fist	WeapPowerFist	FalloutNV.esm
+WEAP	00004349	Ripper	WeapRipper	FalloutNV.esm
+WEAP	0000434C	Sawed-Off Shotgun	WeapShotgunSawedOff	FalloutNV.esm
+WEAP	0000434E	Shishkebab	WeapShishkebab	FalloutNV.esm
+WEAP	0000434F	10mm Pistol	Weap10mmPistol	FalloutNV.esm
+WEAP	00004351	Sledgehammer	WeapSledgehammer	FalloutNV.esm
+WEAP	00004352	Super Sledge	WeapSuperSledge	FalloutNV.esm
+WEAP	00004353	Sniper Rifle	WeapSniperRifle	FalloutNV.esm
+WEAP	00004354	Spiked Knuckles	WeapSpikedKnuckles	FalloutNV.esm
+WEAP	00018B9E	Hand Laser	ProtectronHandLaser1HP	FalloutNV.esm
+WEAP	00018B9F	Head Laser	ProtectronHeadLaser2HL	FalloutNV.esm
+WEAP	00018E53	Turret Gun	TurretGunCeiling02	FalloutNV.esm
+WEAP	00018E54	Turret Gun	TurretGunCeiling03	FalloutNV.esm
+WEAP	00021367	Fire Hydrant	BehemothFireHydrant	FalloutNV.esm
+WEAP	00022FF1	Electrical Zap	EyeBot1HP	FalloutNV.esm
+WEAP	000289C3	Switchblade	WeapSwitchBlade	FalloutNV.esm
+WEAP	00033D84	Baseball	TrapBaseball	FalloutNV.esm
+WEAP	000389AF	SentryBot Laser Gatling	SentryBotGatling2HH	FalloutNV.esm
+WEAP	0003954F	Plasma Gun	MisterGutsyPlasma1HP	FalloutNV.esm
+WEAP	00039550	Flamer	MisterGutsyFlamer2HL	FalloutNV.esm
+WEAP	0003BC6F	Buzzsaw	MisterHandyBuzzsaw	FalloutNV.esm
+WEAP	0003E5E2	Vertibird Bomb Gun	VertibirdBombGun	FalloutNV.esm
+WEAP	00050ED0	Laser	RobobrainLaser1HPRight	FalloutNV.esm
+WEAP	00050F92	.44 Magnum	MysteriousStranger44Magnum	FalloutNV.esm
+WEAP	00057E8E	SentryBot Minigun	SentryBotMinigun2HR	FalloutNV.esm
+WEAP	00057E8F	Missile Launcher	SentryBotMissileLauncher2HL	FalloutNV.esm
+WEAP	00058717	Radioactive Spit	CentaurSpitMissile	FalloutNV.esm
+WEAP	0006E8CE	Acid Spit	QueenAnt2HL	FalloutNV.esm
+WEAP	00078C60	Flamer	MS04FireAntWorkerFlame2HL	FalloutNV.esm
+WEAP	0007B237	Laser	Turret01Laser2HR	FalloutNV.esm
+WEAP	0007B239	Laser	Turret02Laser2HR	FalloutNV.esm
+WEAP	0007B23A	Laser	Turret03Laser2HR	FalloutNV.esm
+WEAP	0007EA24	Varmint Rifle	WeapNVVarmintRifle	FalloutNV.esm
+WEAP	0007EA25	Grenade Launcher	WeapNVGrenadeLauncher	FalloutNV.esm
+WEAP	00089C51	Vertibird Gun	VertibirdGun	FalloutNV.esm
+WEAP	0008ED0A	Riot Shotgun	WeapNVRiotShotgun	FalloutNV.esm
+WEAP	0008ED0B	Hunting Shotgun	WeapNVHuntingShotgun	FalloutNV.esm
+WEAP	0008ED0C	Lever-Action Shotgun	WeapNVLeverActionShotgun	FalloutNV.esm
+WEAP	0008F213	12.7mm Pistol	WeapNV127mmPistol	FalloutNV.esm
+WEAP	0008F214	Hunting Revolver	WeapNVHuntingRevolver	FalloutNV.esm
+WEAP	0008F215	.44 Magnum Revolver	WeapNV44Revolver	FalloutNV.esm
+WEAP	0008F216	.357 Magnum Revolver	WeapNV357Revolver	FalloutNV.esm
+WEAP	0008F217	9mm Submachine Gun	WeapNV9mmSubmachineGun	FalloutNV.esm
+WEAP	0008F218	Silenced .22 SMG	WeapNVSilenced22SMG	FalloutNV.esm
+WEAP	0008F21A	Cowboy Repeater	WeapNVCowboyRepeater	FalloutNV.esm
+WEAP	0008F21C	Anti-Materiel Rifle	WeapNVAntiMaterielRifle	FalloutNV.esm
+WEAP	0008F21E	Assault Carbine	WeapNVAssaultCarbine	FalloutNV.esm
+WEAP	000906CF	Plasma Caster	WeapNVPlasmaCaster	FalloutNV.esm
+WEAP	000906DA	Incinerator	WeapNVIncinerator	FalloutNV.esm
+WEAP	000906DF	Light Machine Gun	WeapNVLightMachineGun	FalloutNV.esm
+WEAP	0009071F	Recharger Pistol	WeapNVRechargerPistol	FalloutNV.esm
+WEAP	00090727	Plasma Defender	WeapNVPlasmaDefender	FalloutNV.esm
+WEAP	0009073B	Laser RCW	WeapNVLaserRCW	FalloutNV.esm
+WEAP	00090A6A	Grenade Machinegun	WeapNVGrenadeMachinegun	FalloutNV.esm
+WEAP	00090A6B	Pulse Gun	WeapNVPulseGun	FalloutNV.esm
+WEAP	0009E8DF	Flamer	MS04FireAntSoldierFlame2HL	FalloutNV.esm
+WEAP	000A01DD	Nail Board	WeapNailBoard	FalloutNV.esm
+WEAP	000A0C02	Flamer	MisterHandyFlamer2HL	FalloutNV.esm
+WEAP	000A84BD	Turret Gun	TurretGunCeiling01	FalloutNV.esm
+WEAP	000B2943	Rolling Pin	WeapRollingPin	FalloutNV.esm
+WEAP	000B8793	Acid Spit	MS04QueenAnt2HL	FalloutNV.esm
+WEAP	000BA0F3	Dynamite	WeapNVDynamite	FalloutNV.esm
+WEAP	000BF5A4	Mesmetron	RobobrainMesmetron	FalloutNV.esm
+WEAP	000C0327	BB Gun	CG02WeapBBGun	FalloutNV.esm
+WEAP	000C58EE	Flamer	MS04FireAntGuardFlame2HL	FalloutNV.esm
+WEAP	000CD50D	Bumper Sword	WeapNVBumperSword	FalloutNV.esm
+WEAP	000CD50E	Rebar Club	WeapNVRebarClub	FalloutNV.esm
+WEAP	000CD539	Trail Carbine	WeapNVTrailCarbine	FalloutNV.esm
+WEAP	000CD53A	Caravan Shotgun	WeapNVCaravanShotgun	FalloutNV.esm
+WEAP	000CDA5C	Plasma Rifle	HVWeapPlasmaRifleWeak	FalloutNV.esm
+WEAP	000CE549	Boone's Scoped Hunting Rifle	WeapBooneSniperRifle	FalloutNV.esm
+WEAP	000CE569	Machete	WeapNVMachete	FalloutNV.esm
+WEAP	000D777C	Malfunctioning Super Sledge	HVBrokenWeapSuperSledge	FalloutNV.esm
+WEAP	000D777D	Broken Laser Rifle	HVBrokenWeapLaserRifle	FalloutNV.esm
+WEAP	000D777E	Jammed Minigun	HVBrokenWeapMinigun	FalloutNV.esm
+WEAP	000DA499	Laser	NVSteelTurret03Laser2HR	FalloutNV.esm
+WEAP	000E07D1	Laser	ARCHIMEDESI	FalloutNV.esm
+WEAP	000E2BEC	Tesla Cannon	WeapTeslaCannon	FalloutNV.esm
+WEAP	000E2BED	Tesla Cannon	WeapTeslaChainEffect	FalloutNV.esm
+WEAP	000E2BEE	Tesla Cannon	WeapTeslaChainEffect02	FalloutNV.esm
+WEAP	000E2BEF	Tesla Cannon	WeapTeslaChainEffect03	FalloutNV.esm
+WEAP	000E2BF0	Tesla Cannon	WeapTeslaChainEffect04	FalloutNV.esm
+WEAP	000E2BF4	Tri-beam Laser Rifle	WeapNVTriBeamLaserRifle	FalloutNV.esm
+WEAP	000E2BFC	Heavy Incinerator	WeapHeavyIncinerator	FalloutNV.esm
+WEAP	000E2C86	Lucky	WeapNV357RevolverUnique	FalloutNV.esm
+WEAP	000E32F4	Vance's 9mm Submachine Gun	WeapNV9mmSubmachineGunUnique	FalloutNV.esm
+WEAP	000E3778	9mm Pistol	WeapNV9mmPistol	FalloutNV.esm
+WEAP	000E377A	Silenced .22 Pistol	WeapNVSilenced22Pistol	FalloutNV.esm
+WEAP	000E393B	Single Shotgun	WeapNVSingleShotgun	FalloutNV.esm
+WEAP	000E5391	Boxing Gloves	WeapNVBoxingGloves	FalloutNV.esm
+WEAP	000E58BB	Golden Gloves	WeapNVBoxingGoldenGloves	FalloutNV.esm
+WEAP	000E5B17	Ratslayer	WeapNVVarmintRifleUnique	FalloutNV.esm
+WEAP	000E6064	Q-35 Matter Modulator	WeapNVPlasmaRifleUnique	FalloutNV.esm
+WEAP	000E6346	Binoculars	WeapNVBinoculars	FalloutNV.esm
+WEAP	000E7655	Maria	WeapNV9mmPistolUnique	FalloutNV.esm
+WEAP	000E9C3B	Service Rifle	WeapNVServiceRifle	FalloutNV.esm
+WEAP	000EB6B1	Nail Board	BMWeapNailBoard	FalloutNV.esm
+WEAP	000F062B	This Machine	WeapNVBattleRifleUnique	FalloutNV.esm
+WEAP	000F0B12	Dinner Bell	WeapNVHuntingShotgunUnique	FalloutNV.esm
+WEAP	000F0F04	Straight Razor	WeapNVStraightRazor	FalloutNV.esm
+WEAP	000F2745	Spore Spit	SporePlantSpitMissile	FalloutNV.esm
+WEAP	000F56F5	La Longue Carabine	WeapNVCowboyRepeaterUnique	FalloutNV.esm
+WEAP	000F56F6	Nephi's Golf Driver	WeapNVDriverUnique	FalloutNV.esm
+WEAP	000F7EAE	Plasma Rifle	WeapPlasmaRifleAlwaysCrit	FalloutNV.esm
+WEAP	000F82AA	The Disintegrator	WeapLaserRifleAlwaysCrits	FalloutNV.esm
+WEAP	000FC335	9 Iron	WeapNV9iron	FalloutNV.esm
+WEAP	000FF576	Grenade Rifle	WeapNVGrenadeRifle	FalloutNV.esm
+WEAP	001003B1	Nellis Artillery	NellisArtillery	FalloutNV.esm
+WEAP	0010108D	Dynamite	WeapNVDynamiteNoDrop	FalloutNV.esm
+WEAP	00103B1D	Pew Pew	WeapNVLaserPistolUnique	FalloutNV.esm
+WEAP	001056D2	Broken Missile Launcher	WeapMissileLauncherBroken	FalloutNV.esm
+WEAP	001056D3	Broken Grenade Rifle	WeapNVGrenadeRifleBroken	FalloutNV.esm
+WEAP	00105CF5	Lily's Vertibird Blade	WeapNVLilySword	FalloutNV.esm
+WEAP	00105CF6	Lily's Gauntlet	WeapNVLilyGauntlet	FalloutNV.esm
+WEAP	00106FEA	Marksman Carbine	WeapNVMarksmanCarbine	FalloutNV.esm
+WEAP	00106FEB	All-American	WeapNVMarksmanCarbineUnique	FalloutNV.esm
+WEAP	001084AD	Rorschach Drawing	NVRorschach01	FalloutNV.esm
+WEAP	00109A0A	Cleaver	WeapNVCleaver	FalloutNV.esm
+WEAP	00109A0B	Powder Charge	WeapNVMinePowderCharge	FalloutNV.esm
+WEAP	00109A0C	Long Fuse Dynamite	WeapNVLongFuseDynamite	FalloutNV.esm
+WEAP	0010A4CA	Nellis Munition Shell	WeapMineNellisMunition	FalloutNV.esm
+WEAP	0010A6FC	Missing Laser Pistol	HVMissingLaserPistol	FalloutNV.esm
+WEAP	0010A709	Securitron Submachine Gun	WeapNVSecuritronSubmachineGun	FalloutNV.esm
+WEAP	0010A70A	Securitron Grenade Launcher	WeapNVSecuritronLauncher	FalloutNV.esm
+WEAP	0010A70B	Securitron Laser	WeapNVSecuritronLaser	FalloutNV.esm
+WEAP	0010A70C	RoboFist	WeapNVSecuritronPowerFist	FalloutNV.esm
+WEAP	0010BA90	Securitron Shoulder Missiles	WeapNVSecuritronMissile	FalloutNV.esm
+WEAP	00113248	Fire Gecko Breath	WeapNVFireGeckoFlame	FalloutNV.esm
+WEAP	0011324C	Gojira Flame	NVGojiraFlame2HL	FalloutNV.esm
+WEAP	00118E7D	Bite	RexBite	FalloutNV.esm
+WEAP	0011A208	Codac R9000	NVWeapMS22Camera	FalloutNV.esm
+WEAP	0011A8A0	Dress Cane	WeapNVDressCane	FalloutNV.esm
+WEAP	0011A8B9	Fire Axe	WeapNVFireaxe	FalloutNV.esm
+WEAP	0011A8E4	Hatchet	WeapNVHatchet	FalloutNV.esm
+WEAP	0011E46F	Shovel	WeapShovel	FalloutNV.esm
+WEAP	00121148	Brush Gun	WeapNVBrushGun	FalloutNV.esm
+WEAP	00121154	Recharger Rifle	WeapNVRechargerRifle	FalloutNV.esm
+WEAP	00121168	Multiplas Rifle	WeapNVMultiPlasRifle	FalloutNV.esm
+WEAP	001221C1	C-4 Plastic Explosive	WeapNVC4PlasticExplosive	FalloutNV.esm
+WEAP	001251CC	Van Graff Plasma Rifle	VFSWeapPlasmaRifleVanGraff	FalloutNV.esm
+WEAP	001251CD	Van Graff Laser Rifle	VFSWeapLaserRifleVanGraff	FalloutNV.esm
+WEAP	0012701F	Gas Grenade	WeapGrenadeGas	FalloutNV.esm
+WEAP	00127C6C	Mysterious Magnum	WeapNV44RevolverUnique	FalloutNV.esm
+WEAP	00127E45	Liberator	WeapNVMacheteDeadSea	FalloutNV.esm
+WEAP	00129A44	Ranger Sequoia	WeapNVRangerSequoia	FalloutNV.esm
+WEAP	0012ADB8	Recompense of the Fallen	WeapNVDogTagFistUnique	FalloutNV.esm
+WEAP	0012D852	Boxing Tape	WeapNVBoxingTape	FalloutNV.esm
+WEAP	00130041	Detonator	WeapNVDetonator	FalloutNV.esm
+WEAP	00133058	That Gun	WeapNVThatGun	FalloutNV.esm
+WEAP	0013316D	Cattle Prod	WeapCattleProd	FalloutNV.esm
+WEAP	0013568B	Miss Fortune's Bad Luck Bringer	WeapNVMissFortuneGun	FalloutNV.esm
+WEAP	0013621D	R9000 Camera	NVCamera	FalloutNV.esm
+WEAP	0013D534	Time Bomb	WeapNVTimeBomb	FalloutNV.esm
+WEAP	0013E4DE	Blade of the East	WeapNVLegateSword	FalloutNV.esm
+WEAP	0013E540	Mean Super Sledge	WeapSuperSledgeMeanie	FalloutNV.esm
+WEAP	0013F76F	Combat Knife	WeapKnifeAssassin	FalloutNV.esm
+WEAP	001429D1	12.7mm Submachine Gun	WeapNV127mmSubmachineGun	FalloutNV.esm
+WEAP	001429E1	Gobi Campaign Scout Rifle	WeapNVSniperRifleUnique	FalloutNV.esm
+WEAP	001429E2	Thump-Thump	WeapNVGrenadeRifleUnique	FalloutNV.esm
+WEAP	00143FBA	Blade of the East	WeapNVLegateSword2	FalloutNV.esm
+WEAP	001465A6	Debug MegaPistol	WeapNVDebugMegaPistol	FalloutNV.esm
+WEAP	00146C79	Dog Tag Fist	WeapNVDogTagFist	FalloutNV.esm
+WEAP	001479B3	AER14 Prototype	WeapLaserRifleUnique	FalloutNV.esm
+WEAP	0014C068	Loyal's Detonator	WeapNVDetonatorLoyal	FalloutNV.esm
+WEAP	0014D2A7	Figaro	WeapNVStraightRazorUnique	FalloutNV.esm
+WEAP	0014D2AA	Chopper	WeapNVCleaverUnique	FalloutNV.esm
+WEAP	0014D2AC	Throwing Spear	WeapNVThrowingSpear	FalloutNV.esm
+WEAP	0014DDDE	Incendiary Grenade	WeapNVGrenadeIncendiary	FalloutNV.esm
+WEAP	0014DDDF	Stun Grenade	WeapNVGrenadeStun	FalloutNV.esm
+WEAP	0014DE1D	Throwing Hatchet	WeapNVThrowingHatchet	FalloutNV.esm
+WEAP	0014EA5A	Holy Frag Grenade	WeapNVGrenadeFragHoly	FalloutNV.esm
+WEAP	0014EB3C	Euclid's C-Finder	WeapNVEuclidsCFinder	FalloutNV.esm
+WEAP	0014F424	Radioactive Spit	CentaurEvolvedSpitMissile	FalloutNV.esm
+WEAP	0014F449	Shriek	LakelurkSonic2HL	FalloutNV.esm
+WEAP	0014F474	Fire Gecko Breath	WeapNVFireGeckoYoungFlame	FalloutNV.esm
+WEAP	001519E0	Bladed Gauntlet	WeapBladedGauntlet	FalloutNV.esm
+WEAP	00151D0C	Cram Opener	WeapBladedGauntletUnique	FalloutNV.esm
+WEAP	001524B3	Mantis Gauntlet	WeapNVMantisGauntlet	FalloutNV.esm
+WEAP	0015430B	Machete Gladius	WeapNVMacheteGladius	FalloutNV.esm
+WEAP	00155E66	Displacer Glove	WeapNVDisplacerGlove	FalloutNV.esm
+WEAP	00155E6D	Pushy	WeapNVDisplacerGloveUnique	FalloutNV.esm
+WEAP	001568E6	Love and Hate	WeapNVSpikedKnucklesUnique	FalloutNV.esm
+WEAP	00156968	Oh, Baby!	WeapSuperSledgeUnique	FalloutNV.esm
+WEAP	00156F7C	Knock Knock	WeapNVFireaxeUnique	FalloutNV.esm
+WEAP	00157BCA	The Humble Cudgel	WeapNVLeadPipeUnique	FalloutNV.esm
+WEAP	0015837B	Gauss Rifle	WeapNVGaussRifle	FalloutNV.esm
+WEAP	0015A47F	Tesla-Beaton Prototype	WeapNVTeslaCannonUnique	FalloutNV.esm
+WEAP	0015B38D	YCS/186	WeapNVGaussRifleUnique	FalloutNV.esm
+WEAP	0015BA03	Ballistic Fist	WeapNVBallisticFist	FalloutNV.esm
+WEAP	0015BA72	Paladin Toaster	WeapNVZapGloveUnique	FalloutNV.esm
+WEAP	0015BA78	Zap Glove	WeapNVZapGlove	FalloutNV.esm
+WEAP	0015C881	Thermic Lance	WeapThermicLance	FalloutNV.esm
+WEAP	0015E904	Flamer	MS04FireAntQueenFlame2HL	FalloutNV.esm
+WEAP	0015FE44	Chainsaw	WeapNVChainsaw	FalloutNV.esm
+WEAP	0015FF5D	Abilene Kid LE BB Gun	WeapNVBBGunUnique	FalloutNV.esm
+WEAP	0015FFF4	Mercy	WeapNVGrenadeMachinegunUnique	FalloutNV.esm
+WEAP	00161246	Throwing Knife	WeapNVThrowingKnife	FalloutNV.esm
+WEAP	00162019	Annabelle	WeapNVMissileLauncherUnique	FalloutNV.esm
+WEAP	001629B6	CZ57 Avenger	WeapNVMinigunUnique	FalloutNV.esm
+WEAP	00162C92	Chance's Knife	WeapNVKnifeCombatUnique	FalloutNV.esm
+WEAP	00166B59	Laser	HVTurret03Laser	FalloutNV.esm
+WEAP	00166B94	Electrical Zap	EDEZapGun	FalloutNV.esm
+WEAP	00166B95	Stun Baton	EDEStunBaton	FalloutNV.esm
+WEAP	001673CD	Big Boomer	WeapShotgunSawedOffUnique	FalloutNV.esm
+WEAP	00167685	Machete	WeapNVMacheteGladiator	FalloutNV.esm
+WEAP	001694DE	Electrical Zap	EDEStunBatonUpgrade	FalloutNV.esm
+WEAP	001694DF	Energy Zap	EDEZapGunUpgrade	FalloutNV.esm
+WEAP	00171B48	Slave's Burden	WeapNVSlaveBackPack	FalloutNV.esm
+WEAP	001724F2	Anti-Materiel Rifle	VHDOliverSniperAntiMaterielRifle	FalloutNV.esm
+WEAP	001735D4	Weathered 10mm Pistol	WeapPreord10mmPistol	FalloutNV.esm
+WEAP	001735E3	Sturdy Caravan Shotgun	WeapPreordCaravanShotgun	FalloutNV.esm
+WEAP	001735E4	Mercenary's Grenade Rifle	WeapPreordGrenadeRifle	FalloutNV.esm
+WEAP	001735E5	Broad Machete	WeapPreordMachete	FalloutNV.esm
+WEAP	00174093	Lily's Assault Carbine	WeapNVAssaultCarbineLily	FalloutNV.esm
+WEAP	00174094	Arcade's Plasma Defender	WeapNVPlasmaDefenderArcade	FalloutNV.esm
+WEAP	00176ABB	Frag Grenade	WeapGrenadeFragMisfits	FalloutNV.esm
+WEAP	00176E55	Cass's Caravan Shotgun	WeapNVCaravanShotgunCass	FalloutNV.esm
+WEAP	00176E56	Cass's Combat Knife	WeapKnifeCombatCass	FalloutNV.esm
+WEAP	00176E57	Raul's .44 Magnum Revolver	WeapNV44RevolverRaul	FalloutNV.esm
+WEAP	00176E58	Raul's Lead Pipe	WeapLeadPipeRaul	FalloutNV.esm
+WEAP	00176E59	Boone's Machete	WeapNVMacheteBoone	FalloutNV.esm
+WEAP	00176E5A	Veronica's Power Fist	WeapPowerFistVeronica	FalloutNV.esm
+WEAP	00176E5B	Veronica's Laser Pistol	Weap10mmPistolVeronica	FalloutNV.esm
+WEAP	00176E5D	Arcade's Ripper	WeapRipperArcade	FalloutNV.esm
+WEAP	0017B7B8	Sawed-Off Shotgun	WeapShotgunSawedOffNPC	FalloutNV.esm
+WEAP	01000800	The Faderator	WeapNVDLC01Faderator	DeadMoney.esm
+WEAP	01000FBE	Knife Spear	NVDLC01WeapKnifeSpear	DeadMoney.esm
+WEAP	0100119D	Bear Trap Fist	NVDLC01WeapBearTrapFist	DeadMoney.esm
+WEAP	0100119E	Throwing Knife Spear	NVDLC01WeapThrowingKnifeSpear	DeadMoney.esm
+WEAP	0100119F	Gas Tank	NVDLC01WeapGhostGasBomb	DeadMoney.esm
+WEAP	010092EF	Holorifle	NVDLC01WeapHolorifle	DeadMoney.esm
+WEAP	0100A7A9	Automatic Rifle	NVDLC01WeapAutomaticRifle	DeadMoney.esm
+WEAP	0100AD78	Hologram Beam	NVDLC01HologramBeam	DeadMoney.esm
+WEAP	0100BBC2	Police Pistol	NVDLC01WeapPolicePistol	DeadMoney.esm
+WEAP	0100BD09	Cosmic Knife	NVDLC01WeapSpaceAgeKnife	DeadMoney.esm
+WEAP	0100C45D	Gas Bomb	NVDLC01weapgasbomb	DeadMoney.esm
+WEAP	0100C66A	9mm Pistol	NVDLC01WeapNV9mmPistolDean	DeadMoney.esm
+WEAP	0100CDB4	Laser	NVDLC01VaultTurret03Laser	DeadMoney.esm
+WEAP	0100CDB5	Laser	NVDLC01VaultTurret02Laser	DeadMoney.esm
+WEAP	0100CDB6	Laser	NVDLC01VaultTurret01Laser	DeadMoney.esm
+WEAP	0100E8A4	Starlet's Hand Wraps	NVDLC01WeapStarletFists	DeadMoney.esm
+WEAP	0100FDA7	Hologram Beam	NVDLC01HologramBeamStarlet	DeadMoney.esm
+WEAP	01010589	Cosmic Knife Super-Heated	NVDLC01WeapSpaceAgeKnifeHeated	DeadMoney.esm
+WEAP	0101140B	Demolition Charge	NVDLC01WeapDemoCharge	DeadMoney.esm
+WEAP	010117E9	Knife Spear	NVDLC01WeapKnifeSpearGhost1	DeadMoney.esm
+WEAP	010117EA	Knife Spear	NVDLC01WeapKnifeSpearGhost10	DeadMoney.esm
+WEAP	010117EB	Knife Spear	NVDLC01WeapKnifeSpearGhost20	DeadMoney.esm
+WEAP	010117EC	Knife Spear	NVDLC01WeapKnifeSpearGhost30	DeadMoney.esm
+WEAP	010117ED	Knife Spear	NVDLC01WeapKnifeSpearGhost40	DeadMoney.esm
+WEAP	010117EE	Knife Spear	NVDLC01WeapKnifeSpearGhost50	DeadMoney.esm
+WEAP	010117F0	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost1	DeadMoney.esm
+WEAP	010117F1	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost10	DeadMoney.esm
+WEAP	010117F2	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost20	DeadMoney.esm
+WEAP	010117F3	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost30	DeadMoney.esm
+WEAP	010117F4	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost40	DeadMoney.esm
+WEAP	010117F5	Bear Trap Fist	NVDLC01WeapBearTrapFistGhost50	DeadMoney.esm
+WEAP	010117F7	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost1	DeadMoney.esm
+WEAP	010117F8	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost10	DeadMoney.esm
+WEAP	010117F9	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost20	DeadMoney.esm
+WEAP	010117FA	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost30	DeadMoney.esm
+WEAP	010117FB	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost40	DeadMoney.esm
+WEAP	010117FC	Throwing Knife Spear	NVDLC01WeapThrowingSpearGhost50	DeadMoney.esm
+WEAP	01012208	Knife Spear Clean	NVDLC01WeapKnifeSpearClean	DeadMoney.esm
+WEAP	01012209	Cosmic Knife Clean	NVDLC01WeapSpaceAgeKnifeClean	DeadMoney.esm
+WEAP	01012BFB	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine50	DeadMoney.esm
+WEAP	01012BFC	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine40	DeadMoney.esm
+WEAP	01012BFD	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine30	DeadMoney.esm
+WEAP	01012BFE	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine20	DeadMoney.esm
+WEAP	01012BFF	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine10	DeadMoney.esm
+WEAP	01012C00	Sawed-Off Shotgun	NVDLC1WeapShotgunChristine1	DeadMoney.esm
+WEAP	01012CB0	9mm Pistol	NVDLC01WeapNV9mmPistolDean10plus	DeadMoney.esm
+WEAP	01012CB1	9mm Pistol	NVDLC01WeapNV9mmPistolDean20	DeadMoney.esm
+WEAP	01012CB2	9mm Pistol	NVDLC01WeapNV9mmPistolDean30	DeadMoney.esm
+WEAP	01012CB3	9mm Pistol	NVDLC01WeapNV9mmPistolDean40	DeadMoney.esm
+WEAP	01012CB4	9mm Pistol	NVDLC01WeapNV9mmPistolDean50	DeadMoney.esm
+WEAP	01013EB1	Gauss Rifle	NVDLC01WeapGaussRifleElijah01	DeadMoney.esm
+WEAP	01013EB2	Gauss Rifle	NVDLC01WeapGaussRifleElijah10	DeadMoney.esm
+WEAP	01013EB3	Gauss Rifle	NVDLC01WeapGaussRifleElijah20	DeadMoney.esm
+WEAP	01013EB4	Gauss Rifle	NVDLC01WeapGaussRifleElijah30	DeadMoney.esm
+WEAP	01013EB5	Gauss Rifle	NVDLC01WeapGaussRifleElijah40	DeadMoney.esm
+WEAP	01013EB6	Gauss Rifle	NVDLC01WeapGaussRifleElijah50	DeadMoney.esm
+WEAP	02000800	The Faderator	WeapNVDLC02Faderator	HonestHearts.esm
+WEAP	02008E1A	.45 Auto Pistol	NVDLC02Weap45AutoPistol	HonestHearts.esm
+WEAP	0200996C	.45 Auto Submachine Gun	NVDLC02Weap45AutoSubmachineGun	HonestHearts.esm
+WEAP	02009DBE	A Light Shining in Darkness	NVDLC02Weap45AutoPistolUnique	HonestHearts.esm
+WEAP	0200A38D	Salt-Upon-Wounds' Power Fist	NVDLC02WeapPowerFistUnique	HonestHearts.esm
+WEAP	0200BCB4	Fire Bomb	NVDLC02WeapFireBomb	HonestHearts.esm
+WEAP	0200BCB5	War Club	NVDLC02WeapWarClub	HonestHearts.esm
+WEAP	0200BCB6	Tomahawk	NVDLC02WeapTomahawk	HonestHearts.esm
+WEAP	0200BCB7	Yao Guai Gauntlet	NVDLC02WeapYaoGuaiGauntlet	HonestHearts.esm
+WEAP	0200BCB8	She's Embrace	NVDLC02WeapYaoGuaiGauntletUnique	HonestHearts.esm
+WEAP	0200C626	Compliance Regulator	NVDLC02WeapComplianceRegulator	HonestHearts.esm
+WEAP	0200DD79	Survivalist's Rifle	NVDLC02WeapServiceRifleUnique	HonestHearts.esm
+WEAP	0200E6E3	War Club	NVDLC02WeapEVMockCombat	HonestHearts.esm
+WEAP	0200E8EE	Follows-Chalk's War Club	NVDLC02WeapWarClubFollowsChalk	HonestHearts.esm
+WEAP	0200E8EF	Follows-Chalk's .45 Auto Pistol	NVDLC02Weap45AutoPistolFollowsChalk	HonestHearts.esm
+WEAP	0200E8F0	Waking Cloud's Yao Guai Gauntlet	NVDLC02WeapYaoGuaiGauntletWakingCloud	HonestHearts.esm
+WEAP	0200F091	Green Gecko Spit	NVDLC02WeapGreenGeckoSpit	HonestHearts.esm
+WEAP	0200F1D8	War Club	NVDLC02WeapWarClubLvl2	HonestHearts.esm
+WEAP	0200F1D9	War Club	NVDLC02WeapWarClubLvl3	HonestHearts.esm
+WEAP	0200F1DA	War Club	NVDLC02WeapWarClubLvl4	HonestHearts.esm
+WEAP	0200F1DB	War Club	NVDLC02WeapWarClubLvl5	HonestHearts.esm
+WEAP	0200F1E1	War Club	NVDLC02WeapWarClubLvl1	HonestHearts.esm
+WEAP	0200F236	Spore Spit	NVDLC02WeapSporePlantSpitMissileLvl2	HonestHearts.esm
+WEAP	0200F237	Spore Spit	NVDLC02WeapSporePlantSpitMissile	HonestHearts.esm
+WEAP	0200F919	Poisoned Fire Axe	NVDLC02WeapNPCFireaxePoison	HonestHearts.esm
+WEAP	0200F91A	Poisoned Hatchet	NVDLC02WeapNPCHatchetPoison	HonestHearts.esm
+WEAP	0200F91B	Poisoned Machete	NVDLC02WeapNPCMachetePoison	HonestHearts.esm
+WEAP	0200F91C	Poisoned Cleaver	NVDLC02WeapNPCCleaverPoison	HonestHearts.esm
+WEAP	0200F91D	Poisoned Shishkebab	NVDLC02WeapNPCShishkebabPoison	HonestHearts.esm
+WEAP	0200F91E	Poisoned Throwing Spear	NVDLC02WeapThrowingSpearPoison	HonestHearts.esm
+WEAP	0201031A	Detonator	NVDLC02WeapNVDetonatorPineCreek	HonestHearts.esm
+WEAP	020108C7	A Light Shining in Darkness	NVDLC02Weap45AutoPistolUniqueNPC	HonestHearts.esm
+WEAP	02010946	Throwing Spear	NVDLC02WeapThrowingSpearWakingCloud	HonestHearts.esm
+WEAP	02010BEF	Mining Detonator	NVDLC02WeapNVDetonatorMQ03	HonestHearts.esm
+WEAP	02010E1F	Joshua's Pistol Whippin' .45	NVDLC02Weap45AutoPistolUniqueMelee	HonestHearts.esm
+WEAP	02010E5D	Poisoned Mantis Gauntlet	NVDLC02WeapNVMantisGauntletPoison	HonestHearts.esm
+WEAP	02010E5E	Poisoned Bladed Gauntlet	NVDLC02WeapBladedGauntletPoison	HonestHearts.esm
+WEAP	03000800	The Faderator	WeapNVDLC03Faderator	OldWorldBlues.esm
+WEAP	03009701	Protonic Inversal Axe	NVDLC03WeapProtonAxeInversal	OldWorldBlues.esm
+WEAP	03009FFD	Scientist Glove	NVDLC03WeapGlovesScientist	OldWorldBlues.esm
+WEAP	0300A130	Corrosive Glove	NVDLC03WeapGlovesCorrosive	OldWorldBlues.esm
+WEAP	0300A135	Sterilizer Glove	NVDLC03WeapGlovesSterilizer	OldWorldBlues.esm
+WEAP	0300A138	Dr. Mobius' Glove	NVDLC03WeapGlovesDrMobiusL	OldWorldBlues.esm
+WEAP	0300A13E	Dr. Klein's Glove	NVDLC03WeapGlovesDrKleinL	OldWorldBlues.esm
+WEAP	0300A28D	Brain Beam	NVDLC03BrainBeam1HPRight	OldWorldBlues.esm
+WEAP	0300A28E	Brain Mesmetron	NVDLC03BrainMesmetron	OldWorldBlues.esm
+WEAP	0300B9CF	LAER	NVDLC03WeapLaer	OldWorldBlues.esm
+WEAP	0300BB5E	Proton Throwing Axe	NVDLC03WeapProtonAxeThrown	OldWorldBlues.esm
+WEAP	0300BB5F	Protonic Inversal Throwing Axe	NVDLC03WeapProtonAxeInversalThrown	OldWorldBlues.esm
+WEAP	0300C127	LaserStinger	NVDLC03LaserStinger	OldWorldBlues.esm
+WEAP	0300C17A	X-13 Field Disruptor Pistol	NVDLC03X13FieldGun	OldWorldBlues.esm
+WEAP	0300C297	X-2 Antenna	NVDLC03WeapAntenna	OldWorldBlues.esm
+WEAP	0300DF84	LaserStingerSmall	NVDLC03LaserStingerSmall	OldWorldBlues.esm
+WEAP	0300E1B0	Big Mountain Transportalponder!	NVDLC03WeapTeleporter	OldWorldBlues.esm
+WEAP	0300E1B8	Sonic Emitter - Opera Singer	NVDLC03WeapSonicGunOperaSinger	OldWorldBlues.esm
+WEAP	0300E37E	Sonic Emitter - Gabriel's Bark	NVDLC03WeapSonicGunGabrielsBark	OldWorldBlues.esm
+WEAP	0300E381	Sonic Emitter - Revelation	NVDLC03WeapSonicGunRevelation	OldWorldBlues.esm
+WEAP	0300E386	Sonic Emitter - Robo-Scorpion	NVDLC03WeapSonicGunRoboScorpion	OldWorldBlues.esm
+WEAP	0300E389	Sonic Emitter - Tarantula	NVDLC03WeapSonicGunTarantula	OldWorldBlues.esm
+WEAP	0300E39E	K9000 Cyberdog Gun	NVDLC03WeapCyberdogGun	OldWorldBlues.esm
+WEAP	0300E5C3	Meat	NVDLC03WeapMeatMine	OldWorldBlues.esm
+WEAP	0300F806	Saturnite Fist	NVDLC03WeapSaturniteFist	OldWorldBlues.esm
+WEAP	0300F83C	Saturnite Fist Super-Heated	NVDLC03WeapSaturniteFistHeat	OldWorldBlues.esm
+WEAP	0300FD3C	FIDO	NVDLC03WeapCyberdogGunFido	OldWorldBlues.esm
+WEAP	030104DD	SonicBark	NVDLC03SonicBark	OldWorldBlues.esm
+WEAP	030112BA	Christine's COS Silencer Rifle	NVDLC03WeapSniperRifleUniqueChristine	OldWorldBlues.esm
+WEAP	0301199E	Elijah's Jury-Rigged Tesla Cannon	NVDLC03WeapTeslaCannonUniqueElijah	OldWorldBlues.esm
+WEAP	03012032	Hologram Beam	NVDLC03HologramBeam	OldWorldBlues.esm
+WEAP	03012D1B	Laser Rifle	NVDLC03WeapLaserRifleNoDrop	OldWorldBlues.esm
+WEAP	030141CA	Mega Robo-Scorpion Claw	NVDLC03GiantRoboscorpionClaw	OldWorldBlues.esm
+WEAP	03015323	Laser	NVDLC03Turret02Laser2HR	OldWorldBlues.esm
+WEAP	03015DD3	Elijah's Advanced LAER	NVDLC03WeapLaerUniqueElijah	OldWorldBlues.esm
+WEAP	03016A4B	Proton Axe	NVDLC03WeapProtonAxe	OldWorldBlues.esm
+WEAP	04000800	The Faderator	WeapNVDLC04Faderator	LonesomeRoad.esm
+WEAP	040046C3	Red Victory Grenade Rifle	NVDLC04WeapGrenadeRifleRED	LonesomeRoad.esm
+WEAP	040046C4	Great Bear Grenade Rifle	NVDLC04WeapGrenadeRifleBLUE	LonesomeRoad.esm
+WEAP	040046C7	Bowie Knife	NVDLC04WeapBowieKnife	LonesomeRoad.esm
+WEAP	04004C35	Flash Bang	NVDLC04WeapGrenadeFlashBang	LonesomeRoad.esm
+WEAP	04004C3C	Red Glare	NVDLC04WeapRedGlare	LonesomeRoad.esm
+WEAP	04004C4E	Flare Gun	NVDLC04weapflaregun	LonesomeRoad.esm
+WEAP	0400766B	Arc Welder	NVDLC04WeapArcWelder	LonesomeRoad.esm
+WEAP	04007670	Laser Detonator	NVDLC04WeapSonicDetonator	LonesomeRoad.esm
+WEAP	040076A9	ED-E Arc Welder	NVDLC04WeapEDEArcWelder	LonesomeRoad.esm
+WEAP	040076E0	Old Glory	NVDLC04WeapFlagpole	LonesomeRoad.esm
+WEAP	040076E3	Satchel Charge	NVDLC04WeapSatchelCharge	LonesomeRoad.esm
+WEAP	04008858	Shoulder Mounted Machine Gun	NVDLC04WeapSMMG	LonesomeRoad.esm
+WEAP	04008B05	Blade of the West	NVDLC04WeapBladeWest	LonesomeRoad.esm
+WEAP	04008CB9	Industrial Hand	NVDLC04WeapIndustrialHand	LonesomeRoad.esm
+WEAP	0400925E	H&H Tools Nail Gun	NVDLC04WeapNailGun	LonesomeRoad.esm
+WEAP	04009750	Old Glory	NVDLC04WeapFlagpoleNPC20	LonesomeRoad.esm
+WEAP	04009751	Old Glory	NVDLC04WeapFlagpoleNPC30	LonesomeRoad.esm
+WEAP	04009752	Old Glory	NVDLC04WeapFlagpoleNPC40	LonesomeRoad.esm
+WEAP	04009753	Old Glory	NVDLC04WeapFlagpoleNPC50	LonesomeRoad.esm
+WEAP	040099A8	Energy Zap	NVDLC04WeapUlyssesEyebotGun	LonesomeRoad.esm
+WEAP	040099F0	Laser	NVDLC04TurretMarkIILaser2HR20	LonesomeRoad.esm
+WEAP	040099F1	Laser	NVDLC04TurretMarkIILaser2HR30	LonesomeRoad.esm
+WEAP	040099F2	Laser	NVDLC04TurretMarkIILaser2HR40	LonesomeRoad.esm
+WEAP	040099F3	Laser	NVDLC04TurretMarkIILaser2HR50	LonesomeRoad.esm
+WEAP	040099F4	Laser	NVDLC04TurretMarkIVLaser2HR20	LonesomeRoad.esm
+WEAP	040099F5	Laser	NVDLC04TurretMarkIVLaser2HR30	LonesomeRoad.esm
+WEAP	040099F6	Laser	NVDLC04TurretMarkIVLaser2HR40	LonesomeRoad.esm
+WEAP	040099F7	Laser	NVDLC04TurretMarkIVLaser2HR50	LonesomeRoad.esm
+WEAP	040099F8	Laser	NVDLC04TurretMarkVILaser2HR20	LonesomeRoad.esm
+WEAP	040099F9	Laser	NVDLC04TurretMarkVILaser2HR30	LonesomeRoad.esm
+WEAP	040099FA	Laser	NVDLC04TurretMarkVILaser2HR40	LonesomeRoad.esm
+WEAP	040099FB	Laser	NVDLC04TurretMarkVILaser2HR50	LonesomeRoad.esm
+WEAP	04009AE2	SentryBot Laser Gatling	NVDLC04SentryBotGatling2HH20	LonesomeRoad.esm
+WEAP	04009AE3	SentryBot Laser Gatling	NVDLC04SentryBotGatling2HH30	LonesomeRoad.esm
+WEAP	04009AE4	SentryBot Laser Gatling	NVDLC04SentryBotGatling2HH40	LonesomeRoad.esm
+WEAP	04009AE5	SentryBot Laser Gatling	NVDLC04SentryBotGatling2HH50	LonesomeRoad.esm
+WEAP	04009AE7	Missile Launcher	NVDLC04SentryBotMissileLauncher2HL20	LonesomeRoad.esm
+WEAP	04009AE8	Missile Launcher	NVDLC04SentryBotMissileLauncher2HL30	LonesomeRoad.esm
+WEAP	04009AE9	Missile Launcher	NVDLC04SentryBotMissileLauncher2HL40	LonesomeRoad.esm
+WEAP	04009AEA	Missile Launcher	NVDLC04SentryBotMissileLauncher2HL50	LonesomeRoad.esm
+WEAP	04009AEC	SentryBot Minigun	NVDLC04SentryBotMinigun2HR20	LonesomeRoad.esm
+WEAP	04009AED	SentryBot Minigun	NVDLC04SentryBotMinigun2HR30	LonesomeRoad.esm
+WEAP	04009AEE	SentryBot Minigun	NVDLC04SentryBotMinigun2HR40	LonesomeRoad.esm
+WEAP	04009AEF	SentryBot Minigun	NVDLC04SentryBotMinigun2HR50	LonesomeRoad.esm
+WEAP	0400A606	Blood-Nap	NVDLC04WeapBowieKnifeUnique	LonesomeRoad.esm
+WEAP	0400A864	Heal Zap	NVDLC04WeapUlyssesEyebotHealGun	LonesomeRoad.esm
+WEAP	0400AB55	ED-E Arc Welder	NVDLC04WeapEDEUnlockZapper	LonesomeRoad.esm
+WEAP	0400CA88	Fist of the North Rawr	NVDLC04WeapDeathclawGauntletUniqueWildWasteland	LonesomeRoad.esm
+WEAP	0400CA89	Fist of Rawr	NVDLC04WeapDeathclawGauntletUnique	LonesomeRoad.esm
+WEAP	0400E1F7	Trail Carbine	NVDLC04WeapTrailCarbineNoDrop	LonesomeRoad.esm
+WEAP	05000AC3	Fat Man	NVDLC05WeapFatmanCustom	GunRunnersArsenal.esm
+WEAP	05000A18	ModTest	ModTest	GunRunnersArsenal.esm
+WEAP	050008C9	MFC Cluster 	NVDLC05WeapMineMFCCluster	GunRunnersArsenal.esm
+WEAP	050008C8	MFC Grenade 	NVDLC05WeapGrenadeMFC	GunRunnersArsenal.esm
+WEAP	05000857	Ripper	NVDLC05WeapRipperCustom	GunRunnersArsenal.esm
+WEAP	05000856	Power Fist	NVDLC05WeapPowerFistCustom	GunRunnersArsenal.esm
+WEAP	05000855	Plasma Pistol	NVDLC05WeapPlasmaPistolCustom	GunRunnersArsenal.esm
+WEAP	05000854	Tri-beam Laser Rifle	NVDLC05WeapNVTriBeamLaserRifleCustom	GunRunnersArsenal.esm
+WEAP	05000853	Plasma Defender	NVDLC05WeapNVPlasmaDefenderCustom	GunRunnersArsenal.esm
+WEAP	05000852	Hunting Revolver	NVDLC05WeapNVHuntingRevolverCustom	GunRunnersArsenal.esm
+WEAP	05000851	Chainsaw	NVDLC05WeapNVChainsawCustom	GunRunnersArsenal.esm
+WEAP	05000850	Assault Carbine	NVDLC05WeapNVAssaultCarbineCustom	GunRunnersArsenal.esm
+WEAP	0500084F	Anti-Materiel Rifle	NVDLC05WeapNVAntiMaterielRifleCustom	GunRunnersArsenal.esm
+WEAP	0500084E	12.7mm Submachine Gun (GRA)	NVDLC05WeapNV127mmSubmachineGunCustom	GunRunnersArsenal.esm
+WEAP	0500084D	Laser Pistol	NVDLC05WeapLaserPistolCustom	GunRunnersArsenal.esm
+WEAP	0500084C	Baseball Bat	NVDLC05WeapBaseballBatCustom	GunRunnersArsenal.esm
+WEAP	0500081B	25mm Grenade APW 	NVDLC05Weap25mmGrenadeAPWCustom	GunRunnersArsenal.esm
+WEAP	05000818	Nuka-Grenade	NVDLC05WeapGrenadeNuka	GunRunnersArsenal.esm
+WEAP	05000817	Katana (GRA)	NVDLC05WeapKatanaCustom	GunRunnersArsenal.esm
+WEAP	05000815	Fat Mine 	NVDLC05WeapMineFat	GunRunnersArsenal.esm
+WEAP	05000814	Tin Grenade	NVDLC05WeapGrenadeTin	GunRunnersArsenal.esm
+WEAP	05000813	5.56mm Pistol 	NVDLC05WeapNV556mmPistolCustom	GunRunnersArsenal.esm
+WEAP	05000812	Battle Rifle 	NVDLC05WeapNVBattleRifleCustom	GunRunnersArsenal.esm
+WEAP	05000811	Time Bomb, High Yield 	NVDLC05WeapNVTimeBombCustom	GunRunnersArsenal.esm
+WEAP	05000810	Greased Lightning 	NVDLC05WeapPowerFistUnique	GunRunnersArsenal.esm
+WEAP	0500080F	Gehenna	NVDLC05WeapShishkebabUnique	GunRunnersArsenal.esm
+WEAP	0500080E	Medicine Stick 	NVDLC05WeapNVBrushGunUnique	GunRunnersArsenal.esm
+WEAP	0500080D	Sleepytyme 	NVDLC05Weap10mmSubmachineGunUnique	GunRunnersArsenal.esm
+WEAP	0500080C	Paciencia 	NVDLC05WeapHuntingRifleUnique	GunRunnersArsenal.esm
+WEAP	0500080B	Cleansing Flame	NVDLC05WeapFlamerUnique	GunRunnersArsenal.esm
+WEAP	0500080A	The Smitty Special 	NVDLC05WeapNVPlasmaCasterUnique	GunRunnersArsenal.esm
+WEAP	05000809	Two-Step Goodbye 	NVDLC05WeapNVBallisticFistUnique	GunRunnersArsenal.esm
+WEAP	05000808	Embrace of the Mantis King! 	NVDLC05WeapNVMantisGauntletUnique	GunRunnersArsenal.esm
+WEAP	05000807	Nuka-Breaker 	NVDLC05WeapNVRebarClubUnique	GunRunnersArsenal.esm
+WEAP	05000806	Bozar 	NVDLC05WeapNVLightMachineGunUnique	GunRunnersArsenal.esm
+WEAP	05000805	Li'l Devil 	NVDLC05WeapNV127mmPistolUnique	GunRunnersArsenal.esm
+WEAP	05000804	Esther 	NVDLC05WeapFatmanUnique	GunRunnersArsenal.esm
+WEAP	05000803	Sprtel-Wood 9700 	NVDLC05WeapGatlingLaserUnique	GunRunnersArsenal.esm
+WEAP	05000802	MF Hyperbreeder Alpha 	NVDLC05WeapNVRechargerPistolUnique	GunRunnersArsenal.esm
+WEAP	05000800	The Faderator	WeapNVDLC00Faderator	GunRunnersArsenal.esm
+WEAP	0A001375	Weathered 10mm Pistol	WeapPreord10mmPistolFixed	YUP - Base Game + All DLC.esm
+WEAP	180013FE	Radioactive Gore	GoodiesGhoulGrenade	Goodies.esp
+WEAP	1E0062F4	Mannequin Fist	UVRMannequinFists	UncannyValleyResearch.esp
+WEAP	340031D5	Holotag Fist	BBWeapHoloTagFist	Better Brotherhood.esm
+WEAP	43007803	Brass Knuckles	ExpressWeaponBlocker	FreePostMojave.esm
+WEAP	56000E09	Bloody Knife	WeapKnifeTestNewBlood	New Blood.esp
+WEAP	56000E0A	Bloody Brass Knuckles	WeapBrassKnucklesTestNewBlood	New Blood.esp
+WEAP	5600EF88	SonicBark	NVDLC03SonicBarkGabe	New Blood.esp
+WEAP	7E000AE4	test deathgun	YBIDWeap10mmPistolDeath	DynamicDetectionSystem.esp
+WEAP	B1001377	Colt Auto Pistol	00MafiaWeap45AutoPistol	The Town of Vice - A Gomorrah Overhaul.esp
+WEAP	B1001378	Tommy Gun	00MafiaWeap45AutoSubmachineGun	The Town of Vice - A Gomorrah Overhaul.esp
+WEAP	B1002D5B	Omerta Switchblade	WeapOmertaSwitchblade	The Town of Vice - A Gomorrah Overhaul.esp
+WEAP	BA000801	Shoulder Mounted Minigun	NVDLC04WeapSMMGStubby	WeaponMerge.esp
+WEAP	BA000802	Tenderizer	NVDLC04WeapSMMGU1	WeaponMerge.esp
+WEAP	BA000803	Red Flare	NVDLC04WeapSMMGU2	WeaponMerge.esp
+WEAP	BA000809	Shoulder Mounted Machine Gun [Targeting]	NVDLC04WeapSMMGTarget	WeaponMerge.esp
+WEAP	BA00080A	Phalanx	NVDLC04WeapSMMGU3	WeaponMerge.esp
+WEAP	BA00080E	Greed Machine	NVDLC04WeapSMMGU4	WeaponMerge.esp
+WEAP	BA00080F	Hot Rod	NVDLC04WeapSMMGU5	WeaponMerge.esp
+WEAP	BA001A0D	Phalanx [Melee]	NVDLC04WeapSMMGU3Melee	WeaponMerge.esp
+WEAP	BA00200A	Phalanx	NVDLC04WeapSMMGU3Equipped	WeaponMerge.esp
+WEAP	BA003DE5	Lever Action Rifle	WeapNVLeverActionRifle	WeaponMerge.esp
+WEAP	BA003DE6	Lincoln's Repeater	WeapNVLeverActionRifleLincolnsRepeater	WeaponMerge.esp
+WEAP	BA003DE7	Backwater Rifle	WeapNVLeverActionRifleBackWater	WeaponMerge.esp
+WEAP	BA003DF6	Double Barrel Shotgun	WeapNVDoubleBarrelshotgun	WeaponMerge.esp
+WEAP	BA003DF7	Pa's Fishing Aid	WeapNVDoubleBarrelshotgunPaFish	WeaponMerge.esp
+WEAP	BA003DF8	Kneecapper	WeapNVDoubleBarrelshotgunKneecapper	WeaponMerge.esp
+WEAP	BA003DF9	Mouser	WeapShotgunSawedOffMouser	WeaponMerge.esp
+WEAP	BA003E07	Test Rifle	WeapCompactSniperRifle	WeaponMerge.esp
+WEAP	BA003E08	Civilian Sniper Rifle	WeapClassicSniperRifle	WeaponMerge.esp
+WEAP	BA003E09	Ranger Sniper Rifle	WeapRangerSniperRifle	WeaponMerge.esp
+WEAP	BA003E0C	Reservist Sniper Rifle	WeapReservistSniperRifle	WeaponMerge.esp
+WEAP	BA003E0D	Victory Sniper Rifle	WeapVictorySniperRifle	WeaponMerge.esp
+WEAP	BA003E0E	Winterized Sniper Rifle	WeapAnchorageSniperRifle	WeaponMerge.esp
+WEAP	BA003E25	Katana (MWR)	WeapMWRKatana	WeaponMerge.esp
+WEAP	BA003E2A	Blood Katana	WeapMWRKatanaBlood	WeaponMerge.esp
+WEAP	D4003A65	10mm Chrome Pistol	WeapNV10mmTS	10mmpistolRedux.esp
+WEAP	D4001C88	10mm Combat Pistol	WeapNVN80	10mmpistolRedux.esp
+WEAP	D4000ADD	10mm Autoloading Pistol	WeapNVC6520	10mmpistolRedux.esp
+WEAP	D4002E72	10mm Silenced Pistol	WeapNV10mmPistolS	10mmpistolRedux.esp
+WEAP	D4003A63	10mm Enclave Prototype	WeapNVEnclavePInf	10mmpistolRedux.esp
+WEAP	D4005E39	10mm "Gauss" Pistol	WeapNVC6520Unique	10mmpistolRedux.esp
+WEAP	D400F388	Wait it loads from a mag?	WeapNVC6520Custom	10mmpistolRedux.esp
+WEAP	D4003A64	10mm Alloyed Steel Pistol	WeapNVAlloyedSteel	10mmpistolRedux.esp
+ARMO	0000431E	Vault 101 Jumpsuit	VaultSuit101	FalloutNV.esm
+ARMO	00014C08	T-45d Power Helmet	ArmorPowerT45dHelmet	FalloutNV.esm
+ARMO	00014E13	T-45d Power Armor	ArmorPowerT45d	FalloutNV.esm
+ARMO	00015038	Pip-Boy 2500	PipBoy	FalloutNV.esm
+ARMO	00018DE5	Brahmin-Skin Outfit	OutfitWasteland01	FalloutNV.esm
+ARMO	0001B5BD	Enclave Scientist Outfit	OutfitEnclaveScientist	FalloutNV.esm
+ARMO	0001BA00	Wasteland Wanderer Outfit	OutfitWasteland02	FalloutNV.esm
+ARMO	0001C295	Tinted Reading Glasses	GlassesReadingClr	FalloutNV.esm
+ARMO	0001C296	Reading Glasses	GlassesReading	FalloutNV.esm
+ARMO	0001CBDB	Wasteland Settler Outfit	OutfitWasteland03	FalloutNV.esm
+ARMO	0001CBDC	Vault Lab Uniform	VaultLabCoat	FalloutNV.esm
+ARMO	0001EA6D	Pre-War Casualwear	OutfitPrewarCasualwear	FalloutNV.esm
+ARMO	00020420	Combat Armor	ArmorCombat	FalloutNV.esm
+ARMO	00020423	Leather Armor	ArmorLeather	FalloutNV.esm
+ARMO	00020426	Combat Helmet	ArmorCombatHelmet	FalloutNV.esm
+ARMO	00020429	Sheriff's Duster	OutfitLucasSimms	FalloutNV.esm
+ARMO	0002042E	Tunnel Snake Outfit	OutfitTunnelSnake01	FalloutNV.esm
+ARMO	0002042F	Raider Painspike Armor	ArmorRaider01	FalloutNV.esm
+ARMO	00020432	Raider Psycho-Tic Helmet	ArmorRaider01Helmet	FalloutNV.esm
+ARMO	00023030	Ranger Battle Armor	MS18RangerBattlearmor	FalloutNV.esm
+ARMO	000236D8	Pip-Boy 3000	PipBoyNPC	FalloutNV.esm
+ARMO	00023B62	Enclave Power Armor	RavenRockCorpseArmorEnclave	FalloutNV.esm
+ARMO	00025083	Power Armor	ArmorPowerUnplayable	FalloutNV.esm
+ARMO	00025B83	Pip-Boy Glove	PipBoyGlove	FalloutNV.esm
+ARMO	00028EAD	Recon Armor Helmet	ArmorReconHelmet	FalloutNV.esm
+ARMO	00028FF8	Kid's Party Hat	KIDHatPartyChild	FalloutNV.esm
+ARMO	00028FF9	Pre-War Baseball Cap	HatPrewarBaseballCap	FalloutNV.esm
+ARMO	00028FFA	Ballcap with Glasses	OutfitWastelandHat04	FalloutNV.esm
+ARMO	0002B385	Roving Trader Outfit	OutfitWastelandMerchant01	FalloutNV.esm
+ARMO	0002D11B	MacCready's Helmet	HelmetMayorMacCready	FalloutNV.esm
+ARMO	0002DC05	Leather Armor	ArmorLeatherUnplayable	FalloutNV.esm
+ARMO	0002DD80	Sheriff's Hat	OutfitLucasSimmsHat	FalloutNV.esm
+ARMO	0002F563	Slave Collar	SlaveCollar	FalloutNV.esm
+ARMO	0003064D	Recon Armor	ArmorRecon	FalloutNV.esm
+ARMO	00033078	Radiation Suit	ArmorRadiationSuit	FalloutNV.esm
+ARMO	0003307A	Advanced Radiation Suit	ArmorRadiationSuitAdvanced	FalloutNV.esm
+ARMO	0003307C	Raider Sadist Armor	ArmorRaider02	FalloutNV.esm
+ARMO	0003307D	Raider Badlands Armor	ArmorRaider03	FalloutNV.esm
+ARMO	0003307E	Raider Blastmaster Armor	ArmorRaider04	FalloutNV.esm
+ARMO	0003307F	Metal Armor	ArmorMetal	FalloutNV.esm
+ARMO	00033080	Metal Helmet	ArmorMetalHelmet	FalloutNV.esm
+ARMO	00033598	Hockey Mask	HelmetHockeyMask	FalloutNV.esm
+ARMO	000340C1	Kid's Baseball Cap	KIDHatPrewarCapKid	FalloutNV.esm
+ARMO	000340C3	Pre-War Kid's Outfit	KIDOutfitPrewarChild	FalloutNV.esm
+ARMO	000340C4	Dirty Pre-War Kid's Outfit	KIDOutfitPrewarChildOld	FalloutNV.esm
+ARMO	000340C8	Pre-War Hat	HatPrewarHat	FalloutNV.esm
+ARMO	000340CD	Pre-War Bonnet	HatPrewarBonnet	FalloutNV.esm
+ARMO	000340CF	Dirty Pre-War Casualwear	OutfitPrewarCasualwearDirty	FalloutNV.esm
+ARMO	000340D0	Pre-War Spring Outfit	OutfitPrewarSpring	FalloutNV.esm
+ARMO	000340D1	Dirty Pre-War Spring Outfit	OutfitPrewarSpringDirty	FalloutNV.esm
+ARMO	000340D7	Lab Technician Outfit	OutfitProjectPurityDoctor	FalloutNV.esm
+ARMO	000340D9	Scientist Outfit	OutfitRivetCityScientist	FalloutNV.esm
+ARMO	000340DE	Enclave Officer Uniform	OutfitEnclaveOfficer01	FalloutNV.esm
+ARMO	000340E1	Kid's Police Hat	KIDHatPoliceChild	FalloutNV.esm
+ARMO	000340E4	Kid's Cave Rat Outfit	KIDOutfitLittleLamplighter01	FalloutNV.esm
+ARMO	000340E6	Sexy Sleepwear	OutfitPrewarNegligee	FalloutNV.esm
+ARMO	000340E7	Mayor MacCready's Outfit	KIDOutfitMayorMacCready	FalloutNV.esm
+ARMO	000340ED	Vault 87 Jumpsuit	VaultSuit87	FalloutNV.esm
+ARMO	000340EF	Vault 112 Jumpsuit	VaultSuit112	FalloutNV.esm
+ARMO	000340F2	Vault 101 Child's Jumpsuit	KIDVaultSuitChild101	FalloutNV.esm
+ARMO	000340F8	Ragamuffin Outfit	KIDOutfitWastelandChild01	FalloutNV.esm
+ARMO	000340F9	Junior Officer Outfit	KIDOutfitWastelandChild02	FalloutNV.esm
+ARMO	000340FA	Wasteland Scout Uniform	KIDOutfitWastelandChild03	FalloutNV.esm
+ARMO	000340FB	Athlete of the Wastes Outfit	KIDOutfitWastelandChild04	FalloutNV.esm
+ARMO	000340FD	Eyeglasses	GlassesBlackrimmed	FalloutNV.esm
+ARMO	000340FE	Wasteland Doctor Fatigues	OutfitWastelandDoctor01	FalloutNV.esm
+ARMO	000340FF	Wasteland Surgeon Outfit	OutfitWastelandDoctor02	FalloutNV.esm
+ARMO	00034105	Ranger Battle Helmet	MS18RangerHelmet	FalloutNV.esm
+ARMO	0003411A	RobCo Jumpsuit	OutfitJumpsuitRobco	FalloutNV.esm
+ARMO	0003411B	Red Racer Jumpsuit	OutfitJumpsuitRedRacer	FalloutNV.esm
+ARMO	00034122	Merc Charmer Outfit	OutfitMerc01	FalloutNV.esm
+ARMO	00034123	Merc Troublemaker Outfit	OutfitMerc02	FalloutNV.esm
+ARMO	00034124	Merc Adventurer Outfit	OutfitMerc03	FalloutNV.esm
+ARMO	00034125	Eulogy Jones' Suit	OutfitEulogyJones	FalloutNV.esm
+ARMO	00034126	Eulogy Jones' Hat	OutfitEulogyJonesHat	FalloutNV.esm
+ARMO	0003D1FE	Slave Collar	MS13Collar	FalloutNV.esm
+ARMO	0003E54A	Regulator Duster	RegulatorDuster	FalloutNV.esm
+ARMO	0003E591	Surgical Mask	MS03SurgicalMask	FalloutNV.esm
+ARMO	000425BA	Vault 101 Utility Jumpsuit	VaultSuit101Utility	FalloutNV.esm
+ARMO	0004443E	Enclave Power Armor	ArmorEnclave	FalloutNV.esm
+ARMO	0004443F	Enclave Power Helmet	ArmorEnclaveHelmet	FalloutNV.esm
+ARMO	0004E6A0	Eyebot Helmet	HelmetEyebot	FalloutNV.esm
+ARMO	00050E44	Party Hat	HatParty	FalloutNV.esm
+ARMO	0005B6E8	Raider Blastmaster Helmet	ArmorRaider04Helmet	FalloutNV.esm
+ARMO	0005B6EA	Blast Off Pajamas	KIDOutfitWastelandChild05	FalloutNV.esm
+ARMO	0005BB63	Pre-War Relaxedwear	OutfitPrewarCasualwear2	FalloutNV.esm
+ARMO	0005BB66	Pre-War Parkstroller Outfit	OutfitPrewarSpring2	FalloutNV.esm
+ARMO	0005BB6F	Dirty Pre-War Relaxedwear	OutfitPrewarCasualwear2Dirty	FalloutNV.esm
+ARMO	0005BB70	Dirty Pre-War Parkstroller Outfit	OutfitPrewarSpring2Dirty	FalloutNV.esm
+ARMO	0005C682	Dirty Pre-War Businesswear	OutfitPrewarBusinesswearDirty	FalloutNV.esm
+ARMO	0005C99F	Sunglasses	GlassesShades	FalloutNV.esm
+ARMO	0005C9A0	Doctor Li's Glasses	GlassesDoctorLi	FalloutNV.esm
+ARMO	0005C9A1	Tortoiseshell Glasses	GlassesTortiseshell	FalloutNV.esm
+ARMO	0005DC82	GlassesReadingChild	GlassesReadingChild	FalloutNV.esm
+ARMO	0006696D	Mysterious Stranger Outfit	OutfitMysteriousStranger	FalloutNV.esm
+ARMO	0006B464	Tesla Armor	ArmorTeslaPower	FalloutNV.esm
+ARMO	0006B465	Tesla Helmet	ArmorTeslaHelmet	FalloutNV.esm
+ARMO	0006B467	Mysterious Stranger Hat	OutfitMysteriousStrangerHat	FalloutNV.esm
+ARMO	0006C587	Armored Vault 101 Jumpsuit	MountedVaultSuit101Armored	FalloutNV.esm
+ARMO	00073D57	Bandana	OutfitWastelandHat05	FalloutNV.esm
+ARMO	00074296	Head Wrap White	HeadWrap01	FalloutNV.esm
+ARMO	00074334	Head Wrap Dark Gray	HeadWrap04	FalloutNV.esm
+ARMO	00074335	Head Wrap Yellow Plaid	HeadWrap03	FalloutNV.esm
+ARMO	00074336	Head Wrap Gray	HeadWrap02	FalloutNV.esm
+ARMO	0007494C	Blast Off Helmet	KIDOutfitWastelandChild05Hat	FalloutNV.esm
+ARMO	00074950	Ragamuffin Tophat	KIDOutfitWastelandChild01Hat	FalloutNV.esm
+ARMO	00074952	Wasteland Scout Hat	KIDOutfitWastelandChild03Hat	FalloutNV.esm
+ARMO	00075201	Brotherhood T-45d Power Armor	ArmorPowerBrotherhoodOfSteelT45D	FalloutNV.esm
+ARMO	0007836E	Prototype Medic Power Armor	MS14PowerArmorMorphine	FalloutNV.esm
+ARMO	00078643	Kid's Murray the Mole Hat	KIDOutfitLittleLamplighter01Hat	FalloutNV.esm
+ARMO	00078644	Raider Arclight Helmet	ArmorRaider02Helmet	FalloutNV.esm
+ARMO	00078645	Raider Wastehound Helmet	ArmorRaider03Helmet	FalloutNV.esm
+ARMO	00078647	Enclave Officer Hat	OutfitEnclaveOfficer01Hat	FalloutNV.esm
+ARMO	00078648	Roving Trader Hat	OutfitWastelandMerchantHat	FalloutNV.esm
+ARMO	00079F09	Dad's Wasteland Outfit	VaultSuitUtilityDad	FalloutNV.esm
+ARMO	0007C109	ChildBlastoffHelmet	ChildBlastoffHelmet	FalloutNV.esm
+ARMO	0007C17D	Shady Hat	MS03StealthHat	FalloutNV.esm
+ARMO	0007CFEF	BirthSkirt	CG00BirthSkirt	FalloutNV.esm
+ARMO	0007CFF0	Surgical Mask	CG00SurgicalMask	FalloutNV.esm
+ARMO	00081792	Bright Brotherhood Robe	OutfitRepconCult	FalloutNV.esm
+ARMO	0008198C	Pre-War Outfit and Watch	KIDOutfitPrewarChildandWatch	FalloutNV.esm
+ARMO	000854CF	Brotherhood Engineer Scribe Robe	OutfitBoSScribe	FalloutNV.esm
+ARMO	00089B52	Underwear	Underwear	FalloutNV.esm
+ARMO	0008C83C	Merc Veteran Outfit	OutfitMerc04	FalloutNV.esm
+ARMO	0008F571	Tesla Armor	ArmorTeslaPowerFX	FalloutNV.esm
+ARMO	0008F775	Boogeyman's Hood	LLFFArmorRaider03Helmet	FalloutNV.esm
+ARMO	00096CB7	Tenpenny's Suit	OutfitTenpenny	FalloutNV.esm
+ARMO	0009B185	Kid's Ballcap with Glasses	KIDOutfitWastelandChild04Hat	FalloutNV.esm
+ARMO	0009B186	Motorcycle Helmet	OutfitWastelandHat01	FalloutNV.esm
+ARMO	0009B188	Biker Goggles	OutfitWastelandHat03	FalloutNV.esm
+ARMO	0009B189	Stormchaser Hat	OutfitWastelandHat02	FalloutNV.esm
+ARMO	000A3045	Merc Grunt Outfit	OutfitMerc05	FalloutNV.esm
+ARMO	000A472E	Powder Gang Shirt Outfit	ArmorNVPGSoldier	FalloutNV.esm
+ARMO	000A472F	Powder Gang Plain Outfit	ArmorNVPGPlain	FalloutNV.esm
+ARMO	000A4730	Powder Gang Guard Armor	ArmorNVPGGuardArmor	FalloutNV.esm
+ARMO	000A4731	Powder Gang Simple Outfit	ArmorNVPGSimple	FalloutNV.esm
+ARMO	000A6F77	T-51b Power Armor	ArmorPowerT51b	FalloutNV.esm
+ARMO	000A6F78	T-51b Power Helmet	ArmorPowerT51bHelmet	FalloutNV.esm
+ARMO	000AB491	Police Hat	HatPoliceAdult	FalloutNV.esm
+ARMO	000ABBE2	Pre-War Outfit and Watch	MQ04PlayerOutfit	FalloutNV.esm
+ARMO	000ACD5A	Brotherhood Elder's Robe	OutfitElderMcNamara	FalloutNV.esm
+ARMO	000ACDA4	Rimmed Sunglasses	GlassesThreeDog	FalloutNV.esm
+ARMO	000B1056	Grimy Pre-War Businesswear	OutfitPrewarBusinesswearDirtyDARK	FalloutNV.esm
+ARMO	000B17A0	Crow's Eyebot Helmet	HelmetEyebotCaravanSpecial	FalloutNV.esm
+ARMO	000B73F1	Vault 108 Jumpsuit	VaultSuit108	FalloutNV.esm
+ARMO	000B73F2	Vault 106 Jumpsuit	VaultSuit106	FalloutNV.esm
+ARMO	000B73F3	Vault 92 Jumpsuit	VaultSuit92	FalloutNV.esm
+ARMO	000B75E2	Party HatStanley	HatPartyStanley	FalloutNV.esm
+ARMO	000B7F53	Boone's Beret	HatNCRBoonesBeret	FalloutNV.esm
+ARMO	000BF6FD	Handyman Jumpsuit	OutfitJumpsuitTLHandyman	FalloutNV.esm
+ARMO	000C09D4	Environment Suit	MS03EnvironmentSuit	FalloutNV.esm
+ARMO	000C111A	Makeshift Gas Mask	Vault106GasMask	FalloutNV.esm
+ARMO	000C24F9	Lesko's Lab Coat	MS04LeskosLabCoat	FalloutNV.esm
+ARMO	000C5D34	Merc Cruiser Outfit	OutfitMerc06	FalloutNV.esm
+ARMO	000C71E1	The Surgeon's Lab Coat	RedRacerLabCoat	FalloutNV.esm
+ARMO	000C72FB	Takoma Park Little Leaguer Cap	HatTakomaBaseballCap	FalloutNV.esm
+ARMO	000C7C4E	Torcher's Mask	ArmorTorcherMask	FalloutNV.esm
+ARMO	000C7C54	Wanderer's Leather Armor	ArmorWanderersLeather	FalloutNV.esm
+ARMO	000C8E07	Naughty Nightwear	MS04AmorousAttire	FalloutNV.esm
+ARMO	000CAFBE	Vault 77 Jumpsuit	VaultSuit77	FalloutNV.esm
+ARMO	000CB543	Defender Armor	UniqueArmorDefender	FalloutNV.esm
+ARMO	000CB544	Commando Armor	UniqueArmorCommando	FalloutNV.esm
+ARMO	000CB545	Wastelander's Gear	ArmorUniqueWastelander	FalloutNV.esm
+ARMO	000CB549	Explorer's Gear	ArmorUniqueExplorer	FalloutNV.esm
+ARMO	000CB54B	Lucky Shades	UniqueGlassesLuckyShades	FalloutNV.esm
+ARMO	000CB5EF	Shellshocked Combat Armor	ArmorUniqueCombat	FalloutNV.esm
+ARMO	000CB5F0	Shellshocked Combat Helmet	ArmorUniqueCombatHelmet	FalloutNV.esm
+ARMO	000CB5F3	Enclave Shocktrooper Armor	ArmorUniqueEnclave	FalloutNV.esm
+ARMO	000CB5F4	Enclave Shocktrooper Helmet	ArmorUniqueEnclaveHelmet	FalloutNV.esm
+ARMO	000CB5F5	Road Rascal Leather Armor	ArmorUniqueLeather	FalloutNV.esm
+ARMO	000CB5F6	Apocalypse Gladiator Armor	ArmorUniqueMetal	FalloutNV.esm
+ARMO	000CB5F7	Apocalypse Gladiator Helmet	ArmorUniqueMetalHelmet	FalloutNV.esm
+ARMO	000CB5FA	Composite Recon Armor	ArmorUniqueRecon	FalloutNV.esm
+ARMO	000CB5FB	Composite Recon Helmet	ArmorUniqueReconHelmet	FalloutNV.esm
+ARMO	000CB5FC	Sharp-Dressed Raider's Armor	ArmorUniqueRaider01	FalloutNV.esm
+ARMO	000CB5FD	The Devil's Pigtails	ArmorUniqueRaider01Helmet	FalloutNV.esm
+ARMO	000CB5FE	Hand-Me-Down Raider Armor	ArmorUniqueRaider02	FalloutNV.esm
+ARMO	000CB5FF	Highway Scar Armor	ArmorUniqueRaider04	FalloutNV.esm
+ARMO	000CB600	Pyro Helmet	ArmorUniqueRaider04Helmet	FalloutNV.esm
+ARMO	000CB605	All-Purpose Science Suit	OutfitUniqueEnclaveScientist	FalloutNV.esm
+ARMO	000CB606	Merc Charmer Outfit, Reinforced	OutfitUniqueMerc01	FalloutNV.esm
+ARMO	000CB607	Merc Troublemaker Outfit, Reinforced	OutfitUniqueMerc02	FalloutNV.esm
+ARMO	000CB608	Merc Adventurer Outfit, Reinforced	OutfitUniqueMerc03	FalloutNV.esm
+ARMO	000CB609	Merc Veteran Outfit, Reinforced	OutfitUniqueMerc04	FalloutNV.esm
+ARMO	000CB60A	Merc Grunt Outfit, Reinforced	OutfitUniqueMerc05	FalloutNV.esm
+ARMO	000CB60B	Merc Cruiser Outfit, Reinforced	OutfitUniqueMerc06	FalloutNV.esm
+ARMO	000CB60C	Power-Suit Armor	OutfitUniquePrewarBusinesswearDirtyDARK	FalloutNV.esm
+ARMO	000CB60D	Pre-War Casualwear	OutfitUniquePrewarCasualwear	FalloutNV.esm
+ARMO	000CB60E	Sleepwear	OutfitUniquePrewarNegligee	FalloutNV.esm
+ARMO	000CB60F	Pre-War Parkstroller Outfit	OutfitUniquePrewarSpring2	FalloutNV.esm
+ARMO	000CCEBF	1st Recon Beret	HatNCR1stReconBeret	FalloutNV.esm
+ARMO	000CD270	Beret	HatNCRBeret	FalloutNV.esm
+ARMO	000CDF63	Destroyed Party Hat	HatPartyDestroyed	FalloutNV.esm
+ARMO	000CE26D	Ranger Hat	HatNVNCRRanger	FalloutNV.esm
+ARMO	000CE552	Space Suit	ArmorNVSpaceSuit	FalloutNV.esm
+ARMO	000CE553	NCR Ranger Patrol Armor	ArmorNVNCRRangerPatrol	FalloutNV.esm
+ARMO	000CEE21	Space Suit Helmet	HelmetNVSpaceSuit	FalloutNV.esm
+ARMO	000D7779	Broken Power Helmet	HVBrokenArmorPowerHelmet	FalloutNV.esm
+ARMO	000D777A	Broken Recon Armor	HVBrokenArmorRecon	FalloutNV.esm
+ARMO	000D777B	Broken Power Armor	HVArmorPowerBroken	FalloutNV.esm
+ARMO	000E2DD0	Desperado Cowboy Hat	CowboyHat01	FalloutNV.esm
+ARMO	000E2F40	Vance's Lucky Hat	HatVanceHat	FalloutNV.esm
+ARMO	000E32F1	Vikki's Bonnet	HatVikkiBonnet	FalloutNV.esm
+ARMO	000E3791	Explosive Collar	HVExplosiveCollar	FalloutNV.esm
+ARMO	000E6749	Great Khan Soldier Armor	ArmorNVGKSoldier	FalloutNV.esm
+ARMO	000E674A	Great Khan Suit Armor	ArmorNVGKSuit	FalloutNV.esm
+ARMO	000E674B	Great Khan Armored Leather	ArmorNVGKArmored	FalloutNV.esm
+ARMO	000E674C	Great Khan Simple Armor	ArmorNVGKSimple	FalloutNV.esm
+ARMO	000E7091	Great Khan Spike Helmet	HelmetNVGKSpike	FalloutNV.esm
+ARMO	000E78C6	Construction Hat	HatConstruction	FalloutNV.esm
+ARMO	000E89F3	Fiend Battle Helmet	ArmorFiendHelmet01	FalloutNV.esm
+ARMO	000EADDF	Psychic Nullifier	HatNVPsychicNullifier	FalloutNV.esm
+ARMO	000EE47B	Legion Explorer Armor	ArmorNVCLExplorer	FalloutNV.esm
+ARMO	000EE47C	Legion Recruit Armor	ArmorNVCLRecruit	FalloutNV.esm
+ARMO	000EE47D	Legion Prime Armor	ArmorNVCLPrime	FalloutNV.esm
+ARMO	000EE47E	Legion Veteran Armor	ArmorNVCLVeteran	FalloutNV.esm
+ARMO	000EE47F	Legion Vexillarius Armor	ArmorNVCLVexillarius	FalloutNV.esm
+ARMO	000EE480	Legion Praetorian Armor	ArmorNVCLPraetorian	FalloutNV.esm
+ARMO	000EE481	Legion Centurion Armor	ArmorNVCLCenturion	FalloutNV.esm
+ARMO	000EE482	Legion Explorer Hood	HelmetNVCLExplorer	FalloutNV.esm
+ARMO	000EE483	Legion Centurion Helmet	HelmetNVCLCenturion	FalloutNV.esm
+ARMO	000EE484	Legion Vexillarius Helmet	HelmetNVCLVexillarius	FalloutNV.esm
+ARMO	000EE485	Legion Recruit Helmet	HelmetNVCLRecruit	FalloutNV.esm
+ARMO	000EE486	Legion Recruit Decanus Helmet	HelmetNVCLRecruitDecanus	FalloutNV.esm
+ARMO	000EE487	Legion Prime Helmet	HelmetNVCLPrime	FalloutNV.esm
+ARMO	000EE488	Legion Prime Decanus Helmet	HelmetNVCLPrimeDecanus	FalloutNV.esm
+ARMO	000EE489	Legion Veteran Helmet	HelmetNVCLVeteran	FalloutNV.esm
+ARMO	000EE48A	Legion Veteran Decanus Helmet	HelmetNVCLVeteranDecanus	FalloutNV.esm
+ARMO	000EE68D	Brotherhood T-51b Power Armor	ArmorPowerBrotherhoodOfSteelT51B	FalloutNV.esm
+ARMO	000EE68E	NCR Helmet, Goggles	HelmetNVNCRTrooperGoggles	FalloutNV.esm
+ARMO	000EE68F	NCR Trooper Helmet	HelmetNVNCRTrooper	FalloutNV.esm
+ARMO	000EE690	NCR Face Wrap Armor	ArmorNVNCRTrooperFaceWrap	FalloutNV.esm
+ARMO	000EE691	NCR Bandoleer Armor	ArmorNVNCRTrooperBandoleer	FalloutNV.esm
+ARMO	000EE692	NCR Trooper Armor	ArmorNVNCRTrooper	FalloutNV.esm
+ARMO	000EE693	NCR Mantle Armor	ArmorNVNCRTrooperMantle	FalloutNV.esm
+ARMO	000EF1CB	Caravaneer Outfit	OutfitRepublican01	FalloutNV.esm
+ARMO	000EF1CC	Field Hand Outfit	OutfitRepublican02	FalloutNV.esm
+ARMO	000EF1CD	Settler Outfit	OutfitRepublican03	FalloutNV.esm
+ARMO	000EF1CE	Prospector Outfit	OutfitRepublican04	FalloutNV.esm
+ARMO	000EFB23	Vault 3 Jumpsuit	VaultSuit3	FalloutNV.esm
+ARMO	000F3797	Motor-Runner's Helmet	ArmorFiendHelmetRare	FalloutNV.esm
+ARMO	000FCEBB	Fiend Warrior Helmet	ArmorFiendHelmet02	FalloutNV.esm
+ARMO	000FCEBC	Fiend Helmet	ArmorFiendHelmet03	FalloutNV.esm
+ARMO	000FD175	Vault 22 Jumpsuit	VaultSuit22	FalloutNV.esm
+ARMO	000FD561	Raul's Petro-Chico Jumpsuit	OutfitNVJumpsuitRaulPetroChico	FalloutNV.esm
+ARMO	000FD771	Vault 3 Utility Jumpsuit	VaultSuit3Utility	FalloutNV.esm
+ARMO	00100633	Rebreather	VMS15Rebreather	FalloutNV.esm
+ARMO	00104184	Vault 21 Jumpsuit	VaultSuit21	FalloutNV.esm
+ARMO	001046F8	Armored Vault 21 Jumpsuit	MS03VaultSuit21Armored	FalloutNV.esm
+ARMO	00104C23	Benny's Suit	OutfitBennySuit	FalloutNV.esm
+ARMO	00107AF2	Janet's Boomer Outfit	VMS15BoomerOutfitWearable	FalloutNV.esm
+ARMO	001083E0	Cattleman Cowboy Hat	CowboyHat02	FalloutNV.esm
+ARMO	001083E1	Rawhide Cowboy Hat	CowboyHat03	FalloutNV.esm
+ARMO	00109A92	Boomer Jumpsuit	OutfitBoomer1	FalloutNV.esm
+ARMO	00109A93	Boomer Flightsuit	OutfitBoomer2	FalloutNV.esm
+ARMO	0010A0D0	Welding Helmet	ArmorBoomerWeldingHelmet	FalloutNV.esm
+ARMO	0010A427	Rattan Cowboy Hat	CowboyHat04	FalloutNV.esm
+ARMO	0010A428	Old Cowboy Hat	CowboyHat05	FalloutNV.esm
+ARMO	0010B3E7	Boomers Cap	OutfitBoomersCap	FalloutNV.esm
+ARMO	0010B3E8	Boomers Hat	OutfitBoomersHat	FalloutNV.esm
+ARMO	0010B3E9	Boomers Helmet	OutfitBoomersHelmet	FalloutNV.esm
+ARMO	0010BEE9	NCR Helmet, MP	HelmetNVNCRTrooperMP	FalloutNV.esm
+ARMO	0010C67C	Jailhouse Rocker	OutfitJailhouseRocker	FalloutNV.esm
+ARMO	0010C876	Followers Doctor Coat	OutfitFollowersDoctor	FalloutNV.esm
+ARMO	0010CDA4	Arcade's Lab Coat	OutfitGannonArcadesDoctor	FalloutNV.esm
+ARMO	0010D2CD	NCR Trooper Fatigues	OutfitTrooperFatigues	FalloutNV.esm
+ARMO	0010D8DB	Bounty Hunter Duster	BountyHunterDuster	FalloutNV.esm
+ARMO	0010D8DC	Black Combat Armor	ArmorCombatBlack	FalloutNV.esm
+ARMO	0010E1DD	Fancy Gambler Suit	OutfitGambler01	FalloutNV.esm
+ARMO	0010E1DE	Well-Heeled Gambler Suit	OutfitGambler02	FalloutNV.esm
+ARMO	0010E1DF	Dapper Gambler Suit	OutfitGambler03	FalloutNV.esm
+ARMO	0010E1E0	Shabby Gambler Suit	OutfitGambler04	FalloutNV.esm
+ARMO	0010EA7F	Dapper Gambler Hat	GamblerMHat01	FalloutNV.esm
+ARMO	0010EA80	Stylish Gambler Hat	GamblerFHat01	FalloutNV.esm
+ARMO	0010EA81	Fancy Gambler Hat	GamblerFHat02	FalloutNV.esm
+ARMO	00110A71	Chained Prostitute Outfit	OutfitProstitute01	FalloutNV.esm
+ARMO	00110A72	Exposed Prostitute Outfit	OutfitProstitute02	FalloutNV.esm
+ARMO	00110A73	Prostitute Outfit	OutfitProstitute03	FalloutNV.esm
+ARMO	00110A74	Kings Outfit	OutfitKings	FalloutNV.esm
+ARMO	00112DAF	Memphis Kid Outfit	OutfitMemphisKid	FalloutNV.esm
+ARMO	0011689A	Trenchcoat	OutfitTrenchcoat	FalloutNV.esm
+ARMO	0011689B	Fedora	OutfitFedoraHat	FalloutNV.esm
+ARMO	001168A4	White Glove Society Mask	VMS18WhiteGloveMask	FalloutNV.esm
+ARMO	00116E26	Caleb McCaffery's Hat	VFSCalebMcCafferyHat	FalloutNV.esm
+ARMO	001176E3	Viva Las Vegas	OutfitVivaVegas	FalloutNV.esm
+ARMO	0011A970	White Mask	ArmorMask	FalloutNV.esm
+ARMO	0011BACB	Pip-Boy 2500 But Mick's	PimpBoy	FalloutNV.esm
+ARMO	0011BCF8	Pimp-Boy 3 Billion	PimpBoyNPC	FalloutNV.esm
+ARMO	0011BEE2	Ambassador Crocker's Suit	OutfitAmbassadorCrocker	FalloutNV.esm
+ARMO	0011F87B	Ranger Red Scarf Outfit	OutfitNCRRangerCivilian01	FalloutNV.esm
+ARMO	0011F87C	Ranger Vest Outfit	OutfitNCRRangerCivilian02	FalloutNV.esm
+ARMO	0011F87D	Ranger Bandoleer Outfit	OutfitNCRRangerCivilian03	FalloutNV.esm
+ARMO	0011F87E	Ranger Brown Hat	OutfitNCRRangerHat01	FalloutNV.esm
+ARMO	0011F87F	Ranger Leather Hat	OutfitNCRRangerHat02	FalloutNV.esm
+ARMO	0011F880	Ranger Studded Hat	OutfitNCRRangerHat03	FalloutNV.esm
+ARMO	0011F881	Authority Glasses	GlassesNCRRangerCivilian	FalloutNV.esm
+ARMO	00120853	Prostitute Outfit	OutfitProstitute03Wearable	FalloutNV.esm
+ARMO	00120854	Chained Prostitute Outfit	OutfitProstitute01Wearable	FalloutNV.esm
+ARMO	00120855	Exposed Prostitute Outfit	OutfitProstitute02Wearable	FalloutNV.esm
+ARMO	0012116A	NCR Military Police Armor	ArmorNVNCRTrooperMP	FalloutNV.esm
+ARMO	001251C9	Van Graff Combat Armor	VFSArmorCombatBlackVanGraff	FalloutNV.esm
+ARMO	001258C2	Formal Wear	OutfitFormalWear	FalloutNV.esm
+ARMO	001258C3	Tuxedo Hat	FormalWearHat	FalloutNV.esm
+ARMO	001264FE	Leather Armor, Reinforced	ArmorLeatherReinforced	FalloutNV.esm
+ARMO	001264FF	Metal Armor, Reinforced	ArmorMetalReinforced	FalloutNV.esm
+ARMO	00126500	Combat Armor, Reinforced	ArmorCombatReinforced	FalloutNV.esm
+ARMO	00127C6A	Slave Backpack	NVSlaveBackpack	FalloutNV.esm
+ARMO	00129254	NCR Ranger Combat Armor	ArmorNVNCRRangerCombat	FalloutNV.esm
+ARMO	0012B86D	Suave Gambler Hat	GamblerMHat02	FalloutNV.esm
+ARMO	0012B86E	Well-Heeled Gambler Hat	GamblerMHat03	FalloutNV.esm
+ARMO	0012B965	Vault 34 Jumpsuit	VaultSuit34	FalloutNV.esm
+ARMO	0012B966	Vault 11 Jumpsuit	VaultSuit11	FalloutNV.esm
+ARMO	0013002C	President Kimball's Suit	OutfitKimballSuit	FalloutNV.esm
+ARMO	001300AF	Vault 19 Jumpsuit	VaultSuit19	FalloutNV.esm
+ARMO	001300B0	Vault 24 Jumpsuit	VaultSuit24	FalloutNV.esm
+ARMO	00133166	Remnants Power Armor	ArmorPowerRemnants	FalloutNV.esm
+ARMO	00133167	Remnants Power Helmet	ArmorPowerRemnantsHelmet	FalloutNV.esm
+ARMO	00133168	Gannon Family Tesla Armor	ArmorGannonTesla	FalloutNV.esm
+ARMO	00133169	Gannon Family Tesla Helmet	ArmorGannonTeslaHelmet	FalloutNV.esm
+ARMO	0013316A	NCR Salvaged Power Armor	ArmorPowerNCRSalvaged	FalloutNV.esm
+ARMO	0013316B	Salvaged Power Helmet	ArmorPowerNCRHelmet	FalloutNV.esm
+ARMO	00133F31	Remnants Tesla Armor	ArmorRemnantsTesla	FalloutNV.esm
+ARMO	00134094	Remnants Tesla Helmet	ArmorRemnantsTeslaHelm	FalloutNV.esm
+ARMO	00134490	General Oliver's Cap	NVGenOliverCap	FalloutNV.esm
+ARMO	001350EF	Cass' Outfit	OutfitCass	FalloutNV.esm
+ARMO	001370D6	Slave Rags Tattered	OutfitNVSlave1	FalloutNV.esm
+ARMO	001370D7	Slave Rags Worn	OutfitNVSlave2	FalloutNV.esm
+ARMO	001370FD	Slave Wrap Scarf	NVSlaveHat01	FalloutNV.esm
+ARMO	001370FE	Slave Bandana	NVSlaveHat02	FalloutNV.esm
+ARMO	00138DC2	Vault 34 Security Armor	ArmorVault34Security	FalloutNV.esm
+ARMO	00138DC3	Vault 34 Security Helmet	ArmorVault34SecurityHelmet	FalloutNV.esm
+ARMO	0013B1A8	Aura Token Kicker	NVLegionExplorerAuraToken	FalloutNV.esm
+ARMO	0013BF53	Caesar's Armor	ArmorNVCaesar	FalloutNV.esm
+ARMO	0013D3B5	ArmorLightAudioTemplate	ArmorLightAudioTemplate	FalloutNV.esm
+ARMO	0013D3B6	ArmorHeavyAudioTemplate	ArmorHeavyAudioTemplate	FalloutNV.esm
+ARMO	0013E25A	Legate Helmet	HelmetNVLegate	FalloutNV.esm
+ARMO	0013EB32	ArmorPlasticAudioTemplate	ArmorPlasticAudioTemplate	FalloutNV.esm
+ARMO	0013EB33	ArmorMediumAudioTemplate	ArmorMediumAudioTemplate	FalloutNV.esm
+ARMO	0013EC03	NCR Trooper Armor	ArmorNVNCRDeadTrooper01	FalloutNV.esm
+ARMO	0013EC04	NCR Trooper Armor	ArmorNVNCRDeadTrooper02	FalloutNV.esm
+ARMO	0013EC05	NCR Trooper Armor	ArmorNVNCRDeadTrooper03	FalloutNV.esm
+ARMO	0013EC06	NCR Trooper Armor	ArmorNVNCRDeadTrooper04	FalloutNV.esm
+ARMO	0013EC07	NCR Trooper Armor	ArmorNVNCRDeadTrooper05	FalloutNV.esm
+ARMO	0013F297	ArmorPowerAudioTemplate	ArmorPowerAudioTemplate	FalloutNV.esm
+ARMO	0013F3A2	DamWar power armor	DamWarPowerArmor	FalloutNV.esm
+ARMO	0013F3A3	DamWar Enclave Officer	DamWarEnclaveOfficer	FalloutNV.esm
+ARMO	0013F3A4	DamWar Legion	DamWarLegion	FalloutNV.esm
+ARMO	0013F3A5	DamWar Centurion	DamWarCenturion	FalloutNV.esm
+ARMO	0013F3A6	DamWar Enclave Scientist	DamWarEnclaveScientist	FalloutNV.esm
+ARMO	0013F3A7	DamWar Ranger	DamWarRanger	FalloutNV.esm
+ARMO	0013F3A8	DamWar Combat Ranger	DamWarCombatRanger	FalloutNV.esm
+ARMO	0013F3A9	DamWar Great Khan	DamWarGreatKhan	FalloutNV.esm
+ARMO	0013F3AA	DamWar Trooper	DamWarTrooper	FalloutNV.esm
+ARMO	0013F3AC	DamWar Combat Ranger Helmet	DamWarCombatRangerHelm	FalloutNV.esm
+ARMO	0013F3AD	DamWar Legion Helmet	DamWarLegionHelm	FalloutNV.esm
+ARMO	0013F3AE	DamWar Face Mask	DamWarFaceMask	FalloutNV.esm
+ARMO	0013F80E	Civilian Engineer Jumpsuit	OutfitJumpsuitHooverDamCivilian	FalloutNV.esm
+ARMO	0013F80F	NCR Engineer Jumpsuit	OutfitJumpsuitHooverDamNCR	FalloutNV.esm
+ARMO	00140C38	1st Recon Survival Armor	ArmorNVBoone01	FalloutNV.esm
+ARMO	00140C39	1st Recon Assault Armor	ArmorNVBoone02	FalloutNV.esm
+ARMO	00140D46	Metal Helmet, Reinforced	ArmorMetalHelmetReinforced	FalloutNV.esm
+ARMO	001428EC	Jason Bright's Outfit	JasonBrightoutfit	FalloutNV.esm
+ARMO	00145EC5	Ranger Helmet	HelmetNVNCRRangerCombat	FalloutNV.esm
+ARMO	00146F23	Fire Helmet	Firehelmet	FalloutNV.esm
+ARMO	0014722A	Combat Helmet, Reinforced	ArmorCombatHelmetReinforced	FalloutNV.esm
+ARMO	0014823E	Veronica's Armored Robes	OutfitVeronicaRobes	FalloutNV.esm
+ARMO	0014B053	Raul Armor	OutfitRaul	FalloutNV.esm
+ARMO	0014B054	Raoul Hat	HatRaul	FalloutNV.esm
+ARMO	0014E834	Destroyed Collar	VMS49ExplosiveCollar	FalloutNV.esm
+ARMO	00153A0E	REPCONN Jumpsuit	OutfitJumpsuitRepconn	FalloutNV.esm
+ARMO	00157CD2	Gladiator Armor	ArmorLeatherGladiator	FalloutNV.esm
+ARMO	00158615	Followers Lab Coat, Reinforced	OutfitFollowersDoctorUnique	FalloutNV.esm
+ARMO	0015A935	Papa Khan Headgear	ArmorNVpapakhanHelmet	FalloutNV.esm
+ARMO	0015A937	Papa Khan Armor	NVPapaKhanArmor	FalloutNV.esm
+ARMO	0015E35D	General Oliver's Uniform	OutfitGeneralOliver	FalloutNV.esm
+ARMO	0015EA6D	Raul Jumpsuit Armor	OutfitRaulJumpsuitArmor	FalloutNV.esm
+ARMO	0015EF66	Combat Armor, Reinforced Mk II	ArmorCombatReinforcedMark2	FalloutNV.esm
+ARMO	0015EF67	Combat Helmet, Reinforced Mk II	ArmorCombatHelmetReinforcedmark2	FalloutNV.esm
+ARMO	0015EF8B	Cass's Hat	CassHat	FalloutNV.esm
+ARMO	0015FD5C	Chinese Stealth Armor	ChineseStealthArmor	FalloutNV.esm
+ARMO	0015FD5D	Chinese Stealth Helmet	ChineseStealthHelmet	FalloutNV.esm
+ARMO	00163119	White Glove Society Attire	ArmorWhiteGloveSociety	FalloutNV.esm
+ARMO	001649DD	Legate's Armor	ArmorLegate	FalloutNV.esm
+ARMO	0016A26F	Veronica's Hood	OutfitVeronicaHood	FalloutNV.esm
+ARMO	001735D1	Armored Vault 13 Jumpsuit	PreordArmorVault13Armored	FalloutNV.esm
+ARMO	001735E0	Lightweight Leather Armor	PreordArmorLeather	FalloutNV.esm
+ARMO	001735E1	Lightweight Metal Armor	PreordArmorMetal	FalloutNV.esm
+ARMO	001735E2	Tribal Raiding Armor	PreordArmorTribalRaiding	FalloutNV.esm
+ARMO	0017409D	Jessup's Bandana	OutfitJessupBandana	FalloutNV.esm
+ARMO	01014088	Wasteland Doctor Fatigues	NVDLC01ChristineOutfit	DeadMoney.esm
+ARMO	01013533	Starlet Skeleton Dress	nvdlc01starletSkelDress	DeadMoney.esm
+ARMO	01013531	Starlet Skeleton	nvdlc01starletSkeleton	DeadMoney.esm
+ARMO	010109F3	Sierra Madre Helmet, Reinforced	NVDLC01SierraMadreHelmetReinforced	DeadMoney.esm
+ARMO	010109F2	Sierra Madre Armor, Reinforced	NVDLC01SierraMadreArmorReinforced	DeadMoney.esm
+ARMO	0101067F	Dean's Hologram Outfit	nvdlc01Deanhologramoutfit	DeadMoney.esm
+ARMO	0100F3A4	Dead Money Jumpsuit	NVDLC01deadmanjumpsuit	DeadMoney.esm
+ARMO	0100EF18	Starlet Hologram Outfit	nvdlc01starletHologramoutfit	DeadMoney.esm
+ARMO	0100EF17	Dean's Glasses	NVDLC01deanGlasses	DeadMoney.esm
+ARMO	0100EF16	Dean's Tuxedo	NVDLC01deanoutfit	DeadMoney.esm
+ARMO	0100E3F1	Sierra Madre Helmet	NVDLC01SierraMadreHelmet	DeadMoney.esm
+ARMO	0100E3F0	Sierra Madre Armor	NVDLC01SierraMadreArmor	DeadMoney.esm
+ARMO	0100E1B7	Assassin Suit	NVDLC01Stealthsuit	DeadMoney.esm
+ARMO	01006ED8	Scarlet hologramoutfit	nvdlc01Scarlethologramoutfit	DeadMoney.esm
+ARMO	01006ED7	Starlet Wig	nvdlc01starlewig	DeadMoney.esm
+ARMO	01006ED6	Vera's Outfit	nvdlc01starletclean	DeadMoney.esm
+ARMO	01006E8F	Dead Money Collar	NVDLC01ExplosiveCollar	DeadMoney.esm
+ARMO	0100581A	Father Elijah's Robes	nvdlc01elijahsrobe	DeadMoney.esm
+ARMO	0100307B	hologramoutfit	nvdlc01hologramoutfit	DeadMoney.esm
+ARMO	020116F4	Chalk's Headdress	NVDLC02ChalkHeadressNPC	HonestHearts.esm
+ARMO	020116F3	Dead Horses Stalker Armor	NVDLC02DeadHorseStalkerFollowsChalk	HonestHearts.esm
+ARMO	0201124D	Desert Ranger Combat Helmet	NVDLC02HelmetDesertRangerCombat	HonestHearts.esm
+ARMO	02011103	Gecko-Backed Leather Armor, Reinforced	NVDLC02ArmorLeatherReinforcedGecko	HonestHearts.esm
+ARMO	02011102	Gecko-Backed Metal Armor, Reinforced	NVDLC02ArmorMetalReinforcedGecko	HonestHearts.esm
+ARMO	02011100	Gecko-Backed Metal Armor	NVDLC02ArmorMetalGecko	HonestHearts.esm
+ARMO	020110FE	Gecko-Backed Leather Armor	NVDLC02ArmorLeatherGecko	HonestHearts.esm
+ARMO	02010C71	Desert Ranger Combat Armor	NVDLC02ArmorDesertRangerCombat	HonestHearts.esm
+ARMO	0200ECBE	Park Ranger Hat	NVDLC02ParkRangerHat	HonestHearts.esm
+ARMO	0200E88C	Whiteleghair	NVDLC02Whiteleghair	HonestHearts.esm
+ARMO	0200DA3F	Dead Horses Stalker Armor	NVDLC02DeadHorseStalker	HonestHearts.esm
+ARMO	0200D103	Chalk's Headdress	NVDLC02ChalkHeadress	HonestHearts.esm
+ARMO	0200B435	Salt-Upon-Wounds' Helmet	NVDLC02Saltwounds	HonestHearts.esm
+ARMO	0200AE2A	White Legs Outfit	NVDLC02Whiteleg02	HonestHearts.esm
+ARMO	0200AE29	White Legs Hide Armor	NVDLC02Whiteleg01	HonestHearts.esm
+ARMO	0200A82D	Joshua Graham's Headwrap (NPC)	NVDLC02ArmorJGrahamHeadwrap	HonestHearts.esm
+ARMO	0200A7EC	Joshua Graham's Armor	NVDLC02JoshuaGrahamOutfit	HonestHearts.esm
+ARMO	0200A7EB	Joshua Graham's Armor (NPC)	NVDLC02JoshuaGrahamOutfitNPC	HonestHearts.esm
+ARMO	0200A3E0	Daniel's Hat	NVDLC02Danielhat	HonestHearts.esm
+ARMO	0200A3DF	Daniel's Outfit	NVDLC02Danieloutfit	HonestHearts.esm
+ARMO	02009FF1	Waking Cloud's Outfit	NVDLC02WakingCloudOutfit	HonestHearts.esm
+ARMO	02009FF0	Sorrows Outfit	NVDLC02SorrowOutfit2	HonestHearts.esm
+ARMO	02009FEF	Sorrows Adorned Outfit	NVDLC02SorrowOutfit	HonestHearts.esm
+ARMO	0301199D	Christine's COS Recon Armor	NVDLC03ArmorUniqueReconChristine	OldWorldBlues.esm
+ARMO	03015AE8	Dr. Mobius' Glasses	NVDLC03GlassesDrMobius	OldWorldBlues.esm
+ARMO	03015AE7	Dr. Klein's Glasses	NVDLC03GlassesDrKlein	OldWorldBlues.esm
+ARMO	03014253	Yangtze Camp Jumpsuit	NVDLC03DeadMansJumpSuit	OldWorldBlues.esm
+ARMO	030130F3	Skeleton Head Helm	NVDLC03SkeletonHeadHelm	OldWorldBlues.esm
+ARMO	03012031	hologramoutfit	nvdlc03hologramoutfit	OldWorldBlues.esm
+ARMO	03011278	Ripped Scientist Scrubs	NVDLC03scientistscrubblueDestroyed	OldWorldBlues.esm
+ARMO	0300E68C	SkeletonHead	NVDLC03SkeletonHead	OldWorldBlues.esm
+ARMO	0300E68B	Lobotomite Mask and Goggles	NVDLC03LobotomiteMask2	OldWorldBlues.esm
+ARMO	0300E68A	Lobotomite Mask	NVDLC03LobotomiteMask	OldWorldBlues.esm
+ARMO	0300E689	Lobotomite Jumpsuit	NVDLC03LobotomiteJumpsuit	OldWorldBlues.esm
+ARMO	0300E0BF	Mad Scientist Scrubs	NVDLC03scientistscrubwhite	OldWorldBlues.esm
+ARMO	0300E0BA	Dr. Mobius' Scrubs	NVDLC03scientistscrubred	OldWorldBlues.esm
+ARMO	0300E0B9	Dr. Klein's Scrubs	NVDLC03scientistscrubgreen	OldWorldBlues.esm
+ARMO	0300E0B7	Scientist Scrubs	NVDLC03scientistscrubblue	OldWorldBlues.esm
+ARMO	0300DBB7	Hazmat Suit	NVDLC03GhostHoodlessbody	OldWorldBlues.esm
+ARMO	0300DBB6	Hazmat Darklight Cowl	NVDLC03GhostHoodlessHead	OldWorldBlues.esm
+ARMO	0300D56F	Patient Gown	NVDLC03PatientGown	OldWorldBlues.esm
+ARMO	0300C6F7	Lobotomite Goggles	NVDLC03LobotomiteGoggles	OldWorldBlues.esm
+ARMO	0300C12F	Stealth Suit Mk II	NVDLC03AuralStealthsuit	OldWorldBlues.esm
+ARMO	0300ADBD	Atomic-Valence Tri-Radii-Oscillator	NVDLC03OrbittingHelmet3Loop	OldWorldBlues.esm
+ARMO	0300ACFF	Valence Radii-Accentuator	NVDLC03orbittingHelmetoneLoop	OldWorldBlues.esm
+ARMO	0300A76F	SkeletonSpaceSuit	NVDLC03SkeletonSpaceSuit	OldWorldBlues.esm
+ARMO	0300A3A2	SkeletonHead	NVDLCSkeletonHead	OldWorldBlues.esm
+ARMO	0300A3A1	Skeleton	NVDLC03Skeleton	OldWorldBlues.esm
+ARMO	0400D036	Skeleton Head	NVDLC04SkeletonHead	LonesomeRoad.esm
+ARMO	0400D032	Skeleton	NVDLC04Skeleton	LonesomeRoad.esm
+ARMO	0400CEEC	Ulysses' Mask	NVDLC04HelmetBreathingMaskUnique	LonesomeRoad.esm
+ARMO	0400C9C2	Marked Beast Face Helmet	NVDLC04HelmetMarkedBeastFace	LonesomeRoad.esm
+ARMO	0400C9C1	Marked Beast Eyes Helmet	NVDLC04HelmetMarkedBeastEyes	LonesomeRoad.esm
+ARMO	0400C9C0	Marked Beast Helmet	NVDLC04HelmetMarkedBeast	LonesomeRoad.esm
+ARMO	0400C717	Scorched Sierra Power Armor	NVDLC04ArmorPowerNCRScorched	LonesomeRoad.esm
+ARMO	0400C716	Armor of the 87th Tribe	NVDLC04ArmorLegateCustom	LonesomeRoad.esm
+ARMO	040092EA	Marked Beast Tribal Helmet	NVDLC04HelmetLegateHelm	LonesomeRoad.esm
+ARMO	040092E9	Marked Patrol Armor	NVDLC04ArmorMarkedMenPatrol	LonesomeRoad.esm
+ARMO	040092E8	Marked Tribal Armor	NVDLC04ArmorMarkedMenTribal	LonesomeRoad.esm
+ARMO	04009257	Courier Duster	NVDLC04ArmorDusterOldWorld	LonesomeRoad.esm
+ARMO	04009255	Courier Duster	NVDLC04ArmorDusterNCR	LonesomeRoad.esm
+ARMO	04009254	Courier Duster	NVDLC04ArmorDusterLegion	LonesomeRoad.esm
+ARMO	04009253	Courier Duster	NVDLC04ArmorDusterCourier	LonesomeRoad.esm
+ARMO	04008F00	US Army Combat Armor	NVDLC04ArmorUSArmyCombatArmor	LonesomeRoad.esm
+ARMO	04008EFF	US Army General Outfit	NVDLC04OutfitUSMilitaryGeneral	LonesomeRoad.esm
+ARMO	04008B04	Marked Scout Armor	NVDLC04ArmorMarkedMenScout	LonesomeRoad.esm
+ARMO	04008B03	Marked Trooper Armor	NVDLC04ArmorMarkedMenTrooper	LonesomeRoad.esm
+ARMO	0400885B	Elite Riot Gear	NVDLC04ArmorRiotGearUnique	LonesomeRoad.esm
+ARMO	0400885A	Elite Riot Gear Helmet	NVDLC04HelmetRiotGearUnique	LonesomeRoad.esm
+ARMO	04008859	Advanced Riot Gear Helmet	NVDLC04HelmetRiotGearCustom	LonesomeRoad.esm
+ARMO	04008857	Advanced Riot Gear	NVDLC04ArmorRiotGearCustom	LonesomeRoad.esm
+ARMO	04008856	Riot Gear Helmet	NVDLC04HelmetRiotGear	LonesomeRoad.esm
+ARMO	04008855	Riot Gear	NVDLC04ArmorRiotGear	LonesomeRoad.esm
+ARMO	040076DE	Ulysses' Duster	NVDLC04ArmorDusterUlyssesOW	LonesomeRoad.esm
+ARMO	040076DD	Breathing Mask	NVDLC04HelmetBreathingMask	LonesomeRoad.esm
+ARMO	040076DC	Ulysses' Mask	NVDLC04HelmetUlysessNPC	LonesomeRoad.esm
+ARMO	040076DB	Ulysses' Duster	NVDLC04ArmorDusterUlyssesNPC	LonesomeRoad.esm
+ARMO	0A006220	Caleb McCaffery's Hat (Fake)	VFSCalebMcCafferyHatFake	YUP - Base Game + All DLC.esm
+ARMO	130049B3	[Disguise Option Token]	PWBVxDisguiseOptionToken	Vanilla Enhancements.esm
+ARMO	150087AE	Skeleton	PWBDLCxLRSkeleton	DLC Enhancements.esp
+ARMO	15008DA8	US Army General Outfit	PWBDLCxLROutfitUSMilitaryGeneralSkeleton	DLC Enhancements.esp
+ARMO	18001C0F	Security Helmet	ArmorSecurityHelmet	Goodies.esp
+ARMO	1817920D	Waking Cloud's Outfit	NVDLC02WakingCloudOutfitNPC	Goodies.esp
+ARMO	1817D3E2	Armored Vault 21 Jumpsuit	MountedVaultSuit21Armored	Goodies.esp
+ARMO	23000B04	Van Graff Combat Helmet	ArmorCombatHelmetVanGraff	VanGraffOverhaul.esm
+ARMO	23000E08	Bandana	Bandana	VanGraffOverhaul.esm
+ARMO	23001AD9	Van Graff Beret	HatVGBeret	VanGraffOverhaul.esm
+ARMO	23006936	Van Graff Salvaged Power Armor	ArmorPowerVGSalvaged	VanGraffOverhaul.esm
+ARMO	23006C38	Gloria's Outfit	VGGloriaOutfit	VanGraffOverhaul.esm
+ARMO	23006F3F	Van Graff Salvaged Power Helmet	ArmorPowerVGHelmet	VanGraffOverhaul.esm
+ARMO	43006596	ExpressEyeWearBlocker	ExpressEyeWearBlocker	FreePostMojave.esm
+ARMO	43006597	ExpressHeadwearBlocker	ExpressHeadwearBlocker	FreePostMojave.esm
+ARMO	43006598	ExpressArmorBlocker	ExpressArmorBlocker	FreePostMojave.esm
+ARMO	4300ABC3	Courier Backpack	FPSlaveBackpack	FreePostMojave.esm
+ARMO	4B00C76A	Commando Armor	JSawyerArmorUniqueMetalReinforced	Lone Star.esm
+ARMO	5F001C62	Mr. House's Suit	SSTOutfitHouseSuit	TFRP - L38 Control Room Overhaul.esp
+ARMO	83003A57	[Famine Token]	PWBFamineRespawnToken	Famine.esp
+ARMO	8300A4D9	[Famine Token]	PWBFamineJunkToken	Famine.esp
+ARMO	8C0D6212	Scorched Sierra Power Helmet	TNWArmorScorchedSierraHelmet	Titans of The New West.esp
+ARMO	8C120C89	TNWArmorPowerAudioTemplateContextual	TNWArmorPowerAudioTemplateContextual	Titans of The New West.esp
+ARMO	8C06CE60	TNWArmorPowerAudioTemplate	TNWArmorPowerAudioTemplate	Titans of The New West.esp
+ARMO	A4000ADF	Alice Body	000AliceBody	DragbodyMerge.esp
+ARMO	A4000AE2	000AlexusArmor	000AlexusArmor	DragbodyMerge.esp
+ARMO	A4000AE3	DocBody	000DocBody	DragbodyMerge.esp
+ARMO	A4000AE7	MotorRunnerBody	000MotorRunnerBody	DragbodyMerge.esp
+ARMO	A4000AE8	Boomers Pilot Cap	OutfitBoomersCap2d	DragbodyMerge.esp
+ARMO	A4000DBF	Brotherhood Medical Outfit	ArmorReconMedical	DragbodyMerge.esp
+ARMO	A4000DC1	000AndrewsArmor	000AndrewsArmor	DragbodyMerge.esp
+ARMO	A4000DC3	Legion Hound Lord Armor	000AntonyArmor	DragbodyMerge.esp
+ARMO	A4000DC8	000AntonyArmorHairEyes	000AntonyArmorHairEyes	DragbodyMerge.esp
+ARMO	A4000DCB	AtticusArmor	000AtticusArmor	DragbodyMerge.esp
+ARMO	A4000DCD	OutfitBoomerChef	OutfitBoomerChef	DragbodyMerge.esp
+ARMO	A4000DCF	Wasteland Traveler Outfit	OutfitBoomerGeorge	DragbodyMerge.esp
+ARMO	A4000DD0	Wasteland Trader Cap	OutfitBoomersCapGeorge	DragbodyMerge.esp
+ARMO	A4000DD1	OutfitBoomersCapGeorgeEye	OutfitBoomersCapGeorgeEyes	DragbodyMerge.esp
+ARMO	A4000DD3	OutfitBoomersCapGuardEyes	OutfitBoomersCapGuardEyes	DragbodyMerge.esp
+ARMO	A4000DD5	OutfitBoomerJackandJanet	OutfitBoomerJack	DragbodyMerge.esp
+ARMO	A4000DD7	OutfitBoomerPeteAndLindsay	OutfitBoomerPete	DragbodyMerge.esp
+ARMO	A4000DD9	OutfitBoomerLoyal	OutfitBoomerLoyal	DragbodyMerge.esp
+ARMO	A4000DDA	Boomer Bomber Jacket	OutfitBoomer3raquel	DragbodyMerge.esp
+ARMO	A400109D	Raul's Mariachi Outfit	00MariachiGhoulOutfit	DragbodyMerge.esp
+ARMO	A400109E	Raul's Mariachi Bandana	00RaulDannyBandana	DragbodyMerge.esp
+ARMO	A400109F	Raul's Head Wrap	00RaulDannyBandana2	DragbodyMerge.esp
+ARMO	A40010A0	Raul's Mariachi Head Wrap	00RaulDannyBandana3	DragbodyMerge.esp
+ARMO	A40010A2	Brotherhood Science Scribe Robe	OutfitBoSScribeScience	DragbodyMerge.esp
+ARMO	A40010A8	000CliffBody	000CliffBody	DragbodyMerge.esp
+ARMO	A40010AB	000AureliusEyes	000AureliusEyes	DragbodyMerge.esp
+ARMO	A40010AE	000CaesarEyes	000CaesarEyes	DragbodyMerge.esp
+ARMO	A40010AF	Caesar's Armor NP	ArmorNVCaesarNP	DragbodyMerge.esp
+ARMO	A40010B5	000CatoBodyWaste	000CatoBodyWaste	DragbodyMerge.esp
+ARMO	A40010B7	000CanyonRunnerBody	000CanyonRunnerBody	DragbodyMerge.esp
+ARMO	A40010BA	NCR Quartermaster Armor	ArmorNVNCRQuatermaster	DragbodyMerge.esp
+ARMO	A40010BC	OutfitBoomersCapTeacherEyes	OutfitBoomersCapTeacherEyes	DragbodyMerge.esp
+ARMO	A40010BE	Boone's Grunt Outfit	000BooneDefaultOutfit	DragbodyMerge.esp
+ARMO	A40010C0	NCR Face Wrap Armor	000CustomFaceWrapSpades	DragbodyMerge.esp
+ARMO	A40010C1	NCR Face Wrap Armor	000CustomFaceWrapRazz	DragbodyMerge.esp
+ARMO	A40010C2	Mohawk	000RazzHair	DragbodyMerge.esp
+ARMO	A40010C5	Eyes	000HsuCap	DragbodyMerge.esp
+ARMO	A40010C6	Plain Fatigues	000PlainFatigues	DragbodyMerge.esp
+ARMO	A40010C8	Bitter Root's First Recon Armor	000FirstReconJacket	DragbodyMerge.esp
+ARMO	A40010CA	NCR Sniper Armor	000NCRSniperArmor	DragbodyMerge.esp
+ARMO	A40010ED	Powder Gang Bodyguard Armor	ArmorNVPGGuardArmorBG	DragbodyMerge.esp
+ARMO	A40010F0	Powder Gang Cap	000PGhat1	DragbodyMerge.esp
+ARMO	A40010F1	Powder Gang Hat	000PGhat2	DragbodyMerge.esp
+ARMO	A40010F2	Powder Gang Beanie	000PGhat3	DragbodyMerge.esp
+ARMO	A40010F3	Powder Gang Helmet	000PGhat4	DragbodyMerge.esp
+ARMO	A40010F4	Powder Gang Basic Outfit	000ArmorNVPGPlain2	DragbodyMerge.esp
+ARMO	A40010F5	Powder Gang Thug Outfit	000ArmorNVPGCobb	DragbodyMerge.esp
+ARMO	A40010F6	Powder Gang Soldier Outfit	ArmorNVPGSoldier2	DragbodyMerge.esp
+ARMO	A4001385	Great Khan Regis' Armor	000KhanRegisArmor	DragbodyMerge.esp
+ARMO	A4001386	Regis Headgear	000RegisHeadgear	DragbodyMerge.esp
+ARMO	A4001388	HairAndEyes Melissa	000JerryHeadgear	DragbodyMerge.esp
+ARMO	A4001389	Jerry the Punk's Outfit	000JerryKhanArmor	DragbodyMerge.esp
+ARMO	A400138C	Watkins Hair and Eyes	ArmorReconHelmetWatkins	DragbodyMerge.esp
+ARMO	A40013AC	O'Hanrahan Cowboy Hat	000OhanrahanHat	DragbodyMerge.esp
+ARMO	A40013B0	NCR Helmet, Gasmask	HelmetNVNCRTrooperGasmask	DragbodyMerge.esp
+ARMO	A40013B1	NCR Trooper Armor	000MooreOutfit	DragbodyMerge.esp
+ARMO	A40013B3	000BetsyArmor	000BetsyArmor	DragbodyMerge.esp
+ARMO	A40013B4	Sunglasses	GlassesShadesBetsy	DragbodyMerge.esp
+ARMO	A40013B5	000BoydArmor	000BoydArmor	DragbodyMerge.esp
+ARMO	A40013D7	Scrambler	000ArmorScrambler	DragbodyMerge.esp
+ARMO	A40013D9	Boxcars	000BoxcarsOutfit	DragbodyMerge.esp
+ARMO	A4001666	HenryBody	000HenryBody	DragbodyMerge.esp
+ARMO	A4001679	000DeadSeaBody	000DeadSeaBody	DragbodyMerge.esp
+ARMO	A400167B	000CurtisArmorHairEyes	000CurtisArmorHairEyes	DragbodyMerge.esp
+ARMO	A400167C	NCR Trooper Armor	000CurtisArmor	DragbodyMerge.esp
+ARMO	A4001681	000DaleArmor	000DaleArmor	DragbodyMerge.esp
+ARMO	A4001683	000GGeyes	000GGeyes	DragbodyMerge.esp
+ARMO	A4001684	000CatoBodySuit	000CatoBodySuit	DragbodyMerge.esp
+ARMO	A4001688	Legion Instructor Armor	000InstructorArmor	DragbodyMerge.esp
+ARMO	A4001689	000InstArmorHairEyes	000InstArmorHairEyes	DragbodyMerge.esp
+ARMO	A400168A	000LegionKid1	000LegionKid1	DragbodyMerge.esp
+ARMO	A4001694	Contreras's Trader Outfit	000ContrerasArmor	DragbodyMerge.esp
+ARMO	A40016B7	Chavez	000ChavezOutfit	DragbodyMerge.esp
+ARMO	A4001876	Sato's Necklace	000SatoNeckgear	DragbodyMerge.esp
+ARMO	A4001878	Brotherhood Elder's Robe	000OutfitElderMcNamara	DragbodyMerge.esp
+ARMO	A4001879	000McNamaraHair	000McNamaraHair	DragbodyMerge.esp
+ARMO	A400187B	BoS Infantry Armor	000InfantryArmor	DragbodyMerge.esp
+ARMO	A400187D	000ElijahHair	000ElijahHair	DragbodyMerge.esp
+ARMO	A400187E	000ChristineCollar	000ChristineCollar	DragbodyMerge.esp
+ARMO	A4001880	000JedArmor	000JedArmor	DragbodyMerge.esp
+ARMO	A4001882	00Danieloutfit	00Danieloutfit	DragbodyMerge.esp
+ARMO	A4001884	000DawesArmor	000DawesArmor	DragbodyMerge.esp
+ARMO	A4001889	Loyal's Outfit	000LoyalArmor	DragbodyMerge.esp
+ARMO	A400188A	000LoyalHG	000LoyalHG	DragbodyMerge.esp
+ARMO	A400188C	000HanlonArmor	000HanlonArmor	DragbodyMerge.esp
+ARMO	A400188D	000HanlonHair	000HanlonHair	DragbodyMerge.esp
+ARMO	A400194A	Schuler Hair and Eyes	ArmorReconHelmetSchuler	DragbodyMerge.esp
+ARMO	A400194B	Great Khan Field Armor	ArmorNVGKSniper	DragbodyMerge.esp
+ARMO	A400196A	000LegionKid2	000LegionKid2	DragbodyMerge.esp
+ARMO	A400196C	Lucius's Praetorian Armor	000LuciusArmor	DragbodyMerge.esp
+ARMO	A400196D	000LuciusHairEyes	000LuciusHairEyes	DragbodyMerge.esp
+ARMO	A400196F	000OthoEyes	000OthoEyes	DragbodyMerge.esp
+ARMO	A4001971	000SeverusArmor	000SeverusArmor	DragbodyMerge.esp
+ARMO	A4001972	Centurion Prisoner 	000SilusArmor	DragbodyMerge.esp
+ARMO	A4001975	000GhostArmor	000GhostArmor	DragbodyMerge.esp
+ARMO	A4001996	Mi Cielito 	000ChavezGlassesPlayable	DragbodyMerge.esp
+ARMO	A400199B	Powder Gang Thug Outfit	000ArmorNVPGCobbUnique	DragbodyMerge.esp
+ARMO	A40019A3	Powder Gang Doctor Outfit	ArmorNVPGSoldierHannigan	DragbodyMerge.esp
+ARMO	A40019A8	Carter	000CarterOutfit	DragbodyMerge.esp
+ARMO	A40019A9	Revolutionary Road	000CookeOutfit	DragbodyMerge.esp
+ARMO	A40019AA	Revolutionary Road	000CookeOutfitPlayable	DragbodyMerge.esp
+ARMO	A40019AD	Dawes	000DawesOutfit	DragbodyMerge.esp
+ARMO	A40019AF	Eddie	000EddieOutfit	DragbodyMerge.esp
+ARMO	A40019B1	Lem	000LemOutfit	DragbodyMerge.esp
+ARMO	A40019B2	Revolutionary Remorse	000LemOutfitPlayable	DragbodyMerge.esp
+ARMO	A4001C29	McMurphy Dead Man	000McMurphyOutfit	DragbodyMerge.esp
+ARMO	A4001C53	000VulpesStripHat	000VulpesStripHat	DragbodyMerge.esp
+ARMO	A4001C54	000VulpesFortHair	000VulpesFortHair	DragbodyMerge.esp
+ARMO	A4001C55	Frumentarii Suit	000VulpesBodySuit	DragbodyMerge.esp
+ARMO	A4001C57	000WGhaireyes	000WGhaireyes	DragbodyMerge.esp
+ARMO	A4001C5A	Legion Praetorian Helmet	HelmetNVCLPraetorian	DragbodyMerge.esp
+ARMO	A4001C5C	NCR Heavy Gunner Armor	000NCRHeavyGunnerArmor	DragbodyMerge.esp
+ARMO	A4001C5D	NCR Explorer Armor	OutfitTrooperExplorer	DragbodyMerge.esp
+ARMO	A4001C5E	NCR Scout Armor	OutfitTrooperScout	DragbodyMerge.esp
+ARMO	A4001C5F	NCR Survivalist Armor	OutfitTrooperSurvivalist	DragbodyMerge.esp
+ARMO	A4001C60	NCR Injured Trooper	OutfitTrooperFatiguesInjured	DragbodyMerge.esp
+ARMO	A4001C65	NCR Grunt Outfit	ArmorNVNCRTrooperBase	DragbodyMerge.esp
+ARMO	A4001C6D	NCR Demolition Armor	ArmorNVNCRTrooperDemo	DragbodyMerge.esp
+ARMO	A4001C6F	NCR Comms Armor	ArmorNVNCRTrooperRadio	DragbodyMerge.esp
+ARMO	A4001C70	NCR Roughneck Armor	OutfitTrooperRougneck	DragbodyMerge.esp
+ARMO	A4001C72	NCR Sniper Cap	000firstreconcap	DragbodyMerge.esp
+ARMO	A4001C94	Meyers	000MeyersOutfit	DragbodyMerge.esp
+ARMO	A4001C99	Swanick	000SwanickOutfit	DragbodyMerge.esp
+ARMO	A4001EFF	BeagleBody	000BeagleBody	DragbodyMerge.esp
+ARMO	A4001F00	PeteBody	000EasyPete	DragbodyMerge.esp
+ARMO	A4001F53	NCR Helmet, Straps	HelmetNVNCRTrooperStraps	DragbodyMerge.esp
+ARMO	A4001F54	NCR Helmet, Straps and Cigarettes	HelmetNVNCRTrooperStrapsCig	DragbodyMerge.esp
+ARMO	A4001F55	NCR Helmet, Bandoleer	HelmetNVNCRTrooperStrapsCigBullets	DragbodyMerge.esp
+ARMO	A4001F56	NCR Helmet, Explorer	HelmetNVNCRTrooperExplorer	DragbodyMerge.esp
+ARMO	A4001F57	NCR Tanker Hat	HelmetNVNCRTrooperTankerHat	DragbodyMerge.esp
+ARMO	A4001F58	NCR Helmet, Goggles	HelmetNVNCRTrooperGoggles2	DragbodyMerge.esp
+ARMO	A40021E0	Ruby Armor	000RubyBodyArmor	DragbodyMerge.esp
+ARMO	A40021E3	Brotherhood Elderman Robes	000MaxsonRobe	DragbodyMerge.esp
+ARMO	A40021E4	Great Khan Soldier Helmet	HelmetNVGKSoldier	DragbodyMerge.esp
+ARMO	A40021E6	Velasco Headgear	000VelHeadgear	DragbodyMerge.esp
+ARMO	A40021E7	Great Khan Leathers	ArmorNVGKVelasco	DragbodyMerge.esp
+ARMO	A4002216	Covert Legion Attire	000StrangeManArmor	DragbodyMerge.esp
+ARMO	A4002217	000StrangeManArmorEyes	000StrangeManArmorEyes	DragbodyMerge.esp
+ARMO	A4002218	000DFarmor	000DFarmor	DragbodyMerge.esp
+ARMO	A4002256	Powder Gang Doctor Outfit	ArmorNVPGSoldierHanniganPlayable	DragbodyMerge.esp
+ARMO	A40024BF	Trudy Body	000TrudyBody	DragbodyMerge.esp
+ARMO	A40024C1	RingoBody	000RingoBody	DragbodyMerge.esp
+ARMO	A40024C5	Diane's Outfit	000DianeOutfit	DragbodyMerge.esp
+ARMO	A4002513	Beret	HatNCRBeretHayes	DragbodyMerge.esp
+ARMO	A4002514	000HayesBody	000HayesBody	DragbodyMerge.esp
+ARMO	A40027A0	ChetBody	000ChetBody	DragbodyMerge.esp
+ARMO	A40027F3	000HanlonBody	000HanlonBody	DragbodyMerge.esp
+ARMO	A40028DE	Ada's Outfit	000AdaOutfit	DragbodyMerge.esp
+ARMO	A40028DF	000MarjorieOutfit	000MarjorieOutfit	DragbodyMerge.esp
+ARMO	A40028E0	000PhilippeChefBody	000PhilippeChefBody	DragbodyMerge.esp
+ARMO	A40028E1	000PhilippeChefHat	000PhilippeChefHat	DragbodyMerge.esp
+ARMO	A40028E3	BruceEyes	000BruceEyes	DragbodyMerge.esp
+ARMO	A40028FC	00BennyArmor	00BennyArmor	DragbodyMerge.esp
+ARMO	A40028FD	000BennyHair	000BennyHair	DragbodyMerge.esp
+ARMO	A40028FE	000188hair	000188hair	DragbodyMerge.esp
+ARMO	A4002A7E	MalcolmHat	OutfitWastelandMerchantHatUnique	DragbodyMerge.esp
+ARMO	A4002A81	ThornBody	000ThornBody	DragbodyMerge.esp
+ARMO	A4002A82	ThornBody	000ThornEyes	DragbodyMerge.esp
+ARMO	A4002D60	WyandFull	000WyandFull	DragbodyMerge.esp
+ARMO	A4002D61	Mojave Express Outfit	000WyandPlayable	DragbodyMerge.esp
+ARMO	A40034F9	Christine Body	000ChristineBody	DragbodyMerge.esp
+ARMO	A40034FA	Dean's Tuxedo	00NVDLC01deanoutfitNPC	DragbodyMerge.esp
+ARMO	A40034FC	RedLucyArmor	000RedLucyBody	DragbodyMerge.esp
+ARMO	A4003951	000HeckBody	000HeckBody	DragbodyMerge.esp
+ARMO	A4003953	Harland's Outfit	000HarlandOutfit	DragbodyMerge.esp
+ARMO	A4003955	Jeanie's Outfit	000JeanieOutfit	DragbodyMerge.esp
+ARMO	A4003957	Hobo's Garb	000NobarkOutfit	DragbodyMerge.esp
+ARMO	A4003958	NobarkEyes	000nobarkEyes	DragbodyMerge.esp
+ARMO	A400395C	000olgoutfit	000olgoutfit	DragbodyMerge.esp
+ARMO	A40049C0	000TedBody	000TedBody	DragbodyMerge.esp
+ARMO	A40049C2	000AssassinOutfit	000AssassinOutfit	DragbodyMerge.esp
+ARMO	A40049CC	000oldguardoutfit	000oldguardoutfit	DragbodyMerge.esp
+ARMO	A40049CE	000youngguardoutfit	000youngguardoutfit	DragbodyMerge.esp
+ARMO	A40049CF	000ygeyes	000ygeyes	DragbodyMerge.esp
+ARMO	A4005A32	000JayDeadBody	000JayDeadBody	DragbodyMerge.esp
+ARMO	A4005A34	000WaltBody	000WaltBody	DragbodyMerge.esp
+ARMO	A4006AA3	000CarlyleOutfit	000CarlyleOutfit	DragbodyMerge.esp
+ARMO	A4006AA4	000CarlyleHair	000CarlyleHair	DragbodyMerge.esp
+ARMO	A4006AA5	000EthelBody	000EthelBody	DragbodyMerge.esp
+ARMO	A4006AA6	Bloody Chef Uniform	000BLoodyChefOutfit	DragbodyMerge.esp
+ARMO	A4006AA7	Swimsuit	000Swimsuit	DragbodyMerge.esp
+ARMO	A4006AA8	TheKing	000KingBody	DragbodyMerge.esp
+ARMO	A4006AAB	Arcade's Eyes	OutfitGannonArcadesDoctorEyes	DragbodyMerge.esp
+ARMO	A4006AAC	Arcade's Glasses	OutfitGannonArcadesDoctorGlasses	DragbodyMerge.esp
+ARMO	A4006AAD	Veronica's Eyes	OutfitVeronicaEyes	DragbodyMerge.esp
+ARMO	A4006AAE	LaceyArmor	000LaceyBody	DragbodyMerge.esp
+ARMO	A4006AB2	NashBody	000NashArmor	DragbodyMerge.esp
+ARMO	A4006AB6	Fiend Leader Helmet	000DriverVioletHelm	DragbodyMerge.esp
+ARMO	A4006AB7	Cook Cook's Helmet	000CookCookHelmet	DragbodyMerge.esp
+ARMO	A4006AB8	Cook Cook's Body	000CookCookBody	DragbodyMerge.esp
+ARMO	A4006AB9	Nephi's Body	000DriverBody	DragbodyMerge.esp
+ARMO	A4006ABA	Cook Cook's Helmet	000CookCookHelmet2	DragbodyMerge.esp
+ARMO	A4006ABD	Brotherhood Lancer Outfit	ArmorReconLancer	DragbodyMerge.esp
+ARMO	A4006AC5	Taggart's Science Scribe Robe	OutfitBoSScribeScienceT	DragbodyMerge.esp
+ARMO	A4007275	Ramos Hair	000RamosHair	DragbodyMerge.esp
+ARMO	A4007276	Ramos Eyes	000RamosEyes	DragbodyMerge.esp
+ARMO	A4007278	Hardin Eyes	000HardinEyes	DragbodyMerge.esp
+ARMO	A400727A	Sato Eyes	000SatoEyes	DragbodyMerge.esp
+ARMO	A4007281	Boomer Bomber Jacket	OutfitBoomer3	DragbodyMerge.esp
+ARMO	A4007283	Boomers Flight Cap and Glasses	OutfitBoomersCap2a	DragbodyMerge.esp
+ARMO	A4007284	Boomers Flight Cap	OutfitBoomersCap2b	DragbodyMerge.esp
+ARMO	A4007285	Boomers Pilot Cap and Glasses	OutfitBoomersCap2c	DragbodyMerge.esp
+ARMO	A4007287	OutfitBoomerArgyll	OutfitBoomerArgyll	DragbodyMerge.esp
+ARMO	A400728B	Chris Haversam's Outfit	000ChrisOutfit	DragbodyMerge.esp
+ARMO	A400728D	Chris Haversam's Eyes	000ChrisOutfitEyes	DragbodyMerge.esp
+ARMO	A400728F	McBride's Outfit	000AliceOutfit	DragbodyMerge.esp
+ARMO	A4007290	Entertainer's Suit	000BrucesOutfit	DragbodyMerge.esp
+ARMO	A4007292	Daisy's Outfit	000DaisyOutfit	DragbodyMerge.esp
+ARMO	A4007B2A	PolatiBody	000PolatiBody	DragbodyMerge.esp
+ARMO	A4007B2B	DhatriBody	000DhatriBody	DragbodyMerge.esp
+ARMO	A4007B2C	Eyes	000DhatriSterlingEyes	DragbodyMerge.esp
+ARMO	A4007B30	Sterling's Sniper Armor	000SterlingBody	DragbodyMerge.esp
+ARMO	A4007B31	Jackson's Ranger Outfit	OutfitNCRRangerJackson	DragbodyMerge.esp
+ARMO	A4007B3F	Eyes	000KnightEyes	DragbodyMerge.esp
+ARMO	A4007B41	Sunglasses	GlassesShadesBoone	DragbodyMerge.esp
+ARMO	A4007B43	000MagsHelmet	000MagsHelmet	DragbodyMerge.esp
+ARMO	A4007B44	000MagsArmor	000MagsArmor	DragbodyMerge.esp
+ARMO	A4007B4A	Great Khan Ambassador Armor	000KhanNomadArmor	DragbodyMerge.esp
+ARMO	A4007B4D	Great Khan Combat Helmet	HelmetNVGKCombat	DragbodyMerge.esp
+ARMO	A4007B4E	Great Khan Armored Helmet	HelmetNVGKArmored	DragbodyMerge.esp
+ARMO	A4007B57	Jessup's Bandana	OutfitJessupBandanaFAKE	DragbodyMerge.esp
+ARMO	A4007B58	Jager's Body Not Playable	000KhanJackArmor	DragbodyMerge.esp
+ARMO	A4007B59	Karl Headgear	000KarlHeadgear	DragbodyMerge.esp
+ARMO	A4007B5D	Ander's Outfit	000AndersKhanOutfit	DragbodyMerge.esp
+ARMO	A4007B5F	Great Khan Ranger Armor	ArmorNVGKRanger	DragbodyMerge.esp
+ARMO	A4007B61	Jack's Body Not Playable	000KhanJackArmorNEW	DragbodyMerge.esp
+ARMO	A4007B63	Great Khan Drug Runner Outfit	000KhanJackArmorNEWplayable	DragbodyMerge.esp
+ARMO	A4007B65	Doc's Outfit	000DocMitchellBody	DragbodyMerge.esp
+ARMO	A4007B67	Papa Khan Armor	000PKarmor	DragbodyMerge.esp
+ARMO	A4007B68	Papa Khan Helmet	000PKheadgear	DragbodyMerge.esp
+ARMO	B1000800	Sicilian Suit	00OutfitMafiaSuit	The Town of Vice - A Gomorrah Overhaul.esp
+ARMO	B1000801	Fedora	00HatMafiaHat	The Town of Vice - A Gomorrah Overhaul.esp
+ARMO	B100EDE1	Mob Boss Suit	00OutfitMafiaSuitWhite	The Town of Vice - A Gomorrah Overhaul.esp
+ARMO	B7000E08	Bandana	Bandana	VanGraffOverhaul.esp
+ARMO	B7001AD9	Van Graff Beret	HatVGBeret	VanGraffOverhaul.esp
+ARMO	B7006936	Van Graff Salvaged Power Armor	ArmorPowerVGSalvaged	VanGraffOverhaul.esp
+ARMO	B7006C38	Gloria's Outfit	VGGloriaOutfit	VanGraffOverhaul.esp
+ARMO	B7000B04	Van Graff Combat Helmet	ArmorCombatHelmetVanGraff	VanGraffOverhaul.esp
+ARMO	B7006F3F	Van Graff Salvaged Power Helmet	ArmorPowerVGHelmet	VanGraffOverhaul.esp
+ARMO	B9000FF6	Technician Gloves [Black]	nickhArmorMW2019GlovesMechanix	ArmorMerge.esp
+ARMO	B9001005	Technician Gloves [Yellow]	nickhArmorMW2019GlovesMechanixYellow	ArmorMerge.esp
+ARMO	B9001006	Technician Gloves [Tan]	nickhArmorMW2019GlovesMechanixTan	ArmorMerge.esp
+ARMO	B9001007	Simple Gloves [Black]	nickhArmorMW2019GlovesSimple	ArmorMerge.esp
+ARMO	B9001008	Simple Gloves [Black Dirty]	nickhArmorMW2019GlovesSimpleDirty	ArmorMerge.esp
+ARMO	B9001009	Simple Gloves [Black Green]	nickhArmorMW2019GlovesSimpleBlackGreen	ArmorMerge.esp
+ARMO	B900100A	Simple Gloves [Green Dirty]	nickhArmorMW2019GlovesSimpleGreenDirty	ArmorMerge.esp
+ARMO	B900100B	Simple Gloves [Black Tan]	nickhArmorMW2019GlovesSimpleBlackTan	ArmorMerge.esp
+ARMO	B900100C	Simple Gloves [Green]	nickhArmorMW2019GlovesSimpleGreen	ArmorMerge.esp
+ARMO	B900100D	Simple Gloves [Grey]	nickhArmorMW2019GlovesSimpleGrey	ArmorMerge.esp
+ARMO	B900100E	Simple Gloves [Grey Light]	nickhArmorMW2019GlovesSimpleGreyLight	ArmorMerge.esp
+ARMO	B900100F	Simple Gloves [Tan]	nickhArmorMW2019GlovesSimpleTan	ArmorMerge.esp
+ARMO	B9001010	Simple Gloves [White]	nickhArmorMW2019GlovesSimpleWhite	ArmorMerge.esp
+ARMO	B9001013	CaTesla helmet	MCMetalHelmetCaTesla	ArmorMerge.esp
+ARMO	B9001014	Tesla Armor	MCMetalTesla	ArmorMerge.esp
+ARMO	B9001015	Tesla helmet	MCMetalHelmetTesla	ArmorMerge.esp
+ARMO	B900103A	Metal Armor, Reinforced	ArmorMetalMKII	ArmorMerge.esp
+ARMO	B900103B	Metal Helmet, Reinforced	ArmorMetalMKIIHelmet	ArmorMerge.esp
+ARMO	B900103C	Brotherhood Armor	MCArmorCombatBOS	ArmorMerge.esp
+ARMO	B900103D	Brotherhood Armor, Reinforced	MCArmorCombatBOSreinforced	ArmorMerge.esp
+ARMO	B900103E	Brotherhood Light Armor	MCArmorCombatBOSlight	ArmorMerge.esp
+ARMO	B9001048	Brotherhood Armor, Backpacked	MCArmorCombatBOSb	ArmorMerge.esp
+ARMO	B9001049	Brotherhood Light Armor	MCArmorCombatBOSlightb	ArmorMerge.esp
+ARMO	B900104E	Brotherhood Helmet	MCArmorCombatBOShelmet	ArmorMerge.esp
+AMMO	00176E5C	9mm Round	Ammo9mmRobot	FalloutNV.esm
+AMMO	00176E54	Magical Companion Ammo	AmmoCompanion	FalloutNV.esm
+AMMO	0016AEF9	ARCHIMEDES II Charge	AmmoNVArchimedesII	FalloutNV.esm
+AMMO	00166F62	Flamer Fuel, Homemade	AmmoFlamerFuelHomemade	FalloutNV.esm
+AMMO	00166B5A	Energy Cell	AmmoSmallEnergyCellTurret	FalloutNV.esm
+AMMO	00165E7A	20 Gauge, Magnum	Ammo20GaMagnum	FalloutNV.esm
+AMMO	00165E79	12 Gauge, Magnum	Ammo12GaMagnum	FalloutNV.esm
+AMMO	001613FF	5mm Round, Hollow Point	Ammo5mmHollowPoint	FalloutNV.esm
+AMMO	001613D4	12.7mm Round, Hollow Point	Ammo127mmHollowPoint	FalloutNV.esm
+AMMO	00160C41	.223 Round	Ammo223	FalloutNV.esm
+AMMO	00160C40	9mm Round, +P	Ammo9mmP	FalloutNV.esm
+AMMO	0015FD42	Pure Water	AmmoPureWater	FalloutNV.esm
+AMMO	0015E8EE	.38 Special Round	Ammo38Special	FalloutNV.esm
+AMMO	0015E8ED	.44 Special Round	Ammo44Special	FalloutNV.esm
+AMMO	00158313	Energy Cell, Bulk	AmmoSmallEnergyCellBulk	FalloutNV.esm
+AMMO	00158312	Microfusion Cell, Bulk	AmmoMicroFusionCellBulk	FalloutNV.esm
+AMMO	00158311	Electron Charge Pack, Bulk	AmmoElectronChargePackBulk	FalloutNV.esm
+AMMO	0015830E	Electron Charge Pack, Max Charge	AmmoElectronChargePackMaxCharge	FalloutNV.esm
+AMMO	0015830D	Electron Charge Pack, Over Charge	AmmoElectronChargePackOverCharge	FalloutNV.esm
+AMMO	0015830C	Microfusion Cell, Max Charge	AmmoMicroFusionCellMaxCharge	FalloutNV.esm
+AMMO	0015830B	Microfusion Cell, Over Charge	AmmoMicroFusionCellOverCharge	FalloutNV.esm
+AMMO	00158307	40mm Grenade, Incendiary	Ammo40mmGrenadeIncendiary	FalloutNV.esm
+AMMO	001582E0	Energy Cell, Max Charge	AmmoSmallEnergyCellMaxCharge	FalloutNV.esm
+AMMO	001582DF	Energy Cell, Over Charge	AmmoSmallEnergyCellOverCharge	FalloutNV.esm
+AMMO	001582DA	12 Gauge, Coin Shot	Ammo12GaCoinShot	FalloutNV.esm
+AMMO	0014F44A	Sonic Energy	AmmoLakelurk	FalloutNV.esm
+AMMO	001429CF	12.7mm Round	Ammo127mm	FalloutNV.esm
+AMMO	00140AA8	10mm, JHP (Hand Load)	Ammo10mmJHPHandLoad	FalloutNV.esm
+AMMO	00140AA1	.50 MG, Match (Hand Load)	Ammo50MGHandLoad	FalloutNV.esm
+AMMO	00140AA0	.308, JSP (Hand Load)	Ammo308JSPHandLoad	FalloutNV.esm
+AMMO	00140A9F	5.56mm, Armor Piercing	Ammo556mmArmorPiercing	FalloutNV.esm
+AMMO	00140A9E	.357 Magnum, JFP (Hand Load)	Ammo357MagnumJFPHandLoad	FalloutNV.esm
+AMMO	0013E44C	Missile, High Velocity	AmmoMissileHighVelocity	FalloutNV.esm
+AMMO	0013E44B	Missile, High Explosive	AmmoMissileHighExplosive	FalloutNV.esm
+AMMO	0013E449	25mm Grenade, High Explosive	Ammo25mmGrenadeHighExplosive	FalloutNV.esm
+AMMO	0013E448	20 Gauge, Slug	Ammo20GaSlug	FalloutNV.esm
+AMMO	0013E447	12 Gauge, Slug	Ammo12GaSlug	FalloutNV.esm
+AMMO	0013E446	12 Gauge, Bean Bag	Ammo12GaBeanBag	FalloutNV.esm
+AMMO	0013E445	.50 MG, Armor Piercing	Ammo50MGArmorPiercing	FalloutNV.esm
+AMMO	0013E444	.50 MG, Incendiary	Ammo50MGIncendiary	FalloutNV.esm
+AMMO	0013E443	.308, Hollow Point	Ammo308HollowPoint	FalloutNV.esm
+AMMO	0013E442	.308, Armor Piercing	Ammo308ArmorPiercing	FalloutNV.esm
+AMMO	0013E441	5.56mm, Hollow Point	Ammo556mmHollowPoint	FalloutNV.esm
+AMMO	0013E440	5.56mm, Surplus	Ammo556mmSurplus	FalloutNV.esm
+AMMO	0013E43F	5mm, Armor Piercing	Ammo5mmArmorPiercing	FalloutNV.esm
+AMMO	0013E43E	.45-70 Gov't, SWC (Hand Load)	Ammo4570SWCHandLoad	FalloutNV.esm
+AMMO	0013E43D	.45-70 Gov't, Hollow Point	Ammo4570HollowPoint	FalloutNV.esm
+AMMO	0013E43C	.357 Magnum, Hollow Point	Ammo357MagnumHollowPoint	FalloutNV.esm
+AMMO	0013E43B	10mm, Hollow Point	Ammo10mmHollowPoint	FalloutNV.esm
+AMMO	0013E43A	9mm, Hollow Point	Ammo9mmHollowPoint	FalloutNV.esm
+AMMO	0013E439	.22LR, Hollow Point	Ammo22LRHollowPoint	FalloutNV.esm
+AMMO	0013E438	.44 Magnum, SWC (Hand Load)	Ammo44MagnumSWCHandLoad	FalloutNV.esm
+AMMO	0013E437	.44 Magnum, Hollow Point	Ammo44MagnumHollowPoint	FalloutNV.esm
+AMMO	00121162	.22LR, Plinking	Ammo22LRPlinking	FalloutNV.esm
+AMMO	00121155	Microfusion Breeder	AmmoMicroBreeder	FalloutNV.esm
+AMMO	00121150	5mm, Surplus	Ammo5mmSurplus	FalloutNV.esm
+AMMO	00121133	.45-70 Gov't	Ammo4570	FalloutNV.esm
+AMMO	0011A207	Camera Film	AmmoMS22Camera	FalloutNV.esm
+AMMO	001003B0	Nellis Artillery Shell	ammoNellisArtillery	FalloutNV.esm
+AMMO	000E86F2	20 Gauge Round	Ammo20Ga	FalloutNV.esm
+AMMO	00096C40	25mm Grenade	Ammo25mmGrenade	FalloutNV.esm
+AMMO	0008ED03	9mm Round	Ammo9mm	FalloutNV.esm
+AMMO	0008ED02	.357 Magnum Round	Ammo357Magnum	FalloutNV.esm
+AMMO	0008ECFF	.50 MG	Ammo50MG	FalloutNV.esm
+AMMO	0008ECF5	12 Gauge Round	Ammo12Ga	FalloutNV.esm
+AMMO	0007EA27	.22LR Round	Ammo22LR	FalloutNV.esm
+AMMO	0007EA26	40mm Grenade	Ammo40mmGrenade	FalloutNV.esm
+AMMO	000615AF	Electron Charge Pack	AmmoElectronChargePackRobot	FalloutNV.esm
+AMMO	000615A8	5mm Round	Ammo5mmRobot	FalloutNV.esm
+AMMO	00056634	Sonic Energy	AmmoMirelurkKing	FalloutNV.esm
+AMMO	000B8791	Missile	AmmoAntSpit	FalloutNV.esm
+AMMO	0006B53E	Electron Charge Pack	AmmoElectronChargePack	FalloutNV.esm
+AMMO	0006B53D	5mm Round	Ammo5mm	FalloutNV.esm
+AMMO	0006B53C	.308 Round	Ammo308	FalloutNV.esm
+AMMO	00078CC5	Missile	AmmoMissileRobot	FalloutNV.esm
+AMMO	00078CC4	5.56mm Round	Ammo556mmRobot	FalloutNV.esm
+AMMO	00078CC3	Microfusion Cell	AmmoMicroFusionCellRobot	FalloutNV.esm
+AMMO	00078CC2	Energy Cell	AmmoSmallEnergyCellRobot	FalloutNV.esm
+AMMO	00078CC1	Flamer Fuel	AmmoFlamerFuelRobot	FalloutNV.esm
+AMMO	0006A80D	Mesmetron Power Cell	AmmoMesmetronPowerCell	FalloutNV.esm
+AMMO	0005F706	Missile	AmmoCentaurSpit	FalloutNV.esm
+AMMO	00047419	Dart	AmmoBloatflyDart	FalloutNV.esm
+AMMO	00029383	Missile	AmmoMissile	FalloutNV.esm
+AMMO	0002937E	.44 Magnum Round	Ammo44magnum	FalloutNV.esm
+AMMO	00029371	Flamer Fuel	AmmoFlamerFuel	FalloutNV.esm
+AMMO	00029364	Alien Power Cell	AmmoAlienPowerCell	FalloutNV.esm
+AMMO	0002935B	BB	AmmoBB	FalloutNV.esm
+AMMO	00020799	Mini Nuke	AmmoFatMans	FalloutNV.esm
+AMMO	00020772	Energy Cell	AmmoSmallEnergyCell	FalloutNV.esm
+AMMO	00004485	Microfusion Cell	AmmoMicroFusionCell	FalloutNV.esm
+AMMO	00004241	10mm Round	Ammo10mm	FalloutNV.esm
+AMMO	00004240	5.56mm Round	Ammo556mm	FalloutNV.esm
+AMMO	010109C4	Energy Cell	AmmoNVDLC01SmallEnergyCellHologram	DeadMoney.esm
+AMMO	0100FB79	9mm Round, Junk	Ammo9mmJunkRounds	DeadMoney.esm
+AMMO	0100FB78	5mm Round, Junk	Ammo5mmJunkRounds	DeadMoney.esm
+AMMO	0100FB77	5.56mm Round, Junk	Ammo556mmJunkRounds	DeadMoney.esm
+AMMO	0100FB76	.50 MG Round, Junk	Ammo50MGJunkRounds	DeadMoney.esm
+AMMO	0100FB75	.45-70 Gov't Round, Junk	Ammo4570JunkRounds	DeadMoney.esm
+AMMO	0100FB74	.44 Magnum Round, Junk	Ammo44magnumJunkRounds	DeadMoney.esm
+AMMO	0100FB73	.357 Magnum Round, Junk	Ammo357MagnumJunkRounds	DeadMoney.esm
+AMMO	0100FB72	.308 Round, Junk	Ammo308JunkRounds	DeadMoney.esm
+AMMO	0100FB71	.22LR Round, Junk	Ammo22LRJunkRounds	DeadMoney.esm
+AMMO	0100FB6F	20 Gauge Round, Junk	Ammo20GaJunkRounds	DeadMoney.esm
+AMMO	0100FB6E	12 Gauge Round, Junk	Ammo12GaJunkRounds	DeadMoney.esm
+AMMO	0100FB6D	12.7mm Round, Junk	Ammo127mmJunkRounds	DeadMoney.esm
+AMMO	0100FB6C	10mm Round, Junk	Ammo10mmJunkRounds	DeadMoney.esm
+AMMO	0200947B	.45 Auto	NVDLC02Ammo45Auto	HonestHearts.esm
+AMMO	02009E6A	.45 Auto, Hollow Point	NVDLC02Ammo45AutoHollowPoint	HonestHearts.esm
+AMMO	02009E6B	.45 Auto, +P	NVDLC02Ammo45AutoP	HonestHearts.esm
+AMMO	02009E6C	.45 Super (Hand Load)	NVDLC02Ammo45Super	HonestHearts.esm
+AMMO	03012033	Energy Cell	AmmoNVDLC03SmallEnergyCellHologram	OldWorldBlues.esm
+AMMO	0400D5CF	Flechettes	AmmoNVDLC04NailsCustom	LonesomeRoad.esm
+AMMO	0400D278	Missile	NVDLC04AmmoMissileRobot	LonesomeRoad.esm
+AMMO	0400A865	Healing Ammo	AmmoNVDLC04EyebotHeal	LonesomeRoad.esm
+AMMO	04009263	Rocket, High Explosive	AmmoNVDLC04RocketHE	LonesomeRoad.esm
+AMMO	04009262	Rocket	AmmoNVDLC04Rocket	LonesomeRoad.esm
+AMMO	04009261	Nails	AmmoNVDLC04Nails	LonesomeRoad.esm
+AMMO	0400925F	Rocket, Incendiary	AmmoNVDLC04RocketIncendiary	LonesomeRoad.esm
+AMMO	05000A2B	12.7mm, JHP (Hand Load)	NVDLC05Ammo127mmJHPHandLoad	GunRunnersArsenal.esm
+AMMO	05000A09	Mini Nuke, Tiny Tots	NVDLC05AmmoFatMansTinyTots	GunRunnersArsenal.esm
+AMMO	05000875	Flamer Fuel, Optimized	NVDLC05AmmoFlamerFuelOptimized	GunRunnersArsenal.esm
+AMMO	05000874	Electron Charge Pack, Optimized (Vigilant Recycler) 	NVDLC05AmmoElectronChargePackOptimized	GunRunnersArsenal.esm
+AMMO	05000873	Microfusion Cell, Optimized (Vigilant Recycler)	NVDLC05AmmoMicroFusionCellOptimized	GunRunnersArsenal.esm
+AMMO	05000872	Energy Cell, Optimized (Vigilant Recycler)	NVDLC05AmmoSmallEnergyCellOptimized	GunRunnersArsenal.esm
+AMMO	05000871	5mm, JSP (Hand Load)	NVDLC05Ammo5mmJSPHandLoad	GunRunnersArsenal.esm
+AMMO	05000870	9mm, JHP (Hand Load)	NVDLC05Ammo9mmJHPHandLoad	GunRunnersArsenal.esm
+AMMO	0500086F	5.56mm, Match (Hand Load)	NVDLC05Ammo556mmMatchHandLoad	GunRunnersArsenal.esm
+AMMO	0500086E	40mm Grenade, Plasma	NVDLC05Ammo40mmGrenadePlasma	GunRunnersArsenal.esm
+AMMO	0500086D	40mm Grenade, Pulse	NVDLC05Ammo40mmGrenadePulse	GunRunnersArsenal.esm
+AMMO	0500086B	25mm Grenade, Plasma	NVDLC05Ammo25mmGrenadePlasma	GunRunnersArsenal.esm
+AMMO	0500086A	25mm Grenade, Pulse	NVDLC05Ammo25mmGrenadePulse	GunRunnersArsenal.esm
+AMMO	05000869	25mm Grenade, Timed	NVDLC05Ammo25mmGrenadeTimed	GunRunnersArsenal.esm
+AMMO	05000868	Mini Nuke, Big Kid	NVDLC05AmmoFatMansBigKid	GunRunnersArsenal.esm
+AMMO	05000867	Mini Nuke, Timed	NVDLC05AmmoFatMansTimed	GunRunnersArsenal.esm
+AMMO	05000866	Mini Nuke, Low Yield	NVDLC05AmmoFatMansLowYield	GunRunnersArsenal.esm
+AMMO	05000865	Missile, Hive	NVDLC05AmmoMissileHive	GunRunnersArsenal.esm
+AMMO	05000863	20 Gauge, 3/0 Buck Mag. (Hand Load)	NVDLC05Ammo20Ga30BuckMagnum	GunRunnersArsenal.esm
+AMMO	05000862	12 Gauge, 4/0 Buck Mag. (Hand Load)	NVDLC05Ammo12Ga40BuckMagnum	GunRunnersArsenal.esm
+AMMO	05000861	12 Gauge, 4/0 Buck	NVDLC05Ammo12Ga40Buck	GunRunnersArsenal.esm
+AMMO	05000860	20 Gauge, 3/0 Buck	NVDLC05Ammo20Ga30Buck	GunRunnersArsenal.esm
+AMMO	0500085F	12 Gauge, Dragon's Breath	NVDLC05Ammo12GaDragonsBreath	GunRunnersArsenal.esm
+AMMO	0500085E	12 Gauge, Flechette	NVDLC05Ammo12GaFlechette	GunRunnersArsenal.esm
+AMMO	0500085D	12 Gauge, Pulse Slug	NVDLC05Ammo12GaPulseSlug	GunRunnersArsenal.esm
+AMMO	0500085C	20 Gauge, Pulse Slug	NVDLC05Ammo20GaPulseSlug	GunRunnersArsenal.esm
+AMMO	0500085B	.50 MG, Explosive	NVDLC05Ammo50MGExplosive	GunRunnersArsenal.esm
+AMMO	4B0019EA	.45 Auto Round, Junk	JSawyerAmmo45AutoJunkRounds	Lone Star.esm
+AMMO	7F002BD2	.45 Auto Round (Junk)	POAmmo45AutoJunkRounds	PerkOut.esp
+AMMO	81000813	.357 Blood Round	sssAmmo357blood	S6S Perks.esp
+AMMO	81000814	.44 Blood Round	sssAmmo44blood	S6S Perks.esp
+AMMO	81000815	.45-70 Blood Round	sssAmmo4570blood	S6S Perks.esp
+ALCH	00015163	Buffout	Buffout	FalloutNV.esm
+ALCH	00015164	Jet	Jet	FalloutNV.esm
+ALCH	00015165	Mentats	Mentats	FalloutNV.esm
+ALCH	00015166	Psycho	Psycho	FalloutNV.esm
+ALCH	00015167	RadAway	RadAway	FalloutNV.esm
+ALCH	00015168	Rad-X	RadX	FalloutNV.esm
+ALCH	00015169	Stimpak	Stimpak	FalloutNV.esm
+ALCH	00015196	Fresh Apple	Apple	FalloutNV.esm
+ALCH	00015197	Beer	Beer	FalloutNV.esm
+ALCH	00015198	Brahmin Steak	BrahminSteak	FalloutNV.esm
+ALCH	00015199	Fresh Carrot	Carrot	FalloutNV.esm
+ALCH	0001519A	Iguana Bits	IguanaBits	FalloutNV.esm
+ALCH	0001519B	Iguana on a Stick	IguanaOnAStick	FalloutNV.esm
+ALCH	0001519C	Crunchy Mutfruit	Mutfruit1	FalloutNV.esm
+ALCH	0001519D	Noodles	Noodles	FalloutNV.esm
+ALCH	0001519E	Nuka-Cola	NukaCola	FalloutNV.esm
+ALCH	0001519F	Fresh Pear	Pear	FalloutNV.esm
+ALCH	000151A0	Fresh Potato	Potato	FalloutNV.esm
+ALCH	000151A1	Scotch	Scotch	FalloutNV.esm
+ALCH	000151A3	Water, Purified	WaterPurified	FalloutNV.esm
+ALCH	000151A4	Water, Dirty	WaterUnpurified	FalloutNV.esm
+ALCH	000284F9	Nuka-Cola Quantum	MS05NukaColaQtm	FalloutNV.esm
+ALCH	000293A9	Salisbury Steak	SalisburySteak	FalloutNV.esm
+ALCH	0002E376	Strange Meat	StrangeMeat	FalloutNV.esm
+ALCH	00030A23	Sweetroll	CG02Sweetroll	FalloutNV.esm
+ALCH	00031020	Ant Nectar	AntNectar	FalloutNV.esm
+ALCH	00031948	Crispy Squirrel Bits	SquirrelBits	FalloutNV.esm
+ALCH	00031949	Squirrel on a Stick	SquirrelOnAStick	FalloutNV.esm
+ALCH	0003194A	Squirrel Stew	SquirrelStew	FalloutNV.esm
+ALCH	00032C74	Vodka	Vodka	FalloutNV.esm
+ALCH	00032C75	Whiskey	Whiskey	FalloutNV.esm
+ALCH	00033068	Ant Queen Pheromones	AntQueenPheromones	FalloutNV.esm
+ALCH	0003359C	Barbeque Crisps	BarbequeCrisps	FalloutNV.esm
+ALCH	00034049	Mutfruit	Mutfruit2	FalloutNV.esm
+ALCH	0003404A	Wine	Wine	FalloutNV.esm
+ALCH	0003404B	Yao Guai Meat	YaoGuaiMeat	FalloutNV.esm
+ALCH	0003404C	Mole Rat Meat	MoleRatMeat	FalloutNV.esm
+ALCH	0003404E	Mirelurk Meat	MirelurkMeat	FalloutNV.esm
+ALCH	0003404F	Human Flesh	HumanFlesh	FalloutNV.esm
+ALCH	00034050	Dog Meat	DogMeat	FalloutNV.esm
+ALCH	00034051	Blood Pack	BloodPack	FalloutNV.esm
+ALCH	00038E0C	Cave Fungus	CaveFungus	FalloutNV.esm
+ALCH	0003C345	Ant Meat	AntMeat	FalloutNV.esm
+ALCH	00040DCB	Ice Cold Nuka-Cola	MS05IceNukaCola	FalloutNV.esm
+ALCH	00043E94	Stealth Boy	StealthBoy	FalloutNV.esm
+ALCH	00049076	Miss. Quantum Pie	MS05FinNukaPie	FalloutNV.esm
+ALCH	00050F8F	Med-X	Morphine	FalloutNV.esm
+ALCH	000552CE	Mirelurk Meat Softshell	MirelurkMeatSoftshell	FalloutNV.esm
+ALCH	00065175	Hatchl. Mirelurk Meat	MirelurkMeatHatchling	FalloutNV.esm
+ALCH	0007C10D	Bloatfly Meat	BloatflyMeat	FalloutNV.esm
+ALCH	0007E173	Strange Meat Pie	StrangeMeatPie	FalloutNV.esm
+ALCH	0007EA1B	Cateye	NVCateye	FalloutNV.esm
+ALCH	00085ABB	Fire Ant Nectar	MS04FireAntNectar	FalloutNV.esm
+ALCH	0008C551	Sugar Bombs	SugarBombs01	FalloutNV.esm
+ALCH	0008C552	Cram	Cram	FalloutNV.esm
+ALCH	0008C554	Dandy Boy Apples	DandyBoyApples	FalloutNV.esm
+ALCH	0008C556	Blamco Mac & Cheese	BlamcoMacandCheese	FalloutNV.esm
+ALCH	0008C558	InstaMash	InstaMash	FalloutNV.esm
+ALCH	0008C55A	Fancy Lads Snacks	FancyLadsSnackCakes	FalloutNV.esm
+ALCH	0008C55C	YumYum Deviled Eggs	YumYumDeviledEggs	FalloutNV.esm
+ALCH	0008C55E	Pork N' Beans	PorkNBeans	FalloutNV.esm
+ALCH	0008C560	Bubblegum	Bubblegum	FalloutNV.esm
+ALCH	0008C562	Potato Crisps	PotatoCrisps	FalloutNV.esm
+ALCH	0008C564	Gum Drops	RadioactiveGumDrops	FalloutNV.esm
+ALCH	00095F48	NukaLurk Meat	MS05NukalurkMeat	FalloutNV.esm
+ALCH	0009C957	Radroach Meat	RadroachMeat	FalloutNV.esm
+ALCH	000A29D6	Ruby's Casserole	PrimmSpicyCasserole	FalloutNV.esm
+ALCH	000ABD17	Mole Rat Wonder Meat	MoleRatWonderMeat	FalloutNV.esm
+ALCH	000BF7C5	Grape Mentats	MS15Mentat01	FalloutNV.esm
+ALCH	000BF7C6	Berry Mentats	MS15Mentat02	FalloutNV.esm
+ALCH	000BF7C7	Orange Mentats	MS15Mentat03	FalloutNV.esm
+ALCH	000C9CF4	Ultrajet	MS09Ultrajet	FalloutNV.esm
+ALCH	000CB05C	Doctor's Bag	NVDoctorBag	FalloutNV.esm
+ALCH	000CB5A9	Fixer	NVFixer	FalloutNV.esm
+ALCH	000CCEF2	Super Stimpak	NVSuperStimpak	FalloutNV.esm
+ALCH	000CEA5F	Rebound	NVReboundChem	FalloutNV.esm
+ALCH	000CED8C	Steady	NVSteadyChem	FalloutNV.esm
+ALCH	000E2C6F	Antivenom	NVAntivenom	FalloutNV.esm
+ALCH	000E2F64	Grilled Mantis	NVGrilledMantis	FalloutNV.esm
+ALCH	000E2F65	Gecko Steak	NVGeckoSteak	FalloutNV.esm
+ALCH	000E2F67	Pinyon Nuts	NVPinyonNuts	FalloutNV.esm
+ALCH	000E2F68	Wasteland Omelet	WastelandOmeletNV	FalloutNV.esm
+ALCH	000E2F69	Spore Plant Pods	NVSporePlantPods	FalloutNV.esm
+ALCH	000E2F6A	Atomic Cocktail	NVAtomicCocktail	FalloutNV.esm
+ALCH	000E2F6C	Nuka-Cola Victory	NVNukaColaVictory	FalloutNV.esm
+ALCH	000E2F6D	Nuka-Cola Quartz	NVNukaColaQuartz	FalloutNV.esm
+ALCH	000E9AD1	Maize	NVFreshMaize	FalloutNV.esm
+ALCH	000EACA1	Honey Mesquite Pod	NVFreshHoneyMesquiteFruit	FalloutNV.esm
+ALCH	000EACA3	Coyote Tobacco Chew	NVCoyoteTobaccoFruit	FalloutNV.esm
+ALCH	000EACA4	Banana Yucca Fruit	NVFreshBananaYuccaFruit	FalloutNV.esm
+ALCH	000EC01C	Nevada Agave Fruit	NevadaAgaveFruit	FalloutNV.esm
+ALCH	000EC01D	Barrel Cactus Fruit	NVFreshBarrelCactusFruit	FalloutNV.esm
+ALCH	000EC01E	Prickly Pear Fruit	PricklyPearCactusFruit	FalloutNV.esm
+ALCH	000EC4A4	Salesman Weekly	MagazineNVBarter	FalloutNV.esm
+ALCH	000EC4A6	Future Weapons Today	MagazineNVEnergyWeapons	FalloutNV.esm
+ALCH	000EC4A7	Patriot's Cookbook	MagazineNVExplosives	FalloutNV.esm
+ALCH	000EC4A8	Locksmith's Reader	MagazineNVLockpick	FalloutNV.esm
+ALCH	000EC4A9	Today's Physician	MagazineNVMedicine	FalloutNV.esm
+ALCH	000EC4AA	Tæles of Chivalrie	MagazineNVMeleeWeapons	FalloutNV.esm
+ALCH	000EC4AB	Fixin' Things	MagazineNVRepair	FalloutNV.esm
+ALCH	000EC4AC	Milsurp Review	MagazineNVGuns	FalloutNV.esm
+ALCH	000EC4AD	¡La Fantoma!	MagazineNVSneak	FalloutNV.esm
+ALCH	000EC4AE	Meeting People	MagazineNVSpeech	FalloutNV.esm
+ALCH	000EC4AF	Lad's Life	MagazineNVSurvival	FalloutNV.esm
+ALCH	000EC4B0	Boxing Times	MagazineNVUnarmed	FalloutNV.esm
+ALCH	000EC4B1	Programmer's Digest	MagazineNVScience	FalloutNV.esm
+ALCH	000F1865	Medical Supplies	NVContrerasMedicalSupplies	FalloutNV.esm
+ALCH	00103B1E	Sunset Sarsaparilla	SSBottleFull	FalloutNV.esm
+ALCH	00115EB1	Absinthe	Absinthe	FalloutNV.esm
+ALCH	0011702C	Rum & Nuka	RumNukaCola	FalloutNV.esm
+ALCH	00118356	Drugged Wine	VMS18DruggedWine	FalloutNV.esm
+ALCH	0011A10D	Imitation Strange Meat Pie	VMS18StrangeMeatPie	FalloutNV.esm
+ALCH	0011B9AE	Gecko Meat	NVGeckoMeat	FalloutNV.esm
+ALCH	00120D81	Turbo	NVTurbo	FalloutNV.esm
+ALCH	00122B49	Dixon's Jet	JetDixon	FalloutNV.esm
+ALCH	00122B4A	Dixon's Whiskey	WhiskeyDixon	FalloutNV.esm
+ALCH	0012939E	Rat Meat	RatMeat	FalloutNV.esm
+ALCH	0013215B	Irradiated Radroach Meat	NVCCBunkerRadroachMeat	FalloutNV.esm
+ALCH	00135689	True Police Stories	MagazineNVCritical	FalloutNV.esm
+ALCH	00136A1D	Healing Powder	NVHealingPowder	FalloutNV.esm
+ALCH	00136E13	Lakelurk Meat	LakelurkMeat	FalloutNV.esm
+ALCH	0013B2B4	White Horsenettle	WhiteHorsenettleBerry	FalloutNV.esm
+ALCH	0013B2B9	Xander Root	XanderRoot	FalloutNV.esm
+ALCH	0013B2BA	Broc Flower	BrocFlower	FalloutNV.esm
+ALCH	0013B2C3	Hydra	NVHydra	FalloutNV.esm
+ALCH	0013D531	Caravan Lunch	CaravanLunch	FalloutNV.esm
+ALCH	0013D572	Trail Mix	TrailMix	FalloutNV.esm
+ALCH	0013D60F	Scorpion Poison	NVPoisonGreaseScorpion	FalloutNV.esm
+ALCH	00140A68	Weapon Repair Kit	NVRepairKit	FalloutNV.esm
+ALCH	00143FDE	Irradiated Beer	IrradiatedBeer	FalloutNV.esm
+ALCH	00143FDF	Irr. YumYum D. Eggs	IrradiatedYumYumDeviledEggs	FalloutNV.esm
+ALCH	00143FE0	Irradiated Gecko Meat	IrradiatedNVGeckoMeat	FalloutNV.esm
+ALCH	00143FE1	Irradiated Whiskey	IrradiatedWhiskey	FalloutNV.esm
+ALCH	00143FE2	Irradiated Crunchy Mutfruit	IrradiatedMutfruit1	FalloutNV.esm
+ALCH	00143FE3	Irradiated Mutfruit	IrradiatedMutfruit2	FalloutNV.esm
+ALCH	00143FE4	Irradiated Banana Yucca	IrradiatedNVFreshBananaYuccaFruit	FalloutNV.esm
+ALCH	00143FE5	Irradiated Barrel Cactus	IrradiatedNVFreshBarrelCactusFruit	FalloutNV.esm
+ALCH	00143FE6	Irr. Mac & Cheese	IrradiatedBlamcoMacandCheese	FalloutNV.esm
+ALCH	00143FE7	Irradiated InstaMash	IrradiatedInstaMash	FalloutNV.esm
+ALCH	00143FE8	Irradiated Cram	IrradiatedCram	FalloutNV.esm
+ALCH	00143FE9	Irr. Dandy Boy Apples	IrradiatedDandyBoyApples	FalloutNV.esm
+ALCH	00143FEA	Irr. Fancy Lads	IrradiatedFancyLadsSnackCakes	FalloutNV.esm
+ALCH	00143FEB	Irradiated Sunset Sarsaparilla	IrradiatedSSBottleFull	FalloutNV.esm
+ALCH	00143FEC	Irr. Pork N' Beans	IrradiatedPorkNBeans	FalloutNV.esm
+ALCH	00143FED	Irr. Potato Crisps	IrradiatedPotatoCrisps	FalloutNV.esm
+ALCH	00143FEE	Irr. Salisbury Steak	IrradiatedSalisburySteak	FalloutNV.esm
+ALCH	00143FEF	Irradiated Scotch	IrradiatedScotch	FalloutNV.esm
+ALCH	00143FF0	Irr. Sugar Bombs	IrradiatedSugarBombs01	FalloutNV.esm
+ALCH	00143FF1	Water, Irradiated	IrradiatedWaterUnpurified	FalloutNV.esm
+ALCH	00143FF2	Irradiated Potato	IrradiatedPotato	FalloutNV.esm
+ALCH	001449CA	Mirelurk Egg	LakeLurkEgg	FalloutNV.esm
+ALCH	00146CCA	Slasher	Slasher	FalloutNV.esm
+ALCH	00146CCB	Party Time Mentats	PartyTimeMentats	FalloutNV.esm
+ALCH	00146CCD	Rocket	Rocket	FalloutNV.esm
+ALCH	0014C11C	Legate Healing Powder	NVHealingPowderLegate	FalloutNV.esm
+ALCH	00151F7D	Giant Rat Meat	GiantRatMeat	FalloutNV.esm
+ALCH	00157FFB	Coyote Meat	CoyoteMeat	FalloutNV.esm
+ALCH	001598EF	testfx	testfx	FalloutNV.esm
+ALCH	0015BD07	Scorpion Poison Grease	NVPoisonGreaseScorpionDummy	FalloutNV.esm
+ALCH	0015D225	Nightstalker Tail	NightstalkerTail	FalloutNV.esm
+ALCH	0015D9B2	Fire Ant Meat	FireAntMeat	FalloutNV.esm
+ALCH	0015E3A4	Mushroom Cloud	MushroomCloud	FalloutNV.esm
+ALCH	0015E3A5	Desert Salad	DesertSalad	FalloutNV.esm
+ALCH	0015E5CB	Fire Ant Egg	FireAntEgg	FalloutNV.esm
+ALCH	0015E5CC	Ant Egg	AntEgg	FalloutNV.esm
+ALCH	0015E5CD	Cazador Egg	CazadorEgg	FalloutNV.esm
+ALCH	0015EACF	Human Remains	NVCannibalFood	FalloutNV.esm
+ALCH	0015F0E7	Jalapeño Pepper	JalapenoPepper	FalloutNV.esm
+ALCH	0015F0E8	Pinto Bean Pod	PintoBeanPod	FalloutNV.esm
+ALCH	0015F0E9	Buffalo Gourd Seed	BuffaloGourdSeed	FalloutNV.esm
+ALCH	001613BD	Bitter Drink	NVBitterDrink	FalloutNV.esm
+ALCH	001613BF	Brahmin Meat	BrahminMeat	FalloutNV.esm
+ALCH	001613C0	Bloatfly Slider	BloatflySlider	FalloutNV.esm
+ALCH	001613C1	Coyote Steak	CoyoteSteak	FalloutNV.esm
+ALCH	001613C2	Dog Steak	DogSteak	FalloutNV.esm
+ALCH	001613C3	Fire Ant Fricassée	FireAntFricassee	FalloutNV.esm
+ALCH	001613C4	Mole Rat Stew	MoleRatStew	FalloutNV.esm
+ALCH	001613C5	Gecko Kebab	GeckoKebab	FalloutNV.esm
+ALCH	001613D0	Bleak Venom	BleakVenom	FalloutNV.esm
+ALCH	0016163D	Moonshine	Moonshine	FalloutNV.esm
+ALCH	00161F18	Brahmin Wellington	NVBrahminWellington	FalloutNV.esm
+ALCH	00163171	NCR Emergency Radio	NVVEFR01NCRGood2Radio	FalloutNV.esm
+ALCH	001673D6	Jake Juice	ScotchGood	FalloutNV.esm
+ALCH	00167475	Silver Sting	SilverSting	FalloutNV.esm
+ALCH	00167476	Mother Darkness	MotherDarkness	FalloutNV.esm
+ALCH	00167477	Tremble	Tremble	FalloutNV.esm
+ALCH	0016D5BA	Bighorner Meat	BigHornerMeat	FalloutNV.esm
+ALCH	00175AA8	Bighorner Steak	BighornerSteak	FalloutNV.esm
+ALCH	00175AAE	Cook-Cook's Fiend Stew	CookCooksFiendStew	FalloutNV.esm
+ALCH	0100CDB1	Ghost People Flesh	NVDLC01GhostPeopleMeat	DeadMoney.esm
+ALCH	01010395	Sierra Madre Martini	NVDLC01SierraMadreMartini	DeadMoney.esm
+ALCH	01010A69	Pre-War Steak	NVDLC01PreWarMeat	DeadMoney.esm
+ALCH	01012C38	Ghost Sight	NVDLC01GhostSight	DeadMoney.esm
+ALCH	01012F3C	Cloud Kiss (Potent)	NVDLC01CloudKissStrong	DeadMoney.esm
+ALCH	01012F3D	Cloud Kiss (Weak)	NVDLC01CloudKissWeak	DeadMoney.esm
+ALCH	01012F3E	Cloud Kiss (Lethal)	NVDLC01CloudKissLethal	DeadMoney.esm
+ALCH	020094BB	Sacred Datura Root	NVDLC02SacredDaturaRoot	HonestHearts.esm
+ALCH	0200990A	Dark Datura	NVDLC02DarkDatura	HonestHearts.esm
+ALCH	0200CCF4	Daturana	NVDLC02Daturana	HonestHearts.esm
+ALCH	0200CCF5	Weapon Binding Ritual	NVDLC02WeapBindRitual	HonestHearts.esm
+ALCH	0200CCF6	Datura Hide	NVDLC02DaturaHide	HonestHearts.esm
+ALCH	0200F948	Datura Antivenom	NVDLC02Antivenom	HonestHearts.esm
+ALCH	0201103C	Healing Poultice	NVDLC02HealingPoultice	HonestHearts.esm
+ALCH	0201110A	Blood Shield	NVDLC02BloodShield	HonestHearts.esm
+ALCH	02011111	Wasteland Tequila	NVDLC02WastelandTequila	HonestHearts.esm
+ALCH	02011112	Black Coffee	NVDLC02BlackCoffee	HonestHearts.esm
+ALCH	02011202	Spore Carrier Sap	NVDLC02SporeCarrierSap	HonestHearts.esm
+ALCH	020112F9	Large Wasteland Tequila	NVDLC02WastelandTequilaLarge	HonestHearts.esm
+ALCH	0301495E	Battle Brew	NVDLC03BattleBrew	OldWorldBlues.esm
+ALCH	0301495D	Preserved Meat	NVDLC03PreWarMeat	OldWorldBlues.esm
+ALCH	030133B6	Thick Red Paste	NVDLC03ThickRedPaste	OldWorldBlues.esm
+ALCH	030133B3	Black Blood Sausage	NVDLC03BlackBloodSausage	OldWorldBlues.esm
+ALCH	030133B1	Salient Green	NVDLC03SalientGreen	OldWorldBlues.esm
+ALCH	0301213E	Mutant Cave Fungus	NVDLC03CaveFungusINGESTIBLE	OldWorldBlues.esm
+ALCH	03009D4A	Implant GRX	NVDLC03ImplantGRX	OldWorldBlues.esm
+ALCH	030098C5	Blood Sausage	NVDLC03BloodSausage	OldWorldBlues.esm
+ALCH	030098C4	Thin Red Paste	NVDLC03ThinRedPaste	OldWorldBlues.esm
+ALCH	03009618	Nightstalker Squeezin's	NVDLC03NightstalkerSqueezins	OldWorldBlues.esm
+ALCH	0400DEAB	DEBUG RAD FOOD	NVDLC04RadHealFood	LonesomeRoad.esm
+ALCH	0400CD51	Roughin' It! Bedroll Kit	NVDLC04RoughinItBedrollKit	LonesomeRoad.esm
+ALCH	04009180	Rushing Water	NVDLC04RushingWater	LonesomeRoad.esm
+ALCH	0400917F	Snakebite Tourniquet	NVDLC04Tourniquet	LonesomeRoad.esm
+ALCH	0400917E	MRE	NVDLC04MRE	LonesomeRoad.esm
+ALCH	0400917D	Auto-Inject Super Stimpak	NVDLC04AutoInjectSuperStimpak	LonesomeRoad.esm
+ALCH	0400917C	Auto-Inject Stimpak	NVDLC04AutoInjectStimpak	LonesomeRoad.esm
+ALCH	0400917B	Fiery Purgative	NVDLC04FungalPurgative	LonesomeRoad.esm
+ALCH	4A01937A	Gluttonous Appetite	UPNVSEPHealthBuffXXDummy	Unofficial Patch NVSE Plus.esp
+ALCH	4B004FB4	Stimpak, Expired	JSawyerStimpakExpired	Lone Star.esm
+ALCH	4B004FB6	Stimpak, Homemade	JSawyerStimpakHomemade	Lone Star.esm
+ALCH	5A009AAB	Tribal Remedy	SDCureDiseaseTribal	SimpleDiseases.esp
+ALCH	5A002F05	Immuno-Boosters	SDCureDisease	SimpleDiseases.esp
+ALCH	5C0024DA	Unclean Water	WOxWaterUncleanDummy	Water Overhaul.esp
+ALCH	5C003052	Water, Bad	WOxWaterBad	Water Overhaul.esp
+ALCH	5C003053	Water, Terrible	WOxWaterTerrible	Water Overhaul.esp
+ALCH	5C01DC8B	Water, Clear	WOxWaterClear	Water Overhaul.esp
+ALCH	7C0013A9	Grilled Deathclaw Meat	DeathclawMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00168B	Cooked Radroach Meat	RadroachMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00168E	Grilled Yao Guai Meat	YaoGuaiMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001691	Boiled Cazador Egg	CazadorEggBoiled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001692	Cazador Meat	CazadorMeat	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001694	Grilled Cazador Meat	CazadorMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001098	Mole Rat Steak	MoleRatSteak	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001378	Boiled Ant Egg	AntEggBoiled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00137B	Cooked Ant Meat	AntMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00137E	Cooked Bloatfly Meat	BloatflyMeatCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001381	Prepared Blamco Mac & Cheese	BlamcoMacandCheeseCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001384	Prepared Cram	CramCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00138D	Cooked Fire Ant Meat	FireAntMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00138E	Boiled Fire Ant Egg	FireAntEggBoiled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C0016A6	Prepared Pork N' Beans	PorkNBeansCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001988	Cooked Salisbury Steak	SalisburySteakCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00198C	Cooked Mirelurk Meat	MirelurkMeatCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00198D	Cooked Hatchl. Mirelurk Meat	MirelurkMeatHatchlingCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00198F	Cooked Soft Mirelurk Meat	MirelurkMeatSoftshellCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001995	Radscorpion Meat	RadscorpiontMeat	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001996	Bark Scorpion Meat	BarkScorpionMeat	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001998	Grilled Bark Scorpion Meat	BarkScorpionMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00199A	Grilled Radscorpion Meat	RadscorpiontMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001390	Cooked Rat Meat	RatMeatCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001392	Cooked Giant Rat Meat	CookedGiantRatMeat	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C001397	Cooked Human Flesh	HumanFleshCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00139A	Prepared InstaMash	InstaMashCooked	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00139E	Boiled Lakelurk Egg	LakeLurkEggBoiled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00139F	Grilled Lakelurk Meat	LakelurkMeatGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C0013A5	Grilled Nightstalker Tail	NightstalkerTailGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C0013A8	Deathclaw Meat	DeathclawMeat	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00336B	Creepy Crawly Skewers	CreepyCrawlSkewer	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00336E	Wasteland Skewer	WastelandSkewer	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003371	Hearty Soup	HeartySoup	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003651	Whiskey & Nuka	WhiskeyNukaCola	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003652	Scotch & Nuka	ScotchNukaCola	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003657	Fire Roasted Corn	FireRoastedCorn	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003938	Mississipi Quantum Pie	MissQuantumPie	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00393B	California Quartz Pie	CaliforniaQuartzPie	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C00393E	Arizona Victory Pie	ArizonaVictoryPie	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003941	Brahmin Meat Pie	BrahminMeatPie	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003944	Grilled Carrot	CarrotGrilled	Campfire_Cookin'_NoAddiction.esp
+ALCH	7C003947	Baked Potato	PotatoBaked	Campfire_Cookin'_NoAddiction.esp
+ALCH	B3000801	Mirelurk Cake	LakelurkCake	Mirelurks of the Mojave.esp
+ALCH	B3000802	Grilled Mirelurk	GrilledMirelurk	Mirelurks of the Mojave.esp
+ALCH	B3000804	Mirelurk Stew	MirelurkStew	Mirelurks of the Mojave.esp
+ALCH	C3000800	White Sand	WhiteSand	HitDrugs.esp
+ALCH	C3000801	Painkillers	Painkillers	HitDrugs.esp
+ALCH	C3000802	Coyote Powder	CoyotePowder	HitDrugs.esp
+ALCH	C3000803	Voodoo	Voodoo	HitDrugs.esp
+ALCH	C3000804	Shadow-Walker	ShadowWalker	HitDrugs.esp
+ALCH	C3000805	Crag Hash	CragHash	HitDrugs.esp
+ALCH	C30010A7	X-Cell	XCell	HitDrugs.esp
+ALCH	C30010AA	Overdrive	Overdrive	HitDrugs.esp
+ALCH	C30010AD	Fury	Fury	HitDrugs.esp
+ALCH	C300138E	Daddy-O	DaddyO	HitDrugs.esp
+ALCH	C3001390	Day Tripper	DayTripper	HitDrugs.esp
+ALCH	C3001392	Addictol	Addictol	HitDrugs.esp
+ALCH	C3001393	Calmex	Calmex	HitDrugs.esp
+ALCH	C300167B	After Burner	AfterBurner	HitDrugs.esp
+ALCH	C300167D	Smooch	Smooch	HitDrugs.esp
+ALCH	C3001C42	"Flour"	TotallyJustFlour	HitDrugs.esp
+ALCH	D9000834	Action Key C	DCMiC	Dynamic Controller.esp
+ALCH	D9000836	Action Key G	DCMiG	Dynamic Controller.esp
+ALCH	D9000838	Action Key I	DCMiI	Dynamic Controller.esp
+ALCH	D900083A	Action Key J	DCMiJ	Dynamic Controller.esp
+ALCH	D900083C	Action Key K	DCMiK	Dynamic Controller.esp
+ALCH	D900083E	Action Key L	DCMiL	Dynamic Controller.esp
+ALCH	D9000840	Action Key M	DCMiM	Dynamic Controller.esp
+ALCH	D9000842	Action Key N	DCMiN	Dynamic Controller.esp
+ALCH	D9000844	Action Key O	DCMiO	Dynamic Controller.esp
+ALCH	D9000846	Action Key P	DCMiP	Dynamic Controller.esp
+ALCH	D9000848	Action Key U	DCMiU	Dynamic Controller.esp
+ALCH	D900084A	Action Key X	DCMiX	Dynamic Controller.esp
+ALCH	D900084C	Action Key Y	DCMiY	Dynamic Controller.esp
+ALCH	D9000802	Wait Magazine	DCMiWait	Dynamic Controller.esp
+ALCH	D9000808	Action Key H	DCMiH	Dynamic Controller.esp
+ALCH	D9000833	Action Key B	DCMiB	Dynamic Controller.esp
+MISC	0000000A	Bobby Pin	Lockpick	FalloutNV.esm
+MISC	0000000F	Bottle Cap	Caps001	FalloutNV.esm
+MISC	000033FF	Soil Stradivarius	MS17SoilStrad	FalloutNV.esm
+MISC	00003A7F	Declaration of Independence	MS15DeclarationRolled	FalloutNV.esm
+MISC	00003A80	Magna Carta	MS15MagnaCartaRolled	FalloutNV.esm
+MISC	00003A82	Bill of Rights	MS15BillofRightsRolled	FalloutNV.esm
+MISC	00003AA2	Ink Container	MS15Ink	FalloutNV.esm
+MISC	00014F81	Fusion Pulse Charge	FusionPulseCharge	FalloutNV.esm
+MISC	000151DB	Crumpled Note	BrassLanternPasswordAdder	FalloutNV.esm
+MISC	0001890A	Lucy's Sealed Envelope	MS09SealedEnvelope	FalloutNV.esm
+MISC	0001A168	Fuse	MQ05Fuse	FalloutNV.esm
+MISC	0001B01F	Crutch	Crutch	FalloutNV.esm
+MISC	0001CFAF	Vance's Proposal	MS09VancesProposal	FalloutNV.esm
+MISC	0001EDC5	Brotherhood of Steel Holotag	FFDCBrotherhoodDogtag	FalloutNV.esm
+MISC	0001F21F	Teddy Bear	TeddyBear01	FalloutNV.esm
+MISC	000220FB	Motorcycle Gas Tank	MotorcycleGasTank	FalloutNV.esm
+MISC	000220FC	Pilot Light	PilotLight	FalloutNV.esm
+MISC	000220FE	Motorcycle Handbrake	MotorcycleHandbrake	FalloutNV.esm
+MISC	000220FF	Vacuum Cleaner	VacuumCleaner	FalloutNV.esm
+MISC	00022100	Leaf Blower	LeafBlower	FalloutNV.esm
+MISC	00022101	Firehose Nozzle	FirehoseNozzle	FalloutNV.esm
+MISC	00022102	Conductor	Conductor	FalloutNV.esm
+MISC	00022103	Empty Nuka-Cola Bottle	NukaColaBottle	FalloutNV.esm
+MISC	00022104	Tin Can	TinCan01	FalloutNV.esm
+MISC	00022105	Turpentine	Turpentine	FalloutNV.esm
+MISC	00022106	Abraxo Cleaner	AbraxoCleaner	FalloutNV.esm
+MISC	00022107	Lunchbox	Lunchbox	FalloutNV.esm
+MISC	00022108	Cherry Bomb	CherryBomb	FalloutNV.esm
+MISC	00022109	Sensor Module	SensorModule	FalloutNV.esm
+MISC	0002210A	Wonderglue	WonderGlue	FalloutNV.esm
+MISC	0002210B	Deathclaw Hand	DeathclawHand	FalloutNV.esm
+MISC	0002210C	Leather Belt	LeatherBelt	FalloutNV.esm
+MISC	0002210D	Medical Brace	MedicalBrace	FalloutNV.esm
+MISC	0002210E	Paint Gun	PaintGun	FalloutNV.esm
+MISC	0002210F	Radscorpion Poison Gland	RadscorpionPoisonGland	FalloutNV.esm
+MISC	00022110	Toy Car	ToyCar	FalloutNV.esm
+MISC	00022111	Surgical Tubing	SurgicalTubing	FalloutNV.esm
+MISC	00022112	Steam Gauge Assembly	SteamGaugeAssembly	FalloutNV.esm
+MISC	00022113	Pressure Cooker	PressureCooker	FalloutNV.esm
+MISC	00022419	Museum Token	MS15MuseumToken	FalloutNV.esm
+MISC	00022FF0	Slave Collar	MS13CollarMiscObj	FalloutNV.esm
+MISC	0002393C	Virgo II Dish	MQ02VirgoIIDish	FalloutNV.esm
+MISC	000250A3	Bonesaw	SurgicalBonesaw01	FalloutNV.esm
+MISC	000250A4	Scissors	SurgicalScissors01	FalloutNV.esm
+MISC	000250A5	Scalpel	SurgicalScalpel01	FalloutNV.esm
+MISC	000250A6	Tweezers	SurgicalTweasers01	FalloutNV.esm
+MISC	000250A7	Forceps	SurgicalForceps01	FalloutNV.esm
+MISC	000250A8	Empty Syringe	SurgicalSyringe01	FalloutNV.esm
+MISC	00025235	Medical Clipboard	Clipboard01	FalloutNV.esm
+MISC	00025236	Finance Clipboard	Clipboard04	FalloutNV.esm
+MISC	00025237	Earnings Clipboard	Clipboard03	FalloutNV.esm
+MISC	00025238	Clipboard	Clipboard02	FalloutNV.esm
+MISC	0002541B	Pot	BigPot	FalloutNV.esm
+MISC	0002541C	Tin Plate	Plate04	FalloutNV.esm
+MISC	00025421	Coffee Pot	CoffeeKettle	FalloutNV.esm
+MISC	00025E03	Lawn Mower Blade	LawnmowerBlade	FalloutNV.esm
+MISC	000270F0	Lacy Underwear	MQ04Undies	FalloutNV.esm
+MISC	000285F8	Rollerskate	MQ04RollerSkate	FalloutNV.esm
+MISC	00028704	Red Pass Card	PassCardRed	FalloutNV.esm
+MISC	00028706	Blue Pass Card	PassCardBlue	FalloutNV.esm
+MISC	00028EE6	Lincoln's Voice	MS06Recording	FalloutNV.esm
+MISC	00028EE9	Lincoln Memorial Poster	MS06Poster	FalloutNV.esm
+MISC	00029171	Nuka-Cola Truck	NukaTruck	FalloutNV.esm
+MISC	000291D7	Chandelier	MQ04Chandelier	FalloutNV.esm
+MISC	000296C0	Military School Brochure	MQ04Brochure	FalloutNV.esm
+MISC	0002B40B	Baseball	Baseball01	FalloutNV.esm
+MISC	0002B40E	Basketball	Basketball	FalloutNV.esm
+MISC	0002B410	Baseball Glove	BaseballGlove	FalloutNV.esm
+MISC	0002B412	Pool Ball	PoolBall	FalloutNV.esm
+MISC	0002B415	2 Ball	pool2ball	FalloutNV.esm
+MISC	0002B417	5 Ball	pool5ball	FalloutNV.esm
+MISC	0002B419	8 Ball	pool8ball	FalloutNV.esm
+MISC	0002B41B	10 Ball	pool10ball	FalloutNV.esm
+MISC	0002B41D	13 Ball	pool13ball	FalloutNV.esm
+MISC	0002B41F	Cue Ball	poolcueball	FalloutNV.esm
+MISC	0002C5F6	Triangle	poolTriangle	FalloutNV.esm
+MISC	0002D3A5	Food Sanitizer	MS03Sanitizer	FalloutNV.esm
+MISC	0002D3B3	Rivet City Historical Record	MS03HistoryHolotape	FalloutNV.esm
+MISC	0002D3B4	RobCo Processor Widget	MS03TelemetryUnit	FalloutNV.esm
+MISC	0002EDFB	Lucky 8 Ball	MS01Lucky8ball	FalloutNV.esm
+MISC	00030663	Observer	MS03Observer	FalloutNV.esm
+MISC	00031944	Scrap Metal	SpareParts	FalloutNV.esm
+MISC	00033BC6	Fission Battery	FissionBattery	FalloutNV.esm
+MISC	00034057	Ashtray	Ashtray	FalloutNV.esm
+MISC	0003405E	Brahmin Skull	SkullBrahmin	FalloutNV.esm
+MISC	00034062	Camera	Camera	FalloutNV.esm
+MISC	00034067	Pre-War Money	PrewarMoney	FalloutNV.esm
+MISC	00034068	Carton of Cigarettes	CigaretteCarton	FalloutNV.esm
+MISC	00034069	Pack of Cigarettes	CigarettePack	FalloutNV.esm
+MISC	0003406C	Coffee Mug	CoffeeMug01	FalloutNV.esm
+MISC	0003406E	Cutting Board	BoardCutting	FalloutNV.esm
+MISC	0003406F	Box of Detergent	BoxDetergent	FalloutNV.esm
+MISC	00034070	Dog Bowl	BowlDog	FalloutNV.esm
+MISC	00034078	Fork	Fork01	FalloutNV.esm
+MISC	0003407A	Garden Gnome	GnomeGarden	FalloutNV.esm
+MISC	0003407B	Cup	DrinkingGlass01	FalloutNV.esm
+MISC	00034088	Iron	Iron	FalloutNV.esm
+MISC	0003409C	Metal Cooking Pan	PanCookingMetal	FalloutNV.esm
+MISC	0003409D	Paperweight	Paperweight	FalloutNV.esm
+MISC	000340A0	Ceramic Dinner Plate	PlateDinnerCeramic	FalloutNV.esm
+MISC	000340A4	Plunger	Plunger	FalloutNV.esm
+MISC	000340A7	Metal Cooking Pot	PotCookingMetal	FalloutNV.esm
+MISC	000340AD	Rake	Rake	FalloutNV.esm
+MISC	000340B5	Shot Glass	ShotGlass01	FalloutNV.esm
+MISC	000340BB	Spatula	Spatula01	FalloutNV.esm
+MISC	000340BC	Metal Spoon	Spoon01	FalloutNV.esm
+MISC	000347DE	Experimental Rho ID	FFEC09OfficerID	FalloutNV.esm
+MISC	00038832	Bobblehead - Strength	BobbleheadSTR	FalloutNV.esm
+MISC	00038833	Bobblehead - Perception	BobbleheadPER	FalloutNV.esm
+MISC	00038834	Bobblehead - Endurance	BobbleheadEND	FalloutNV.esm
+MISC	00038850	Bobblehead - Charisma	BobbleheadCHA	FalloutNV.esm
+MISC	0003885C	Bobblehead - Intelligence	BobbleheadINT	FalloutNV.esm
+MISC	000388E5	Bobblehead - Agility	BobbleheadAGL	FalloutNV.esm
+MISC	000388E6	Bobblehead - Luck	BobbleheadLUK	FalloutNV.esm
+MISC	000388F3	Bobblehead - Barter	BobbleheadBART	FalloutNV.esm
+MISC	00038906	Bobblehead - Big Guns	BobbleheadBGUN	FalloutNV.esm
+MISC	0003892F	Bobblehead - Energy Weapons	BobbleheadERGW	FalloutNV.esm
+MISC	00038930	Bobblehead - Explosives	BobbleheadEXPL	FalloutNV.esm
+MISC	00038931	Bobblehead - Lockpick	BobbleheadLOCK	FalloutNV.esm
+MISC	00038950	Bobblehead - Medicine	BobbleheadMEDI	FalloutNV.esm
+MISC	00038951	Bobblehead - Melee Weapons	BobbleheadMELE	FalloutNV.esm
+MISC	00038952	Bobblehead - Repair	BobbleheadREPR	FalloutNV.esm
+MISC	00038953	Bobblehead - Science	BobbleheadSCNC	FalloutNV.esm
+MISC	00038954	Bobblehead - Small Guns	BobbleheadSGUN	FalloutNV.esm
+MISC	00038955	Bobblehead - Sneak	BobbleheadSNEK	FalloutNV.esm
+MISC	00038956	Bobblehead - Speech	BobbleheadSPCH	FalloutNV.esm
+MISC	00038958	Bobblehead - Unarmed	BobbleheadUARM	FalloutNV.esm
+MISC	000391B1	Military ID	MilitaryID	FalloutNV.esm
+MISC	0003997E	Office Employee ID	OfficeID	FalloutNV.esm
+MISC	00039B5F	Utility Worker ID	UtilityID	FalloutNV.esm
+MISC	0003A73A	New Medical Brace	MedicalBraceNew	FalloutNV.esm
+MISC	0003BD33	Modified FEV Virus	MQ09FEVVial	FalloutNV.esm
+MISC	0003D34D	G.E.C.K.	MQ08GECK	FalloutNV.esm
+MISC	0003E56A	Laurel's Liniment	MS10Liniment	FalloutNV.esm
+MISC	00040D4D	Geomapper Module	MS18FinGeomapper	FalloutNV.esm
+MISC	00045252	Antique Lincoln Coin Collection	MS06Pennies	FalloutNV.esm
+MISC	00045254	Lincoln's Diary	MS06LincolnDiary	FalloutNV.esm
+MISC	00045256	John Wilkes Booth Wanted Poster	MS06AssassinationPoster	FalloutNV.esm
+MISC	00045258	Action Abe Action Figure	MS06ActionAbe	FalloutNV.esm
+MISC	0004525A	Civil War Draft Poster	MS06DraftPoster	FalloutNV.esm
+MISC	000504D7	Empty Sap Container	MS10TestTubeEmpty	FalloutNV.esm
+MISC	000504DA	Birch's Sap	MS10TestTubeFull	FalloutNV.esm
+MISC	0005516B	Hot Plate	HotPlate	FalloutNV.esm
+MISC	0005A6CE	Yew's Bear Charm	MS10RewardBearCharm	FalloutNV.esm
+MISC	0005A795	Wasteland Survival Guide	xMS03survivalGuideBookItem	FalloutNV.esm
+MISC	0005B52C	Cigarette	Cigarette01	FalloutNV.esm
+MISC	0005B59F	Dinner Plate	DinnerPlate01	FalloutNV.esm
+MISC	0005B5A9	Computer Password Module	MS15SecurityModule	FalloutNV.esm
+MISC	0005B633	Drinking Glass	DrinkingGlass02	FalloutNV.esm
+MISC	0005B634	Intact Garden Gnome	GardenGnome01	FalloutNV.esm
+MISC	0005B635	Damaged Garden Gnome	GardenGnomeDestroyed01	FalloutNV.esm
+MISC	0005B636	Glass Pitcher	GlassPitcher01	FalloutNV.esm
+MISC	0005B637	Hammer	Hammer01	FalloutNV.esm
+MISC	0005B638	Harmonica	Harmonica01	FalloutNV.esm
+MISC	0005B639	Butter Knife	Knife01	FalloutNV.esm
+MISC	0005B63A	Metal Butter Knife	Knife02	FalloutNV.esm
+MISC	0005B63B	Milk Bottle	Milkbottle01	FalloutNV.esm
+MISC	0005B63C	Pencil	Pencil01	FalloutNV.esm
+MISC	0005B63D	White Plate	Plate01	FalloutNV.esm
+MISC	0005B63E	Red Plate	Plate02	FalloutNV.esm
+MISC	0005B63F	Green Plate	Plate03	FalloutNV.esm
+MISC	0005B640	Big Spoon	SpoonBig01	FalloutNV.esm
+MISC	0005B641	Spork	Spork01	FalloutNV.esm
+MISC	0005B6CA	Bent Tin Can	TinCan02	FalloutNV.esm
+MISC	0005B6CB	Whet Stone	WhetStone01	FalloutNV.esm
+MISC	0005B6CD	Empty Scotch Bottle	ScotchBottle01Empty01	FalloutNV.esm
+MISC	0005B6CE	Empty Whiskey Bottle	WhiskeyBottle01Empty01	FalloutNV.esm
+MISC	0005B6D0	Wrench	Wrench01	FalloutNV.esm
+MISC	0005F183	Ophthalmoscope	Opthalmoscope	FalloutNV.esm
+MISC	0005FAE6	Holotape	MS08Note	FalloutNV.esm
+MISC	000604DD	Ear	Ear	FalloutNV.esm
+MISC	000604DE	Finger	Finger	FalloutNV.esm
+MISC	0006835F	Sheet Music Book	MS17FinSheetMusicBook	FalloutNV.esm
+MISC	0006AA59	Ant Resin	MS02AntResin	FalloutNV.esm
+MISC	0006B192	Forged Declaration	MS15DeclarationRolledForged	FalloutNV.esm
+MISC	0006C55A	Control Collar	RRControlCollar	FalloutNV.esm
+MISC	0006CA2F	Card Catalog Holotape	MS03LibraryCatalogueHolotape	FalloutNV.esm
+MISC	0006CA30	Media Archives Holotape	MS03LibraryArchivesHolotape	FalloutNV.esm
+MISC	0006EEE7	Mutilated Arm	BodyPart01	FalloutNV.esm
+MISC	0006F2D8	Mutilated Leg	BodyPart02	FalloutNV.esm
+MISC	0006F2D9	Mutilated Organs	BodyPart03	FalloutNV.esm
+MISC	0006F2DA	Mutilated Torso	BodyPart04	FalloutNV.esm
+MISC	00070CD4	Donovan's Wrench	MS18DonovansWrench	FalloutNV.esm
+MISC	00074170	Mutilated Skull	BodyPart05	FalloutNV.esm
+MISC	00074EE1	Flour	Flour	FalloutNV.esm
+MISC	0007C11D	House: Workbench	HD00Workbench	FalloutNV.esm
+MISC	0007C120	House: Scientist Theme	HD00ScienceTheme	FalloutNV.esm
+MISC	0007C121	House: Explorer Theme	HD00ExplorerTheme	FalloutNV.esm
+MISC	0007C122	House: Vault Theme	HD00BoSTheme	FalloutNV.esm
+MISC	0007C123	House: Pre-War Theme	HD00PreWarTheme	FalloutNV.esm
+MISC	0007C124	House: Raider Theme	HD00RaiderTheme	FalloutNV.esm
+MISC	0007C125	House: Jukebox	HD00Jukebox	FalloutNV.esm
+MISC	0007C126	House: Nuka-Cola Machine	HD00NukaCola	FalloutNV.esm
+MISC	0007C127	House: My First Laboratory	HD00Lab	FalloutNV.esm
+MISC	0007C128	House: My First Infirmary	HD00Infirmary	FalloutNV.esm
+MISC	0007CBCC	Wood Chipper	WoodChipper	FalloutNV.esm
+MISC	000842D7	Thrust Control Modules	ComputerParts	FalloutNV.esm
+MISC	00087AEA	Thrust Control Modules	VMS01Parts	FalloutNV.esm
+MISC	0008C214	Constitution of the United States	CapPresConstitutionRolled	FalloutNV.esm
+MISC	0008C215	Emancipation Proclamation	CapPresEmancRolled	FalloutNV.esm
+MISC	0008C216	Gettysburg Address	CapPresGettysburgRolled	FalloutNV.esm
+MISC	0008C217	Monroe Doctrine	CapPresMonroeRolled	FalloutNV.esm
+MISC	0008C218	U.S. Declaration of War on Germany	CapPresDecWarGermanyRolled	FalloutNV.esm
+MISC	0008C219	U.S. Declaration of War on China	CapPresDecWarChinaRolled	FalloutNV.esm
+MISC	0008D21F	Nuclear Material	VMS01Fuel	FalloutNV.esm
+MISC	0008E664	Dinky the T-Rex Souvenir	VMS01DinoSouvenir	FalloutNV.esm
+MISC	0008E665	Rocket Souvenir	VMS01RocketSouvenir	FalloutNV.esm
+MISC	00090B7F	Dino Bite Storeroom Key	VNovacSouvenirKeyMisc	FalloutNV.esm
+MISC	000943F2	Pre-War Book	PreWarBook	FalloutNV.esm
+MISC	0009A807	Toaster	ToasterPostwar	FalloutNV.esm
+MISC	0009A808	Pre-War Toaster	ToasterPrewar	FalloutNV.esm
+MISC	0009A809	Chessboard	Chessboard	FalloutNV.esm
+MISC	0009AA4E	Empty Soda Bottle	SodaBottleEmpty01	FalloutNV.esm
+MISC	000A8745	Door Component	AWMFFDoorComponent	FalloutNV.esm
+MISC	000A9E69	Small Ruined Book	BurnedBook02	FalloutNV.esm
+MISC	000A9E6A	Small Scorched Book	BurnedBook03	FalloutNV.esm
+MISC	000A9E6B	Small Destroyed Book	BurnedBook04	FalloutNV.esm
+MISC	000A9E6C	Large Burned Book	BurnedBook05	FalloutNV.esm
+MISC	000A9E6D	Large Ruined Book	BurnedBook06	FalloutNV.esm
+MISC	000A9E6E	Large Scorched Book	BurnedBook07	FalloutNV.esm
+MISC	000A9E6F	Large Destroyed Book	BurnedBook08	FalloutNV.esm
+MISC	000A9E70	Small Burned Book	BurnedBook01	FalloutNV.esm
+MISC	000B1DF4	Isotope-239 Igniting Agent	VMS01NuclearJar	FalloutNV.esm
+MISC	000BAFBC	Factory Employee ID	FactoryID	FalloutNV.esm
+MISC	000BAFFA	Schematics - Dart Gun	SchematicsDartGunItem	FalloutNV.esm
+MISC	000BAFFB	Schematics - Bottlecap Mine	SchematicsBottlecapMineItem	FalloutNV.esm
+MISC	000BAFFC	Schematics - Deathclaw Gauntlet	SchematicsDeathclawGauntletItem	FalloutNV.esm
+MISC	000BAFFD	Schematics - Nuka-Grenade	SchematicsNukaCocktailItem	FalloutNV.esm
+MISC	000BAFFE	Schematics - Railway Rifle	SchematicsRailwayRifleItem	FalloutNV.esm
+MISC	000BAFFF	Schematics - Rock-It Launcher	SchematicsRockItLauncherItem	FalloutNV.esm
+MISC	000BB000	Schematics - Shishkebab	SchematicsShishkebabItem	FalloutNV.esm
+MISC	000BF20F	Archives Prize Voucher	MS15PrizeVoucher	FalloutNV.esm
+MISC	000C5D24	Pre-War Book	BookGeneric01	FalloutNV.esm
+MISC	000C7AF0	House: Love Machine Theme	HD00LoveTheme	FalloutNV.esm
+MISC	000C8503	Android Component	MS08AndroidComponent	FalloutNV.esm
+MISC	000C9403	Danielle's Book	JournalGeneric	FalloutNV.esm
+MISC	000CADE6	Nuka-Cola Clear Formula	MS05NukaColaDisk	FalloutNV.esm
+MISC	000CAFA2	Junders Plunkett's Finger	JundersPlunkettFinger	FalloutNV.esm
+MISC	000CD18B	Dino Toy	DinoToy	FalloutNV.esm
+MISC	000E29DE	Tesla Coil	DLC03TeslaCoil	FalloutNV.esm
+MISC	000E44AA	Note	HVRangerNoteItem	FalloutNV.esm
+MISC	000E6627	Deathclaw Egg	DeathclawEggNV	FalloutNV.esm
+MISC	000E7C18	Drug Chemicals	QJChems	FalloutNV.esm
+MISC	000E810E	Broken Toy Car	CuddlesToyCarUnnamed	FalloutNV.esm
+MISC	000E810F	Cuddles' Toy Car	CuddlesToyCar	FalloutNV.esm
+MISC	000EB40B	Evil Gnome	ScottEGnome	FalloutNV.esm
+MISC	000EE6CC	Mantis Foreleg	MantisLeg	FalloutNV.esm
+MISC	000EEA6D	Trail Carbine Scope	NVTrailCarbineScope	FalloutNV.esm
+MISC	000EEA6E	Trail Carbine Laminate Stock	NVTrailCarbineLam	FalloutNV.esm
+MISC	000EEA6F	Trail Carbine Custom Action	NVTrailCarbineSteel	FalloutNV.esm
+MISC	000EF40D	Mantis Egg	V22MantisEgg	FalloutNV.esm
+MISC	000EFAE0	Food Additive	V22FoodAdditive	FalloutNV.esm
+MISC	000EFB3C	Schematics - Mantis Scythe	SchematicsMantisScytheItem	FalloutNV.esm
+MISC	000F3D50	Vault 22 Cave Door Keycard	V22BaileysKeycard	FalloutNV.esm
+MISC	000F4C28	Keely's Research Notes	KeelyResearchNotes	FalloutNV.esm
+MISC	000F81BE	Violet's Head	HeadViolet	FalloutNV.esm
+MISC	000F81BF	Cook-Cook's Head	HeadCookCook	FalloutNV.esm
+MISC	000F81C0	Driver Nephi's Head	HeadDriverNephi	FalloutNV.esm
+MISC	000F827F	Explosive Charge	VMS08Charge	FalloutNV.esm
+MISC	000F8891	Saint James' Teddy Bear	VMS13TeddyBear	FalloutNV.esm
+MISC	000FB0E9	Marked Cards	1ELoadedDice	FalloutNV.esm
+MISC	000FC963	Monorail Sabotage Plans	VMS08PlansItem	FalloutNV.esm
+MISC	000FC9BA	Pre-War Book	BookGeneric03b	FalloutNV.esm
+MISC	000FC9BB	Pre-War Book	BookGeneric04b	FalloutNV.esm
+MISC	000FC9BC	Pre-War Book	BookGeneric05b	FalloutNV.esm
+MISC	000FC9BD	Pre-War Book	BookGeneric06b	FalloutNV.esm
+MISC	000FC9BE	Pre-War Book	BookGeneric07b	FalloutNV.esm
+MISC	000FC9BF	Pre-War Book	BookGeneric08b	FalloutNV.esm
+MISC	000FC9C0	Pre-War Book	BookGeneric02b	FalloutNV.esm
+MISC	00100634	Deployable Ballast	VMS15DeployableBallast	FalloutNV.esm
+MISC	001017C6	Bottle Cap	NVSSCap	FalloutNV.esm
+MISC	0010291C	Sunset Sarsaparilla Deputy Badge	SSHQDeputyBadge	FalloutNV.esm
+MISC	00103B1B	Empty Sunset Sarsaparilla Bottle	SSBottleEmpty	FalloutNV.esm
+MISC	00103B1C	Sunset Sarsaparilla Star Bottle Cap	NVStarBottleCap	FalloutNV.esm
+MISC	00104173	Violet's Mangled Head	HeadVioletMangled	FalloutNV.esm
+MISC	00104174	Cook-Cook's Mangled Head	HeadCookCookMangled	FalloutNV.esm
+MISC	00104175	Driver Nephi's Mangled Head	HeadDriverNephiMangled	FalloutNV.esm
+MISC	0010417F	Sonic Emitter	NellisSonicEmitter	FalloutNV.esm
+MISC	00104A2D	Mister Cuddles	NellisTeddyBear	FalloutNV.esm
+MISC	00107AF3	Boomer Outfit for Janet	VMS15BoomerOutfit	FalloutNV.esm
+MISC	0010A1F6	Sunset Sarsaparilla Bottle	VCG02Bottle	FalloutNV.esm
+MISC	00115CD4	Counterfeit Passport	VCounterfeitPassport	FalloutNV.esm
+MISC	00115F04	Distinctive Cigarette Butt	VBennysCigarette	FalloutNV.esm
+MISC	00115F05	Engraved Cigarette Lighter	VBennysLighter	FalloutNV.esm
+MISC	001161E9	New Vegas Passport	VHousePassport	FalloutNV.esm
+MISC	001164FB	The Platinum Chip	VPlatinumChip	FalloutNV.esm
+MISC	0011678E	Platinum Chip	VPlatinumChipDUPLICATE000	FalloutNV.esm
+MISC	00116A3B	Tommy Torini's Business Card	VTopsTommysCard	FalloutNV.esm
+MISC	001175A2	Golf Ball	NVFakeGolfBall	FalloutNV.esm
+MISC	0011836D	Ping Pong Ball	NVFakePingPongBall	FalloutNV.esm
+MISC	0011A581	Schematics - Billboard	SchematicsMichaelAngeloProp	FalloutNV.esm
+MISC	0011BC7E	Thermite	VMS21Thermite	FalloutNV.esm
+MISC	0011C0E6	Empty Jet Inhaler	JetEmpty	FalloutNV.esm
+MISC	0011ED81	Container of Chlorine	VMS21Chlorine	FalloutNV.esm
+MISC	0011F55A	Disassembled Weapons Shipment	VMS21WeaponsShipment	FalloutNV.esm
+MISC	0011F8C0	Ralph's Sexbot Holodisk	VFSFistoData	FalloutNV.esm
+MISC	001210F9	Lineholm's Log	VMSRSAlphaClipboard	FalloutNV.esm
+MISC	001210FA	Ericsen's Log	VMSRSBravoClipboard	FalloutNV.esm
+MISC	001210FB	Charlie Station Supply Manifest	VMSRSCharlieClipboard	FalloutNV.esm
+MISC	001210FC	GBRM2KX Memory Chip	VMSRSDeltaClipboard	FalloutNV.esm
+MISC	001210FD	Erasmus' Logbook	VMSRSEchoClipboard	FalloutNV.esm
+MISC	001210FE	Kudlow's Report Log	VMSRSFoxtrotClipboard	FalloutNV.esm
+MISC	0012115E	Drained Small Energy Cell	DrainedSmallEnergyCell	FalloutNV.esm
+MISC	00122005	Camp Forlorn Hope Supply Shipment	VMS30SupplyShipment	FalloutNV.esm
+MISC	00123054	NCR Dogtag	NCRDogtag	FalloutNV.esm
+MISC	001251CB	Van Graff Package	VFSSilverRushPackage	FalloutNV.esm
+MISC	001252D1	Automatic Surgical Unit	VMS35AutomaticSurgicalUnit	FalloutNV.esm
+MISC	00125AF1	Ted Gunderson's Blood	VMS18Sample	FalloutNV.esm
+MISC	00125C30	Howitzer Firing Mechanism	HowitzerFiringMechanism	FalloutNV.esm
+MISC	00125F4C	Legion Ear	LegionEar	FalloutNV.esm
+MISC	00127225	Bag of Bottle Caps	VFSDebtCapsSantiago	FalloutNV.esm
+MISC	00127226	Bag of Bottle Caps	VFSDebtCapsLadyJane	FalloutNV.esm
+MISC	00127227	Bag of Bottle Caps	VFSDebtCapsGrecks	FalloutNV.esm
+MISC	00127931	Dr. Richard's Medical Report	VMS30MedicalReport	FalloutNV.esm
+MISC	00127C6B	Microphone and Stand	Microphone	FalloutNV.esm
+MISC	00129D1D	Infected Brahmin Meat	InfectedBrahminMeat	FalloutNV.esm
+MISC	0012B039	Empty Hydra Syringe	VMS31EmptyHydraSyringe	FalloutNV.esm
+MISC	00130D0B	Radioactive Supply Cache	VBSDirtySupplies	FalloutNV.esm
+MISC	00130D0C	Great Khan Supply Cache	VBSGreatKhanSupplies	FalloutNV.esm
+MISC	001343E8	Legion Raid Plans	NVCCLegionPlans	FalloutNV.esm
+MISC	001344A4	Terminal Access Card	VFSFistoTerminalCard	FalloutNV.esm
+MISC	0013494E	Pile of Giant Mantis Eggs	VMS38MantisEggs	FalloutNV.esm
+MISC	00134995	Stress and the Modern Refugee: A Primer	VBSPsychologyBook	FalloutNV.esm
+MISC	00134996	Tiny, Tiny Babies: All You Need to Know About Pediatric Medicine	VBSPediatricsBook	FalloutNV.esm
+MISC	001349C2	Legion Patrol Notes	NVCCLegionNotes	FalloutNV.esm
+MISC	00135128	Old Legion Patrol Notes	NVCCLegionNotesOld	FalloutNV.esm
+MISC	00135129	Old Legion Raid Plans	NVCCLegionPlansOld	FalloutNV.esm
+MISC	00135A3B	NCR Bug	NVCCNCRbug	FalloutNV.esm
+MISC	001367FB	Sergeant Teddy	FortMelodyBear	FalloutNV.esm
+MISC	0013722B	Mayor Steyn's Journal	vNiptonMayorJournal2	FalloutNV.esm
+MISC	0013722C	Mayor Steyn's Journal 1/2	vNiptonMayorJournal	FalloutNV.esm
+MISC	001374AE	Mark of Caesar	vMarkOfCaesar	FalloutNV.esm
+MISC	001378E6	Pile of Fire Gecko Eggs	VMS38FireGeckoEggs	FalloutNV.esm
+MISC	001378E7	Pile of Night Stalker Eggs	VMS38NightStalkerEggs	FalloutNV.esm
+MISC	001378E8	Pile of Cazador Eggs	VMS38CazadorEggs	FalloutNV.esm
+MISC	001378E9	Pile of Deathclaw Eggs	VMS38DeathclawEggs	FalloutNV.esm
+MISC	001378EA	Pile of Radscorpion Eggs	VMS38ScorpionEggs	FalloutNV.esm
+MISC	00137AD6	Redundant Failsafe Detonator	VMQ03aVertibirdBombDetonator	FalloutNV.esm
+MISC	00137B9D	Legion Denarius	LegionMoney1	FalloutNV.esm
+MISC	0013A4D6	$5 NCR	NCRMoney5	FalloutNV.esm
+MISC	0013A4D7	$20 NCR	NCRMoney20	FalloutNV.esm
+MISC	0013A4D8	$100 NCR	NCRMoney100	FalloutNV.esm
+MISC	0013A4D9	Legion Aureus	LegionMoney25	FalloutNV.esm
+MISC	0013ABDC	Barnabas Bear	VBSBarnabasBear	FalloutNV.esm
+MISC	0013B2AF	Bark Scorpion Poison Gland	BarkScorpionPoisonGland	FalloutNV.esm
+MISC	0013B2B0	Cazador Poison Gland	CazadorPoisonGland	FalloutNV.esm
+MISC	0013B2B1	Scrap Electronics	ScrapElectronics	FalloutNV.esm
+MISC	0013B2B2	Duct Tape	DuctTape	FalloutNV.esm
+MISC	0013B2B3	Egg Timer	EggTimer	FalloutNV.esm
+MISC	0013B2B5	Gecko Hide	GeckoHide	FalloutNV.esm
+MISC	0013B2B6	Golden Gecko Hide	GeckoGoldenHide	FalloutNV.esm
+MISC	0013B2B7	Fire Gecko Hide	GeckoFireHide	FalloutNV.esm
+MISC	0013B2B8	Nightstalker Blood	NightStalkerBlood	FalloutNV.esm
+MISC	0013C6F9	Vertibird Bomb	VMQ03bBomb	FalloutNV.esm
+MISC	0013D52D	Tanned Fire Gecko Hide	GeckoFireHideTanned	FalloutNV.esm
+MISC	0013D52E	Tanned Golden Gecko Hide	GeckoGoldenHideTanned	FalloutNV.esm
+MISC	0013D52F	Tanned Gecko Hide	GeckoHideTanned	FalloutNV.esm
+MISC	0013D851	Lupa's Brain	VMS24BrainLupa	FalloutNV.esm
+MISC	0013D852	Rey's Brain	VMS24BrainRey	FalloutNV.esm
+MISC	0013E5BA	Violetta's Brain	VMS24BrainVioletta	FalloutNV.esm
+MISC	0013F0EB	"Flour"	VRRCFlour	FalloutNV.esm
+MISC	0013FE77	Irradiated NCR Dogtag	IrradiatedNCRDogtag	FalloutNV.esm
+MISC	00140AA2	Case, .357 Magnum	Case357Magnum	FalloutNV.esm
+MISC	00140AA3	Case, .44 Magnum	Case44Magnum	FalloutNV.esm
+MISC	00140AA4	Case, .45-70 Gov't	Case4570Govt	FalloutNV.esm
+MISC	00140AA5	Case, .308	Case308	FalloutNV.esm
+MISC	00140AA6	Case, .50 MG	Case50MG	FalloutNV.esm
+MISC	00140AA7	Case, 10mm	Case10mm	FalloutNV.esm
+MISC	00140AA9	Primer, Small Pistol	PrimerSmallPistol	FalloutNV.esm
+MISC	00140AAA	Primer, Large Pistol	PrimerLargePistol	FalloutNV.esm
+MISC	00140AAB	Primer, Large Rifle	PrimerLargeRifle	FalloutNV.esm
+MISC	00140AAC	Primer, .50 MG	Primer50MG	FalloutNV.esm
+MISC	00140AB2	Powder, Pistol	PowderPistol	FalloutNV.esm
+MISC	00140AB3	Powder, Rifle	PowderRifle	FalloutNV.esm
+MISC	00140ADD	Case, 9mm	Case9mm	FalloutNV.esm
+MISC	00140ADE	Case, 5mm	Case5mm	FalloutNV.esm
+MISC	00140ADF	Case, 5.56mm	Case556mm	FalloutNV.esm
+MISC	00140AE0	Primer, Small Rifle	PrimerSmallRifle	FalloutNV.esm
+MISC	00140AEA	Hull, 20 Gauge	Hull20Ga	FalloutNV.esm
+MISC	00140AEB	Hull, 12 Gauge	Hull12Ga	FalloutNV.esm
+MISC	00140AEC	Primer, Shotshell	PrimerShotshell	FalloutNV.esm
+MISC	00140C2F	Lead	Lead	FalloutNV.esm
+MISC	00140CA1	Broken Sentry Bot Toy	NVSentryBotToyItemBroken	FalloutNV.esm
+MISC	00140CA2	Sentry Bot Toy	NVSentryBotToyItem	FalloutNV.esm
+MISC	001429D3	Case, 12.7mm	Case127mm	FalloutNV.esm
+MISC	00144674	Legion Slave Ledger	VRRCLegionSlaveLedger	FalloutNV.esm
+MISC	00144EB6	Karl's Journal	VRRCKarlsJournal	FalloutNV.esm
+MISC	00146618	Radiation Suit Package	CampSearchlightRadSuit	FalloutNV.esm
+MISC	001466A8	Mildly Suspicious Package	VRRCCrimsonCaravanDrugs	FalloutNV.esm
+MISC	001466A9	Highly Suspicious Package	VRRCVault3Drugs	FalloutNV.esm
+MISC	00147748	Chewed Stealth Boy	VMS41ChewedStealthBoy	FalloutNV.esm
+MISC	001482D5	Suspicious Package	VRRCMisfitsDrugs	FalloutNV.esm
+MISC	001482F5	NCR Frag Grenade	CampSearchlightFragGrenade	FalloutNV.esm
+MISC	001482F6	NCR Radio Parts	CampSearchlightRadioParts02	FalloutNV.esm
+MISC	001482F7	NCR Computer Parts	CampSearchlightComputerParts02	FalloutNV.esm
+MISC	001482F8	NCR Radio Parts	CampSearchlightRadioParts	FalloutNV.esm
+MISC	001482F9	NCR Computer Parts	CampSearchlightComputerParts	FalloutNV.esm
+MISC	001482FA	NCR 10mm Pistol	CampSearchlight10mmPistol	FalloutNV.esm
+MISC	001482FB	NCR 9mm Submachine Gun	CampSearchlight9mmSMG	FalloutNV.esm
+MISC	001482FC	NCR Grenade Rifle	CampSearchlightGrenadeRifle	FalloutNV.esm
+MISC	00148430	Halford's Note	DogTagNoteMisc	FalloutNV.esm
+MISC	00148C25	Pretty Pretty Horsies: A History of the Mongol Empire	VRRCMongolsBook	FalloutNV.esm
+MISC	0014B29F	Camp Guardian Log Page	NVCGLogPage	FalloutNV.esm
+MISC	00154308	EggTimer	Timer01	FalloutNV.esm
+MISC	001554ED	Override Chip	VHDOverrideChip	FalloutNV.esm
+MISC	00157249	Surgical Tools	VMS35SurgicalTools	FalloutNV.esm
+MISC	00157381	Counterfeit Bottle Cap	CounterfeitCaps	FalloutNV.esm
+MISC	0015C629	Drained Microfusion Cell	DrainedMicrofusionCell	FalloutNV.esm
+MISC	0015C62A	Drained Electron Charge Pack	DrainedElectronChargePack	FalloutNV.esm
+MISC	0015C631	Drained Flamer Fuel Tank	DrainedFlamerFuelTank	FalloutNV.esm
+MISC	0015D914	Doggie Treat	DoggieTreat	FalloutNV.esm
+MISC	0015D9AF	Centaur Blood	NVCentaurBlood	FalloutNV.esm
+MISC	0015D9B0	Coyote Hide	NVCoyoteHide	FalloutNV.esm
+MISC	0015D9B1	Dog Hide	NVDogHide	FalloutNV.esm
+MISC	0015D9D7	Brotherhood Scout Report #3	HVScoutReport03	FalloutNV.esm
+MISC	0015D9D8	Brotherhood of Steel Mission Holotape	HVMissionDisc02	FalloutNV.esm
+MISC	0015D9D9	Brotherhood of Steel Mission Holotape	HVMissionDisc03	FalloutNV.esm
+MISC	0015D9DA	Brotherhood Scout Report #1	HVScoutReport01	FalloutNV.esm
+MISC	0015D9DB	Brotherhood of Steel Mission Holotape	HVMissionDisc01	FalloutNV.esm
+MISC	0015D9DC	Brotherhood Scout Report #2	HVScoutReport02	FalloutNV.esm
+MISC	0015DB37	Snow Globe - Mormon Fort	SnowglobeFortmormon	FalloutNV.esm
+MISC	0015DB38	Snow Globe - Mt. Charleston	SnowglobeMtCharleston	FalloutNV.esm
+MISC	0015DB39	Snow Globe - Hoover Dam	SnowglobeHooverDam	FalloutNV.esm
+MISC	0015DB3A	Snow Globe - Goodsprings	SnowglobeGoodsprings	FalloutNV.esm
+MISC	0015DB3B	Snow Globe - Test Site	SnowglobeTestSite	FalloutNV.esm
+MISC	0015DB3C	Snow Globe - Nellis AFB	SnowglobeNellis	FalloutNV.esm
+MISC	0015DB3D	Snow Globe - The Strip	SnowglobeTheStrip	FalloutNV.esm
+MISC	0015E10E	Evil Gnome	GawdyGnome	FalloutNV.esm
+MISC	0015E5BD	Gecko Egg	GeckoEgg	FalloutNV.esm
+MISC	0015E5BE	Fire Gecko Egg	FireGeckoEgg	FalloutNV.esm
+MISC	0015E5BF	Golden Gecko Egg	GoldenGeckoEgg	FalloutNV.esm
+MISC	0015E5C0	Mantis Egg	MantisEgg	FalloutNV.esm
+MISC	0015E5C1	Nightstalker Egg	NightstalkerEgg	FalloutNV.esm
+MISC	0015E5C2	Radscorpion Egg	RadscorpionEgg	FalloutNV.esm
+MISC	0015ECD6	Solar Array Parts	NellisArrayParts	FalloutNV.esm
+MISC	0015EF5A	Fridge	L38UpgradeRefrigerator	FalloutNV.esm
+MISC	0015EF9C	Spare Medical Supplies	VMS16bMedicalSupplies	FalloutNV.esm
+MISC	0015F011	Guest Wardrobe 2	L38UpgradeWardrobe4	FalloutNV.esm
+MISC	0015F012	Master Wardrobe 2	L38UpgradeWardrobe2	FalloutNV.esm
+MISC	0015F013	Suitcase 1	L38UpgradeSuitcase1	FalloutNV.esm
+MISC	0015F014	Gun Rack 1	L38UpgradeGunRack1	FalloutNV.esm
+MISC	0015F015	Gun Rack 2	L38UpgradeGunRack2	FalloutNV.esm
+MISC	0015F016	Weapon Trunk 1	L38UpgradeTrunk1	FalloutNV.esm
+MISC	0015F017	Weapon Trunk 2	L38UpgradeTrunk2	FalloutNV.esm
+MISC	0015F018	Suitcase 2	L38UpgradeSuitcase2	FalloutNV.esm
+MISC	0015F019	SS Vending Machine	L38UpgradessVendingmachine	FalloutNV.esm
+MISC	0015F01A	Liquor Cabinet	L38UpgradeDisplayCase1	FalloutNV.esm
+MISC	0015F01B	Crafting Locker 1	L38UpgradeLocker1	FalloutNV.esm
+MISC	0015F01C	Crafting Locker 2	L38UpgradeLocker2	FalloutNV.esm
+MISC	0015F01D	Gnome	L38UpgradeDisplayCase2	FalloutNV.esm
+MISC	0015F01E	Master Wardrobe 1	L38UpgradeWardrobe1	FalloutNV.esm
+MISC	0015F01F	Guest Wardrobe 1	L38UpgradeWardrobe3	FalloutNV.esm
+MISC	0015F101	Work Bench	L38UpgradeWorkBench	FalloutNV.esm
+MISC	0015F8C3	Caravan Deck	CaravanDeck	FalloutNV.esm
+MISC	0015FE13	Lottery Ticket	NiptonLotteryTicket	FalloutNV.esm
+MISC	0015FE47	Lottery Ticket	NiptonLotteryTicketValuable	FalloutNV.esm
+MISC	0016007F	Aster's Journal	HVAsterJournal	FalloutNV.esm
+MISC	001613D3	Recipes - Ruby's Spicy Casserole	RecipesRubysSpicyCasseroleItem	FalloutNV.esm
+MISC	0016163C	Yeast	Yeast	FalloutNV.esm
+MISC	0016189B	Holotape	VMQ01NoteObject	FalloutNV.esm
+MISC	001632E0	Differential Pressure Controller	HVFilterPart01	FalloutNV.esm
+MISC	001632E1	Reverse Pulse Cleaner	HVFilterPart02	FalloutNV.esm
+MISC	001632E2	HEPA 20 Cartridge Filter	HVFilterPart03	FalloutNV.esm
+MISC	001638F1	Remote Signal Transmitter	HVRemoteSignalTransmitter	FalloutNV.esm
+MISC	001645E3	Elder's Keycard	HVSelfDestructKeyCard01	FalloutNV.esm
+MISC	001645E4	Head Scribe's Keycard	HVSelfDestructKeyCard02	FalloutNV.esm
+MISC	001645E5	Head Paladin's Keycard	HVSelfDestructKeyCard03	FalloutNV.esm
+MISC	00166640	Ammo Box, .22LR Plinking	BoxAmmo22LRPlinking	FalloutNV.esm
+MISC	0016664E	Ammo Box, .223	BoxAmmo223	FalloutNV.esm
+MISC	0016664F	Ammo Box, .38 Special	BoxAmmo38Special	FalloutNV.esm
+MISC	00166650	Ammo Box, 5mm Surplus	BoxAmmo5mmSurplus	FalloutNV.esm
+MISC	00166651	Ammo Box, 5.56mm Surplus	BoxAmmo556mmSurplus	FalloutNV.esm
+MISC	00166653	Ammo Box, Electron Charge Pack, Bulk	BoxAmmoElectronChargePackBulk	FalloutNV.esm
+MISC	00166654	Ammo Box, Small Energy Cell, Bulk	BoxAmmoSmallEnergyCellBulk	FalloutNV.esm
+MISC	00166655	Ammo Box, Microfusion Cell, Bulk	BoxAmmoMicrofusionCellBulk	FalloutNV.esm
+MISC	00166656	Primer Box, .50 MG	BoxPrimers50MG	FalloutNV.esm
+MISC	00166657	Primer Box, Large Rifle	BoxPrimersLargeRifle	FalloutNV.esm
+MISC	00166658	Primer Box, Large Pistol	BoxPrimersLargePistol	FalloutNV.esm
+MISC	00166659	Primer Box, Small Rifle	BoxPrimersSmallRifle	FalloutNV.esm
+MISC	0016665B	Primer Box, Small Pistol	BoxPrimersSmallPistol	FalloutNV.esm
+MISC	0016665C	Jar, Rifle Powder	JarRiflePowder	FalloutNV.esm
+MISC	0016665D	Jar, Pistol Powder	JarPistolPowder	FalloutNV.esm
+MISC	00166D4E	Case Box, 10mm	BoxCase10mm	FalloutNV.esm
+MISC	00166D4F	Case Box, 12.7mm	BoxCase127mm	FalloutNV.esm
+MISC	00166D50	Case Box, 9mm	BoxCase9mm	FalloutNV.esm
+MISC	00166D51	Case Box, 5mm	BoxCase5mm	FalloutNV.esm
+MISC	00166D52	Case Box, 5.56mm	BoxCase556mm	FalloutNV.esm
+MISC	00166D53	Case Box, .357 Magnum	BoxCase357Magnum	FalloutNV.esm
+MISC	00166D54	Case Box, .44 Magnum	BoxCase44Magnum	FalloutNV.esm
+MISC	00166D55	Case Box, .308	BoxCase308	FalloutNV.esm
+MISC	00166D56	Case Box, .50 MG	BoxCase50MG	FalloutNV.esm
+MISC	00166D57	Case Box, .45-70 Gov't	BoxCase4570Govt	FalloutNV.esm
+MISC	00167F30	Freeside Squatter Camp Note	VFSNCRPasswordMiscItem	FalloutNV.esm
+MISC	00168A6C	Acoustic Guitar	AcousticGuitar	FalloutNV.esm
+MISC	00170F87	Empty Sunset Sarsaparilla Bottle	SSBottleEmptyNoFloat	FalloutNV.esm
+MISC	00173236	Legion Denarius, Mangled	LegionMoney1Mangled	FalloutNV.esm
+MISC	001735D2	Vault 13 Canteen	PreordVaultCanteen	FalloutNV.esm
+MISC	00173F7E	Primer Box, Shotshell	BoxPrimersShotshell	FalloutNV.esm
+MISC	00173F81	Hull Box, 12 Ga.	BoxHull12Ga	FalloutNV.esm
+MISC	00173F82	Hull Box, 20 Ga.	BoxHull20Ga	FalloutNV.esm
+MISC	0017509C	Schematics - Powder Charge	SchematicsPowderChargeItem	FalloutNV.esm
+MISC	00175AAC	Recipes - Brahmin Wellington	RecipesBrahminWellingtonItem	FalloutNV.esm
+MISC	00175AB2	Recipes - Cook-Cook's Fiend Stew	RecipesCookCooksFiendStewItem	FalloutNV.esm
+MISC	01013F71	Gold Bar	NVDLC01GoldBar	DeadMoney.esm
+MISC	01013B3C	Complimentary Voucher	NVDLC01FinalCompVoucher	DeadMoney.esm
+MISC	010136F6	Torn Journal	NVDLC01ETTornJournalMisc	DeadMoney.esm
+MISC	010136F5	Stained Page	NVDLC01ETStainedPageMisc	DeadMoney.esm
+MISC	010136F4	Journal	NVDLC01ETJournalMisc	DeadMoney.esm
+MISC	010132D6	Dean Domino's Blackmail Tape	NVDLC01DeanHolotape02	DeadMoney.esm
+MISC	010132D5	Vera Keyes' Audition	NVDLC01StarletAuditionTape01	DeadMoney.esm
+MISC	01012C8B	Sierra Madre Martini	NVDLC01SMMartini	DeadMoney.esm
+MISC	01011DE0	Jar of Cloud Residue	NVDLC01CRJar	DeadMoney.esm
+MISC	0100FFD6	Vera's Partitures	NVDLC01VeraPartitures	DeadMoney.esm
+MISC	0100FE80	Snow Globe - Sierra Madre	NVDLC01Snowglobe	DeadMoney.esm
+MISC	0100F2DD	Ghost Harvester Remains	NVDLC01GhostHarvesterRemains	DeadMoney.esm
+MISC	0100EF19	Embalming Fluid	NVDLC01ETNorthEnbalming	DeadMoney.esm
+MISC	0100ED5D	Spliced Holotape	NVDLC01StarletHolotape04	DeadMoney.esm
+MISC	0100ED5C	Dean Domino's "Saw Her Yesterday"	NVDLC01DeanHolotape01	DeadMoney.esm
+MISC	0100ED5B	Vera Keyes' "Begin Again"	NVDLC01StarletHolotape03	DeadMoney.esm
+MISC	0100ED5A	Vera Keyes' "Go to the Faraway"	NVDLC01StarletHolotape02	DeadMoney.esm
+MISC	0100ED59	Vera Keyes' "Let the Bright Tomorrow in"	NVDLC01StarletHolotape01	DeadMoney.esm
+MISC	0100E2D2	Electric Box Fuse	NVDLC01Gala02Fuse	DeadMoney.esm
+MISC	0100A846	Suites Security Password Note	NVDLC01SuitesSecurityPassword	DeadMoney.esm
+MISC	01009239	Suites Security Pass	NVDLC01PassSuitesSecurity	DeadMoney.esm
+MISC	0100661F	Maintenance Pass	NVDLC01PassMaintenance	DeadMoney.esm
+MISC	0100661E	Entertainer Pass	NVDLC01PassEntertainer	DeadMoney.esm
+MISC	020112F5	Compass Sensor Module	NVDLC02CompassModule	HonestHearts.esm
+MISC	020110FC	Tanned Green Gecko Hide	NVDLC02GeckoGreenHideTanned	HonestHearts.esm
+MISC	02010D99	Mining Explosives	NVDLC02MQ03ExplosivesFake	HonestHearts.esm
+MISC	02010729	Scripture	NVDLC02ScriptureMiscItem	HonestHearts.esm
+MISC	0200F85D	Li'l Scout Lunch Box	NVDLC02LilScoutLunch	HonestHearts.esm
+MISC	0200F84B	Green Gecko Hide	NVDLC02GeckoGreenHide	HonestHearts.esm
+MISC	0200F848	Green Gecko Egg	NVDLC02GreenGeckoEgg	HonestHearts.esm
+MISC	0200F702	Contaminated Medical Supply Kit	NVDLC02BrokenMedicalSupplyKit	HonestHearts.esm
+MISC	0200F6F1	Medical Supply Kit	NVDLC02MedicalSupplyKit	HonestHearts.esm
+MISC	0200EDF5	Snow Globe - Zion National Park	NVDLC02SnowGlobe	HonestHearts.esm
+MISC	0200D696	Grand Staircase Map Holotape	NVDLC02GrandStaircaseMap	HonestHearts.esm
+MISC	0200AE9F	Zion Canyon Map	NVDLC02ZionMap	HonestHearts.esm
+MISC	0200AAEF	Broken Compass	NVDLC02BrokenCompass	HonestHearts.esm
+MISC	0200A84A	White Legs War Totem	NVDLC02WhiteLegTotem	HonestHearts.esm
+MISC	02009E72	Case Box, .45 Auto	NVDLC02BoxCase45Auto	HonestHearts.esm
+MISC	02009E71	Case, .45 Auto	NVDLC02Case45Auto	HonestHearts.esm
+MISC	0200994C	Ghost of She's Paw	NVDLC02GhostofShePaw	HonestHearts.esm
+MISC	020093C4	Walkie-Talkie	NVDLC02WalkieTalkie	HonestHearts.esm
+MISC	020093C3	Compass	NVDLC02Compass	HonestHearts.esm
+MISC	030169F4	Recipes - Melee Weapons Skill Book	NVDLC03RecipeSkillBookMeleeWeapITEM	OldWorldBlues.esm
+MISC	030169F1	Recipes - Unarmed Skill Book	NVDLC03RecipeSkillBookUnarmedITEM	OldWorldBlues.esm
+MISC	030169F0	Recipes - Survival Skill Book	NVDLC03RecipeSkillBookSurvivalITEM	OldWorldBlues.esm
+MISC	030169EF	Recipes - Speech Skill Book	NVDLC03RecipeSkillBookSpeechITEM	OldWorldBlues.esm
+MISC	030169EE	Recipes - Sneak Skill Book	NVDLC03RecipeSkillBookSneakITEM	OldWorldBlues.esm
+MISC	030169ED	Recipes - Science Skill Book	NVDLC03RecipeSkillBookScienceITEM	OldWorldBlues.esm
+MISC	030169EC	Recipes - Repair Skill Book	NVDLC03RecipeSkillBookRepairITEM	OldWorldBlues.esm
+MISC	030169EA	Recipes - Medicine Skill Book	NVDLC03RecipeSkillBookMedicineITEM	OldWorldBlues.esm
+MISC	030169E9	Recipes - Lockpick Skill Book	NVDLC03RecipeSkillBookLockpickingITEM	OldWorldBlues.esm
+MISC	030169E8	Recipes - Guns Skill Book	NVDLC03RecipeSkillBookGunsITEM	OldWorldBlues.esm
+MISC	030169E7	Recipes - Explosives Skill Book	NVDLC03RecipeSkillBookExplosivesITEM	OldWorldBlues.esm
+MISC	030169E6	Recipes - Energy Weapons Skill Book	NVDLC03RecipeSkillBookEnergyWeapITEM	OldWorldBlues.esm
+MISC	030169E5	Recipes - Barter Skill Book	NVDLC03RecipeSkillBookBarterITEM	OldWorldBlues.esm
+MISC	0301424A	Damaged Satellite Dish	NVDLC03SatelliteDish	OldWorldBlues.esm
+MISC	03014249	Broken Detonator	NVDLC03BrokenDetonator	OldWorldBlues.esm
+MISC	03014248	Deactivated Bomb Collar	NVDLC03DamagedCollar	OldWorldBlues.esm
+MISC	03014247	Spare Component	NVDLC03SpareComponent	OldWorldBlues.esm
+MISC	030141E4	Dala's Teddy Bear	NVDLC03TeddyBear	OldWorldBlues.esm
+MISC	03011FCA	Blank Book	NVDLC03BlankBookMISC	OldWorldBlues.esm
+MISC	03011FBD	Dried Maize	NVDLC03DriedMaizeMISC	OldWorldBlues.esm
+MISC	03011FBC	Dried Jalapeño Pepper	NVDLC03DriedJalapenoMISC	OldWorldBlues.esm
+MISC	03011FBB	Dried Honey Mesquite Pod	NVDLC03DriedHoneyMesquiteMISC	OldWorldBlues.esm
+MISC	03011FBA	Dried Xander Root	NVDLC03DriedXanderRootMISC	OldWorldBlues.esm
+MISC	03011FB9	Dried Prickly Pear Fruit	NVDLC03DriedPricklyPearMISC	OldWorldBlues.esm
+MISC	03011FB8	Dried Broc Flower	NVDLC03DriedBrocFlowerMISC	OldWorldBlues.esm
+MISC	03011FB7	Dried Banana Yucca Fruit	NVDLC03DriedBananaYuccaMISC	OldWorldBlues.esm
+MISC	03011FB6	Dried Pinto Bean Pod	NVDLC03DriedPintoBeanPodMISC	OldWorldBlues.esm
+MISC	03011FB5	Dried Barrel Cactus Fruit	NVDLC03DriedBarrelCactusMISC	OldWorldBlues.esm
+MISC	03011FB4	Dried Nevada Agave Fruit	NVDLC03DriedNevadaAgaveMISC	OldWorldBlues.esm
+MISC	03011FB2	Dried White Horsenettle	NVDLC03DriedWhiteHorsenettleMISC	OldWorldBlues.esm
+MISC	03011382	Gabe's Bowl	NVDLC03GabesBowl	OldWorldBlues.esm
+MISC	030104E2	Your Brain	NVDLC03PlayerBrain	OldWorldBlues.esm
+MISC	030104E1	Your Heart	NVDLC03PlayerHeart	OldWorldBlues.esm
+MISC	030104E0	Your Spine	NVDLC03PlayerSpine	OldWorldBlues.esm
+MISC	0300E847	X-13 Document	NVDLC03X13TestItemA	OldWorldBlues.esm
+MISC	0300E38D	Primer and Powder Pack	NVDLC03ReloadingPack	OldWorldBlues.esm
+MISC	0300E38B	Upgrade - Auto-Doc Cosmetic Surgery Module	NVDLC03SinkUpgradeAutoDocCosmetic	OldWorldBlues.esm
+MISC	0300E314	Upgrade - Auto-Doc Barber Module	NVDLC03SinkUpgradeAutoDocBarber	OldWorldBlues.esm
+MISC	0300E313	Upgrade - Refrigerator	NVDLC03SinkUpgradeRefrigerator	OldWorldBlues.esm
+MISC	0300CDC6	Snow Globe - Big MT	NVDLC03SnowGlobe	OldWorldBlues.esm
+MISC	0300BEAC	Prototype X-13 Chest Plate	NVDLC03X13SuitChest	OldWorldBlues.esm
+MISC	0300BEAB	Prototype X-13 Gloves	NVDLC03X13SuitGloves	OldWorldBlues.esm
+MISC	0300BEAA	Prototype X-13 Boots	NVDLC03X13SuitBoots	OldWorldBlues.esm
+MISC	0400D6C3	Seymour	NVDLC04WWSeymour01	LonesomeRoad.esm
+MISC	0400D4E1	Roughin' It! Bedroll Kit	NVDLC04RoughinItBedrollNoPhysics	LonesomeRoad.esm
+MISC	0400CBBF	Rocket Canister	NVDLC04BoxAmmoRocketCanister	LonesomeRoad.esm
+MISC	0400CA7D	Rawr's Talon	NVDLC04DeathclawHandUnique	LonesomeRoad.esm
+MISC	0400C7DF	Blank Magazine	NVDLC04BlankMagazineMISC	LonesomeRoad.esm
+MISC	0400BBE9	Eyebot Upgrade Circuit Board	NVDLC04EDEUpgrade	LonesomeRoad.esm
+MISC	04009FEB	Note	NVDLC04DyingBreathPaper	LonesomeRoad.esm
+MISC	0400930F	Tunneler Hide	NVDLC04TunnelerHide	LonesomeRoad.esm
+MISC	04004687	Snow Globe - Lonesome Road	NVDLC04Snowglobe	LonesomeRoad.esm
+MISC	1500CF93	Vending Machine Code - "Tales of a Junktown Jerky Vendor"	PWBDLCxDMVendingSkillBookBarter	DLC Enhancements.esp
+MISC	1500CF94	Vending Machine Code - "U.S. Army: 30 Handy Flamethrower Recipes"	PWBDLCxDMVendingSkillBookBigGuns	DLC Enhancements.esp
+MISC	1500CF95	Vending Machine Code - "Pugilism Illustrated"	PWBDLCxDMVendingSkillBookUnarmed	DLC Enhancements.esp
+MISC	1500CF96	Vending Machine Code - "Wasteland Survival Guide"	PWBDLCxDMVendingSkillBookSurvival	DLC Enhancements.esp
+MISC	1500CF97	Vending Machine Code - "Lying, Congressional Style"	PWBDLCxDMVendingSkillBookSpeech	DLC Enhancements.esp
+MISC	1500CF98	Vending Machine Code - "Chinese Army: Spec. Ops. Training Manual"	PWBDLCxDMVendingSkillBookSneak	DLC Enhancements.esp
+MISC	1500CF99	Vending Machine Code - "Big Book of Science"	PWBDLCxDMVendingSkillBookScience	DLC Enhancements.esp
+MISC	1500CF9A	Vending Machine Code - "Dean's Electronics"	PWBDLCxDMVendingSkillBookRepair	DLC Enhancements.esp
+MISC	1500CF9B	Vending Machine Code - "Grognak the Barbarian"	PWBDLCxDMVendingSkillBookMelee	DLC Enhancements.esp
+MISC	1500CF9C	Vending Machine Code - "D.C. Journal of Internal Medicine"	PWBDLCxDMVendingSkillBookMedicine	DLC Enhancements.esp
+MISC	1500CF9D	Vending Machine Code - "Tumblers Today"	PWBDLCxDMVendingSkillBookLockpicking	DLC Enhancements.esp
+MISC	1500CF9E	Vending Machine Code - "Guns and Bullets"	PWBDLCxDMVendingSkillBookGuns	DLC Enhancements.esp
+MISC	1500CF9F	Vending Machine Code - "Duck and Cover!"	PWBDLCxDMVendingSkillBookExplosives	DLC Enhancements.esp
+MISC	1500CFA0	Vending Machine Code - "Nikola Tesla and You"	PWBDLCxDMVendingSkillBookEnergyWeapons	DLC Enhancements.esp
+MISC	1D008934	Jimmy's Bear	CG01TeddyBear01Jimmy	TGMIO.esm
+MISC	1E016FE6	Coffee Mug	UVRFloatingCoffeeMug01	UncannyValleyResearch.esp
+MISC	2200123C	Dried Coyote Tobacco Chew	SinkRedesignedDriedTobaccoMISC	The Sink Redesigned.esm
+MISC	2200123D	Dried Buffalo Gourd Seed	SinkRedesignedDriedGourdMISC	The Sink Redesigned.esm
+MISC	43003D5E	Mojave Express Stampbook	AuthorisationStampBook	FreePostMojave.esm
+MISC	430080A0	Primm Dropbox Stamp	AuthorisationStampPrimm	FreePostMojave.esm
+MISC	4300865C	Novac Dropbox Stamp	AuthorisationStampNovac	FreePostMojave.esm
+MISC	4300865D	Freeside Dropbox Stamp	AuthorisationStampFreeside	FreePostMojave.esm
+MISC	4300865E	Strip Dropbox Stamp	AuthorisationStampStrip	FreePostMojave.esm
+MISC	43001663	Mojave Dropbox Stamp	AuthorisationStamp	FreePostMojave.esm
+MISC	5C001662	Empty Bottle	WOxBottleGeneric	Water Overhaul.esp
+MISC	5D0684EB	Enhanced Movement	EMItemMCM	Enhanced Movement.esp
+MISC	60000867	Case, .22LR	SACCase22LR	Supplemental Ammo Crafting.esp
+MISC	6A001657	RAD	RADMCMItem	RAD.esp
+MISC	6C000AFC	Dynamic Weapon Spread	DWSMCMItem	DynamicWeaponSpread.esp
+MISC	6D000DC2	B42 Descriptions	ItemDescriptionsMCMdummy	B42Descriptions.esp
+MISC	71001902	Just Mods	JDCMCMItem	JustAssortedMods.esp
+MISC	71003902	Just Mods	JHIMCMItem	JustAssortedMods.esp
+MISC	71002902	Just Mods	JHMMCMItem	JustAssortedMods.esp
+MISC	71009902	Just Mods	JHBMCMItem	JustAssortedMods.esp
+MISC	71008902	Just Mods	JVSMCMItem	JustAssortedMods.esp
+MISC	71004902	Just Mods	JVOMCMItem	JustAssortedMods.esp
+MISC	71006902	Just Mods	JWHMCMItem	JustAssortedMods.esp
+MISC	71005902	Just Mods	JLMMCMItem	JustAssortedMods.esp
+MISC	7100A902	Just Mods	JBTMCMItem	JustAssortedMods.esp
+MISC	740058E8	JIP CC&C	JIPCCCMCMLabel	JIP Companions Command & Control.esp
+MISC	770066F6	Legion Denarius	migAmmoCoinshot	AmmoScriptFixes.esp
+MISC	7700B170	Legion Denarius, Mangled	migAmmoCoinshot01	AmmoScriptFixes.esp
+MISC	7D0074F3	Reload Reloaded	migReloaderMCMToken	Reload Reloaded.esp
+MISC	8C03EE9D	Titans of The New West	TNWItemMCM	Titans of The New West.esp
+MISC	A9002288	3 Ball	pool3ball	MeshReplacerBilliards.esp
+MISC	A9002289	4 Ball	pool4ball	MeshReplacerBilliards.esp
+MISC	A900228A	6 Ball	pool6ball	MeshReplacerBilliards.esp
+MISC	A900228B	7 Ball	pool7ball	MeshReplacerBilliards.esp
+MISC	A900228C	9 Ball	pool9ball	MeshReplacerBilliards.esp
+MISC	A900228D	11 Ball	pool11ball	MeshReplacerBilliards.esp
+MISC	A900228E	12 Ball	pool12ball	MeshReplacerBilliards.esp
+MISC	A900228F	14 Ball	pool14ball	MeshReplacerBilliards.esp
+MISC	A9002290	15 Ball	pool15ball	MeshReplacerBilliards.esp
+MISC	A9002287	1 Ball	pool1ball	MeshReplacerBilliards.esp
+MISC	B9001031	Broken Tesla	MCMetalTeslaBrokenScripted	ArmorMerge.esp
+MISC	B900104B	Brotherhood Armor Backpack kit	MCArmorCombatBOSmodB	ArmorMerge.esp
+MISC	B900104C	Brotherhood Armor Reinforcement Kit	MCArmorCombatBOSmodR	ArmorMerge.esp
+MISC	B900102C	Broken Tesla	MCMetalTeslaBroken	ArmorMerge.esp
+MISC	BA00080B	Targeting Computer	SMMGTargetingComputer	WeaponMerge.esp
+MISC	C2001381	B42 Melee Bash	B42BashMCMdummy	B42Bash.esp
+MISC	C6000DBF	Realtime Weapon Modding	B42RWMSMCMmisc	B42 RWMS.esp
+MISC	C7000800	Quick Disarm	QDMCMItem	Quick Disarm.esp
+MISC	C9000800	Bobby Pin	Dummy	Mod Delivery.esp
+MISC	D9000863	Dynamic Controller	DCMmcmItem	Dynamic Controller.esp
+MISC	D90008B0	         - Holstered	DCMmcmItem2	Dynamic Controller.esp
+BOOK	00160227	Wasteland Survival Guide	BookSkillSurvival	FalloutNV.esm
+BOOK	000C5634	Wasteland Survival Guide	MS03SurvivalGuideBookItem	FalloutNV.esm
+BOOK	000BACFE	Paradise Lost	FFUndeworldParadiseLostBook	FalloutNV.esm
+BOOK	000AB2EF	You're SPECIAL!	BabyBookStatic	FalloutNV.esm
+BOOK	0006A80C	Duck and Cover!	BookSkillExplosives	FalloutNV.esm
+BOOK	00034048	U.S. Army: 30 Handy Flamethrower Recipes	BookSkillBigGuns	FalloutNV.esm
+BOOK	00034046	Tumblers Today	BookSkillLockpicking	FalloutNV.esm
+BOOK	00034045	Chinese Army: Spec. Ops. Training Manual	BookSkillSneak	FalloutNV.esm
+BOOK	00034044	Lying, Congressional Style	BookSkillSpeech	FalloutNV.esm
+BOOK	00034043	D.C. Journal of Internal Medicine	BookSkillMedicine	FalloutNV.esm
+BOOK	00034042	Tales of a Junktown Jerky Vendor	BookSkillBarter	FalloutNV.esm
+BOOK	00034041	Nikola Tesla and You	BookSkillEnergyWeapons	FalloutNV.esm
+BOOK	00034040	Grognak the Barbarian	BookSkillMelee	FalloutNV.esm
+BOOK	0003403F	Pugilism Illustrated	BookSkillUnarmed	FalloutNV.esm
+BOOK	0003403E	Guns and Bullets	BookSkillGuns	FalloutNV.esm
+BOOK	0003403D	Dean's Electronics	BookSkillRepair	FalloutNV.esm
+BOOK	0003403C	Big Book of Science	BookSkillScience	FalloutNV.esm
+BOOK	0002D3B2	Survival Guide Manuscript	MS03GuideManuscript	FalloutNV.esm
+BOOK	0002D3A4	Big Book of Science	MS03ScienceBook	FalloutNV.esm
+BOOK	0002D3A3	Motivational Secrets of the Stars	MS03MotivationalBook	FalloutNV.esm
+IMOD	000EEA70	Mid-Range Scope	ModNVTrailCarbineScope	FalloutNV.esm
+IMOD	000EEA72	Brush Gun Forged Receiver	ModNVBrushGunForgedReceiver	FalloutNV.esm
+IMOD	000EED39	Cby. Rep. Custom Action	ModNVCowboyRepeaterCustomAction	FalloutNV.esm
+IMOD	000EED3A	Cby. Rep. Long Tube	ModNVCowboyRepeaterLongTube	FalloutNV.esm
+IMOD	000EED3B	Cby. Rep. Maple Stock	ModNVCowboyRepeaterMapleStock	FalloutNV.esm
+IMOD	000EED3C	Basic Pistol Scope	ModNV9mmPistolScope	FalloutNV.esm
+IMOD	000EED3D	9mm Pistol Extended Mags	ModNV9mmPistolExtMags	FalloutNV.esm
+IMOD	000EEED7	Varmint Rifle Silencer	ModNVVarmintRifleSilencer	FalloutNV.esm
+IMOD	000EEED8	Varmint Rifle Extended Mags	ModNVVarmintRifleExtMags	FalloutNV.esm
+IMOD	000EEED9	Light Revolver HD Cylinder	ModNV357RevolverHDCylinder	FalloutNV.esm
+IMOD	000EEEDA	Light Revolver Long Barrel	ModNV357RevolverLongBarrel	FalloutNV.esm
+IMOD	000EEEDB	Varmint Rifle Night Scope	ModNVVarmintRifleNightScope	FalloutNV.esm
+IMOD	000F0FE8	12ga. Shotgun Long Tube	ModNVHuntingShotgunLongTube	FalloutNV.esm
+IMOD	000F0FE9	12ga. Shotgun Choke	ModNVHuntingShotgunChoke	FalloutNV.esm
+IMOD	000F18FC	Basic SMG Drums	ModNV9mmSMGDrums	FalloutNV.esm
+IMOD	0010B968	Basic SMG Light Bolt	ModNV9mmSMGLightBolt	FalloutNV.esm
+IMOD	0010C1AD	Fat Man Little Boy Kit	ModNVFatManLittleBoyKit	FalloutNV.esm
+IMOD	0010C850	Svc. Rifle Upgraded Springs	ModNVServiceRifleUpgradedSprings	FalloutNV.esm
+IMOD	0010C851	Svc. Rifle Forged Receiver	ModNVServiceRifleForgedReceiver	FalloutNV.esm
+IMOD	0010C852	Light Machine Gun Expanded Drums	ModNVLightMGExpandedDrums	FalloutNV.esm
+IMOD	0010C854	Energy Recycler	ModNVLaserRCWRecycler	FalloutNV.esm
+IMOD	0010C855	P94 Plasma Caster HS Electrode	ModNVPlasmaCasterHSElectrode	FalloutNV.esm
+IMOD	0010C856	Long Tube Kit	ModNVGrenadeRifleLongBarrel	FalloutNV.esm
+IMOD	0010C857	Grenade MG High-Speed Kit	ModNVGrenadeMachinegunHSKit	FalloutNV.esm
+IMOD	0010C858	10mm Pistol Extended Mags	ModNV10mmPistolExtMags	FalloutNV.esm
+IMOD	0010C859	10mm Pistol Laser Sight	ModNV10mmPistolLaserSight	FalloutNV.esm
+IMOD	0010C85B	Hi Cal Pistol Scope	ModNV44RevolverScope	FalloutNV.esm
+IMOD	0010C85C	.44 Revolver Heavy Frame	ModNV44RevolverHeavyFrame	FalloutNV.esm
+IMOD	0010C85D	Medium SMG Extended Mags	ModNV10mmSMGExtMags	FalloutNV.esm
+IMOD	0010C85E	Medium SMG Compensator	ModNV10mmSMGRecoilCompensator	FalloutNV.esm
+IMOD	0010C85F	Flamer Expanded Tanks	ModNVFlamerExpandedTanks	FalloutNV.esm
+IMOD	0010C860	Rifle Scope	ModNVHuntingRifleScope	FalloutNV.esm
+IMOD	0010C861	Rifle Custom Action	ModNVHuntingRifleCustomAction	FalloutNV.esm
+IMOD	0010C862	Rifle Extended Mag Set	ModNVHuntingRifleExtMag	FalloutNV.esm
+IMOD	0010C863	Extended Magazine Set	ModNVAssaultCarbineExtMags	FalloutNV.esm
+IMOD	0010C864	DKS-501 Sniper Rifle Suppressor Barrel	ModNVSniperRifleSuppressor	FalloutNV.esm
+IMOD	0010C865	DKS-501 Sniper Rifle Carbon Fiber Parts	ModNVSniperRifleCarbonFiberParts	FalloutNV.esm
+IMOD	0010C866	Minigun Damped Subframe	ModNVMinigunDampedSubframe	FalloutNV.esm
+IMOD	0010C867	Minigun High-Speed Motor	ModNVMinigunHighSpeedMotor	FalloutNV.esm
+IMOD	0010C868	Laser Rifle Scope	ModNVLaserRifleScope	FalloutNV.esm
+IMOD	0010C869	Laser Rifle Focus Optics	ModNVLaserRifleFocusOptics	FalloutNV.esm
+IMOD	0010C86A	Laser Rifle Beam Splitter	ModNVLaserRifleBeamSplitter	FalloutNV.esm
+IMOD	0010C86B	Magnetic Accelerator Components	ModNVPlasmaRifleMagneticAccelerator	FalloutNV.esm
+IMOD	0010C86C	Gat. Laser Focus Optics	ModNVGatlingLaserFocusOptics	FalloutNV.esm
+IMOD	0010C86D	Gat. Laser CF Frame	ModNVGatlingLaserCFFrame	FalloutNV.esm
+IMOD	0010C86E	Miss. Launcher Guidance Sys.	ModNVMissileLauncherGuidanceSys	FalloutNV.esm
+IMOD	0010C86F	Sil. .22 SMG Exp. Drums	ModNVSilenced22SMGDrums	FalloutNV.esm
+IMOD	00129878	Automatic Pistol Silencer	ModNV10mmPistolSilencer	FalloutNV.esm
+IMOD	00147620	12.7mm Pistol Silencer	ModNV127mmPistolSilencer	FalloutNV.esm
+IMOD	001476B0	Hi Cal Silencer	ModNV127mmSubmachinegunSilencer	FalloutNV.esm
+IMOD	01012804	Auto. Rifle Upgr. Internals	ModNVDLC01AutoRifleUpgradedInternals	DeadMoney.esm
+IMOD	01012805	Holorifle Reinf. Components	ModNVDLC01HolorifleReinforced	DeadMoney.esm
+IMOD	01012806	Bear Trap Fist HD Springs	ModNVDLC01BearTrapFistHeavyDutySprings	DeadMoney.esm
+IMOD	01013B1A	Holorifle Focus Optics	ModNVDLC01HolorifleFocusOptics	DeadMoney.esm
+IMOD	01013B20	Holorifle Adv. Calibration	ModNVDLC01HolorifleAdvancedCalibration	DeadMoney.esm
+IMOD	02008E17	.45 AP HD Slide	ModNVDLC0245AutoPistolHDSlide	HonestHearts.esm
+IMOD	02008E18	.45 AP Silencer	ModNVDLC0245AutoPistolSilencer	HonestHearts.esm
+IMOD	0200996A	.45 Auto SMG Comp.	ModNVDLC0245AutoSubmachinegunCompensator	HonestHearts.esm
+IMOD	0200996B	.45 Auto SMG Drums	ModNVDLC0245AutoSubmachinegunDrums	HonestHearts.esm
+IMOD	0200CC05	War Club Casings	ModNVDLC02WarClubCasing	HonestHearts.esm
+IMOD	0200CC06	War Club Honors	ModNVDLC02WarClubHonors	HonestHearts.esm
+IMOD	030155C5	K9000 Mod - Resla Roil	NVDLC03ModK9000ReslaRoil	OldWorldBlues.esm
+IMOD	030155C4	LAER Mod - Auxiliary Recharger Clip	NVDLC03ModLAERAuxRecharger	OldWorldBlues.esm
+IMOD	030155C3	LAER Mod - Prismatic Lens	NVDLC03ModLAERPrismLens	OldWorldBlues.esm
+IMOD	030155C2	K9000 Mod - Mentat Chow	NVDLC03ModK9000MentatChow	OldWorldBlues.esm
+IMOD	0400925D	Red Glare Auto Launcher	ModNVDLC04RedGlareAutoLauncher	LonesomeRoad.esm
+IMOD	0400925C	SMMG Extended Magazine	ModNVDLC04SMMGExtendedMag	LonesomeRoad.esm
+IMOD	0400925B	SMMG Mechanical Upgrade	ModNVDLC04SMMGMechanicalUpgrade	LonesomeRoad.esm
+IMOD	0400925A	SMMG Recoil Compensator	ModNVDLC04SMMGRecoilCompensator	LonesomeRoad.esm
+IMOD	04009259	Red Glare Alpha Strike	ModNVDLC04RedGlareAlphaStrike	LonesomeRoad.esm
+IMOD	04009258	Red Glare Far Sighting	ModNVDLC04RedGlareFarSighting	LonesomeRoad.esm
+IMOD	05000A17	Mod Test Supress	ModTestSuppress	GunRunnersArsenal.esm
+IMOD	0500084B	YK42b PR Hi-Cap Terminal	NVDLC05ModNVTriBeamLaserRifleHighCapTerminal	GunRunnersArsenal.esm
+IMOD	0500084A	YK42b PR HD Caps	NVDLC05ModNVTriBeamLaserRifleHDCapacitors	GunRunnersArsenal.esm
+IMOD	05000849	YK42b PR Focus Optics	NVDLC05ModNVTriBeamLaserRifleFocusOptics	GunRunnersArsenal.esm
+IMOD	05000847	Ripper HD Chain	NVDLC05ModNVRipperHeavyDutyChain	GunRunnersArsenal.esm
+IMOD	05000846	Ripper Carbide Teeth	NVDLC05ModNVRipperCarbideTeeth	GunRunnersArsenal.esm
+IMOD	05000845	Power Fist Ported Chambers	NVDLC05ModNVPowerFistPortedChambers	GunRunnersArsenal.esm
+IMOD	05000844	Power Fist Hi-Cap Valves	NVDLC05ModNVPowerFistHighCapValves	GunRunnersArsenal.esm
+IMOD	05000843	Power Fist Chromed Tubes	NVDLC05ModNVPowerFistChromedTubes	GunRunnersArsenal.esm
+IMOD	05000842	Plas. Pistol Recycler	NVDLC05ModNVPlasmaPistolRecycler	GunRunnersArsenal.esm
+IMOD	05000841	Plas. Pistol Mag. Accelerator	NVDLC05ModNVPlasmaPistolMagneticAccelerator	GunRunnersArsenal.esm
+IMOD	05000840	Plas. Pistol Hi-Energy Ionizer	NVDLC05ModNVPlasmaPistolHighEnergyIonizer	GunRunnersArsenal.esm
+IMOD	0500083F	Plasma Def. Sheath Stabilizer	NVDLC05ModNVPlasmaDefenderSheathStabilizer	GunRunnersArsenal.esm
+IMOD	0500083E	Plasma Def. Scope	NVDLC05ModNVPlasmaDefenderScope	GunRunnersArsenal.esm
+IMOD	0500083D	Plasma Def. Hi-Cap Terminal	NVDLC05ModNVPlasmaDefenderHighCapTerminal	GunRunnersArsenal.esm
+IMOD	0500083C	Laser Pistol Recycler	NVDLC05ModNVLaserPistolRecycler	GunRunnersArsenal.esm
+IMOD	0500083B	Laser Pistol Focus Optics	NVDLC05ModNVLaserPistolFocusOptics	GunRunnersArsenal.esm
+IMOD	0500083A	Chinese Laser Pistol Combat Sights	NVDLC05ModNVLaserPistolCombatSights	GunRunnersArsenal.esm
+IMOD	05000839	Katana Protective Sheath	NVDLC05ModNVKatanaProtectiveSheath	GunRunnersArsenal.esm
+IMOD	05000838	Katana Golden Parts	NVDLC05ModNVKatanaBalancedGrip	GunRunnersArsenal.esm
+IMOD	05000837	Katana Authentic Blade	NVDLC05ModNVKatanaAuthenticBlade	GunRunnersArsenal.esm
+IMOD	05000836	Hunting Rev. 6-Shot Cylinder	NVDLC05ModNVHuntingRevolverSixShotCylinder	GunRunnersArsenal.esm
+IMOD	05000834	Hunting Rev. Match Barrel	NVDLC05ModNVHuntingRevolverMatchBarrel	GunRunnersArsenal.esm
+IMOD	05000833	Chainsaw HD Chain	NVDLC05ModNVChainsawHeavyDutyChain	GunRunnersArsenal.esm
+IMOD	05000832	Chainsaw Carbide Teeth	NVDLC05ModNVChainsawCarbideTeeth	GunRunnersArsenal.esm
+IMOD	05000831	Chainsaw Alloy Frame	NVDLC05ModNVChainsawAlloyFrame	GunRunnersArsenal.esm
+IMOD	05000830	Baseball Bat Nails	NVDLC05ModNVBaseballBatNails	GunRunnersArsenal.esm
+IMOD	0500082F	Baseball Bat Maple Body	NVDLC05ModNVBaseballBatMapleBody	GunRunnersArsenal.esm
+IMOD	0500082E	Baseball Bat Cork Core	NVDLC05ModNVBaseballBatCorkCore	GunRunnersArsenal.esm
+IMOD	0500082D	Assault Carb. Light Bolt	NVDLC05ModNVAssaultCarbineLightBolt	GunRunnersArsenal.esm
+IMOD	0500082C	Assault Carb. Forged Receiver	NVDLC05ModNVAssaultCarbineForgedReceiver	GunRunnersArsenal.esm
+IMOD	0500082B	Assault Carb. Ext. Mags	NVDLC05ModNVAssaultCarbineExtendedMags	GunRunnersArsenal.esm
+IMOD	0500082A	Anti-Mat. Rifle Suppressor	NVDLC05ModNVAntiMaterielRifleSuppressor	GunRunnersArsenal.esm
+IMOD	05000829	Anti-Mat. Rifle Custom Bolt	NVDLC05ModNVAntiMaterielRifleCustomBolt	GunRunnersArsenal.esm
+IMOD	05000828	Anti-Mat. Rifle CF Parts	NVDLC05ModNVAntiMaterielRifleCarbonFiberParts	GunRunnersArsenal.esm
+IMOD	05000827	25mm G. APW Upgraded Int.	NVDLC05ModNV25mmGrenadeAPWUpgradedInternals	GunRunnersArsenal.esm
+IMOD	05000826	25mm G. APW Long Barrel	NVDLC05ModNV25mmGrenadeAPWLongBarrel	GunRunnersArsenal.esm
+IMOD	05000825	25mm G. APW Exp. Drum	NVDLC05ModNV25mmGrenadeAPWExpandedDrum	GunRunnersArsenal.esm
+IMOD	05000824	12.7mm SMG Suppressor	NVDLC05ModNV127mmSMGSuppressor	GunRunnersArsenal.esm
+IMOD	05000823	12.7mm SMG Stock	NVDLC05ModNV127mmSMGStackedMagazine	GunRunnersArsenal.esm
+IMOD	05000822	12.7mm SMG Sight	NVDLC05ModNV127mmSMGLaserSight	GunRunnersArsenal.esm
+IMOD	1817BBE6	Service Rifle Reflex Sight	ModNVServiceRifleReflexSight	Goodies.esp
+IMOD	1817BBE7	Marksman Carbine Extended Magazines	ModNVMarksmanCarbineExtMags	Goodies.esp
+IMOD	1817BBE8	Trail Carbine Laminate Stock	ModNVTrailCarbineLam	Goodies.esp
+IMOD	1817BBE9	Trail Carbine Custom Action	ModNVTrailCarbineSteel	Goodies.esp
+IMOD	1817BBEA	Ripper Light Frame	NVDLC05ModNVRipperLightFrame	Goodies.esp
+IMOD	1817BBEB	.45 Auto Pistol Improved Sights	ModNVDLC0245AutoPistolNightSights	Goodies.esp
+IMOD	1817BBF4	Hunting Revolver Upgraded Scope	NVDLC05ModNVHuntingRevolverUpgradedScope	Goodies.esp
+IMOD	BA003DEB	Lever Action Bronze Body	ModNVLARBronzeBody	WeaponMerge.esp
+IMOD	BA003DEC	Lever Action Refurbed Stock	ModNVLARNewStock	WeaponMerge.esp
+IMOD	BA003DED	Lever Action Modern Sights	ModNVLARModernSights	WeaponMerge.esp
+IMOD	BA003DFC	Maple Stock	ModNVDoubleBarrelShotgunMapleStock	WeaponMerge.esp
+IMOD	BA003DFD	Double Barrel Choke	ModNVDoubleBarrelShotgunChoke	WeaponMerge.esp
+IMOD	BA003E0A	DKS Extended Mag	ModNVDKSExtMags	WeaponMerge.esp
+IMOD	BA003E0B	DKS Bash Kit	ModNVDKSBashKit	WeaponMerge.esp
+IMOD	D4002879	10mm Combat Pistol Heavy Frame	ModNVN80HeavyFrame	10mmpistolRedux.esp
+IMOD	D4006A2B	10mm Autoloading Stub Barrel	ModNV10mm6520Stub	10mmpistolRedux.esp
+IMOD	D4006A2C	10mm Autoloading Scope	ModNV10mm6520Scope	10mmpistolRedux.esp

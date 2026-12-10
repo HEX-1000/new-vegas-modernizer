@@ -1,0 +1,5 @@
+; MU Another Millenia balance once per session after Caliber Based Damage at 6 s
+if eval (IsModLoaded "mil.esp") && (player.AuxVarGetFlt "*MUAMBal") == 0
+	player.AuxVarSetFlt "*MUAMBal" 1
+	CallAfterSeconds 9 (CompileScript "MU\AMBalance.txt")
+endif

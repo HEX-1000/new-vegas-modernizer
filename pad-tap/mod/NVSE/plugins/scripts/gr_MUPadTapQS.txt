@@ -1,0 +1,45 @@
+; MU Pad Tap, the Quick Select guard: run once at every game start by JIP LN's script runner (the gr_ prefix).
+; On the pad LB with D-pad up holds Z (Controller Support.ini, SHIFT_DPAD_UP 44), the menu key of Realtime Weapon
+; Modding System. The game still gets D-pad up, so Quick Select Throwables opens its throwables menu as well and
+; takes the controls. While LB and D-pad up are both down, the frame function closes Quick Select's menu without
+; equipping anything. Added 2026-12-08; MODLOG.md, that day's entry.
+;
+; "*_MUPT_QS" after this file ran: 1 registered; -1 off in MUPadTap.ini (bQuickSelectGuard); -2 QuickSelect.esp
+; not loaded; -3 Quick Select's close function or the reference Goo1 not found.
+
+Player.AuxVarSetFlt "*_MUPT_QS" -1
+
+if (GetINIFloat "Main:bQuickSelectGuard" "MUPadTap.ini") < 1
+	return
+endif
+
+Player.AuxVarSetFlt "*_MUPT_QS" -2
+if (IsModLoaded "QuickSelect.esp") == 0
+	return
+endif
+
+; QuickSelectCloseMenu, form 00C503 of QuickSelect.esp (Quick Select Throwables.esp replaces its text).
+; Its argument: 0 closes without an action, 1 drops, 2 equips.
+ref rMUPTQSClose = GetFormFromMod "QuickSelect.esp" "00C503"
+
+Player.AuxVarSetFlt "*_MUPT_QS" -3
+if (IsFormValid rMUPTQSClose) == 0
+	return
+endif
+if (GetType rMUPTQSClose) != 17
+	return
+endif
+
+; Goo1, the persistent reference 0CEE04 of FalloutNV.esm on which Quick Select keeps "*_QSOPN".
+ref rMUPTGoo = GetFormFromMod "FalloutNV.esm" "0CEE04"
+if (IsFormValid rMUPTGoo) == 0
+	return
+endif
+
+Player.AuxVarSetRef "*_MUPT_QSFn" rMUPTQSClose
+Player.AuxVarSetRef "*_MUPT_Goo" rMUPTGoo
+
+ref rMUPTQSFrame = CompileScript "MUPadTap/qs_frame.txt"
+SetGameMainLoopCallback rMUPTQSFrame 1 1 1
+
+Player.AuxVarSetFlt "*_MUPT_QS" 1

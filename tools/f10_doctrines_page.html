@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F10 doktrin tablosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference table the user reads before version 30 is built
+   IDEA a Mojave order-of-battle sheet: every kind's standing orders on one page
+   PICTURE the confidence-4 decision drawn as bars: who can now give way, who keeps 4 and why
+   COLOUR sand band, white sheet; desert orange = gives way, Legion red = never gives way, slate = no mind
+   TYPE Barlow Condensed (road-sign lettering) + Barlow
+   LAYOUT sand header with figures; bars full width; filters over the table; notes in two columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120e);--ink:light-dark(#1b1712,#efe7da);--mut:light-dark(#5e564a,#b5aa98);--sand:light-dark(#e6cf9f,#3a2f1f);--sandk:light-dark(#2a2216,#f3e3c2);--rule:light-dark(#ddd5c6,#3a342c);--soft:light-dark(#f6f1e7,#1e1a14);--go:light-dark(#d4691b,#f0913f);--stay:light-dark(#9e1b1b,#e0554d);--none:light-dark(#55606b,#9aa5b0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sand);color:var(--sandk)}
+.top p{font-size:17px;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 24px;margin-top:22px}
+.figs b{display:block;font:700 clamp(30px,4vw,42px)/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.figs span{font-size:14px}
+.lead{font-size:17px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 14px;align-items:center;margin:18px 0 10px}
+.bars .nm{font-weight:600;white-space:nowrap}
+.bars .tr{display:flex;height:22px;background:var(--soft)}
+.bars .tr i{display:block;height:100%}
+.bars .v{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{background:var(--go)}
+.ks{background:var(--stay)}
+.kq{background:color-mix(in srgb,var(--stay) 45%,var(--bg))}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:6px 0 14px}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,#q:focus-visible,th button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#q{font:16px Barlow,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:min(100%,280px)}
+#cnt{font-size:14px;color:var(--mut);margin-left:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;border-bottom:2px solid var(--ink);vertical-align:bottom;padding:6px 8px}
+th button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
+th[aria-sort=ascending] button::after{content:" \2191"}
+th[aria-sort=descending] button::after{content:" \2193"}
+td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kd{font-weight:600}
+.sm{display:block;font-size:13.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.md{display:inline-block;font-size:13.5px;font-weight:600;padding:2px 8px;color:#fff;white-space:nowrap}
+.m-full{background:var(--go)}
+.m-reposition{background:var(--stay)}
+.m-none{background:var(--none)}
+.m-entry{background:var(--mut)}
+.c4{white-space:nowrap;font-size:14px}
+.dist{display:flex;height:8px;width:96px;margin:6px 0 0 auto;background:var(--soft)}
+.dist i{display:block;height:100%}
+.meter{display:block;height:4px;margin-top:4px;background:var(--soft)}
+.meter i{display:block;height:100%;background:var(--ink)}
+.notes{background:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.notes li{margin-bottom:8px}
+.small{font-size:13.5px;color:var(--mut)}
+@media(max-width:860px){
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:left}
+.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;font-size:13px;color:var(--mut)}
+.stack td.num{text-align:left}
+.dist{margin:6px 0 0}
+.bars{grid-template-columns:max-content minmax(0,1fr)}
+.bars .v{grid-column:2;margin-top:-4px}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>F10 doktrin tablosu</h1>
+<p id="lead">Oyundaki her NPC ve yaratık tabanı bir türe yerleşti. Her türün ne zaman geri çekildiği aşağıda.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="h4">Güven 4 kararı (B)</h2>
+<p class="lead" id="p4"></p>
+<div class="key"><span><i class="go"></i>4, 3 okunur: geri çekilebilir</span><span><i class="ks"></i>4 kalır: kendi script'i var</span><span><i class="kq"></i>4 kalır: bir quest, diyalog, paket ya da script adını anıyor</span></div>
+<div class="bars" id="bars"></div>
+<p class="small">Bunlar B'nin uygulandığı 18 tür; çubuk, o türde oyunda güveni 4 olan ve kullanımda olan tabanlar. Adlı karakterlerin hepsi (Benny, Vulpes, Daniel, Dean, Jason Bright dahil) 4'te kalır: hiç çekilmezler, en fazla siper alırlar.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Her tür: ne yapar, ne zaman çekilir</h2>
+<div class="cols small">
+<p><b>Mod.</b> Oranla çekilir: kendi tarafının gücü, düşmanlardan tahmin ettiğinin eşik katının altına düşünce geri çekilir. Çekilmez, siper alır: hiç geri çekilmez; canı toparlanma payının altına inince siper ya da müttefik yanına geçip savaşır. Kaçmaz: oran tartmaz. Girdiye göre: listenin seçtiği girdinin türü geçerli.</p>
+<p><b>Muhakeme</b> 0 ile 1 arası: oranları ne kadar doğru okuduğu (Algı, Zeka ve seviyeyle birlikte). <b>Eşik</b>: kalmak için gereken oran; 1 motorun Average çizgisi, düşük değer daha cesur. F10 eşiği güvene göre 2,0 / 1,4 / 1,0 / 0,7 / 0,4 ile, yaralandıkça 2 katına kadar çarpar. <b>Güven</b> çubuğu: kullanımdaki tabanların oyundaki güveni, 0 (açık) ile 4 (koyu).</p>
+</div>
+<div class="tools" role="toolbar" aria-label="Süzgeç">
+<button class="chip" data-g="all" aria-pressed="true">Hepsi</button>
+<button class="chip" data-g="people" aria-pressed="false">İnsanlar ve gruplar</button>
+<button class="chip" data-g="beast" aria-pressed="false">Yaratıklar</button>
+<button class="chip" data-g="mind" aria-pressed="false">Kaçmayanlar</button>
+<button class="chip" data-g="named" aria-pressed="false">Adlı karakterler</button>
+<input id="q" type="search" placeholder="Ara: viper, Benny, ranger" aria-label="Tabloda ara">
+<span id="cnt"></span>
+</div>
+<div class="scroll">
+<table class="stack" id="tbl">
+<thead><tr>
+<th data-s="k"><button>Tür</button></th>
+<th data-s="mode"><button>Mod</button></th>
+<th data-s="j" class="num"><button>Muhakeme</button></th>
+<th data-s="n" class="num"><button>Eşik</button></th>
+<th data-s="r" class="num"><button>Toparlanma</button></th>
+<th data-s="n43"><button>Güven 4</button></th>
+<th data-s="use" class="num"><button>Kullanımda</button></th>
+<th><button disabled>Gerekçe ve örnekler</button></th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<p class="small">Satırların metni repodaki <code>doctrines.csv</code> dosyasından geliyor (İngilizce). Bütün değerler başlangıç değeri; oyun testin belirleyecek.</p>
+</div></section>
+
+<section class="band notes"><div class="in cols">
+<div>
+<h2>Version 30 için: script'ler güveni değiştiriyor</h2>
+<ul>
+<li>Hoover Dam lejyonerleri script'le 3'e çekiliyor, Dean tiyatroda 100'e çıkarılıyor, bir Lonesome Road tünelcisi 4'e.</li>
+<li>Bazı script'ler adamı kaçırmak için güveni 0 yapıyor: tünelciler yarı canın altında, işaret fişeği, B42 Bash, FFEU53Flee paketi, Legate'in keskin nişancı kavgası ve Point That Somewhere Else (silah doğrultulan adam).</li>
+<li>F10'da güven 0 yalnızca eşiği iki katına çıkarıyor, yani bu kaçışlar olmazdı. Kural: F10 güveni karar anında okur, 4'ün üstü 4 sayılır; 4, ancak değer tabanınkiyle aynıysa 3 okunur; tabanında olmayan bir 0 (script düşürmüş) adamı hemen çeker, motorun yaptığı gibi.</li>
+</ul>
+</div>
+<div>
+<h2>Kaynaklar</h2>
+<ul>
+<li>Dökümde: <code>reference/wildcard/f10/roster/</code> içinde <code>assign.csv</code> (her taban, <code>conf_f10</code>), <code>confidence_scripts.txt</code> (58 satır), <code>report.txt</code>.</li>
+<li>Plan: <code>docs/feature-plan.md</code>, F10, "The roster, step 2, done", madde 6.</li>
+<li>Lore: <a href="https://fallout.wiki/wiki/Jackals">Jackals</a>, <a href="https://fallout.wiki/wiki/Jackal_Gang_Member">Jackal Gang Member</a>, <a href="https://fallout.fandom.com/wiki/Viper_leader">Viper leader</a>, <a href="https://fallout.gamepedia.com/Yvette">Yvette (Scorpions)</a>, <a href="https://fallout.fandom.com/wiki/Fallout:_New_Vegas_factions">New Vegas factions</a>.</li>
+</ul>
+</div>
+</div></section>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const R = D.rows;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const nf = new Intl.NumberFormat("tr-TR");
+const df = x => x === "" ? "" : nf.format(Number(x));
+const MODE = {full:"Oranla çekilir", reposition:"Çekilmez, siper alır", none:"Kaçmaz", entry:"Girdiye göre"};
+const nice = k => k.replace(/^n_/, "").replace(/_/g, " ");
+
+const as3 = R.filter(r => r.c4 === "as3");
+const n43 = as3.reduce((a, r) => a + r.n43, 0);
+const kept = as3.reduce((a, r) => a + r.ks + r.kq, 0);
+const fig = (v, t) => "<div><b>" + esc(nf.format(v)) + "</b><span>" + esc(t) + "</span></div>";
+document.getElementById("figs").innerHTML =
+  fig(D.bases, "NPC ve yaratık tabanı") + fig(D.used, "oyunda kullanımda") + fig(D.kinds, "tür") +
+  fig(D.named, "adlı karakter satırı") + fig(n43, "taban: 4, 3 okunur");
+document.getElementById("p4").textContent =
+  "Güveni 4 olan tabanlardan " + nf.format(n43) + " tanesi artık geri çekilebilir; " + nf.format(kept) +
+  " tanesi kendi script'i olduğu ya da bir quest adını andığı için 4'te kalıyor ve hiç çekilmiyor.";
+
+const max = Math.max(...as3.map(r => r.four), 1);
+const pct = v => (100 * v / max).toFixed(2) + "%";
+document.getElementById("bars").innerHTML = as3.slice().sort((a, b) => b.four - a.four).map(r =>
+  "<span class=\"nm\" title=\"" + esc(r.what) + "\">" + esc(nice(r.k)) + "</span>" +
+  "<span class=\"tr\" role=\"img\" aria-label=\"" + esc(nice(r.k) + ": " + r.n43 + " çekilebilir, " + r.ks + " script, " + r.kq + " quest") + "\">" +
+  "<i class=\"go\" style=\"width:" + pct(r.n43) + "\"></i><i class=\"ks\" style=\"width:" + pct(r.ks) + "\"></i><i class=\"kq\" style=\"width:" + pct(r.kq) + "\"></i></span>" +
+  "<span class=\"v\">" + r.n43 + " / " + r.ks + " / " + r.kq + "</span>").join("");
+
+const shade = c => "color-mix(in srgb,var(--stay) " + (18 + c * 20) + "%,var(--bg))";
+const distBar = r => {
+  const t = r.conf.reduce((a, b) => a + b, 0);
+  if (!t) return "";
+  return "<span class=\"dist\" title=\"Güven 0/1/2/3/4: " + r.conf.join("/") + "\">" +
+    r.conf.map((v, c) => v ? "<i style=\"width:" + (100 * v / t).toFixed(2) + "%;background:" + shade(c) + "\"></i>" : "").join("") + "</span>";
+};
+const meter = (v, top) => v === "" ? "" : "<span class=\"meter\"><i style=\"width:" + Math.min(100, 100 * Number(v) / top).toFixed(1) + "%\"></i></span>";
+const c4cell = r => {
+  if (r.c4 === "as3") return "4, 3 okunur" + (r.n43 ? "<span class=\"sm\">" + r.n43 + " tabanda</span>" : "");
+  if (r.c4 === "keep") return "4 kalır" + (r.mode === "full" && r.conf[4] ? "<span class=\"sm\">" + r.conf[4] + " taban siper alır</span>" : "");
+  return "";
+};
+const row = r =>
+  "<tr><td><span class=\"kd\">" + esc(nice(r.k)) + "</span><span class=\"sm\">" + esc(r.what) + "</span><span class=\"sm\">" + esc(r.can) + "</span></td>" +
+  "<td><span class=\"md m-" + esc(r.mode) + "\">" + esc(MODE[r.mode] || r.mode) + "</span></td>" +
+  "<td class=\"num\">" + df(r.j) + meter(r.j, 1) + "</td>" +
+  "<td class=\"num\">" + df(r.n) + meter(r.n, 3) + "</td>" +
+  "<td class=\"num\">" + df(r.r) + meter(r.r, 1) + "</td>" +
+  "<td class=\"c4\">" + c4cell(r) + "</td>" +
+  "<td class=\"num\">" + esc(nf.format(r.use)) + distBar(r) + "</td>" +
+  "<td>" + esc(r.why) + (r.ex.length ? "<span class=\"sm\">Örnek: " + esc(r.ex.join(", ")) + "</span>" : "") + "</td></tr>";
+
+const st = {g: "all", q: "", s: null, d: 1};
+const tb = document.getElementById("tb");
+const cnt = document.getElementById("cnt");
+const val = (r, s) => ["j", "n", "r"].includes(s) ? (r[s] === "" ? -1 : Number(r[s])) : r[s];
+const render = () => {
+  const q = st.q.toLocaleLowerCase("tr");
+  let v = R.filter(r => (st.g === "all" || r.grp === st.g) &&
+    (!q || [r.k, r.what, r.can, r.why, r.ex.join(" ")].join(" ").toLocaleLowerCase("tr").includes(q)));
+  if (st.s) v = v.slice().sort((a, b) => { const x = val(a, st.s), y = val(b, st.s); return (x > y ? 1 : x < y ? -1 : 0) * st.d; });
+  tb.innerHTML = v.length ? v.map(row).join("") : "<tr><td colspan=\"8\">Bu süzgeçle satır yok.</td></tr>";
+  cnt.textContent = v.length + " satır";
+};
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  st.g = b.dataset.g;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+document.getElementById("q").addEventListener("input", e => { st.q = e.target.value.trim(); render(); });
+document.querySelectorAll("th[data-s] button").forEach(b => b.addEventListener("click", () => {
+  const th = b.parentElement, s = th.dataset.s;
+  st.d = st.s === s ? -st.d : (["k", "mode"].includes(s) ? 1 : -1);
+  st.s = s;
+  document.querySelectorAll("th[data-s]").forEach(x => x.removeAttribute("aria-sort"));
+  th.setAttribute("aria-sort", st.d > 0 ? "ascending" : "descending");
+  render();
+}));
+const heads = [...document.querySelectorAll("#tbl thead th")].map(th => th.textContent.trim());
+new MutationObserver(() => {
+  for (const c of tb.querySelectorAll("td:not([data-l])")) c.dataset.l = heads[c.cellIndex] || "";
+}).observe(tb, {childList: true});
+render();
+}
+</script>
+</body>
+</html>

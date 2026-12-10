@@ -1,0 +1,180 @@
+Begin Function {}
+
+	; MU Flashlight, the frame function. Design: docs/feature-plan.md, F9, "The reach, decided".
+	; Registered by gr_MUFlashlight.txt with JohnnyGuitar's render event (flag 4: the game's pre-update). State is
+	; kept in temporary AuxVars on the player ("*_MUFL_...").
+	;
+	; Each frame while the flashlight is on: a ray along the chain's line, from RoniMasterLightNode to MUReachAim
+	; (2600 units ahead on the node's Y axis), gives h, the distance to the first surface. The reach light (node
+	; MUReach, light record MUFlashlightReach) is placed on the line a share of its radius in front of that surface,
+	; with a radius that grows with its place and a weight that is 0 while the surface is near. flashlight/model.py
+	; repeats these lines.
+
+	int iDebug = 0
+	int iOkA = 0
+	int iOkB = 0
+	float fDT = 0
+	float fNodeX = 0
+	float fNodeY = 0
+	float fNodeZ = 0
+	float fAimX = 0
+	float fAimY = 0
+	float fAimZ = 0
+	float fLineLen = 0
+	float fRayRest = 0
+	float fHitDist = 0
+	float fStartD = 0
+	float fFullD = 0
+	float fSMinD = 0
+	float fSMaxD = 0
+	float fRNearV = 0
+	float fRFarV = 0
+	float fBackV = 0
+	float fFNearV = 0
+	float fFFarV = 0
+	float fGrad = 0
+	float fPlaceT = 0
+	float fWeightT = 0
+	float fPlace = 0
+	float fWeight = 0
+	float fHalfV = 0
+	float fRadV = 0
+	float fFadeV = 0
+	float fDbgT = 0
+	ref rRec
+
+	if MenuMode
+		return
+	endif
+	rRec = Player.AuxVarGetRef "*_MUFL_Rec"
+	if (IsFormValid rRec) == 0
+		return
+	endif
+
+	; ---- off (bEnable 0 by console) or the flashlight off: the record dark once, the state back to its start.
+	; With the flashlight off the mod's script has taken the model off, so there is no node to read.
+	if (Player.AuxVarGetFlt "*_MUFL_On") < 1 || (TogglePipBoyLight) == 0
+		if (Player.AuxVarGetFlt "*_MUFL_Dark") == 0
+			SetLightTraitNumeric rRec 0 16
+			SetLightTraitNumeric rRec 6 0
+			Player.AuxVarSetFlt "*_MUFL_Dark" 1
+			Player.AuxVarSetFlt "*_MUFL_S" (Player.AuxVarGetFlt "*_MUFL_SMin")
+			Player.AuxVarSetFlt "*_MUFL_W" 0
+		endif
+		return
+	endif
+
+	; ---- the line: the master node and the aim node in the world, in the third-person tree (the tree the mod's
+	; script turns, also in first person)
+	iOkA = Player.GetNifBlockTranslationAlt "RoniMasterLightNode" (fNodeX) (fNodeY) (fNodeZ) 1 1
+	iOkB = Player.GetNifBlockTranslationAlt "MUReachAim" (fAimX) (fAimY) (fAimZ) 1 1
+	if iOkA == 0 || iOkB == 0
+		return
+	endif
+	fLineLen = GetVector3DDistance fNodeX fNodeY fNodeZ fAimX fAimY fAimZ
+	if fLineLen < 1
+		return
+	endif
+
+	; ---- h: GetP2PRayCastRange gives the distance from the first hit to the aim node, 0 when nothing is hit. The
+	; line is 2600 units in the node's own scale; dividing by the measured length keeps h in those units.
+	fRayRest = GetP2PRayCastRange fNodeX fNodeY fNodeZ fAimX fAimY fAimZ 6
+	fHitDist = 2600 * (fLineLen - fRayRest) / fLineLen
+
+	fStartD = Player.AuxVarGetFlt "*_MUFL_Start"
+	fFullD = Player.AuxVarGetFlt "*_MUFL_Full"
+	fSMinD = Player.AuxVarGetFlt "*_MUFL_SMin"
+	fSMaxD = Player.AuxVarGetFlt "*_MUFL_SMax"
+	fRNearV = Player.AuxVarGetFlt "*_MUFL_RNear"
+	fRFarV = Player.AuxVarGetFlt "*_MUFL_RFar"
+	fBackV = Player.AuxVarGetFlt "*_MUFL_Back"
+	fFNearV = Player.AuxVarGetFlt "*_MUFL_FNear"
+	fFFarV = Player.AuxVarGetFlt "*_MUFL_FFar"
+
+	; ---- the rule's targets. 1: the weight. 2: the place, where the light stands fBack R in front of the surface
+	; with R = fRadiusNear + g (s - fSMin), held to fSMin to fSMax.
+	fWeightT = (fHitDist - fStartD) / (fFullD - fStartD)
+	if fWeightT < 0
+		fWeightT = 0
+	elseif fWeightT > 1
+		fWeightT = 1
+	endif
+	fGrad = (fRFarV - fRNearV) / (fSMaxD - fSMinD)
+	fPlaceT = (fHitDist - fBackV * (fRNearV - fGrad * fSMinD)) / (1 + fBackV * fGrad)
+	if fPlaceT < fSMinD
+		fPlaceT = fSMinD
+	elseif fPlaceT > fSMaxD
+		fPlaceT = fSMaxD
+	endif
+
+	; ---- 4: place and weight follow their targets with a half time, fHalfOut outward, fHalfIn inward
+	fDT = GetSecondsPassed
+	if fDT <= 0
+		fDT = 0.0167
+	elseif fDT > 0.1
+		fDT = 0.1
+	endif
+	fPlace = Player.AuxVarGetFlt "*_MUFL_S"
+	if fPlaceT > fPlace
+		fHalfV = Player.AuxVarGetFlt "*_MUFL_HalfOut"
+	else
+		fHalfV = Player.AuxVarGetFlt "*_MUFL_HalfIn"
+	endif
+	if fHalfV > 0
+		fPlace += (fPlaceT - fPlace) * (1 - (pow 2 (0 - fDT / fHalfV)))
+	else
+		fPlace = fPlaceT
+	endif
+	fWeight = Player.AuxVarGetFlt "*_MUFL_W"
+	if fWeightT > fWeight
+		fHalfV = Player.AuxVarGetFlt "*_MUFL_HalfOut"
+	else
+		fHalfV = Player.AuxVarGetFlt "*_MUFL_HalfIn"
+	endif
+	if fHalfV > 0
+		fWeight += (fWeightT - fWeight) * (1 - (pow 2 (0 - fDT / fHalfV)))
+	else
+		fWeight = fWeightT
+	endif
+	if fWeight < 0.001
+		fWeight = 0
+	endif
+	Player.AuxVarSetFlt "*_MUFL_S" fPlace
+	Player.AuxVarSetFlt "*_MUFL_W" fWeight
+
+	; ---- 2 and 3: the radius from the place, the fade from the place and the weight; dark (16, 0) at weight 0
+	if fWeight > 0
+		fRadV = fRNearV + fGrad * (fPlace - fSMinD)
+		fFadeV = fWeight * (fFNearV + (fFFarV - fFNearV) * (fPlace - fSMinD) / (fSMaxD - fSMinD))
+		SetLightTraitNumeric rRec 0 fRadV
+		SetLightTraitNumeric rRec 6 fFadeV
+		Player.AuxVarSetFlt "*_MUFL_Dark" 0
+	else
+		fRadV = 16
+		fFadeV = 0
+		if (Player.AuxVarGetFlt "*_MUFL_Dark") == 0
+			SetLightTraitNumeric rRec 0 16
+			SetLightTraitNumeric rRec 6 0
+			Player.AuxVarSetFlt "*_MUFL_Dark" 1
+		endif
+	endif
+	; the node is moved, not the light block (the chain's lights sit 15 above the line, so does this one)
+	Player.SetNifBlockTranslation "MUReach" 0 fPlace 15 1
+
+	; ---- debug: the values in AuxVars a console line reads, and one console line a second
+	iDebug = Player.AuxVarGetFlt "*_MUFL_Debug"
+	if iDebug
+		Player.AuxVarSetFlt "*_MUFL_dH" fHitDist
+		Player.AuxVarSetFlt "*_MUFL_dS" fPlace
+		Player.AuxVarSetFlt "*_MUFL_dR" fRadV
+		Player.AuxVarSetFlt "*_MUFL_dF" fFadeV
+		Player.AuxVarSetFlt "*_MUFL_dW" fWeight
+		fDbgT = (Player.AuxVarGetFlt "*_MUFL_DbgT") + fDT
+		if fDbgT >= 1
+			fDbgT = 0
+			PrintC "MUFL h %.0f s %.0f R %.0f fade %.2f w %.2f" fHitDist fPlace fRadV fFadeV fWeight
+		endif
+		Player.AuxVarSetFlt "*_MUFL_DbgT" fDbgT
+	endif
+
+End

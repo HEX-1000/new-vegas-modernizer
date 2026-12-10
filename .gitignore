@@ -1,0 +1,74 @@
+# Allowlist: everything is ignored unless named below.
+/*
+
+# Root documents
+!/.gitignore
+!/README.md
+!/LICENSE
+!/SPEC.md
+!/NOTES.md
+!/MODLOG.md
+!/baseline-downloads.md
+!/feature3-downloads.md
+
+# Code
+!/plugin/
+/plugin/build/
+/plugin/dist/
+!/tools/
+/tools/fnv_watch_test/build/
+!/aim-assist/
+!/flashlight/
+!/pad-tap/
+!/pipboy-clock-fix/
+!/glove-first-person/
+!/fixes/
+!/playthrough/
+
+# Documents only from docs and reference
+!/docs/
+/docs/**
+!/docs/**/
+!/docs/**/*.md
+!/docs/am-guns.html
+!/reference/
+/reference/**
+!/reference/**/
+!/reference/**/*.md
+
+# Third-party files: other authors' mods, not ours to upload
+/flashlight/orig/
+/flashlight/mod/*.esp
+/flashlight/mod/meshes/
+/pipboy-clock-fix/dist/
+/fixes/fast-travel-expenses/gr_*.txt
+/fixes/another-millenia-balance/out/Config/
+/pad-tap/mod/Config/Dynamic_Controller_Mod.ini
+/pad-tap/mod/NVSE/plugins/Controller Support.ini
+
+# Build output, caches, game and capture data (anywhere)
+__pycache__/
+*.pyc
+*.obj
+*.exe
+*.dll
+*.pdb
+*.dmp
+*.log
+*.esp
+*.esm
+*.esl
+*.bsa
+*.nif
+*.fos
+*.bin
+*.npy
+*.gz
+*.mp4
+*.mkv
+*.png
+*.jpg
+*.jpeg
+*.raw
+*.wav
+*.csv

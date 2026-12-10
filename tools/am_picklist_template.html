@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Another Millenia silahları</title>
+<meta name="claude:search" content="Fallout: New Vegas için Another Millenia silah modunun 240 silahını listeleyen bir seçim sayfası. Silahlar tür, kalibre, durum ve özel silah olup olmamasına göre süzülür, ad, DPS, oran ya da fiyata göre sıralanır. Seçilenler için oyunun konsoluna yapıştırılacak additem satırları üretilir. Kraft kâğıdı renginde bir silah dükkânı sipariş fişine benzer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday tool: pick guns, get console lines
+   IDEA a gun shop's order sheet on kraft paper, each gun a line with a stamped status
+   PICTURE the catalogue itself: each gun's DPS drawn against its vanilla peer, with the 1.15 limit marked
+   COLOUR kraft ground, brown-black ink, stamp red for taken out, olive for cut, ink for in the world
+   TYPE Saira Stencil One for the title and figures + Barlow for text
+   LAYOUT laptop: filters across, list left, order slip right and sticky; phone: title, filters, slip, list */
+:root{color-scheme:light dark;--bg:light-dark(#eadfc6,#1c1914);--paper:light-dark(#f4ecda,#25211b);--ink:light-dark(#2a2219,#efe4cc);--soft:light-dark(#6d5f4b,#b3a68d);--line:light-dark(#cdbd9c,#3d362c);--red:light-dark(#b8321f,#e2684f);--olive:light-dark(#56663a,#a3b77c);--chip:light-dark(#dccfb2,#302a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "Saira Stencil One",Impact,sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0;color:var(--soft);max-width:70ch}
+.tally{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+.tally b{font:400 28px/1 "Saira Stencil One",Impact,sans-serif;margin-right:6px}
+.tally span{white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.btn{font:600 15px/1 Barlow,sans-serif;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label.tog{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1.1fr) 90px;gap:12px;align-items:center;padding:10px 14px 10px 6px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:color-mix(in srgb,var(--chip) 50%,transparent)}
+.row.on{background:color-mix(in srgb,var(--olive) 16%,transparent)}
+.row input{width:22px;height:22px;justify-self:center;accent-color:var(--olive)}
+.nm{font-weight:700;line-height:1.25}
+.mdl{font-weight:600;color:var(--ink)}
+.nm i{font-style:normal;color:var(--red);margin-left:4px}
+.meta{color:var(--soft);font-size:14px}
+.meter{position:relative;height:10px;background:var(--chip);border-radius:5px;margin-top:4px}
+.meter span{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ink)}
+.meter .hot{background:var(--red)}
+.meter em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--soft)}
+.meter em.lim{background:var(--red)}
+.dps{font-size:14px;white-space:nowrap}
+.dps b{font-size:16px}
+.st{font:600 13px/1.2 Barlow,sans-serif;text-transform:none;border:2px solid currentColor;border-radius:4px;padding:3px 7px;justify-self:start;transform:rotate(-1.5deg)}
+.st.ok{color:var(--soft)}
+.st.cut{color:var(--olive)}
+.st.out{color:var(--red)}
+.pr{text-align:right;font-size:14px;white-space:nowrap}
+.pr b{font-size:16px}
+.empty{padding:40px 16px;text-align:center;color:var(--soft)}
+.slip{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.slip h2{font:400 26px/1.1 "Saira Stencil One",Impact,sans-serif;margin:0 0 4px}
+.slip ol{margin:10px 0;padding-left:22px;max-height:38vh;overflow:auto}
+.slip li{margin:2px 0}
+.slip li button{background:none;border:0;color:var(--red);font:600 14px Barlow,sans-serif;cursor:pointer;padding:2px 6px}
+textarea{width:100%;min-height:120px;font:13px/1.45 Consolas,"Cascadia Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn.main{background:var(--ink);color:var(--paper)}
+.small{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.slip ol{max-height:none}}
+@media(max-width:640px){.row{grid-template-columns:36px minmax(0,1fr) auto;row-gap:6px}.row .mid{grid-column:2/4}.row .st{grid-column:2}.row .pr{grid-column:3}}
+@media(prefers-reduced-motion:no-preference){.row.flash{animation:fl .5s}@keyframes fl{from{background:color-mix(in srgb,var(--olive) 40%,transparent)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Another Millenia silahları</h1>
+  <p class="lede">Needs-on profilinde açılan 240 silah. DPS, dengeden sonraki değer; çubuk, silahı aynı sınıftaki vanilla silahla karşılaştırır (ince çizgi 1.0, kırmızı çizgi 1.15 sınırı). Silahların oyundaki adları kurgusal; gerçek model, AM'nin ayar dosyasında yazılıysa adın altında koyu yazılı (240 silahın 180'inde). Seçtiklerin için konsol satırları sağdaki fişte.</p>
+  <div class="tally" id="tally"></div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Ad, gerçek model (AK47, Deagle, L96A1…), kalibre ya da vanilla eşi ara" aria-label="Ara">
+    <select id="st" aria-label="Durum"><option value="">Her durum</option><option value="world">Dünyada (normal ve kısılmış)</option><option value="ok">Değişmeden</option><option value="cut">Kısılmış</option><option value="out">Dünyadan çıkarılmış</option></select>
+    <select id="so" aria-label="Sırala"><option value="n">Ada göre</option><option value="dps">DPS (yüksekten)</option><option value="r">Vanilla oranı (yüksekten)</option><option value="v">Fiyat (yüksekten)</option><option value="w">Ağırlık (hafiften)</option></select>
+    <label class="tog"><input type="checkbox" id="uq"> Yalnızca özel silahlar</label>
+  </div>
+  <div class="bar chips" id="kinds"></div>
+</header>
+<main class="band wrap" style="padding-top:0">
+  <section class="list" id="list" aria-label="Silahlar"></section>
+  <aside class="slip" aria-label="Seçimler">
+    <h2>Seçimler</h2>
+    <p class="small" id="sum">Henüz silah seçmedin.</p>
+    <ol id="picked"></ol>
+    <textarea id="cmds" readonly aria-label="Konsol satırları" placeholder="Seçtiğin silahların player.additem satırları burada çıkar."></textarea>
+    <div class="acts"><button class="btn main" id="copy">Kopyala</button><button class="btn" id="clear">Seçimi temizle</button></div>
+    <p class="small" id="cmsg">Yük sırası numaraları 9 Aralık'taki needs-on profilinden: mil.esp 51, mil_Add-On.esp 52, mil-Shop.esp 53. Mermi eklenmez.</p>
+  </aside>
+</main>
+<script>
+{
+const D=/*DATA*/[];
+const KIND={pistol:"Tabanca",smg:"Hafif makineli",rifle:"Tüfek","auto-rifle":"Otomatik tüfek",shotgun:"Pompalı",heavy:"Ağır"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:1});
+const byId=new Map(D.map(g=>[g.id,g]));
+let picks=[];
+try{picks=JSON.parse(localStorage.getItem("am-picks-v1")||"[]").filter(id=>byId.has(id))}catch(e){picks=[]}
+let kind="";
+const save=()=>{try{localStorage.setItem("am-picks-v1",JSON.stringify(picks))}catch(e){}};
+const ratio=g=>g.pd?g.dps/g.pd:0;
+const stamp=g=>{
+  if(g.s==="out")return'<span class="st out">Dünyadan çıkarıldı</span>';
+  if(g.s==="cut")return'<span class="st cut">Kısıldı: '+(g.x[0]==="rate"?"atış hızı ":"hasar ")+esc(g.x[1])+" → "+esc(g.x[2])+"</span>";
+  return'<span class="st ok">Dünyada</span>';
+};
+const meter=g=>{
+  const r=ratio(g),max=1.6,w=Math.min(r/max,1)*100;
+  return'<div class="meter" title="Vanilla eşinin '+fmt(r)+' katı"><span class="'+(r>1.15?"hot":"")+'" style="width:'+w.toFixed(1)+'%"></span><em style="left:'+(100/max).toFixed(1)+'%"></em><em class="lim" style="left:'+(115/max).toFixed(1)+'%"></em></div>';
+};
+const tally=()=>{
+  const c={ok:0,cut:0,out:0};D.forEach(g=>c[g.s]++);
+  $("tally").innerHTML='<span><b>'+D.length+'</b>silah</span><span><b>'+c.ok+'</b>değişmeden</span><span><b>'+c.cut+'</b>kısılmış</span><span><b>'+c.out+'</b>dünyadan çıkarılmış</span>';
+};
+const chips=()=>{
+  const ks=[["","Hepsi"]].concat(Object.entries(KIND));
+  $("kinds").innerHTML=ks.map(([k,l])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===kind)+'">'+l+" ("+(k?D.filter(g=>g.k===k).length:D.length)+")</button>").join("");
+};
+const view=()=>{
+  const q=$("q").value.trim().toLocaleLowerCase("tr-TR"),st=$("st").value,so=$("so").value,uq=$("uq").checked;
+  let v=D.filter(g=>(!kind||g.k===kind)&&(!uq||g.u)&&(!st||(st==="world"?g.s!=="out":g.s===st))&&(!q||(g.n+" "+g.m+" "+g.id+" "+g.a+" "+g.p+" "+KIND[g.k]).toLocaleLowerCase("tr-TR").includes(q)));
+  const key={n:null,dps:g=>-g.dps,r:g=>-ratio(g),v:g=>-g.v,w:g=>g.w}[so];
+  if(key)v.sort((a,b)=>key(a)-key(b)||a.n.localeCompare(b.n,"tr"));
+  return v;
+};
+const list=()=>{
+  const v=view();
+  $("list").innerHTML=v.length?v.map(g=>{
+    const on=picks.includes(g.id);
+    return'<div class="row'+(on?" on":"")+'" data-id="'+esc(g.id)+'"><input type="checkbox" aria-label="'+esc(g.n)+' seç"'+(on?" checked":"")+'>'+
+      '<div><div class="nm">'+esc(g.n)+(g.u?'<i title="Özel silah">★</i>':"")+'</div><div class="meta">'+(g.m?'<span class="mdl">'+esc(g.m)+"</span> · ":"")+KIND[g.k]+" · "+esc(g.a)+" · şarjör "+g.c+"</div></div>"+
+      '<div class="mid"><div class="dps"><b>'+fmt(g.dps)+"</b> DPS · "+esc(g.p)+" "+fmt(g.pd)+"</div>"+meter(g)+"</div>"+
+      stamp(g)+'<div class="pr"><b>'+g.v.toLocaleString("tr-TR")+"</b> caps<br>"+fmt(g.w)+" lb</div></div>";
+  }).join(""):'<div class="empty">Bu süzgeçlere uyan silah yok.</div>';
+};
+const slip=()=>{
+  const gs=picks.map(id=>byId.get(id));
+  $("picked").innerHTML=gs.map(g=>"<li>"+esc(g.n)+(g.s==="out"?' <span class="meta">(dünyada yok)</span>':"")+' <button type="button" data-rm="'+esc(g.id)+'" aria-label="'+esc(g.n)+' çıkar">×</button></li>').join("");
+  $("sum").textContent=gs.length?gs.length+" silah seçili, toplam "+gs.reduce((s,g)=>s+g.v,0).toLocaleString("tr-TR")+" caps, "+fmt(gs.reduce((s,g)=>s+g.w,0))+" lb.":"Henüz silah seçmedin.";
+  $("cmds").value=gs.map(g=>"player.additem "+g.f+" 1").join("\n");
+};
+const toggle=id=>{picks=picks.includes(id)?picks.filter(x=>x!==id):picks.concat(id);save();list();slip()};
+$("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;if(e.target.tagName==="INPUT")e.preventDefault();toggle(r.dataset.id)});
+$("picked").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b)toggle(b.dataset.rm)});
+$("kinds").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kind=b.dataset.k;chips();list()});
+["q","st","so","uq"].forEach(id=>$(id).addEventListener("input",list));
+$("clear").addEventListener("click",()=>{picks=[];save();list();slip()});
+$("copy").addEventListener("click",()=>{
+  const t=$("cmds").value;if(!t){$("cmsg").textContent="Önce bir silah seç.";return}
+  const done=()=>{$("cmsg").textContent="Kopyalandı. Konsolda satırları tek tek yapıştır; sıra soldaki listeyle aynı."};
+  const fall=()=>{$("cmds").focus();$("cmds").select();$("cmsg").textContent="Kopyalama izni yok: metin seçildi, Ctrl+C ile kopyala."};
+  try{navigator.clipboard.writeText(t).then(done,fall)}catch(e){fall()}
+});
+tally();chips();list();slip();
+}
+</script>
+</body>
+</html>

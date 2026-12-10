@@ -1,0 +1,28 @@
+Begin Function {}
+
+	; MU Pad Tap, the Quick Select guard's frame function. Registered by gr_MUPadTapQS.txt, every frame of game
+	; mode. JIP LN's pad masks: 256 LB, 1 D-pad up. Quick Select keeps its open state in the public aux variable
+	; "*_QSOPN" of Goo1 (FalloutNV.esm 0CEE04).
+
+	ref rMUPTQSFn
+	ref rMUPTGoo
+
+	if (IsButtonPressed 256) == 0
+		return
+	endif
+	if (IsButtonPressed 1) == 0
+		return
+	endif
+	rMUPTGoo = Player.AuxVarGetRef "*_MUPT_Goo"
+	if (rMUPTGoo.AuxVarGetFlt "*_QSOPN") == 0
+		return
+	endif
+
+	rMUPTQSFn = Player.AuxVarGetRef "*_MUPT_QSFn"
+	Call rMUPTQSFn 0
+
+	if Player.AuxVarGetFlt "*_MUPT_Debug"
+		PrintC "MUPT: Quick Select closed"
+	endif
+
+End

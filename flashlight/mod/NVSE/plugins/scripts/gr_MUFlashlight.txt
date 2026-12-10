@@ -1,0 +1,55 @@
+; MU Flashlight: run once at every game start by JIP LN's script runner (the gr_ prefix).
+; Reads Config\MUFlashlight.ini into temporary AuxVars on the player, holds each value to a safe range, finds the
+; reach light's record and registers the frame function with JohnnyGuitar's render event, the game's pre-update
+; (flag 4), as MU Aim Assist registers its own. Design: docs/feature-plan.md, F9, "The reach, decided".
+
+Player.AuxVarSetFlt "*_MUFL_On" (GetINIFloat "Main:bEnable" "MUFlashlight.ini")
+Player.AuxVarSetFlt "*_MUFL_Debug" (GetINIFloat "Main:bDebug" "MUFlashlight.ini")
+
+; the safe ranges: fFull above fStart, fSMax above fSMin, fSMax + fBack * fRadiusFar at most 2600 (so the light
+; stands at fSMax when the ray meets nothing), radii 16 to 1000, half times not negative
+float fMUFLStart = (Clamp (GetINIFloat "Reach:fStart" "MUFlashlight.ini") 0 2500)
+float fMUFLFull = (Clamp (GetINIFloat "Reach:fFull" "MUFlashlight.ini") (fMUFLStart + 1) 2600)
+float fMUFLRNear = (Clamp (GetINIFloat "Reach:fRadiusNear" "MUFlashlight.ini") 16 1000)
+float fMUFLRFar = (Clamp (GetINIFloat "Reach:fRadiusFar" "MUFlashlight.ini") 16 1000)
+float fMUFLBack = (Clamp (GetINIFloat "Reach:fBack" "MUFlashlight.ini") 0 1)
+float fMUFLSMin = (Clamp (GetINIFloat "Reach:fSMin" "MUFlashlight.ini") 0 1500)
+float fMUFLSMax = (Clamp (GetINIFloat "Reach:fSMax" "MUFlashlight.ini") (fMUFLSMin + 1) (2600 - fMUFLBack * fMUFLRFar))
+
+Player.AuxVarSetFlt "*_MUFL_Start" fMUFLStart
+Player.AuxVarSetFlt "*_MUFL_Full" fMUFLFull
+Player.AuxVarSetFlt "*_MUFL_SMin" fMUFLSMin
+Player.AuxVarSetFlt "*_MUFL_SMax" fMUFLSMax
+Player.AuxVarSetFlt "*_MUFL_RNear" fMUFLRNear
+Player.AuxVarSetFlt "*_MUFL_RFar" fMUFLRFar
+Player.AuxVarSetFlt "*_MUFL_Back" fMUFLBack
+Player.AuxVarSetFlt "*_MUFL_FNear" (Clamp (GetINIFloat "Reach:fFadeNear" "MUFlashlight.ini") 0 4)
+Player.AuxVarSetFlt "*_MUFL_FFar" (Clamp (GetINIFloat "Reach:fFadeFar" "MUFlashlight.ini") 0 4)
+Player.AuxVarSetFlt "*_MUFL_HalfOut" (Clamp (GetINIFloat "Reach:fHalfOut" "MUFlashlight.ini") 0 2)
+Player.AuxVarSetFlt "*_MUFL_HalfIn" (Clamp (GetINIFloat "Reach:fHalfIn" "MUFlashlight.ini") 0 2)
+
+; the frame function's state: the place and the weight of the last frame, dark written, the debug clock
+Player.AuxVarSetFlt "*_MUFL_S" fMUFLSMin
+Player.AuxVarSetFlt "*_MUFL_W" 0
+Player.AuxVarSetFlt "*_MUFL_Dark" 0
+Player.AuxVarSetFlt "*_MUFL_DbgT" 0
+
+; MUFlashlightReach, added to RoniPiplight.esp by flashlight/make_esp.py (no editor ID in script text)
+ref rMUFLRec = GetFormFromMod "RoniPiplight.esp" "0032FE"
+Player.AuxVarSetRef "*_MUFL_Rec" rMUFLRec
+
+if Player.AuxVarGetFlt "*_MUFL_On" < 1
+	return
+endif
+if (IsFormValid rMUFLRec) == 0
+	PrintC "MUFL: no MUFlashlightReach record in RoniPiplight.esp"
+	return
+endif
+
+ref rMUFLFrame = CompileScript "MUFlashlight/frame.txt"
+
+SetJohnnyOnRenderUpdateEventHandler 1 rMUFLFrame 0 4
+
+if Player.AuxVarGetFlt "*_MUFL_Debug"
+	PrintC "MUFL: registered"
+endif

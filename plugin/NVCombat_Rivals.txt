@@ -1,0 +1,880 @@
+; NVCombat F7 rivals table (docs/feature-plan.md, F7, "The design", item 11). Written by tools/f7_table.py on 2026-12-05
+; from D:/Projects/New Vegas Mods/mash-ups/reference/wildcard/f7/rivals_src.txt, D:/Projects/New Vegas Mods/mash-ups/reference/wildcard/f10/roster and the profile [NoDelete] MU Hardcore Performance. Do not edit: change the source and run the tool again.
+; V version | B band word | E plugin formid band | N band sex name | W class rank plugin formid listplugin listformid | T key text | Q rank condition text
+V	1
+B	pg	Powder Ganger
+B	fiend	Fiend
+B	jackal	Jackal
+B	viper	Viper
+B	raider	raider
+B	scorpion	Scorpion
+; Fiend3GunHFNV Fiend
+E	FalloutNV.esm	0EE6C7	fiend
+; 1EFiendRangedCM Fiend
+E	FalloutNV.esm	0EF31A	fiend
+; 1EFiendRangedAAM Fiend
+E	FalloutNV.esm	0EF31D	fiend
+; Fiend1GunAAMNV Fiend
+E	FalloutNV.esm	0F1C17	fiend
+; Fiend1GunAFNV Fiend
+E	FalloutNV.esm	0F1C18	fiend
+; Fiend1GunAMNV Fiend
+E	FalloutNV.esm	0F1C19	fiend
+; Fiend1GunCFNV Fiend
+E	FalloutNV.esm	0F1C1A	fiend
+; Fiend1GunCMNV Fiend
+E	FalloutNV.esm	0F1C1B	fiend
+; Fiend1GunHFNV Fiend
+E	FalloutNV.esm	0F1C1C	fiend
+; Fiend3GunHMNV Fiend
+E	FalloutNV.esm	0F1C1D	fiend
+; Fiend3GunCMNV Fiend
+E	FalloutNV.esm	0F1C1E	fiend
+; Fiend3GunCFNV Fiend
+E	FalloutNV.esm	0F1C1F	fiend
+; Fiend3GunAMNV Fiend
+E	FalloutNV.esm	0F1C20	fiend
+; Fiend3GunAFNV Fiend
+E	FalloutNV.esm	0F1C21	fiend
+; Fiend3GunAAMNV Fiend
+E	FalloutNV.esm	0F1C22	fiend
+; Fiend3GunAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C23	fiend
+; Fiend2GunHMNV Fiend
+E	FalloutNV.esm	0F1C24	fiend
+; Fiend2GunHFNV Fiend
+E	FalloutNV.esm	0F1C25	fiend
+; Fiend2GunCMNV Fiend
+E	FalloutNV.esm	0F1C26	fiend
+; Fiend2GunCFNV Fiend
+E	FalloutNV.esm	0F1C27	fiend
+; Fiend2GunAMNV Fiend
+E	FalloutNV.esm	0F1C28	fiend
+; Fiend2GunAFNV Fiend
+E	FalloutNV.esm	0F1C29	fiend
+; Fiend2GunAAMNV Fiend
+E	FalloutNV.esm	0F1C2A	fiend
+; Fiend2GunAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C2B	fiend
+; Fiend1GunHMNV Fiend
+E	FalloutNV.esm	0F1C2C	fiend
+; Fiend3MeleeHMNV Fiend
+E	FalloutNV.esm	0F1C2D	fiend
+; Fiend3MeleeHFNV Fiend
+E	FalloutNV.esm	0F1C2E	fiend
+; Fiend3MeleeCMNV Fiend
+E	FalloutNV.esm	0F1C2F	fiend
+; Fiend3MeleeCFNV Fiend
+E	FalloutNV.esm	0F1C30	fiend
+; Fiend3MeleeAMNV Fiend
+E	FalloutNV.esm	0F1C31	fiend
+; Fiend3MeleeAFNV Fiend
+E	FalloutNV.esm	0F1C32	fiend
+; Fiend3MeleeAAMNV Fiend
+E	FalloutNV.esm	0F1C33	fiend
+; Fiend3MeleeAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C34	fiend
+; Fiend2MeleeHMNV Fiend
+E	FalloutNV.esm	0F1C35	fiend
+; Fiend2MeleeHFNV Fiend
+E	FalloutNV.esm	0F1C36	fiend
+; Fiend2MeleeCMNV Fiend
+E	FalloutNV.esm	0F1C37	fiend
+; Fiend2MeleeCFNV Fiend
+E	FalloutNV.esm	0F1C38	fiend
+; Fiend2MeleeAMNV Fiend
+E	FalloutNV.esm	0F1C39	fiend
+; Fiend2MeleeAFNV Fiend
+E	FalloutNV.esm	0F1C3A	fiend
+; Fiend2MeleeAAMNV Fiend
+E	FalloutNV.esm	0F1C3B	fiend
+; Fiend2MeleeAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C3C	fiend
+; Fiend1MeleeHMNV Fiend
+E	FalloutNV.esm	0F1C3D	fiend
+; Fiend1MeleeHFNV Fiend
+E	FalloutNV.esm	0F1C3E	fiend
+; Fiend1MeleeCMNV Fiend
+E	FalloutNV.esm	0F1C3F	fiend
+; Fiend1MeleeCFNV Fiend
+E	FalloutNV.esm	0F1C40	fiend
+; Fiend1MeleeAMNV Fiend
+E	FalloutNV.esm	0F1C41	fiend
+; Fiend1MeleeAFNV Fiend
+E	FalloutNV.esm	0F1C42	fiend
+; Fiend1MeleeAAMNV Fiend
+E	FalloutNV.esm	0F1C43	fiend
+; Fiend1MeleeAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C44	fiend
+; Fiend3RifleHM Fiend
+E	FalloutNV.esm	0F1C4B	fiend
+; Fiend3RifleHF Fiend
+E	FalloutNV.esm	0F1C4C	fiend
+; Fiend3RifleCM Fiend
+E	FalloutNV.esm	0F1C4D	fiend
+; Fiend3RifleCF Fiend
+E	FalloutNV.esm	0F1C4E	fiend
+; Fiend3RifleAM Fiend
+E	FalloutNV.esm	0F1C4F	fiend
+; Fiend3RifleAF Fiend
+E	FalloutNV.esm	0F1C50	fiend
+; Fiend3RifleAAM Fiend
+E	FalloutNV.esm	0F1C51	fiend
+; Fiend3RifleAAFTEMPLATE Fiend
+E	FalloutNV.esm	0F1C52	fiend
+; Fiend2RifleHM Fiend
+E	FalloutNV.esm	0F1C53	fiend
+; Fiend2RifleHF Fiend
+E	FalloutNV.esm	0F1C54	fiend
+; Fiend2RifleCM Fiend
+E	FalloutNV.esm	0F1C55	fiend
+; Fiend2RifleCF Fiend
+E	FalloutNV.esm	0F1C56	fiend
+; Fiend2RifleAM Fiend
+E	FalloutNV.esm	0F1C57	fiend
+; Fiend2RifleAF Fiend
+E	FalloutNV.esm	0F1C58	fiend
+; Fiend2RifleAAM Fiend
+E	FalloutNV.esm	0F1C59	fiend
+; Fiend2RifleAAFTEMPLATE Fiend
+E	FalloutNV.esm	0F1C5A	fiend
+; Fiend1RifleHM Fiend
+E	FalloutNV.esm	0F1C5B	fiend
+; Fiend1RifleHF Fiend
+E	FalloutNV.esm	0F1C5C	fiend
+; Fiend1RifleCM Fiend
+E	FalloutNV.esm	0F1C5D	fiend
+; Fiend1RifleCF Fiend
+E	FalloutNV.esm	0F1C5E	fiend
+; Fiend1RifleAM Fiend
+E	FalloutNV.esm	0F1C5F	fiend
+; Fiend1RifleAF Fiend
+E	FalloutNV.esm	0F1C60	fiend
+; Fiend1RifleAAM Fiend
+E	FalloutNV.esm	0F1C61	fiend
+; Fiend1RifleAAFTEMPLATE Fiend
+E	FalloutNV.esm	0F1C62	fiend
+; Fiend3SpecialHM Fiend
+E	FalloutNV.esm	0F1C65	fiend
+; Fiend3SpecialHF Fiend
+E	FalloutNV.esm	0F1C66	fiend
+; Fiend3SpecialCM Fiend
+E	FalloutNV.esm	0F1C67	fiend
+; Fiend3SpecialCF Fiend
+E	FalloutNV.esm	0F1C68	fiend
+; Fiend3SpecialAM Fiend
+E	FalloutNV.esm	0F1C69	fiend
+; Fiend3SpecialAF Fiend
+E	FalloutNV.esm	0F1C6A	fiend
+; Fiend3SpecialAAM Fiend
+E	FalloutNV.esm	0F1C6B	fiend
+; Fiend3SpecialAAFTEMPLATE Fiend
+E	FalloutNV.esm	0F1C6C	fiend
+; Fiend2SpecialHM Fiend
+E	FalloutNV.esm	0F1C6D	fiend
+; Fiend2SpecialHF Fiend
+E	FalloutNV.esm	0F1C6E	fiend
+; Fiend2SpecialCM Fiend
+E	FalloutNV.esm	0F1C6F	fiend
+; Fiend2SpecialCF Fiend
+E	FalloutNV.esm	0F1C70	fiend
+; Fiend2SpecialAM Fiend
+E	FalloutNV.esm	0F1C71	fiend
+; Fiend2SpecialAF Fiend
+E	FalloutNV.esm	0F1C72	fiend
+; Fiend2SpecialAAM Fiend
+E	FalloutNV.esm	0F1C73	fiend
+; Fiend2SpecialAAFTEMPLATE Fiend
+E	FalloutNV.esm	0F1C74	fiend
+; Fiend1GunAAFTEMPLATENV Fiend
+E	FalloutNV.esm	0F1C78	fiend
+; FiendVault3Female Fiend
+E	FalloutNV.esm	0F512E	fiend
+; Fiend3RifleAADead Fiend
+E	FalloutNV.esm	0F5130	fiend
+; Fiend3MeleeAMNVDead Fiend
+E	FalloutNV.esm	0F52B4	fiend
+; TCFiend01DEAD Fiend
+E	FalloutNV.esm	157384	fiend
+; TCFiend02DEAD Fiend
+E	FalloutNV.esm	157385	fiend
+; TCFiend03DEAD Fiend
+E	FalloutNV.esm	157386	fiend
+; NorthVegasFiendAAMTemplate Fiend
+E	FalloutNV.esm	17252F	fiend
+; NorthVegasFiendCF Fiend
+E	FalloutNV.esm	172531	fiend
+; AEndingFiendDead01 Fiend
+E	Functional Post Game Ending.esm	08B648	fiend
+; AEndingFiendDead02 Fiend
+E	Functional Post Game Ending.esm	08B649	fiend
+; AEndingFiendDead03 Fiend
+E	Functional Post Game Ending.esm	08B64A	fiend
+; AEndingFiendDead04 Fiend
+E	Functional Post Game Ending.esm	08B64B	fiend
+; AEndingFiendDead05 Fiend
+E	Functional Post Game Ending.esm	08B64C	fiend
+; AEndingFiendDead06 Fiend
+E	Functional Post Game Ending.esm	08B64D	fiend
+; TLDFiendAmbusherGun Fiend
+E	TLD_Travelers.esm	016E0E	fiend
+; TLDFiendAmbusherMelee Fiend
+E	TLD_Travelers.esm	016E0F	fiend
+; TLDFiendShootCorpses Fiend
+E	TLD_Travelers.esm	020054	fiend
+; TLDFiendPatrolFollower Fiend
+E	TLD_Travelers.esm	022F60	fiend
+; TLDFiendGunsNoLoNR Fiend
+E	TLD_Travelers.esm	05A66A	fiend
+; TLDFiendMeleeNoLoNR Fiend
+E	TLD_Travelers.esm	05A66E	fiend
+; VJackalGangFemale Jackal Gang Member
+E	FalloutNV.esm	167DCF	jackal
+; VJackalGangMale Jackal Gang Member
+E	FalloutNV.esm	167DD5	jackal
+; VSpawnJackalAll Jackal Gang Member
+E	FalloutNV.esm	167DD9	jackal
+; VSpawnJackalFemale01 Jackal Gang Member
+E	FalloutNV.esm	167DDA	jackal
+; VSpawnJackalMale01 Jackal Gang Member
+E	FalloutNV.esm	167DDB	jackal
+; VSpawnJackalAllNRPers Jackal Gang Member
+E	FalloutNV.esm	167DDF	jackal
+; VSpawnJackalMale01Pers Jackal Gang Member
+E	FalloutNV.esm	167DE2	jackal
+; VSpawnJackalFemale01Pers Jackal Gang Member
+E	FalloutNV.esm	167DE3	jackal
+; VJackalGangMaleNR Jackal Gang Member
+E	FalloutNV.esm	167DE4	jackal
+; VJackalGangMaleNRPers Jackal Gang Member
+E	FalloutNV.esm	167DE5	jackal
+; VJackalGangFemaleNR Jackal Gang Member
+E	FalloutNV.esm	167DE7	jackal
+; VJackalGangFemaleNRPers Jackal Gang Member
+E	FalloutNV.esm	167DE8	jackal
+; VJackalGangBossFemaleNRPers Jackal Gang Leader
+E	FalloutNV.esm	167DEA	jackal
+; VJackalGangBossMaleNRPers Jackal Gang Leader
+E	FalloutNV.esm	167DEB	jackal
+; VJackalGangBossFemalePers Jackal Gang Leader
+E	FalloutNV.esm	167DED	jackal
+; VJackalGangBossFemale Jackal Gang Leader
+E	FalloutNV.esm	167DEE	jackal
+; VJackalGangBossMalePers Jackal Gang Leader
+E	FalloutNV.esm	167DF1	jackal
+; VJackalGangFemaleA Jackal Gang Member
+E	FalloutNV.esm	168999	jackal
+; VJackalGangFemaleB Jackal Gang Member
+E	FalloutNV.esm	16899A	jackal
+; VJackalGangFemaleC Jackal Gang Member
+E	FalloutNV.esm	16899B	jackal
+; VJackalGangFemaleD Jackal Gang Member
+E	FalloutNV.esm	16899C	jackal
+; VJackalGangFemaleE Jackal Gang Member
+E	FalloutNV.esm	16899D	jackal
+; VJackalGangFemaleF Jackal Gang Member
+E	FalloutNV.esm	16899E	jackal
+; VJackalGangFemaleG Jackal Gang Member
+E	FalloutNV.esm	16899F	jackal
+; VJackalGangMaleA Jackal Gang Member
+E	FalloutNV.esm	1689A0	jackal
+; VJackalGangMaleB Jackal Gang Member
+E	FalloutNV.esm	1689A1	jackal
+; VJackalGangMaleC Jackal Gang Member
+E	FalloutNV.esm	1689A2	jackal
+; VJackalGangMaleD Jackal Gang Member
+E	FalloutNV.esm	1689A3	jackal
+; VJackalGangMaleE Jackal Gang Member
+E	FalloutNV.esm	1689A4	jackal
+; VJackalGangMaleF Jackal Gang Member
+E	FalloutNV.esm	1689A5	jackal
+; VJackalGangMaleG Jackal Gang Member
+E	FalloutNV.esm	1689A6	jackal
+; VJackalGangNRPersFemale Jackal Gang Member
+E	FalloutNV.esm	1689A9	jackal
+; VJackalGangNRPersFemaleA Jackal Gang Member
+E	FalloutNV.esm	1689AA	jackal
+; VJackalGangNRPersFemaleB Jackal Gang Member
+E	FalloutNV.esm	1689AB	jackal
+; VJackalGangNRPersFemaleC Jackal Gang Member
+E	FalloutNV.esm	1689AC	jackal
+; VJackalGangNRPersFemaleD Jackal Gang Member
+E	FalloutNV.esm	1689AD	jackal
+; VJackalGangNRPersFemaleE Jackal Gang Member
+E	FalloutNV.esm	1689AE	jackal
+; VJackalGangNRPersFemaleF Jackal Gang Member
+E	FalloutNV.esm	1689AF	jackal
+; VJackalGangNRPersFemaleG Jackal Gang Member
+E	FalloutNV.esm	1689B0	jackal
+; VJackalGangNRPersMale Jackal Gang Member
+E	FalloutNV.esm	1689B1	jackal
+; VJackalGangNRPersMaleA Jackal Gang Member
+E	FalloutNV.esm	1689B2	jackal
+; VJackalGangNRPersMaleB Jackal Gang Member
+E	FalloutNV.esm	1689B3	jackal
+; VJackalGangNRPersMaleC Jackal Gang Member
+E	FalloutNV.esm	1689B4	jackal
+; VJackalGangNRPersMaleD Jackal Gang Member
+E	FalloutNV.esm	1689B5	jackal
+; VJackalGangNRPersMaleE Jackal Gang Member
+E	FalloutNV.esm	1689B6	jackal
+; VJackalGangNRPersMaleF Jackal Gang Member
+E	FalloutNV.esm	1689B7	jackal
+; VJackalGangNRPersMaleG Jackal Gang Member
+E	FalloutNV.esm	1689B8	jackal
+; VJackalGangBossFemaleNRPersA Jackal Gang Leader
+E	FalloutNV.esm	1689C4	jackal
+; VJackalGangBossMaleNRPersA Jackal Gang Leader
+E	FalloutNV.esm	1689C5	jackal
+; VJackalGangBossFemalePersA Jackal Gang Leader
+E	FalloutNV.esm	1689CE	jackal
+; VJackalGangBossMalePersA Jackal Gang Leader
+E	FalloutNV.esm	1689CF	jackal
+; VSpawnSpecialJackalFemale01NiptonLair02 Jackal Gang Member
+E	FalloutNV.esm	1689D2	jackal
+; VSpawnSpecialJackalMale01NiptonLair02 Jackal Gang Member
+E	FalloutNV.esm	1689D3	jackal
+; VJackalGangNRPersFemaleFDEADRubyMine Jackal Gang Member
+E	FalloutNV.esm	171600	jackal
+; VJackalGangFemaleDEADTier2 Jackal Gang Member
+E	FalloutNV.esm	17AFDD	jackal
+; TLDJackalGangMember Jackal Gang Member
+E	TLD_Travelers.esm	0028E2	jackal
+; TLDJackalLeader Jackal Gang Leader
+E	TLD_Travelers.esm	0028EA	jackal
+; TLDJackalAmbusher Jackal Gang Member
+E	TLD_Travelers.esm	0053B2	jackal
+; PowderGangerMeleeAAMTEMPLATE Powder Ganger
+E	FalloutNV.esm	08D371	pg
+; PowderGangerGunAAMTEMPLATE Powder Ganger
+E	FalloutNV.esm	08D372	pg
+; PowderGangerMeleeCM Powder Ganger
+E	FalloutNV.esm	08D375	pg
+; PowderGangerMeleeHM Powder Ganger
+E	FalloutNV.esm	08D377	pg
+; PowderGangerGunCM Powder Ganger
+E	FalloutNV.esm	08D381	pg
+; PowderGangerGunHM Powder Ganger
+E	FalloutNV.esm	08D382	pg
+; PowderGanger3GunAAMTEMPLATE Powder Ganger
+E	FalloutNV.esm	101C8B	pg
+; PowderGanger3GunAM Powder Ganger
+E	FalloutNV.esm	101C8C	pg
+; PowderGanger3GunHM Powder Ganger
+E	FalloutNV.esm	101C8D	pg
+; PowderGanger3GunCM Powder Ganger
+E	FalloutNV.esm	101C8E	pg
+; PowderGangerRanchAAMTEMPLATE Powder Ganger
+E	FalloutNV.esm	101CA7	pg
+; PowderGangerRanchAM Powder Ganger
+E	FalloutNV.esm	101CA8	pg
+; PowderGangerRanchCM Powder Ganger
+E	FalloutNV.esm	101CA9	pg
+; PowderGangerRanchHM Powder Ganger
+E	FalloutNV.esm	101CAA	pg
+; GoodspringsPowderGangerCM Powder Ganger
+E	FalloutNV.esm	15F311	pg
+; GoodspringsPowderGangerHM Powder Ganger
+E	FalloutNV.esm	15F312	pg
+; PowderGangerGunAAM2 Powder Ganger
+E	FalloutNV.esm	16BA69	pg
+; PowderGangerGunCM2 Powder Ganger
+E	FalloutNV.esm	16BA6A	pg
+; PowderGangerGunHM2 Powder Ganger
+E	FalloutNV.esm	16BA6B	pg
+; PowderGangerVault19TEMPLATE Powder Ganger
+E	FalloutNV.esm	17465E	pg
+; AEndingNCRCFPowderGanger Powder Ganger
+E	Functional Post Game Ending.esm	007388	pg
+; AEndingPowderGangerDead01 Powder Ganger
+E	Functional Post Game Ending.esm	08E798	pg
+; AEndingPowderGangerDead02 Powder Ganger
+E	Functional Post Game Ending.esm	08E799	pg
+; AEndingPowderGangerDead03 Powder Ganger
+E	Functional Post Game Ending.esm	08E79A	pg
+; TLDPowderGangerFollow Powder Ganger
+E	TLD_Travelers.esm	022F7A	pg
+; TLDPowderGangerPatrolGS Powder Ganger
+E	TLD_Travelers.esm	02353F	pg
+; TLDPowderGangerGSFollow Powder Ganger
+E	TLD_Travelers.esm	023541	pg
+; TLDPowderGangerMeleeNoRespawn Powder Ganger
+E	TLD_Travelers.esm	0235CC	pg
+; Raider1MeleeHM Raider
+E	FalloutNV.esm	023597	raider
+; Raider2GunHM Raider
+E	FalloutNV.esm	023598	raider
+; Raider2SpecialHF Raider
+E	FalloutNV.esm	02359B	raider
+; Raider3SpecialHM Raider
+E	FalloutNV.esm	02359C	raider
+; Raider1MeleeAM Raider
+E	FalloutNV.esm	0295FA	raider
+; Raider1MeleeCM Raider
+E	FalloutNV.esm	0295FB	raider
+; Raider1MeleeAAM Raider
+E	FalloutNV.esm	0295FC	raider
+; Raider1MeleeAAFTEMPLATE Raider
+E	FalloutNV.esm	0295FD	raider
+; Raider1MeleeAF Raider
+E	FalloutNV.esm	0295FE	raider
+; Raider1MeleeCF Raider
+E	FalloutNV.esm	0295FF	raider
+; Raider1MeleeHF Raider
+E	FalloutNV.esm	029600	raider
+; Raider2GunAM Raider
+E	FalloutNV.esm	029601	raider
+; Raider2GunCM Raider
+E	FalloutNV.esm	029602	raider
+; Raider2GunAAM Raider
+E	FalloutNV.esm	029603	raider
+; Raider2GunAAFTEMPLATE Raider
+E	FalloutNV.esm	029604	raider
+; Raider2GunAF Raider
+E	FalloutNV.esm	029605	raider
+; Raider2GunCF Raider
+E	FalloutNV.esm	029606	raider
+; Raider2GunHF Raider
+E	FalloutNV.esm	029607	raider
+; Raider2SpecialAAFTEMPLATE Raider
+E	FalloutNV.esm	029616	raider
+; Raider2SpecialAF Raider
+E	FalloutNV.esm	029617	raider
+; Raider2SpecialCF Raider
+E	FalloutNV.esm	029618	raider
+; Raider3SpecialAAM Raider
+E	FalloutNV.esm	029619	raider
+; Raider3SpecialCM Raider
+E	FalloutNV.esm	02961A	raider
+; Raider3SpecialAM Raider
+E	FalloutNV.esm	02961B	raider
+; Raider2SpecialAAM Raider
+E	FalloutNV.esm	02A7F5	raider
+; Raider2SpecialAM Raider
+E	FalloutNV.esm	02A7F6	raider
+; Raider2SpecialCM Raider
+E	FalloutNV.esm	02A7F7	raider
+; Raider2SpecialHM Raider
+E	FalloutNV.esm	02A7F8	raider
+; Raider3SpecialAAFTEMPLATE Raider
+E	FalloutNV.esm	02A7F9	raider
+; Raider3SpecialAF Raider
+E	FalloutNV.esm	02A7FA	raider
+; Raider3SpecialCF Raider
+E	FalloutNV.esm	02A7FB	raider
+; Raider3SpecialHF Raider
+E	FalloutNV.esm	02A7FC	raider
+; Raider2MeleeAAFTEMPLATE Raider
+E	FalloutNV.esm	02F6C2	raider
+; Raider2MeleeAAM Raider
+E	FalloutNV.esm	02F6C3	raider
+; Raider2MeleeAF Raider
+E	FalloutNV.esm	02F6C4	raider
+; Raider2MeleeAM Raider
+E	FalloutNV.esm	02F6C5	raider
+; Raider2MeleeCF Raider
+E	FalloutNV.esm	02F6C6	raider
+; Raider2MeleeCM Raider
+E	FalloutNV.esm	02F6C7	raider
+; Raider2MeleeHF Raider
+E	FalloutNV.esm	02F6C8	raider
+; Raider2MeleeHM Raider
+E	FalloutNV.esm	02F6C9	raider
+; Raider3MeleeAAFTEMPLATE Raider
+E	FalloutNV.esm	02F6CA	raider
+; Raider3MeleeAAM Raider
+E	FalloutNV.esm	02F6CB	raider
+; Raider3MeleeAF Raider
+E	FalloutNV.esm	02F6CC	raider
+; Raider3MeleeAM Raider
+E	FalloutNV.esm	02F6CD	raider
+; Raider3MeleeCF Raider
+E	FalloutNV.esm	02F6CE	raider
+; Raider3MeleeCM Raider
+E	FalloutNV.esm	02F6CF	raider
+; Raider3MeleeHF Raider
+E	FalloutNV.esm	02F6D0	raider
+; Raider3MeleeHM Raider
+E	FalloutNV.esm	02F6D1	raider
+; Raider1GunAAFTEMPLATE Raider
+E	FalloutNV.esm	02F6D2	raider
+; Raider1GunAAM Raider
+E	FalloutNV.esm	02F6D3	raider
+; Raider1GunAF Raider
+E	FalloutNV.esm	02F6D4	raider
+; Raider1GunAM Raider
+E	FalloutNV.esm	02F6D5	raider
+; Raider1GunCF Raider
+E	FalloutNV.esm	02F6D6	raider
+; Raider1GunCM Raider
+E	FalloutNV.esm	02F6D7	raider
+; Raider1GunHF Raider
+E	FalloutNV.esm	02F6D8	raider
+; Raider1GunHM Raider
+E	FalloutNV.esm	02F6D9	raider
+; Raider3GunAAFTEMPLATE Raider
+E	FalloutNV.esm	02F6DA	raider
+; Raider3GunAAM Raider
+E	FalloutNV.esm	02F6DB	raider
+; Raider3GunAF Raider
+E	FalloutNV.esm	02F6DC	raider
+; Raider3GunAM Raider
+E	FalloutNV.esm	02F6DD	raider
+; Raider3GunCF Raider
+E	FalloutNV.esm	02F6DE	raider
+; Raider3GunCM Raider
+E	FalloutNV.esm	02F6DF	raider
+; Raider3GunHF Raider
+E	FalloutNV.esm	02F6E0	raider
+; Raider3GunHM Raider
+E	FalloutNV.esm	02F6E1	raider
+; Raider1RifleAAFTEMPLATE Raider
+E	FalloutNV.esm	07E202	raider
+; Raider1RifleAAM Raider
+E	FalloutNV.esm	07E203	raider
+; Raider1RifleAM Raider
+E	FalloutNV.esm	07E204	raider
+; Raider1RifleAF Raider
+E	FalloutNV.esm	07E205	raider
+; Raider1RifleCF Raider
+E	FalloutNV.esm	07E206	raider
+; Raider1RifleCM Raider
+E	FalloutNV.esm	07E207	raider
+; Raider1RifleHM Raider
+E	FalloutNV.esm	07E208	raider
+; Raider1RifleHF Raider
+E	FalloutNV.esm	07E209	raider
+; Raider2RifleAAFTEMPLATE Raider
+E	FalloutNV.esm	07F4CE	raider
+; Raider2RifleAAM Raider
+E	FalloutNV.esm	07F4CF	raider
+; Raider2RifleAF Raider
+E	FalloutNV.esm	07F4D0	raider
+; Raider2RifleAM Raider
+E	FalloutNV.esm	07F4D1	raider
+; Raider2RifleCF Raider
+E	FalloutNV.esm	07F4D2	raider
+; Raider2RifleCM Raider
+E	FalloutNV.esm	07F4D3	raider
+; Raider2RifleHF Raider
+E	FalloutNV.esm	07F4D4	raider
+; Raider2RifleHM Raider
+E	FalloutNV.esm	07F4D5	raider
+; Raider1GunAAFTEMPLATENV Raider
+E	FalloutNV.esm	0CEA98	raider
+; Raider1GunAAMNV Raider
+E	FalloutNV.esm	0CEA9A	raider
+; Raider1GunAFNV Raider
+E	FalloutNV.esm	0CEA9B	raider
+; Raider1GunAMNV Raider
+E	FalloutNV.esm	0CEA9C	raider
+; Raider1GunCFNV Raider
+E	FalloutNV.esm	0CEA9D	raider
+; Raider1GunCMNV Raider
+E	FalloutNV.esm	0CEA9E	raider
+; Raider1GunHFNV Raider
+E	FalloutNV.esm	0CEA9F	raider
+; Raider1GunHMNV Raider
+E	FalloutNV.esm	0CEAA0	raider
+; Raider2GunAAFTEMPLATENV Raider
+E	FalloutNV.esm	0CEAA2	raider
+; Raider2GunAAMNV Raider
+E	FalloutNV.esm	0CEAA3	raider
+; Raider2GunAFNV Raider
+E	FalloutNV.esm	0CEAA4	raider
+; Raider2GunAMNV Raider
+E	FalloutNV.esm	0CEAA5	raider
+; Raider2GunCFNV Raider
+E	FalloutNV.esm	0CEAA6	raider
+; Raider2GunCMNV Raider
+E	FalloutNV.esm	0CEAA7	raider
+; Raider2GunHFNV Raider
+E	FalloutNV.esm	0CEAA8	raider
+; Raider2GunHMNV Raider
+E	FalloutNV.esm	0CEAA9	raider
+; Raider3GunAAFTEMPLATENV Raider
+E	FalloutNV.esm	0CEAAC	raider
+; Raider3GunAAMNV Raider
+E	FalloutNV.esm	0CEAAD	raider
+; Raider3GunAFNV Raider
+E	FalloutNV.esm	0CEAAE	raider
+; Raider3GunAMNV Raider
+E	FalloutNV.esm	0CEAAF	raider
+; Raider3GunCFNV Raider
+E	FalloutNV.esm	0CEAB0	raider
+; Raider3GunCMNV Raider
+E	FalloutNV.esm	0CEAB1	raider
+; Raider3GunHFNV Raider
+E	FalloutNV.esm	0CEAB2	raider
+; Raider3GunHMNV Raider
+E	FalloutNV.esm	0CEAB3	raider
+; ScorpionsGangMemberHM Scorpions Gang Member
+E	FalloutNV.esm	0EDB26	scorpion
+; ScorpionsGangMemberAAMTemplate Scorpions Gang Member
+E	FalloutNV.esm	0EDB28	scorpion
+; ScorpionsGangMemberCM Scorpions Gang Member
+E	FalloutNV.esm	0EDB2B	scorpion
+; ScorpionsGangMemberCF Scorpions Gang Member
+E	FalloutNV.esm	0EDB2D	scorpion
+; ScorpionsGangMemberHF Scorpions Gang Member
+E	FalloutNV.esm	0EDB2F	scorpion
+; ScorpionsGangMemberAAM2 Scorpions Gang Member
+E	FalloutNV.esm	0F7B1E	scorpion
+; ScorpionsGangMemberHM2 Scorpions Gang Member
+E	FalloutNV.esm	0F7B20	scorpion
+; DEADRaider1MeleeCF Viper Gunslinger
+E	FalloutNV.esm	0C393A	viper
+; VViperGangGunAAFb Viper Gunslinger
+E	FalloutNV.esm	15F924	viper
+; VViperGangGunAAFc Viper Gunslinger
+E	FalloutNV.esm	15F925	viper
+; VViperGangGunAAFd Viper Gunslinger
+E	FalloutNV.esm	15F926	viper
+; VViperGangGunAAMb Viper Gunslinger
+E	FalloutNV.esm	15F927	viper
+; VViperGangGunAAMc Viper Gunslinger
+E	FalloutNV.esm	15F928	viper
+; VViperGangGunAAMd Viper Gunslinger
+E	FalloutNV.esm	15F929	viper
+; VViperGangGunAFb Viper Gunslinger
+E	FalloutNV.esm	15F92A	viper
+; VViperGangGunAFc Viper Gunslinger
+E	FalloutNV.esm	15F92B	viper
+; VViperGangGunAFd Viper Gunslinger
+E	FalloutNV.esm	15F92C	viper
+; VViperGangGunAMb Viper Gunslinger
+E	FalloutNV.esm	15F92D	viper
+; VViperGangGunAMc Viper Gunslinger
+E	FalloutNV.esm	15F92E	viper
+; VViperGangGunAMd Viper Gunslinger
+E	FalloutNV.esm	15F92F	viper
+; VViperGangGunCFb Viper Gunslinger
+E	FalloutNV.esm	15F930	viper
+; VViperGangGunCFc Viper Gunslinger
+E	FalloutNV.esm	15F931	viper
+; VViperGangGunCFd Viper Gunslinger
+E	FalloutNV.esm	15F932	viper
+; VViperGangGunCMb Viper Gunslinger
+E	FalloutNV.esm	15F933	viper
+; VViperGangGunCMc Viper Gunslinger
+E	FalloutNV.esm	15F934	viper
+; VViperGangGunCMd Viper Gunslinger
+E	FalloutNV.esm	15F935	viper
+; VViperGangGunHFb Viper Gunslinger
+E	FalloutNV.esm	15F936	viper
+; VViperGangGunHFc Viper Gunslinger
+E	FalloutNV.esm	15F937	viper
+; VViperGangGunHFd Viper Gunslinger
+E	FalloutNV.esm	15F938	viper
+; VViperGangGunHMb Viper Gunslinger
+E	FalloutNV.esm	15F939	viper
+; VViperGangGunHMc Viper Gunslinger
+E	FalloutNV.esm	15F93A	viper
+; VViperGangGunHMd Viper Gunslinger
+E	FalloutNV.esm	15F93B	viper
+; VViperGangGunAAFe Viper Gunslinger
+E	FalloutNV.esm	15F940	viper
+; VViperGangGunAAMe Viper Gunslinger
+E	FalloutNV.esm	15F941	viper
+; VViperGangGunAFe Viper Gunslinger
+E	FalloutNV.esm	15F942	viper
+; VViperGangGunAMe Viper Gunslinger
+E	FalloutNV.esm	15F943	viper
+; VViperGangGunCFe Viper Gunslinger
+E	FalloutNV.esm	15F944	viper
+; VViperGangGunCMe Viper Gunslinger
+E	FalloutNV.esm	15F945	viper
+; VViperGangGunHFe Viper Gunslinger
+E	FalloutNV.esm	15F946	viper
+; VViperGangGunHMe Viper Gunslinger
+E	FalloutNV.esm	15F947	viper
+; VViperGangLeaderFemaleNRPers Viper Leader
+E	FalloutNV.esm	167DF4	viper
+; VViperGangLeaderMaleNRPers Viper Leader
+E	FalloutNV.esm	167DF5	viper
+; VViperGangSpawnNRGunA Viper Gunslinger
+E	FalloutNV.esm	167DF8	viper
+; VViperGangSpawnNRGunB Viper Gunslinger
+E	FalloutNV.esm	167DF9	viper
+; VViperGangSpawnNRGunC Viper Gunslinger
+E	FalloutNV.esm	167DFA	viper
+; VViperGangSpawnNRGunD Viper Gunslinger
+E	FalloutNV.esm	167DFB	viper
+; VViperGangSpawnNRGunE Viper Gunslinger
+E	FalloutNV.esm	167DFC	viper
+; VViperGangSpawnNRPersGunA Viper Gunslinger
+E	FalloutNV.esm	167DFD	viper
+; VViperGangSpawnNRPersGunB Viper Gunslinger
+E	FalloutNV.esm	167DFE	viper
+; VViperGangSpawnNRPersGunC Viper Gunslinger
+E	FalloutNV.esm	167DFF	viper
+; VViperGangSpawnNRPersGunD Viper Gunslinger
+E	FalloutNV.esm	167E00	viper
+; VViperGangSpawnNRPersGunE Viper Gunslinger
+E	FalloutNV.esm	167E01	viper
+; TLDViperReinforcementRunner Viper Gunslinger
+E	TLD_Travelers.esm	00479C	viper
+; TLDViperFollow Viper Gunslinger
+E	TLD_Travelers.esm	021240	viper
+N	pg	m	Dutch
+N	pg	m	Lefty
+N	pg	m	Hatch
+N	pg	m	Cutter
+N	pg	m	Mack
+N	pg	m	Rusk
+N	pg	m	Fuse
+N	pg	m	Dobbs
+N	pg	m	Kessler
+N	pg	m	Briggs
+N	pg	m	Tully
+N	pg	m	Crank
+N	pg	m	Harlan
+N	pg	m	Pike
+N	pg	m	Moody
+N	pg	m	Gage
+N	pg	f	Dot
+N	pg	f	Flint
+N	pg	f	Kit
+N	pg	f	Ash
+N	pg	f	Tess
+N	fiend	m	Ripjaw
+N	fiend	m	Twitch
+N	fiend	m	Needles
+N	fiend	m	Gutter
+N	fiend	m	Rot
+N	fiend	m	Hacksaw
+N	fiend	m	Jitter
+N	fiend	m	Skinner
+N	fiend	m	Buzz
+N	fiend	m	Mange
+N	fiend	m	Chopper
+N	fiend	m	Scab
+N	fiend	m	Tweak
+N	fiend	m	Howler
+N	fiend	m	Maggot
+N	fiend	f	Razor
+N	fiend	f	Sugar
+N	fiend	f	Spite
+N	fiend	f	Hex
+N	fiend	f	Itch
+N	fiend	f	Glass
+N	jackal	m	Cur
+N	jackal	m	Mutt
+N	jackal	m	Scratch
+N	jackal	m	Bones
+N	jackal	m	Digger
+N	jackal	m	Runt
+N	jackal	m	Fang
+N	jackal	m	Dusty
+N	jackal	m	Lowell
+N	jackal	m	Scav
+N	jackal	m	Marrow
+N	jackal	m	Tick
+N	jackal	m	Grit
+N	jackal	f	Vixen
+N	jackal	f	Burr
+N	jackal	f	Snare
+N	jackal	f	Ember
+N	jackal	f	Sly
+N	jackal	f	Rags
+N	viper	m	Colt
+N	viper	m	Rattler
+N	viper	m	Deuce
+N	viper	m	Slick
+N	viper	m	Cisco
+N	viper	m	Diamondback
+N	viper	m	Sidewinder
+N	viper	m	Ace
+N	viper	m	Coil
+N	viper	m	Quickdraw
+N	viper	m	Wes
+N	viper	m	Holt
+N	viper	m	Cash
+N	viper	f	Coral
+N	viper	f	Adder
+N	viper	f	Belle
+N	viper	f	Sable
+N	viper	f	Mamba
+N	viper	f	Jess
+N	raider	m	Crow
+N	raider	m	Ratchet
+N	raider	m	Knox
+N	raider	m	Shiv
+N	raider	m	Wrench
+N	raider	m	Bolt
+N	raider	m	Scorch
+N	raider	m	Tank
+N	raider	m	Rook
+N	raider	m	Hook
+N	raider	m	Gash
+N	raider	m	Dregs
+N	raider	m	Burn
+N	raider	f	Nails
+N	raider	f	Jinx
+N	raider	f	Raze
+N	raider	f	Thorn
+N	raider	f	Riot
+N	raider	f	Soot
+N	scorpion	m	Stinger
+N	scorpion	m	Pincer
+N	scorpion	m	Claw
+N	scorpion	m	Molt
+N	scorpion	m	Dusk
+N	scorpion	m	Husk
+N	scorpion	m	Barb
+N	scorpion	m	Sand
+N	scorpion	f	Nettle
+N	scorpion	f	Venom
+N	scorpion	f	Shell
+N	scorpion	f	Amber
+; Weap10mmSubmachineGun, WithAmmo10mmSubmachineGunLoot
+W	g	1	FalloutNV.esm	004321	FalloutNV.esm	03029C
+; WeapNVServiceRifle, WithAmmoNVServiceRifleLoot
+W	g	1	FalloutNV.esm	0E9C3B	FalloutNV.esm	0FD57B
+; WeapNVLeverActionShotgun, WithAmmoLeverActionShotgunLoot
+W	g	1	FalloutNV.esm	08ED0C	FalloutNV.esm	119048
+; WeapHuntingRifle, WithAmmoHuntingRifleLoot
+W	g	1	FalloutNV.esm	004333	FalloutNV.esm	0302A6
+; WeapNVTrailCarbine, WithAmmoNVTrailCarbineLoot
+W	g	2	FalloutNV.esm	0CD539	FalloutNV.esm	0CE976
+; WeapNVAssaultCarbine, WithAmmoNVAssaultCarbineLoot
+W	g	2	FalloutNV.esm	08F21E	FalloutNV.esm	1267A0
+; WeapNVHuntingShotgun, WithAmmoNVHuntingShotgunLoot
+W	g	2	FalloutNV.esm	08ED0B	FalloutNV.esm	096C8F
+; WeapNV44Revolver, WithAmmoNV44MagnumLoot
+W	g	2	FalloutNV.esm	08F215	FalloutNV.esm	096C44
+; WeapNVRiotShotgun, WithAmmoNVRiotShotgunLoot
+W	g	3	FalloutNV.esm	08ED0A	FalloutNV.esm	096C8E
+; WeapNVLightMachineGun, WithAmmoNVLightMachineGunLoot
+W	g	3	FalloutNV.esm	0906DF	FalloutNV.esm	141150
+; WeapNVMarksmanCarbine, WithAmmoNVMarksmanCarbineLoot
+W	g	3	FalloutNV.esm	106FEA	FalloutNV.esm	130153
+; WeapNVBrushGun, WithAmmoNVBrushGunLoot
+W	g	3	FalloutNV.esm	121148	FalloutNV.esm	140D4A
+; WeapNVFireaxe, -
+W	m	1	FalloutNV.esm	11A8B9	-	-
+; WeapSledgehammer, -
+W	m	1	FalloutNV.esm	004351	-	-
+; WeapRipper, -
+W	m	2	FalloutNV.esm	004349	-	-
+; WeapNVBumperSword, -
+W	m	2	FalloutNV.esm	0CD50D	-	-
+; WeapSuperSledge, -
+W	m	3	FalloutNV.esm	004352	-	-
+; WeapNVChainsaw, -
+W	m	3	FalloutNV.esm	15FE44	-	-
+T	escape	A {kind} got away from you. This is not over.
+T	return	{name}, the {kind} who ran from you {when}, has found you.
+T	return_party	{name}, the {kind} who ran from you {when}, has found you. And not alone.
+T	return_again	{name} is back again.
+T	return_again_party	{name} is back again, with more guns.
+T	again	{name} got away again.
+T	dead	{name} is dead.
+Q	1	any	You should have finished it when you had the chance.
+Q	1	any	Remember me? I remember you.
+Q	1	any	Told myself I'd find you. Here I am.
+Q	1	hurt	You left me bleeding. I came to return it.
+Q	2	any	Twice you let me walk. Bad habit.
+Q	2	any	You again. Good.
+Q	3	any	No more running. One of us stays here.
+Q	3	any	This ends today.

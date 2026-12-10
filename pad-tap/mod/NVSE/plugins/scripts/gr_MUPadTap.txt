@@ -1,0 +1,64 @@
+; MU Pad Tap: run once at every game start by JIP LN's script runner (the gr_ prefix).
+; A tap of RB gives JAM's bullet time. Dynamic Controller Mod tells a tap from a hold: when RB is let go
+; before its hold time it taps a key for one frame (this mod's Dynamic_Controller_Mod.ini, bRB=2, bRBk).
+; JAM does not hear a key tapped by a script, so the frame function watches that key and calls the function
+; JAM calls for its own bullet time key.
+; Design: docs/feature-plan.md, F6, "R1 on the pad, decided".
+;
+; "*_MUPT_On" after this file ran: 1 registered; -1 off in MUPadTap.ini; -2 JustAssortedMods.esp not
+; loaded; -3 Dynamic Controller.esp not loaded; -4 Dynamic Controller Mod's RB tap is not a key (bRB is
+; not 2); -5 the key is out of range or is JAM's own bullet time key; -6 JAM's function not found.
+
+Player.AuxVarSetFlt "*_MUPT_Last" 0
+Player.AuxVarSetFlt "*_MUPT_On" -1
+
+if (GetINIFloat "Main:bEnable" "MUPadTap.ini") < 1
+	return
+endif
+
+Player.AuxVarSetFlt "*_MUPT_On" -2
+if (IsModLoaded "JustAssortedMods.esp") == 0
+	return
+endif
+
+Player.AuxVarSetFlt "*_MUPT_On" -3
+if (IsModLoaded "Dynamic Controller.esp") == 0
+	return
+endif
+
+int iMUPTMode = GetINIFloat "Buttons:bRB" "Dynamic_Controller_Mod.ini"
+int iMUPTTapKey = GetINIFloat "Buttons:bRBk" "Dynamic_Controller_Mod.ini"
+int iMUPTJamKey = GetINIFloat "JBT:JBTKey" "JustMods.ini"
+
+Player.AuxVarSetFlt "*_MUPT_On" -4
+if iMUPTMode != 2
+	return
+endif
+
+Player.AuxVarSetFlt "*_MUPT_On" -5
+if iMUPTTapKey < 1 || iMUPTTapKey > 255 || iMUPTTapKey == iMUPTJamKey
+	return
+endif
+
+; JBTOnKeyEventHandler, form 00A802 of JustAssortedMods.esp (Bullet Time Improved replaces its text).
+ref rMUPTJamFn = GetFormFromMod "JustAssortedMods.esp" "00A802"
+
+Player.AuxVarSetFlt "*_MUPT_On" -6
+if (IsFormValid rMUPTJamFn) == 0
+	return
+endif
+if (GetType rMUPTJamFn) != 17
+	return
+endif
+
+Player.AuxVarSetRef "*_MUPT_Fn" rMUPTJamFn
+Player.AuxVarSetFlt "*_MUPT_Key" iMUPTTapKey
+Player.AuxVarSetFlt "*_MUPT_JamKey" iMUPTJamKey
+Player.AuxVarSetFlt "*_MUPT_Debug" (GetINIFloat "Main:bDebug" "MUPadTap.ini")
+
+ref rMUPTFrame = CompileScript "MUPadTap/frame.txt"
+
+; every frame of game mode, as Dynamic Controller Mod registers its own
+SetGameMainLoopCallback rMUPTFrame 1 1 1
+
+Player.AuxVarSetFlt "*_MUPT_On" 1

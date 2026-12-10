@@ -1,0 +1,40 @@
+; MU Aim Assist: run once at every game start by JIP LN's script runner (the gr_ prefix).
+; Reads Config\MUAimAssist.ini into temporary AuxVars on the player and registers the frame function with
+; JohnnyGuitar's render event, the game's pre-update (flag 4), as Soft-Lock Aim-Assist registers its own.
+; Design: docs/feature-plan.md, F6, "Step 2's repair".
+
+Player.AuxVarSetFlt "*_MUAA_On" (GetINIFloat "Main:bEnable" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_PadOnly" (GetINIFloat "Main:bPadOnly" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_Debug" (GetINIFloat "Main:bDebug" "MUAimAssist.ini")
+
+Player.AuxVarSetFlt "*_MUAA_Hostile" (GetINIFloat "Target:bHostileOnly" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_Range" (GetINIFloat "Target:fRange" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_AcqDeg" (GetINIFloat "Target:fAcquireDeg" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_AcqRad" (GetINIFloat "Target:fAcquireRadius" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_DistW" (GetINIFloat "Target:fDistanceWeight" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_SeekTime" (GetINIFloat "Target:fSeekTime" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_RelDeg" (GetINIFloat "Target:fReleaseDeg" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_LosEvery" (GetINIFloat "Target:fSightEvery" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_ZOff" (GetINIFloat "Target:fVerticalAimOffset" "MUAimAssist.ini")
+
+Player.AuxVarSetFlt "*_MUAA_SnapTime" (GetINIFloat "Pull:fSnapTime" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_SnapHalf" (GetINIFloat "Pull:fSnapHalfTime" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_HoldHalf" (GetINIFloat "Pull:fHoldHalfTime" "MUAimAssist.ini")
+Player.AuxVarSetFlt "*_MUAA_Track" (Clamp (GetINIFloat "Pull:fTrack" "MUAimAssist.ini") 0 1)
+Player.AuxVarSetFlt "*_MUAA_StickFree" (Clamp (GetINIFloat "Pull:fStickFree" "MUAimAssist.ini") 0 1)
+
+Player.AuxVarSetFlt "*_MUAA_Held" 0
+Player.AuxVarSetFlt "*_MUAA_Has" 0
+Player.AuxVarSetFlt "*_MUAA_Seek" 0
+
+if Player.AuxVarGetFlt "*_MUAA_On" < 1
+	return
+endif
+
+ref rMUAAFrame = CompileScript "MUAimAssist/frame.txt"
+
+SetJohnnyOnRenderUpdateEventHandler 1 rMUAAFrame 0 4
+
+if Player.AuxVarGetFlt "*_MUAA_Debug"
+	PrintC "MUAA: registered"
+endif

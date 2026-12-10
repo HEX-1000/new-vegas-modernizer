@@ -1,0 +1,455 @@
+Begin Function {}
+
+	; MU Aim Assist, the frame function. Design: docs/feature-plan.md, F6, "Step 2's repair".
+	; Registered by gr_MUAimAssist.txt with JohnnyGuitar's render event (flag 4: the game's pre-update, before the
+	; frame's camera is built). State is kept in temporary AuxVars on the player ("*_MUAA_...").
+	;
+	; Angles are the game's, in degrees: Z clockwise from north (+y), X positive when looking down.
+
+	int iHeld = 0
+	int iHas = 0
+	int iType = 0
+	int iOkA = 0
+	int iOkB = 0
+	int iOkC = 0
+	int i = 0
+	int iLosBad = 0
+	int iDebug = 0
+	int iHostile = 0
+	int iDrop = 0
+	float fDT = 0
+	float fSeek = 0
+	float fCamX = 0
+	float fCamY = 0
+	float fCamZ = 0
+	float fAX = 0
+	float fAZ = 0
+	float fBogus = 0
+	float fCosX = 0
+	float fWX = 0
+	float fWY = 0
+	float fWZ = 0
+	float fSAX = 0
+	float fSAY = 0
+	float fSBX = 0
+	float fSBY = 0
+	float fSCX = 0
+	float fSCY = 0
+	float fSZ = 0
+	float fKxz = 0
+	float fKyz = 0
+	float fKxx = 0
+	float fKyx = 0
+	float fDet = 0
+	float fRX = 0
+	float fRY = 0
+	float fViewZ = 0
+	float fViewX = 0
+	float fCosView = 0
+	float fPX = 0
+	float fPY = 0
+	float fPZ = 0
+	float fDX = 0
+	float fDY = 0
+	float fDZ = 0
+	float fDXY = 0
+	float fDist = 0
+	float fYaw = 0
+	float fPitch = 0
+	float fOZ = 0
+	float fOX = 0
+	float fOff = 0
+	float fCone = 0
+	float fNear = 0
+	float fScore = 0
+	float fBest = 0
+	float fBestYaw = 0
+	float fBestPitch = 0
+	float fBestOff = 0
+	float fBestDist = 0
+	float fRange = 0
+	float fZOff = 0
+	float fHold = 0
+	float fHalf = 0
+	float fG = 0
+	float fK = 0
+	float fFZ = 0
+	float fFX = 0
+	float fEZ = 0
+	float fEX = 0
+	float fAcqDeg = 0
+	float fAcqRad = 0
+	float fDistW = 0
+	float fPYaw = 0
+	float fPPitch = 0
+	float fLosT = 0
+	float fInX = 0
+	float fInY = 0
+	float fInDZ = 0
+	float fStX = 0
+	float fStY = 0
+	float fStick = 0
+	float fNX = 0
+	float fNZ = 0
+	ref rActor
+	ref rT
+	ref rBest
+	ref rWeap
+	ref rCombatTarget
+	array_var aTargets
+
+	; ---- the gate: the aim control held with a weapon out. Nothing else is read in a frame without an aim.
+	if (IsControlPressed 6) == 0
+		if Player.AuxVarGetFlt "*_MUAA_Held"
+			Player.AuxVarSetFlt "*_MUAA_Held" 0
+			Player.AuxVarSetFlt "*_MUAA_Has" 0
+		endif
+		return
+	endif
+	if Player.AuxVarGetFlt "*_MUAA_On" < 1
+		return
+	endif
+	if MenuMode || GetTFC || GetPipBoyMode || IsInKillCam || Player.GetIsRagdolled || (Player.IsWeaponOut) == 0
+		Player.AuxVarSetFlt "*_MUAA_Held" 0
+		Player.AuxVarSetFlt "*_MUAA_Has" 0
+		return
+	endif
+	; Pad only: JIP's controller flag (GetController 1 while a pad is connected). With a pad connected
+	; IsControlPressed 6 reads only LT, so this leaves the assist off for keyboard and mouse play.
+	if Player.AuxVarGetFlt "*_MUAA_PadOnly"
+		if (GetController) == 0
+			Player.AuxVarSetFlt "*_MUAA_Held" 0
+			Player.AuxVarSetFlt "*_MUAA_Has" 0
+			return
+		endif
+	endif
+
+	iHeld = Player.AuxVarGetFlt "*_MUAA_Held"
+	iHas = Player.AuxVarGetFlt "*_MUAA_Has"
+	fSeek = Player.AuxVarGetFlt "*_MUAA_Seek"
+	iDebug = Player.AuxVarGetFlt "*_MUAA_Debug"
+
+	; ---- the aim's first frame: guns only (weapon types 3 to 9; fists, melee, grenades, mines and thrown are out)
+	if iHeld == 0
+		iHeld = 2
+		rWeap = Player.GetEquippedObject 5
+		if rWeap
+			iType = GetWeaponType rWeap
+			if iType >= 3 && iType <= 9
+				iHeld = 1
+			endif
+		endif
+		iHas = 0
+		fSeek = Player.AuxVarGetFlt "*_MUAA_SeekTime"
+		Player.AuxVarSetFlt "*_MUAA_Held" iHeld
+		Player.AuxVarSetFlt "*_MUAA_Has" 0
+		Player.AuxVarSetFlt "*_MUAA_Seek" fSeek
+	endif
+	if iHeld != 1
+		return
+	endif
+	if iHas == 0 && fSeek <= 0
+		return
+	endif
+
+	fDT = GetSecondsPassed
+	if fDT <= 0
+		fDT = 0.0167
+	elseif fDT > 0.1
+		fDT = 0.1
+	endif
+
+	; ---- the view axis. JohnnyGuitar's camera is the last one drawn. Three points 1000 units from it are put on
+	; the screen: along the player's angles (A), one degree to the right (B), one degree down (C). From where they
+	; land, the angles whose point lands on the screen's centre (0.5, 0.5) are solved: the crosshair's direction.
+	; It needs no FOV and no guess of how the body stands to the view (M3). A frame in which a point is off the
+	; screen is skipped.
+	GetCameraTranslation fCamX fCamY fCamZ 0
+	Player.GetAngleEx (fAX) (fBogus) (fAZ)
+	fCosX = dCos fAX
+	fWX = fCamX + 1000 * (dSin fAZ) * fCosX
+	fWY = fCamY + 1000 * (dCos fAZ) * fCosX
+	fWZ = fCamZ - 1000 * (dSin fAX)
+	iOkA = WorldToScreen (fSAX) (fSAY) (fSZ) (fWX) (fWY) (fWZ) 0
+	fWX = fCamX + 1000 * (dSin (fAZ + 1)) * fCosX
+	fWY = fCamY + 1000 * (dCos (fAZ + 1)) * fCosX
+	iOkB = WorldToScreen (fSBX) (fSBY) (fSZ) (fWX) (fWY) (fWZ) 0
+	fCosX = dCos (fAX + 1)
+	fWX = fCamX + 1000 * (dSin fAZ) * fCosX
+	fWY = fCamY + 1000 * (dCos fAZ) * fCosX
+	fWZ = fCamZ - 1000 * (dSin (fAX + 1))
+	iOkC = WorldToScreen (fSCX) (fSCY) (fSZ) (fWX) (fWY) (fWZ) 0
+	if iOkA == 0 || iOkB == 0 || iOkC == 0
+		return
+	endif
+	fKxz = fSBX - fSAX
+	fKyz = fSBY - fSAY
+	fKxx = fSCX - fSAX
+	fKyx = fSCY - fSAY
+	fDet = fKxz * fKyx - fKxx * fKyz
+	if (abs fDet) < 0.00000001
+		return
+	endif
+	fRX = 0.5 - fSAX
+	fRY = 0.5 - fSAY
+	fViewZ = fAZ + (fRX * fKyx - fKxx * fRY) / fDet
+	fViewX = fAX + (fKxz * fRY - fKyz * fRX) / fDet
+	fCosView = dCos fViewX
+
+	fRange = Player.AuxVarGetFlt "*_MUAA_Range"
+	fZOff = Player.AuxVarGetFlt "*_MUAA_ZOff"
+
+	; ---- the search: for fSeekTime after the aim starts, until a target is found. The target is the hostile
+	; actor in sight whose aim point is nearest the crosshair in angle, a nearer actor a little ahead.
+	if iHas == 0
+		fSeek -= fDT
+		Player.AuxVarSetFlt "*_MUAA_Seek" fSeek
+		iHostile = Player.AuxVarGetFlt "*_MUAA_Hostile"
+		fAcqDeg = Player.AuxVarGetFlt "*_MUAA_AcqDeg"
+		fAcqRad = Player.AuxVarGetFlt "*_MUAA_AcqRad"
+		fDistW = Player.AuxVarGetFlt "*_MUAA_DistW"
+		fBest = 9999
+		aTargets = GetActorsByProcessingLevel 0
+		i = -1
+		while (i += 1) < ar_Size aTargets
+			rActor = aTargets[i]
+			if rActor == PlayerREF
+				continue
+			endif
+			if rActor.GetDead || rActor.GetDisabled || rActor.GetPlayerTeammate || rActor.GetRestrained
+				continue
+			endif
+			fDist = Player.GetDistance3D rActor
+			if fDist > fRange
+				continue
+			endif
+			if iHostile
+				if (rActor.GetShouldAttack Player) == 0
+					rCombatTarget = rActor.GetCombatTarget
+					if rCombatTarget != PlayerREF
+						continue
+					endif
+				endif
+			endif
+			fPZ = 0
+			rActor.GetNifBlockTranslationAlt "Bip01 Neck" (fPX) (fPY) (fPZ) 1
+			if fPZ
+				fPZ += fZOff
+			else
+				rActor.GetPosEx (fPX) (fPY) (fPZ)
+				fPZ += (rActor.GetObjectDimensions Z * 0.75 * rActor.GetBaseScale)
+			endif
+			fDX = fPX - fCamX
+			fDY = fPY - fCamY
+			fDZ = fPZ - fCamZ
+			fDXY = GetVector3DDistance fPX fPY 0 fCamX fCamY 0
+			fYaw = fAtan2 fDX fDY
+			fPitch = 0 - (fAtan2 fDZ fDXY)
+			fOZ = fYaw - fViewZ
+			if fOZ > 180
+				fOZ -= 360
+			elseif fOZ < -180
+				fOZ += 360
+			endif
+			fOX = fPitch - fViewX
+			fOff = pow ((fOZ * fCosView) * (fOZ * fCosView) + fOX * fOX) 0.5
+			; the window: fAcquireDeg, wider for a near actor (fAcquireRadius units at its distance), 25 at most
+			fCone = fAcqDeg
+			fNear = fAtan2 fAcqRad fDist
+			if fNear > fCone
+				fCone = fNear
+			endif
+			if fCone > 25
+				fCone = 25
+			endif
+			if fOff > fCone
+				continue
+			endif
+			fScore = fOff + fDistW * fDist * 0.001
+			if fScore >= fBest
+				continue
+			endif
+			if (Player.GetLOS rActor) == 0
+				continue
+			endif
+			fBest = fScore
+			rBest = rActor
+			fBestYaw = fYaw
+			fBestPitch = fPitch
+			fBestOff = fOff
+			fBestDist = fDist
+		loop
+		aTargets = ar_Null
+		if fBest < 9999
+			Player.AuxVarSetRef "*_MUAA_T" rBest
+			Player.AuxVarSetFlt "*_MUAA_Has" 1
+			Player.AuxVarSetFlt "*_MUAA_Hold" 0
+			Player.AuxVarSetFlt "*_MUAA_PYaw" fBestYaw
+			Player.AuxVarSetFlt "*_MUAA_PPitch" fBestPitch
+			Player.AuxVarSetFlt "*_MUAA_PYaw2" fBestYaw
+			Player.AuxVarSetFlt "*_MUAA_PPitch2" fBestPitch
+			Player.AuxVarSetFlt "*_MUAA_LosBad" 0
+			Player.AuxVarSetFlt "*_MUAA_LosT" (Player.AuxVarGetFlt "*_MUAA_LosEvery")
+			if iDebug
+				PrintC "MUAA took %n: %.1f deg off, %.0f units" rBest fBestOff fBestDist
+			endif
+		endif
+		return
+	endif
+
+	; ---- the hold: while the aim is held the view follows the target and closes on its aim point.
+	rT = Player.AuxVarGetRef "*_MUAA_T"
+	iDrop = 0
+	if (IsFormValid rT) == 0
+		iDrop = 1
+	elseif rT.GetDead || rT.GetDisabled
+		iDrop = 2
+	endif
+	if iDrop == 0
+		fDist = Player.GetDistance3D rT
+		if fDist > fRange * 1.25
+			iDrop = 3
+		endif
+	endif
+	if iDrop == 0
+		fPZ = 0
+		rT.GetNifBlockTranslationAlt "Bip01 Neck" (fPX) (fPY) (fPZ) 1
+		if fPZ
+			fPZ += fZOff
+		else
+			rT.GetPosEx (fPX) (fPY) (fPZ)
+			fPZ += (rT.GetObjectDimensions Z * 0.75 * rT.GetBaseScale)
+		endif
+		fDX = fPX - fCamX
+		fDY = fPY - fCamY
+		fDZ = fPZ - fCamZ
+		fDXY = GetVector3DDistance fPX fPY 0 fCamX fCamY 0
+		fYaw = fAtan2 fDX fDY
+		fPitch = 0 - (fAtan2 fDZ fDXY)
+		fOZ = fYaw - fViewZ
+		if fOZ > 180
+			fOZ -= 360
+		elseif fOZ < -180
+			fOZ += 360
+		endif
+		fOX = fPitch - fViewX
+		fOff = pow ((fOZ * fCosView) * (fOZ * fCosView) + fOX * fOX) 0.5
+		; let go when the crosshair is fReleaseDeg from the aim point (the stick pulled away, or the target ran
+		; out of the view); a near target gets the wider window here too
+		fCone = Player.AuxVarGetFlt "*_MUAA_RelDeg"
+		fNear = 1.5 * (fAtan2 (Player.AuxVarGetFlt "*_MUAA_AcqRad") fDist)
+		if fNear > fCone
+			fCone = fNear
+		endif
+		if fCone > 40
+			fCone = 40
+		endif
+		if fOff > fCone
+			iDrop = 4
+		endif
+	endif
+	if iDrop == 0
+		; sight is asked every fLosEvery seconds; two noes in a row let go (a target behind cover for a moment stays)
+		iLosBad = Player.AuxVarGetFlt "*_MUAA_LosBad"
+		fLosT = (Player.AuxVarGetFlt "*_MUAA_LosT") - fDT
+		if fLosT <= 0
+			fLosT = Player.AuxVarGetFlt "*_MUAA_LosEvery"
+			if Player.GetLOS rT
+				iLosBad = 0
+			else
+				iLosBad += 1
+			endif
+			Player.AuxVarSetFlt "*_MUAA_LosBad" iLosBad
+		endif
+		Player.AuxVarSetFlt "*_MUAA_LosT" fLosT
+		if iLosBad >= 2
+			iDrop = 5
+		endif
+	endif
+	if iDrop
+		; no new search until the aim is pressed again
+		Player.AuxVarSetFlt "*_MUAA_Has" 0
+		Player.AuxVarSetFlt "*_MUAA_Seek" 0
+		if iDebug
+			PrintC "MUAA let go, reason %g (1 gone, 2 dead, 3 far, 4 off the crosshair, 5 out of sight)" iDrop
+		endif
+		return
+	endif
+
+	; the right stick, 0 to 1 past its dead zone (the list mod's own lines)
+	fInX = GetRSY
+	fInY = GetRSX
+	fInDZ = GetDeadZoneRS
+	fStX = (clamp (remap (abs fInY) fInDZ 1 0 1) 0 1) * sign fInY
+	fStY = (clamp (remap (abs fInX) fInDZ 1 0 1) 0 1) * sign fInX
+	fStick = V3Length fStX fStY 0
+	if fStick > 1
+		fStick = 1
+	endif
+
+	; the pull toward the aim point: a share of the offset each frame, fast for fSnapTime after the target is
+	; taken, slow after it; none at a full push of the stick. The view axis read above is the camera's of about
+	; two frames ago (JohnnyGuitar copies it before the frame's camera is built), so the offset is taken from
+	; the target's direction of two frames ago, and the share is at most 0.2 a frame: the loop stays damped with
+	; a camera one to three frames old (aim-assist/model.py).
+	fPYaw = Player.AuxVarGetFlt "*_MUAA_PYaw"
+	fPPitch = Player.AuxVarGetFlt "*_MUAA_PPitch"
+	fEZ = (Player.AuxVarGetFlt "*_MUAA_PYaw2") - fViewZ
+	if fEZ > 180
+		fEZ -= 360
+	elseif fEZ < -180
+		fEZ += 360
+	endif
+	fEX = (Player.AuxVarGetFlt "*_MUAA_PPitch2") - fViewX
+	fHold = (Player.AuxVarGetFlt "*_MUAA_Hold") + fDT
+	Player.AuxVarSetFlt "*_MUAA_Hold" fHold
+	if fHold < (Player.AuxVarGetFlt "*_MUAA_SnapTime")
+		fHalf = Player.AuxVarGetFlt "*_MUAA_SnapHalf"
+	else
+		fHalf = Player.AuxVarGetFlt "*_MUAA_HoldHalf"
+	endif
+	fG = 0
+	if fHalf > 0
+		fG = 1 - (pow 2 (0 - fDT / fHalf))
+	endif
+	if fG > 0.2
+		fG = 0.2
+	endif
+	fG = fG * (1 - fStick)
+
+	; the follow: the view turns by what the target's direction changed since the last frame, times fTrack; a
+	; pushed stick takes fStickFree of it away. A jump of 10 degrees or more in a frame is not followed.
+	fFZ = fYaw - fPYaw
+	if fFZ > 180
+		fFZ -= 360
+	elseif fFZ < -180
+		fFZ += 360
+	endif
+	fFX = fPitch - fPPitch
+	Player.AuxVarSetFlt "*_MUAA_PYaw2" fPYaw
+	Player.AuxVarSetFlt "*_MUAA_PPitch2" fPPitch
+	Player.AuxVarSetFlt "*_MUAA_PYaw" fYaw
+	Player.AuxVarSetFlt "*_MUAA_PPitch" fPitch
+	if (abs fFZ) >= 10 || (abs fFX) >= 10
+		fFZ = 0
+		fFX = 0
+	endif
+	fK = (Player.AuxVarGetFlt "*_MUAA_Track") * (1 - (Player.AuxVarGetFlt "*_MUAA_StickFree") * fStick)
+
+	; the write: the player's angles plus the step, as B42 Recoil writes its recoil. NVCombat's M3 takes a
+	; changed heading as a turn of the view by that step.
+	fNX = fAX + fG * fEX + fK * fFX
+	fNZ = fAZ + fG * fEZ + fK * fFZ
+	if fNX > 89
+		fNX = 89
+	elseif fNX < -89
+		fNX = -89
+	endif
+	if fNZ >= 360
+		fNZ -= 360
+	elseif fNZ < 0
+		fNZ += 360
+	endif
+	Player.SetAngleEx fNX 0 fNZ
+
+End
