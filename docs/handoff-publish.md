@@ -3,7 +3,7 @@
 Project is finished (verdict in `reference/wildcard/final/RESULT.md`).
 
 Done on 2026-12-10:
-- GitHub repo `HEX-1000/new-vegas-modernizer`, private, branch `main`. Commits use the GitHub noreply
+- GitHub repo `HEX-1000/new-vegas-modernizer`, branch `main`; made public on 2026-12-10 at the user's request. Commits use the GitHub noreply
   address (set in this repo's local git config only). Content is chosen by the allowlist in `.gitignore`;
   `README.md` and an MIT `LICENSE` are in the repo. `um publish check` passed (0 failures).
 - Left out on purpose: other authors' files (RoniPiplight.esp, pointlight.nif, the Pip-Boy 2500 script, the
@@ -16,7 +16,7 @@ Done on 2026-12-10:
 - `NVCombat-archive` stays next to mash-ups, outside the repo.
 
 Not done:
-1. Make the repo public: the user's call, after reading the repo on GitHub.
+1. Done: the repo is public (2026-12-10).
 2. GitHub Release with the built `NVCombat.dll` (`plugin\build.cmd`), if the user wants one.
 3. Nexus page: read the site's current AI-content rule first. The user allows uploading to their Nexus account,
    with approval of the page before it goes up. No YouTube: the user's YouTube (HEX) account stays out of this
