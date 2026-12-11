@@ -10304,3 +10304,17 @@ screenshot of each options page that affects camera or aim.
   that session; checked: the glove script compiled and logged no error, the MU copy of `JustMods.ini` still
   8F488171..., `FalloutPrefs.ini` `bCrossHair=1`, no HUD command in the test sessions. After a restart of the
   game it was back; cause not found. G1 is done (`docs/feature-plan.md`, "The swap, taken" and "Open", G1).
+
+### 2026-12-12 (middle lane, Opus 5.5): a freeze in the load from the Lucky 38 to the Strip read; no crash log and no dump, so the cause is not known
+
+- The user's play, 2026-12-11 22:46:49 to about 00:28: the door from the Lucky 38 to the Strip, a loading screen
+  that did not answer for 2 to 3 min, ended in Task Manager. MO2 closed after.
+- No new crash log (newest 2026-12-11 18:51:55), no minidump in `%LOCALAPPDATA%\CrashDumps`, no WER report, no
+  Application event. `Autosave - 4` (00:27:35) is the door's autosave, size normal.
+- `NVCombat.log`: no fault; the sight line every 10 s stops at 6070.352 s (00:27:59) after a 10.8 s interval.
+  The error and havok logs end mid-line (buffers lost at the kill); the last havok lines are Strip sidewalks and
+  roads, so the load was in the exterior's models.
+- It fits the 2026-12-01 00:28 deadlock (a load into an exterior), but without a dump that is not shown. One
+  line in the crash register (`docs/wildcard-port.md`) with the instruction for next time: Task Manager,
+  Details, `FalloutNV.exe`, "Create memory dump file", then "End task".
+- Logs copied to `reference/wildcard/crash/20261212/` (not tracked). Nothing in the copy changed.
