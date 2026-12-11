@@ -1823,7 +1823,8 @@ game (never worn; item 3 e is their first look); what a woman draws for PAVE's r
 model; what the 23 armors of e show in the pose.
 
 The swap, taken (middle lane, 2026-12-11; `MODLOG.md`, that entry). Items 2 f to h, 3 and 4 done; no stop rule.
-The copy is on `--install`. The user's look in normal play closes G1.
+The copy is on `--install`. The user's look in normal play, the same evening: works well; G1 is done. The
+Pip-Boy pose keeps the bare hand by the user's decision of 2026-11-29.
 
 - 2 f to h: `build.py` 80 lines; `g1_table_gaps.py` prints no `LINE`, `in TABLE` 78, `in TABLE (plain rule)` 1,
   `in GUARDS` 1, `- (no skeleton root)` for Metal Armor's male glove, `- (a power armor reaches it)` for the
@@ -13425,7 +13426,8 @@ Repaired. Everything in `reference/wildcard/lod-pop/take3/RESULT.md`.
   get the female file's `1st` file (a bare hand, as for a man). The user, the same day: likely a test effect (a
   mod may pick the armor's model by the player's sex when the item is added, and the test changed the sex by
   console); not looked into now, only if a female character shows it.
-  The copy is on the swap (`--install`). What is left: the user's look in normal play, which closes G1.
+  The copy is on the swap (`--install`). The user's look in normal play, the same evening: works well. G1 is
+  done.
 - The order from here (2026-12-04, heavy lane, from the user's answers of that day; it replaces the order of
   `20261204-next-session-roadmap.md`, whose item 1, rumble, is taken). The user wants more tempo: fewer takes of
   one thing, no extra A/B test unless the heavy lane asks for it.

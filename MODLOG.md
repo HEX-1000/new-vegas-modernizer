@@ -10299,3 +10299,8 @@ screenshot of each options page that affects camera or aim.
   player's sex when the item is added, and the test changed the sex by console); left until a female character
   shows it. The root `README.md` updated for the swap (the glove paragraph, the folder table). The Nexus page
   is NVCombat's alone and needs no change for G1.
+- The user's look in normal play, the same evening: two questions, then "works well". The bare hand with the
+  Pip-Boy up is the user's own decision of 2026-11-29 (G1, "The verdict"), kept. The crosshair had vanished in
+  that session; checked: the glove script compiled and logged no error, the MU copy of `JustMods.ini` still
+  8F488171..., `FalloutPrefs.ini` `bCrossHair=1`, no HUD command in the test sessions. After a restart of the
+  game it was back; cause not found. G1 is done (`docs/feature-plan.md`, "The swap, taken" and "Open", G1).

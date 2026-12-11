@@ -7,7 +7,7 @@ fills the picture's left side (`docs/media/glove-before-after.jpg`; "Why the glo
 `docs/feature-plan.md`. Private use.
 
 State on 2026-12-11: installed in the copy and tried in the game (`docs/feature-plan.md`, G1, "The swap, taken";
-`MODLOG.md`, that day). The user's look in normal play is the last step.
+`MODLOG.md`, that day). The user played with it the same evening: works well. G1 is done.
 
 ## What the player sees
 
