@@ -1,0 +1,14 @@
+; MU First Person Left Glove: run after every load (and at a new game) by JIP LN's script runner (the ln_ prefix).
+; Registers the frame function with JIP's main loop callback in the same way as the list's Pip-Boy 2500 clock
+; (ln_PB25K_Clock.txt: SetGameMainLoopCallback <script> 1 1 11), which is seen to run while the Pip-Boy is open.
+; Design: docs/feature-plan.md, G1, "The swap, decided" and "To build", item 3.
+
+ref rMUGloveFrame
+
+let rMUGloveFrame := CompileScript "MUGlove/frame.txt"
+
+if rMUGloveFrame
+	SetGameMainLoopCallback rMUGloveFrame 1 1 11
+else
+	PrintC "MUGlove: MUGlove/frame.txt did not compile"
+endif

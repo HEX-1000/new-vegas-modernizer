@@ -35,7 +35,8 @@ NVCombat is one xNVSE plugin (a DLL) for Fallout: New Vegas 1.4.0.525. Every par
 `NVCombat.ini`, and the game reads the file again when it changes, so values can be tuned while you play.
 
 **Where it was played.** NVCombat was built for and played only inside the author's copy of the FNV Wild Card
-modlist (239 plugins). It has not been run without that list. By its source it needs only the game at 1.4.0.525
+modlist (version 5.8 from Wabbajack, the New Vegas list, not the TTW one; 239 plugins). The list is not a
+requirement, but NVCombat has not been run without it. By its source it needs only the game at 1.4.0.525
 and xNVSE. If you run it in another setup, `NVCombat.log` in the game folder shows what it found and what it
 patched; please attach it to a bug report.
 
@@ -69,7 +70,7 @@ patched; please attach it to a bug report.
 **Requirements**
 - Fallout: New Vegas 1.4.0.525, xNVSE 6.3.10 or later.
 - Optional: JIP LN NVSE (rivals' names and their walk toward you), Stewie's Tweaks (keeps the mouse wheel from
-  changing the camera), a sprint mod (the sprint camera), a gamepad (rumble, the stick's turn).
+  changing the camera), a sprint mod (the sprint camera; Enhanced Movement in the author's list), a gamepad (rumble, the stick's turn).
 
 **Compatibility**
 - Use one third-person camera mod. NVCombat writes the game's camera settings every frame; another mod that
@@ -77,7 +78,13 @@ patched; please attach it to a bug report.
 - Where another plugin already hooked a call NVCombat patches, NVCombat calls that hook after its own work; the
   log names each place and its owner.
 - The tables name NPC bases of the game, the DLCs and 21 plugins of the author's list by file name and form ID.
-  None of those plugins is needed: rows of plugins that are not loaded are skipped. The list is in the README.
+  None of those plugins is needed: rows of plugins that are not loaded are skipped, and their NPCs get the default
+  kind for the flight decision. The 21 plugins: TLD_Travelers.esm, Functional Post Game Ending.esm, Faction
+  Wasteland Presence.esm, Mojave Wildlife (Vanilla-Style + No Chanced).esp, Mrhouseassasins.esp,
+  VanGraffOverhaul.esp, VanGraffOverhaul.esm, Lone Star.esm, FreePostMojave.esm, BR_MeatPrepAnimations.esm,
+  UncannyValleyResearch.esp, Better Brotherhood.esm, TGMIO.esm, DragbodyMerge.esp, DMs HiddenValleyRedux.esm,
+  Vanilla Enhancements.esm, The Town of Vice - A Gomorrah Overhaul.esp, The Sink Redesigned.esm, New Blood.esp,
+  JIP Companions Command & Control.esp, Goodies.esp.
 
 **Install.** With MO2, install the archive as a mod. By hand, unpack it into `Data`.
 

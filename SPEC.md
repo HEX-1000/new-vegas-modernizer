@@ -100,7 +100,7 @@ Mafia clone; Mafia and the other games are references."
 | Interaction | at least as Fallout 4: prompts that name the action, the object and the key; (Claude) animations for picking up, opening and using; a dialogue that starts without the hard zoom, with FNV's full list of answers kept | Fallout 4 |
 | HUD and menus | modern, at least as Fallout 4; (Claude) laid out for the aim camera, which puts the character in the lower left | Fallout 4 |
 | NPC AI | enhanced; behaviour list below | Mafia DE for cover fights |
-| Vehicles | parked; not in scope until the user reopens it | |
+| Vehicles | reopened on 2026-12-10 in a narrow form: riding and driving come from New Vegas Drivables, another author's mod; this project builds no vehicles, makes NVCombat work beside that mod and sets the ride camera's values; rules in "Vehicles" below. Until 2026-12-10: parked | Forza Horizon 6 and Grand Theft Auto IV for the chase camera's values |
 | Rivals (Nemesis-like) | (Claude, 2026-11-23, decided at the user's question) yes, in a reduced form, after the core works; rules in "Rivals" below | Middle-earth: Shadow of Mordor, as a behaviour checklist |
 | Graphics | no change of theme or mood; low priority; cheap wins only. The user named RTX Remix on 2026-11-25; the reported "New Vegas RTX" mod is a candidate to look at, not planned yet | |
 | Input | both wanted. (Claude) keyboard and mouse first; gamepad with aim assist after the core works, because aim assist is extra code and lethal bullets make the user switch to mouse anyway | |
@@ -177,6 +177,66 @@ a lost fight stays a reload unless the user decides otherwise.
 - Legal: Warner Bros. holds a US patent on the Nemesis system (granted 2021;
   from memory, not checked). It does not matter for private use. Check it
   before any public release.
+
+## Vehicles (decided 2026-12-10, heavy lane; nothing installed, nothing tested)
+
+What reopened it: a request on the Nexus page (markoridisanta123, 2026-12-10) for a camera when riding a horse
+or driving a car with New Vegas Drivables, and the answer from the user's account: riding and driving are on
+the list, the driving camera will be measured against driving games installed here (Assetto Corsa, Forza
+Horizon 6, GTA IV) as the aim camera was against Mafia: DE, no date.
+
+Facts about New Vegas Drivables (Nexus 100007; source https://github.com/Into-The-Rough/NewVegasDrivables;
+its README, file list and guide read on 2026-12-10; the Nexus page refused the fetch, so its version, date
+and permissions are not read):
+
+- An xNVSE plugin with a generated ESM (`New Vegas Drivables.esm`): horses, cars, bikes, aircraft, boats.
+  About 1 GB. Needs xNVSE, UIO (the Wild Card list has a UIO mod folder), the Visual C++ 2015-2022 x86 runtime
+  and the DirectX June 2010 runtimes. Its guide says it was developed with Viva New Vegas in mind.
+- It has a ride camera of its own: a `camera` folder of about 35 source files, a camera page in its settings,
+  chase distance, height and pullback per vehicle, trims saved per vehicle (`NewVegasDrivables_user.ini`,
+  `NewVegasDrivables_views.ini`). Every ride starts in third person and gives the player's view back on
+  getting off.
+- The DLL exports only the two xNVSE entry points (`exports.def`), and its pages name no command or message
+  by which another plugin could ask "is the player riding"; whether its script commands can tell is V1's
+  question. Its pages say nothing about other third-person camera mods.
+- Its code is GPL-3.0; the README says "Don't reupload the mod".
+
+Decided:
+
+1. No vehicles of our own. Vehicle physics, car combat and horses stay out of this project's code; riding
+   and driving are New Vegas Drivables's.
+2. NVCombat gets no second ride camera. NVCombat writes the game's camera settings on every camera frame and
+   hooks the FOV and rotation calls, so a ride camera in NVCombat would fight the one Drivables has, and it
+   would have to follow each of that mod's many vehicles and updates. NVCombat's work is to stand down while
+   the player rides (camera, aim, dynamic camera, turn, weight) and to take over again on getting off.
+3. The measured values of the Nexus answer are set in Drivables's own camera settings: chase cameras of Forza
+   Horizon 6 and GTA IV measured with the tools used for Mafia (`tools/measure_clip.py`,
+   `tools/move_clip.py`). (Claude) Assetto Corsa is a simulator built round the cockpit view, a weak reference
+   for a chase camera; it is measured only if the other two disagree. None of the three has a horse; the
+   horse starts from Drivables's values. As everywhere in this spec, a value stays only if the user's play
+   test finds New Vegas better with it; if Drivables's values play well, nothing is tuned.
+4. Private use first. A preset for another author's mod is published only with that author's yes. No
+   Drivables code goes into NVCombat (GPL-3.0 against NVCombat's MIT); it is read for facts, as xNVSE and
+   JIP LN were.
+5. The list's stability comes first, as decided on 2026-11-26. Drivables is tried only in a new copy of the
+   play profile, never in the profile that holds the character's saves.
+
+Steps, none started, each a chat of its own:
+
+- V1 (middle lane, offline; can start any time). Read Drivables's source: the game addresses and settings its
+  camera and movement code touch, against NVCombat's patched places (`plugin/release/NVCombat_README.md`,
+  "Other camera mods"); a way to know that the player is riding (a form or global of its ESM, a state in
+  memory); the keys of its two camera INIs. Written to `reference/drivables/survey.md`. Check: every camera
+  and movement place of NVCombat is marked shared or not shared, with Drivables's file and line.
+- V2 (light lane with the user; after the episode's takes, `docs/video-plan.md`). Install Drivables in a new
+  copy of the profile. One start without it, then with it: ride a horse and drive a car, each with
+  `[Camera] bEnable` 1 and 0, recorded, with `NVCombat.log`'s owners of the patched places. A crash, a freeze
+  or a broken load order in the copy stops the step.
+- V3 (heavy lane). From V1 and V2: how NVCombat knows a ride and which sections stand down, and whether any
+  value needs tuning. Code only after this (NVCombat 0.38).
+
+If V2 stops on the list's stability, vehicles go back to parked and the Nexus answer gets a follow-up from
+the user's account that says so.
 
 ## References from the user's Steam library (Claude's recommendation)
 

@@ -138,10 +138,33 @@ Nexus account was renamed from blueschamploo to `HEX1OOO` (letter O: Nexus refus
 the page's Author ("Created by") reads `HEX 1000`. A HEX 1000 episode about NVCombat is planned in
 `docs/video-plan.md`.
 
+darlingg (20:28) asked whether the list is "Fallout Wild Card - A Wabbajack Modlist for FNV and TTW", whether it
+is a requirement, and which of its mods NVCombat uses. Answered at 20:39 at the user's request: FNV Wild Card 5.8,
+the New Vegas list, not a requirement; the optional JIP LN NVSE, Stewie's Tweaks and Enhanced Movement, and the 21
+plugins of the F10 table by name. At the user's request the live description then got the same facts (saved
+through the form; `docs/nexus-page.md` matches): the list's version and that it is not a requirement in "Where it
+was played", Enhanced Movement in the optional requirements, the 21 plugin names in "Compatibility".
+
+Comments of 2026-12-11, answered at 09:05 from the user's account at the user's request:
+- Calixo69 (00:13): removed NVCombat mid-save; that save then had broken camera and movement (first person shows
+  the own shoulder and hat, third person the character does not face the camera's way, WASD walks the wrong way,
+  mouse look very fast and erratic); a save from before the install was fine. This contradicts the README's
+  "Uninstall" ("the game is then as without it", only rivals stay in the co-save). Answered: not intended, a bug
+  in the mod or in that claim; first guess (not confirmed) camera and movement values written while running that
+  ended up in the save; asked for the view and aim state at the save, their other camera and movement mods, and
+  the broken save (.fos and .nvse).
+- miss99kiss88 (08:43): their own AI-made DLL triggers VirusTotal alerts. Answered with general false-positive
+  advice (which engines, a plain unpacked Release build, vendor false-positive reports, published source); our
+  DLL was not checked on VirusTotal.
+
 Open:
-- mercenariomuerto's crash: waiting for their answer. A log or crash report goes to the middle lane.
-- Vehicles: `SPEC.md` still says "parked", while the Nexus answer says riding and driving are on the list. Whether
-  and how to reopen them is a heavy-lane decision, to be written into `SPEC.md`.
+- Calixo69's report: find what of NVCombat's state stays in a save after removal, then fix it or correct the
+  README's "Uninstall" and `docs/nexus-page.md`. Middle lane, its own session.
+- mercenariomuerto's crash: waiting for their answer (none by 2026-12-11 09:05). A log or crash report goes to the
+  middle lane.
+- Vehicles: decided on 2026-12-10 (heavy lane) in `SPEC.md`, "Vehicles". The mod's name is New Vegas Drivables
+  (Nexus 100007). No vehicles and no second ride camera of our own; NVCombat stands down while the player rides,
+  and measured values go into that mod's own camera settings. Next: step V1 there (middle lane, offline).
 - Not done, suggested to the user: links to YouTube (@hex.1000) and GitHub (HEX-1000) in the Nexus profile, so the
   letter-O account name can be checked against them.
 

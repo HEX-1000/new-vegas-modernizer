@@ -48,8 +48,9 @@ moves farther out to the side and back, so the shoulder plate no longer covers t
 
 ![Reach light at night](docs/media/flashlight-reach.webp)
 
-**Left glove in first person.** Before and after, with the handheld Pip-Boy raised. The armor's own glove fills
-the left of the picture; the new first-person meshes draw the bare hand.
+**Left glove in first person.** With the handheld Pip-Boy raised, the armor's own glove filled the left of the
+picture. Now the left hand wears the armor's glove with a weapon out and is the bare hand while the device is up.
+Before and after, the device raised:
 
 ![Left glove before and after for four outfits](docs/media/glove-before-after.jpg)
 
@@ -61,7 +62,7 @@ the left of the picture; the new first-person meshes draw the bare hand.
 | `aim-assist/` | MU Aim Assist: pad aim that takes the hostile nearest the crosshair and follows it while aim is held. |
 | `pad-tap/` | MU Pad Tap: on the pad, a tap of RB gives JAM's bullet time, a hold gives B42 Bash's melee hit. |
 | `flashlight/` | MU Flashlight: a reach light added to Pointlight Pip-Light, so the light reaches far walls and open ground. |
-| `glove-first-person/` | Generator for replacement left-glove meshes that no longer fill the screen in first person with the handheld Pip-Boy raised. |
+| `glove-first-person/` | MU First Person Left Glove: builds first-person left-glove meshes that hold both the armor's glove and the bare hand, and a script that shows the hand while the handheld Pip-Boy is up and the glove otherwise. It also guards a Dragbody outfit that crashed the first-person body. |
 | `pipboy-clock-fix/` | Generator for a fixed clock script of Pip-Boy 2500 - High Poly Remake (the date drums turned from wherever they stood). |
 | `fixes/` | Another Millenia balance (no AM gun above 1.15x the DPS of its vanilla peer) and a map-menu crash fix for Fast Travel Expenses. |
 | `tools/` | Python and PowerShell tools used during development: ESP/NIF/BSA readers, measurement and video review scripts, game drivers, table generators. Many are one-off and tied to a step of the work. |

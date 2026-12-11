@@ -1,6 +1,24 @@
 # After S6: the power armor camera, M3 and the missing features
 
-Last change: 2026-12-07 (medium lane), the final pass's facts written: F7 ("The load crash, the tools, done", item
+Last change: 2026-12-11 (middle lane), G1, the swap taken: 80 lines built and installed, three game sessions,
+no stop rule, the copy on `--install` (G1, "The swap, taken"), "Open" (the G1 and D1 items).
+Before that the same day (heavy lane), G1, the gaps tool's 15 lines decided: 13 get lines by a rule with two
+file tests, Metal Armor's male glove and the salvaged power armor gauntlet get none, the guard is installed with
+the rest in item 3 (G1, "The gaps tool's 15 lines, decided"), "Open" (the G1 item); nothing built or installed.
+Before that the same day (middle lane), G1, "To build", items 1 and 2: the crash shown on `--plain`, the guard
+and the plain rule built and checked, stopped on item 2 d's 15 new lines (G1, "To build, items 1 and 2, stopped
+on item 2 d"), "Open" (the G1 item); nothing installed, the copy is on `--plain`.
+Before that the same day (heavy lane), G1, the stopped sweep's three questions decided: the crash is the
+engine's and comes from the outfit's right hand, two lines join `TABLE`, the skin name line does not count (G1,
+"The sweep's three questions, decided"), "Open" (the G1 item).
+Before that the same day (middle lane), G1, the sweep after the third build stopped on a crash in Raul's
+Mariachi Outfit (G1, "The sweep after the third build, stopped"), "Open" (the G1 item).
+Before that the same day (middle lane), the third build made and tried: items 1 to 4 of "To build, the third
+time" pass (G1, "The third build, done"), the G1 row. Before that the same day (heavy lane), G1, why the Radiation Suit's glove is darker from a
+combined file, and the third build decided (G1, "The swap, the texture swap a `1st` file loses, and the third
+build"). Earlier that day: G1 reopened and the swap decided,
+then built twice and stopped twice (G1, "The swap, decided" to "The swap, built the second time and stopped").
+Before that, 2026-12-07 (medium lane), the final pass's facts written: F7 ("The load crash, the tools, done", item
 7), "Open" (the final pass item); `reference/wildcard/final/RESULT.md` (draft), `copy/README.md`. Before that the
 same day (heavy lane), the final pass planned: `docs/final-pass.md` (new), "Open" (the final pass
 item); `docs/wildcard-port.md` ("Stop rule", the paragraph that opens the final pass's parts). Nothing run, nothing
@@ -183,7 +201,7 @@ register there. One step per session; the user judges each step before the next 
 |---|---|---|---|---|
 | P1 | Plugin versions 9 and 10: the aim camera in power armor (version 9 built and taken 2026-11-27: at side 70 the shot lands left of the crosshair, rule off in the copy; version 10, built that night, raises the engine's limit on turning a shot toward the crosshair; taken that night: the shot lands on the crosshair from 1.3 to 6.3 m in T-45d and the jumpsuit, rule on in the copy; the user judged the picture good on 2026-11-28: done) | heavy built both, light tested both | given 2026-11-28: keep the camera as it is | low: our plugin, one INI switch and one INI number |
 | P2 | Plugin versions 11 to 15: M3, the turn toward travel, in every third-person state (version 11 built 2026-11-28; 360 Movement's and Diagonal movement's plugins go off in the copy with it; first run that night: the body goes where the keys point, but a mouse turn doubles the seated rotation every frame and the camera spins; stop rule, `[Turn]` off, the plugins back on; version 12, built the same night, repairs the mouse turn, 729 checks pass; its run that night: the mouse turn works, items 2 and 4a to 4e pass, but a shot from the hip while the body is still turning to the view makes the view jump 119 degrees to the body; stop rule again, `[Turn]` off, the plugins back on; the copy holds version 12 with `[Turn]` off; version 13, built 2026-11-28, repairs the shot: the cause is B42 Recoil's script, which turns the heading itself; its run that afternoon: the mouse turn, the shot, two doors and a load pass, but a talk started with the body turned ends with the view 180 degrees away from the speaker; stop rule again; the copy holds version 13 with `[Turn]` off; version 14, built the same day, repairs the talk: the engine keeps the seated rotation over a talk and writes it back at the end, and Stewie's Tweaks cuts it at a switch to first person; 802 checks pass; its run that evening passes with no stop rule, and the user's play that night: "natural", the turn speed is good, 360 Movement's lean is not missed; five findings outside the stop rule's list, none seen by the user; version 15, built the same night, repairs them: the view kept at a knockdown, the saved view kept at a load, no frame along the body when a seat is taken; 842 checks pass; its run that night passes with no stop rule: the five findings are repaired in the game, and one more, the view turned with the body at the getting up after a knockdown, was decided on 2026-11-29: the view stays and the body takes the turn, built with version 17 that evening and taken the same evening: the view and the camera move by 0.00 degrees in the frame of the engine's turn, on in the copy. M3 is the copy's everyday setting from that run on) | heavy built all five, light tests | played it 2026-11-28: keep it | medium: the player's heading changes while running; three plugins off in the copy; one INI switch |
-| G1 | The left glove with the handheld Pip-Boy: the leather add-on gets a first-person model, the bare hand (built 2026-11-28, late night, as the mod `[NoDelete] MU First Person Left Glove`, two mesh files; it replaces the plan of that day, in which the left hand kept its body slot; tested 2026-11-29: the game takes the file, and the sweep found the fault in 26 of the 29 armors without power armor, so the mod holds 46 files now and is on in the copy; five outfits keep a large piece of their body mesh in view; the cause, found the same day: nothing is deformed, the game draws the gloves and the outfits' `pipboyoff` shapes as their files say, parts the unmodded game never shows on the player; the user's verdict the same day: the bare hand stays, the five outfits stay: done) | heavy built, light tested | given 2026-11-29: the bare hand (candidate 1 of `reference/wildcard/g1/offline/choices.png`), the five outfits as they are | lowest of the steps: mesh files that only the first-person body reads; no plugin, no script, nothing in a save |
+| G1 | The left glove with the handheld Pip-Boy: the leather add-on gets a first-person model, the bare hand (built 2026-11-28, late night, as the mod `[NoDelete] MU First Person Left Glove`, two mesh files; it replaces the plan of that day, in which the left hand kept its body slot; tested 2026-11-29: the game takes the file, and the sweep found the fault in 26 of the 29 armors without power armor, so the mod holds 46 files now and is on in the copy; five outfits keep a large piece of their body mesh in view; the cause, found the same day: nothing is deformed, the game draws the gloves and the outfits' `pipboyoff` shapes as their files say, parts the unmodded game never shows on the player; the user's verdict the same day: the bare hand stays, the five outfits stay: done; reopened 2026-12-11 by the user's report that the bare left hand with a weapon out looks cut off, and decided the same day: the glove while the device is down, the bare hand while it is shown, from one first-person file per glove with both and a script in the glove mod, G1, "The swap, decided"; built twice that day and stopped twice; the second build swaps in the game, but a glove whose record swaps its texture, the Radiation Suit's, draws the file's own; the third build is decided, G1, "The swap, the texture swap a `1st` file loses, and the third build"; built and tried the same day, it passes, G1, "The third build, done"; the sweep the same day stopped on a crash at the body's build in Raul's Mariachi Outfit, G1, "The sweep after the third build, stopped"; read the same day: the crash is the engine's, from the outfit's right hand, and the mod gets a guard file for it, two lines join `TABLE`, G1, "The sweep's three questions, decided"; 13 more lines by a rule, "The gaps tool's 15 lines, decided"; built, installed and taken the same day, G1, "The swap, taken"; the copy is on the swap; the user's look in normal play closes it) | heavy built, light tested; the swap: medium builds, light sweeps | given 2026-11-29: the bare hand (candidate 1 of `reference/wildcard/g1/offline/choices.png`), the five outfits as they are; 2026-12-11: the glove is wanted with a weapon out | lowest of the steps: mesh files that only the first-person body reads; no plugin, no script, nothing in a save; the swap adds combined mesh files, which the game has not drawn yet, and a script that runs every frame |
 | F1 | Armor by body part | none | nothing | none: already on in the copy |
 | F2 | Leaning (first stage of player cover) (tested 2026-11-29, no stop rule: first person leans by Q, E and by itself at corners; third person gets nothing; Q is also the game's Auto Move, an E pickup jerks the view; Enhanced Movement tilts the body in first-person fights; the user's verdict the same day: the lean stays, only while aiming; designed the same day: B42's `ModKey=257`, Enhanced Movement's lean off, a one-line script copy held ready in case a key let go late reaches the game; its test the same day passed items 1 to 4 and 6 to 10, item 5 showed a key let go after the aim reaching the game, and the step was stopped by the stop rule for a crash log of the user's play after the first test (10:55, in the load list; B42 not in the call trace); off in the copy; decided the same day: the crash is not F2's, the step goes on with variant B; variant B's test that afternoon, no stop rule: items 1 to 7 and 11 pass, and a key let go after the aim no longer reaches the game (no talk, door, pickup or Auto Move in 14 tries); on in the copy; the user's verdict the same day: keep it as it is: done) | light tested three times; heavy designed the aim-only lean and decided after the stop | given 2026-11-29: keep it, only while aiming; E doing nothing during the aim is right, in third person too | low: the mod ships with the list and is on in its Modern Mode profiles; the script copy, if used, is one changed line of it |
 | P3 | The aim camera while sneaking and walking sideways (found by the user in play 2026-11-29: the character above the shoulders is not seen; read the same day: two faults give that picture, the head over the top edge or the camera at the head, and one take tells them apart; taken the same day: fault A, the sneak walk holds the upper body higher than the still sneak while the eye point and the camera stay at the sneak height, so the head goes over the top edge, with A, D and W, both weapons; M3 has no part; repaired the same day as plugin version 16: while the player sneaks and walks, the camera's height goes up by `fSneakWalkRaise`, 15 units, times the aim weight; 907 checks pass; its take the same afternoon, no stop rule: the full raise measured is 28 units, above the design range; at 28 the head is in the picture in every sneak walk with both weapons, the crosshair's point steps 28 units up at a start, a shot goes to the crosshair; at the stop the head dips for about 0.15 s; the user's verdict the same day: half, 14, in the copy: done) | light took it, heavy built version 16, light took version 16 | given 2026-11-29: half the raise (14); the crosshair's step is acceptable | low: our plugin, one more value in a setting it already writes |
@@ -1015,6 +1033,474 @@ stay as they are. The user: neither matters much, as long as the mod causes no t
 was changed for the verdict: `build.py --status` that day printed all 46 files as "same" and the mod's line
 with `+`.
 
+The swap, decided (heavy lane, 2026-12-11; nothing built, nothing changed in the copy; `MODLOG.md`, that day's
+two entries). It replaces the verdict of 2026-11-29 for the view with a weapon out.
+
+- Why G1 is open again. The user's report of 2026-12-11 with four stills (`D:\Videos\Captures\Fallout_ New Vegas
+  11.12.2026 12_08_*.png`): in the Radiation Suit with a weapon out, the bare left hand lies on the handguard
+  past the suit's wide sleeve and looks cut off from the arm (`12_08_22`); the right hand has its glove; third
+  person has both gloves (`12_08_55`); the bare hand holding the device is right (`12_08_36`). The user wants
+  it repaired, and not only for that suit.
+- The aim: the armor's own left glove while the device is down, as before G1 and as in third person; the bare
+  hand while the device is shown, as G1 draws it now. For every line of `TABLE` (65 since D1).
+- Decided (Claude): one first-person file per glove that holds both the glove and the hand, and a script in the
+  glove mod that hides one of the two. No change to NVCombat, no plugin, nothing in a save.
+- The rule: the hand is drawn while the device's node (`PipBoyArm`) is found in the first-person tree and is not
+  hidden. In every other case the glove is drawn: no device node, the script not running (the file's own flags
+  give the glove), a body built again. YAPR shows that node past `fPipboyTogglePercentage` of the raise and
+  hides it on the way down (G1, "The cause", 2026-11-28), so the hand changes in the frame in which the device
+  appears or goes. That pop exists today; no second one is added.
+- Why not NVCombat. It is the public plugin (camera, movement, fights), and this is one list's look in a
+  private mod. JIP's commands reach the first-person tree from a script, so the glove mod can carry all of it
+  and `--off` removes all of it. The other way a DLL could do it, a hook on the `1st.nif` lookup (0x4AF950)
+  with the first-person body built again at every opening, is what YAPR's mode 2 does; YAPR's INI advises mode
+  0 for handhelds, and the crash register has lines about 3D that is built again (F7, Set3D).
+- Why not gloves repaired for the pose. The 65 models are third-person meshes, larger than the hand and with
+  746 to 859 vertices against the hand's 4,011 ("The cause"). Each would have to be modelled again; no tool of
+  the project does that.
+- Why not the mod off. The glove comes back with a weapon out, and so does S4's picture in the pose, in 26 of
+  29 armors. `--off` stays the way back.
+- Not chosen either: the hand inside the device's own first-person file (the device hangs rigid on a bone;
+  whether the engine skins a hand in such a file is not known); an item put on by script while the Pip-Boy is
+  up (a body built again at every opening, and a plugin record).
+
+Read for it on 2026-12-11:
+
+- The commands are in the list's DLLs (names found in the files): `jip_nvse.dll` has `SetNifBlockFlag`,
+  `GetNifBlockFlag`, `GetChildBlocks`, `GetNifBlockParentNodes`; `johnnyguitar.dll` has
+  `SetJohnnyOnRenderUpdateEventHandler` (the frame hook of MU Flashlight and MU Aim Assist) and `GetPipBoyMode`.
+- JIP's code (`functions_jip/jip_fn_misc_ref.h`, GitHub, branch main): `SetNifBlockFlag name flagID doSet pcNode`
+  sets or clears bit `flagID` (0 to 26) of the block's flags; `GetNifBlockFlag name flagID pcNode` reads it and
+  gives 0 for a block that is not found too. For the player, `pcNode` 2 is the first-person tree
+  (`player + 0x694`) and an odd value the third-person one, as the clock fix's `2 2` calls and F9's notes say.
+  `GetChildBlocks name pcNode noRecourse` gives the names below a node.
+- Not found in the files read: that bit 0 is "hidden" (it is Gamebryo's app-culled bit, from memory; probe a
+  below shows it); what `GetPipBoyMode` returns; whether JohnnyGuitar's render handler runs while the Pip-Boy
+  is open. The GECK wiki's pages answered 403.
+- The device: `pipboy2500\pipboyarm.nif` and `pipboyarmfemale.nif` (the remake's files win) both have the root
+  `PipBoyArm`.
+- The hands: `characters\_male\lefthand1st.nif` and `femalelefthand1st.nif` hold one shape, `LeftHand`, and 17
+  bone nodes flat under `Scene Root`. The body's own hand in an outfit without a glove has that name too.
+- Glove files differ in build: `armor\enclavescientist\leftglove.nif` has one shape (`LeftGlove`) and flat
+  bone nodes; `armor\spacesuit\ltspacehand.nif` has two shapes, `Pipboyon:GloveL` and `Pipboyoff:GloveL`;
+  `armor\rangerarmor\m\nv_rangm_lh.nif` has one shape (`LeftHand:4`) and the whole skeleton as nested nodes;
+  Leather Armor's `glovel.nif` is in no enabled mod as a loose file, so it comes from an archive.
+
+To build (middle lane), in this order. A step that fails its check stops the work; "Stop and hand up" says
+which failures go back to the heavy lane.
+
+1. The probe, before any code. The copy as it is (the plain hand copies), first person, a male player in the
+   Radiation Suit with a rifle out, the console. Results into `MODLOG.md`.
+   a. `player.SetNifBlockFlag "LeftHand" 0 1 2`: the left hand goes from the picture. `player.SetNifBlockFlag
+      "LeftHand" 0 0 2`: it is back. This shows the name is found in the first-person tree, bit 0 hides, and a
+      skinned shape obeys it.
+   b. `player.GetNifBlockFlag "PipBoyArm" 0 2` with the device down: 1. With the Pip-Boy open (the console
+      opens over it): 0.
+   c. `player.GetNifBlockParentNodes "LeftHand" 2`, printed, for the record of where the engine hangs a slot's
+      shapes.
+   d. A test that tells a missing block from a present one, since `GetNifBlockFlag` gives 0 for both (the
+      size of `GetNifBlockParentNodes`' array, or another command of the list). The script needs it twice.
+2. `glove-first-person/build.py`: each line of `TABLE` makes `<glove>1st.nif` from the glove's winning file
+   and the hand's shape. `TABLE` keeps its 65 lines.
+   - The glove's file is the base. Its blocks keep their bytes except the root's child list, the shapes' names
+     and the header's counts, type list, size list and strings (as `flashlight/make_nif.py` did it).
+   - Added: the hand's shape with every block it needs (data, skin instance, skin data, skin partition,
+     properties, texture set). Its skin's bones point at the glove file's nodes of the same names, wherever
+     they are in that file's tree; a bone the glove file lacks is added as a node under the root with the hand
+     file's transform; its skeleton root is the glove file's root. The shape is named `MUG1Hand` and has bit 0
+     set in the file, so the file alone draws the glove.
+   - Every shape of the glove whose name does not start with `pipboyon` (any case) is named `MUG1Glove:<n>`, n
+     from 0, flags as they are. A `pipboyon` shape keeps its name: the engine hides it in the handheld set
+     ("The cause": the game's pictures fit `pipboyoff`), and the script does not touch it. The tool prints the
+     largest n and refuses to build above 7.
+   - The glove's source: the first enabled mod in `modlist.txt` that has the file loose, else the archive that
+     holds it; the tool prints which. More than one archive with the file: stop and report, no guess.
+   - `--status` still prints "same" or "differs" per file, now from both sources (a manifest with their hashes
+     in the mod's folder).
+   - `--plain` writes the plain hand copies of 2026-11-29: the step back between the swap and `--off`.
+   - The tool's own checks; it writes nothing when one fails: each output read again with the project's
+     readers (every reference and string index in range; sizes add up); the glove's data and skin blocks equal
+     to the source's bytes; the hand's vertices, weights and partitions equal to the hand file's; no two
+     shapes of one file share a name; exactly one `MUG1Hand`.
+   - Drawn outside the game with `tools/fp_pose.py` for Leather Armor, the two gloves of the Radiation Suit
+     and the Space Suit, and the Ranger glove: the `MUG1Glove` shapes alone lie on the source glove's drawing,
+     and `MUG1Hand` alone in the Pip-Boy pose lies on the plain copy's. One sheet in
+     `reference/wildcard/g1/swap/`.
+3. The script, in the glove mod as MU Flashlight has its own (`glove-first-person/mod/NVSE/plugins/scripts/
+   gr_MUGlove.txt` registers `NVSE/user_defined_functions/MUGlove/frame.txt`; `build.py --install` copies
+   both). Every frame:
+   - When no block `MUG1Glove:0` is found in the first-person tree, do nothing. Without this gate the script
+     could hide a block it does not own.
+   - Wanted: the hand when `PipBoyArm` is found there and its bit 0 is clear, else the glove.
+   - When `MUG1Hand`'s bit 0 does not fit the wanted state, set it and set the opposite on `MUG1Glove:0` to
+     `MUG1Glove:7`. Reading every frame and writing only on a difference also repairs a body that was built
+     again with the file's flags.
+   - It has to run while the Pip-Boy is open, because apparel changed in the menu builds the body again. If
+     JohnnyGuitar's render handler does not run there, take what the clock fix uses in the menu
+     (`ln_PB25K_Clock.txt`).
+   - The names of the device's node and of the shapes are constants at the top. Variable names with the
+     mod's prefix (`NOTES.md`, the precompile fault with short names).
+4. The trial in the game, before the sweep: the Radiation Suit, Leather Armor (a fingerless glove from an
+   archive), the Space Suit (a `pipboyon` pair), NCR Ranger Patrol Armor (nested skeleton), one of them as a
+   female player (`SexChange`). Pictures in `reference/wildcard/g1/swap/`.
+   a. A weapon out: the left glove as in a picture with the mod off, skin parts in the same tone, no patch of
+      the hand through the glove, no flicker of two surfaces.
+   b. The device up: the bare hand as in `sweep_before_after.png`, in the forearm's tone.
+   c. Other apparel of `TABLE` put on inside the Pip-Boy: the hand stays bare while the device is up.
+   d. The device down again: the glove.
+   e. One capture at 60 frames a second of an opening and a closing with the rifle out, read frame by frame:
+      at most one frame with the device and the glove together, at most one with the bare hand after the
+      device has gone.
+   f. The Vault 21 jumpsuit (no line, the body's own `LeftHand`): the hand is there with a weapon out and in
+      the pose. Power armor and third person: as before, one picture each.
+   g. Stop rule as in every step: `Crash Logs`, `CrashLogger.log`, `nvse.log`, new lines in
+      `falloutnv_error.log` that name the script or a `MUG1` block, the list of `overwrite`. No frame-time
+      pass unless an opening hitches.
+5. The sweep (light lane): `tools/wc_g1_sweep.py` over the armors of `left-addons.txt` and D1's list, a
+   picture in the pose and one with a weapon out for each, two sheets. A glove that fails gets `--plain`'s
+   file for its line until it is read.
+6. Written at the end: `glove-first-person/README.md` for the new state, G1 ("The swap, built", "The swap,
+   taken"), `MODLOG.md`. The user's look in normal play closes it.
+
+Not to touch: `plugin/` (NVCombat), YAPR's DLL and INI, `No More Pip-Boy Glove.esm`, the plugin lists, the
+third-person models, the five outfits, power armor (no line), the lines of `TABLE`.
+
+Stop and hand up (heavy lane): probe a or b fails (the names or the flag do not work as read); a glove drawn
+from a combined file is not the glove the game drew with the mod off (displaced, or its skin parts in another
+tone); the hand under the name `MUG1Hand` has another tone than the plain copy's; a crash at the body's build
+with a combined file; two tries at one obstacle. Until then the copy keeps the plain hand copies. One answer
+is given here: if only the hand's tone fails, the hand keeps the name `LeftHand` (one constant in the tool and
+one in the script) and the trial is taken again; the gate on `MUG1Glove:0` then also keeps the script from the
+body's own hand.
+
+Not known: whether the engine keys anything on a shape's name besides `pipboyon` and `pipboyoff` (the trial's
+items a and b show it for these files); the seam at the wrist in the pose (as on 2026-11-29).
+
+The swap, built and stopped (middle lane, 2026-12-11; `MODLOG.md`, that day's last two entries). Built: items 2
+and 3 (`combine.py`, `build.py --install/--plain/--status`, `ln_MUGlove.txt` with the clock's main loop callback,
+`MUGlove/frame.txt`), drawn outside the game without a difference (`swap/swap_drawn.png`). The probe's names
+differ from the plan's: the engine renames a slot's root to `<slot> <form ID>` (the device: `PipBoy 00015038`), so
+the script finds the device as the first parent of `PipBoyArm:0`. The trial stopped at its first armor: the engine
+does not keep the combined file's node and names (the glove's first shape takes the slot's name, `MUG1Hand` hangs
+under `Scene Root`), and every armor change leaves one more `MUG1Hand` there. Handed up; the copy is on `--plain`.
+For the heavy lane: why the engine attaches these files so (next reading: the male hand's `NiSkinInstance` against
+the gloves' `BSDismemberSkinInstance`; the attach code from 0x4ABAD0), and whether the design holds. Also open:
+which of two archives gives Chinese Stealth Armor's glove (the tool writes the plain hand there).
+
+The swap, the engine's two rules, and the build changed (heavy lane, 2026-12-11, after the stopped trial; the
+game did not run; `MODLOG.md`, that entry). The design holds: one first-person file with the glove and the hand,
+and the script hides one of them. The first build broke two rules of the engine. Both were read in the exe image
+(`reference/fnv/probe/mem/`) and both show in the trial's own records. The skin instance's type is not the cause.
+
+- The node rule. 0x4AD290 attaches a slot's skinned model: the parent is the skeleton's node `SkinAttachment`
+  or, without one, the parent of `Bip01` (here `Scene Root`); it calls 0x4AD4A0 with the model and that parent.
+  0x4AD4A0:
+  - makes a node for the slot only when the model's root has at least two children and the child at index 1 is
+    a shape (0x4AD53F to 0x4AD604). Every skinned shape of the root then goes below that node, and the node is
+    the slot's object. It is the block the probe saw as `<slot> <form ID>`; the code that names it was not read;
+  - in every other case adds each skinned shape of the root to the parent itself and gives back only the first
+    (0x4ADBA5, 0x4ADCD4 to 0x4ADCFA). The other shapes are attached and belong to no slot, so nothing removes
+    them when the slot changes;
+  - drops the root's children that are not shapes (the file's bone nodes) and points every skin's bones at the
+    skeleton's nodes of the same names (0x4ADC84 to 0x4ADCCA). A shape below another node of the file is not
+    attached at all;
+  - removes a shape whose name starts with `pipboyoff` when the Pip-Boy test (0x4AC219, YAPR's hook) says yes
+    and one that starts with `pipboyon` when it says no; in the player's first-person body also one that
+    starts with `UpperBody`;
+  - never asks which type a skin instance has.
+- The trial against it (`tools/g1_attach_rule.py`, `reference/wildcard/g1/swap/attach_rule_files.txt`). The
+  first build put the hand last in the root's child list. The Radiation Suit's and the Enclave Officer's
+  gloves have one shape, so child 1 was a bone node: no node, the glove's shape became the slot's object and
+  `MUG1Hand` hung under `Scene Root` for good. Leather Armor's and the Space Suit's gloves have a shape at
+  index 1: a node, and the Space Suit's dump shows `MUG1Hand` inside it, with its `NiSkinInstance`. The count of
+  stray hands fits too: 1 after the load (Radiation Suit), still 1 after Leather Armor and the Space Suit, then
+  2, 3 and 4 after three gloves of one shape. 33 of the 64 gloves with a source have one shape.
+- The skin name rule. 0x4AD4A0 calls 0x4AF490 for every shape, and that calls 0x4AF360: when the shape's shader
+  property is of type 8 to 12 and has bit 10 of its first flag word (the skin flag), the race's texture is
+  picked by the start of the shape's name, any case, from the table at 0x1188C38: `UpperBody`, `Arms` and
+  `Pipboy` give the body's texture (2), `LeftHand` the left hand's (3), `RightHand` the right hand's (4). Another
+  name gives the line "MODELS: Bad skin name '%s' on '%s'." and the body's texture.
+  - Seen: the trial's `falloutnv_error.log` has that line four times for `MUG1Hand` and once for `MUG1Glove:1`,
+    which is Leather Armor's skin shape `LeftHand01` (`swap/trial_error_log_skin_names.txt`). G1's line of
+    2026-11-29, `LeftGlove:1`, is the same rule: Raider armor 03's own file gives its skin shape that name.
+  - In the files: the hand's shape has the flag in both hands, and so have 30 shapes of the 64 gloves (the
+    skin of fingerless gloves), 29 of them named `LeftHand...`.
+  - So the first build's hand, and those skin parts, would have had the body's texture on the hand's mapping.
+    The trial never showed the hand, so no picture has it.
+- This answers the open question about names: the attach code reads the start of a shape's name for
+  `pipboyon`, `pipboyoff`, `UpperBody` (first person) and the five skin names, and nothing else of it.
+
+Decided (Claude), three changes to the build; everything else of "The swap, decided" stands:
+
+1. The hand's place: `combine.py` puts the hand's shape at index 1 of the root's child list, after the root's
+   first child. The bone nodes it adds stay at the end. With a shape at index 1 the engine makes the slot's node
+   for every glove, with one shape or several, and the node holds the glove's shapes and the hand.
+2. The names: the hand is `LeftHand:MUG1`. Every shape of the glove keeps its own name and gets the ending
+   `:MUG1G<k>`, k from 0 in block order: `LeftGlove` becomes `LeftGlove:MUG1G0`, `LeftHand01` becomes
+   `LeftHand01:MUG1G1`, `Pipboyon:GloveL` becomes `Pipboyon:GloveL:MUG1G0`. The engine reads only the start of
+   a name, so every shape keeps its texture and its Pip-Boy rule. The ending makes each name the only one of
+   its kind in the first-person tree; JIP's commands take the first block of a name, and settler 02's male
+   glove has two shapes named `LeftHand`. The limit of eight glove shapes goes.
+3. The script finds the glove's shapes through the slot's node, not by fixed names:
+   - the gate: `LeftHand:MUG1` is found in the first-person tree, else nothing is done;
+   - the slot's node is the first entry of `GetNifBlockParentNodes "LeftHand:MUG1" 2`. When that name does not
+     start with `LeftHand ` (the engine's `<slot> <form ID>`), nothing is done: the file was then attached
+     without a node, and the names below would be `Scene Root`'s children;
+   - wanted as before: the hand while the device's root is found and its bit 0 is clear;
+   - when the hand's bit 0 does not fit the wanted state: set it, and set the opposite on every name of
+     `GetChildBlocks <the slot's node> 2 1` other than `LeftHand:MUG1`.
+
+Chinese Stealth Armor's glove (decided): the source is `mods\Wild Card Optimization Patch 02\Clothing and
+Armor.bsa` (509,790 bytes; shapes `LeftGlove:0` with 4,183 vertices and `LeftGlove:1` with 244), not `Fallout -
+Meshes.bsa` (98,969 bytes; 780 and 49 vertices). Read, not seen in the game:
+
+- The archive has an empty `Clothing and Armor.override` beside it, and the active plugin `Clothing and
+  Armor.esp` (`mods\Wild Card BSA Plugins`) makes the game load it: 0x463070 loads `Data\<plugin's name>*.bsa`
+  for every loaded plugin (0x4637C9).
+- `jip_nvse.dll` lists `Data\*.override` at its start (0x10012E4F, the DLL's addresses at its preferred
+  base) and hooks that load call (0x463855, its function 0x10011D00): for an archive on the list the loader's
+  third argument becomes 1.
+- With that argument the archive's constructor (0xAF7EB0, at 0xAF8D28) goes through all its files and calls
+  0xAF7C40 for each. That walks the archives loaded before (the list at 0x11F8160) and clears the file's offset
+  in each one that has it (0xAFAC20). `Fallout - Meshes.bsa` is in `SArchiveList`, loaded before any plugin's
+  archive, so it loses the file.
+- Not read: that the hook's name test ignores case (the game passes `DATA\...`, JIP's list holds `data\...`).
+  The two files give their shapes the same names, so the console cannot tell them apart; only the vertex
+  counts differ. The list's mods hold 28 `.override` files, so the list's author relies on the same reading.
+- The rule for `build.py`: a file that no mod has loose and that more than one archive holds comes from the
+  one archive among them with a `.override` file of its own name beside it. None, or more than one: stop and
+  report, as now. A loose file still comes first.
+
+To build, the second time (middle lane), in this order; the copy stays on `--plain` until item 4:
+
+1. `glove-first-person/combine.py`: the two changes above, the docstring (its sentence about shape names is
+   wrong), and the checks. New checks: the root's child 1 of every output is a shape; every shape of the
+   glove's file is a child of its root (true for the 64, a file where it is not is refused); exactly one shape
+   named `LeftHand:MUG1`, hidden in the file; every glove shape's name is its source name plus `:MUG1G<k>`; no
+   two shapes share a name. Gone: the names `MUG1Hand` and `MUG1Glove:<n>`, `KEEP_PREFIX`, the limit of 8.
+   `glove-first-person/build.py`: the archive rule above in `Sources.glove`.
+   Check: `python tools/g1_attach_rule.py --mo2 ... --profile ... --combined` prints `node=1` for all 65 lines
+   and no "BAD SKIN NAME" beyond Raider armor 03's own `LeftGlove:1:MUG1G1`; its last line has no "no node"
+   count.
+2. `tools/g1_swap_draw.py` with the new names, the same ten pairs: 0 pixels differ.
+3. `glove-first-person/mod/NVSE/user_defined_functions/MUGlove/frame.txt` as in "Decided", item 3, written in
+   the forms that compile (`MODLOG.md`, 2026-12-11, items 2 to 4). How the start of the node's name is tested
+   and how the array is walked is the middle lane's choice. Check: no "Failed to precompile" line at the start.
+4. `--install`, then the trial of "To build", item 4, with these checks first (the driver `tools/wc_g1_swap.py`;
+   out folder `reference/wildcard/g1/swap/`, new names with the tag `t2_`):
+   a. The Radiation Suit (a glove of one shape), a rifle out: `GetChildBlocks "Scene Root" 2 1` has one
+      `LeftHand <form ID>` and no `LeftHand:MUG1`; `GetChildBlocks "LeftHand <form ID>" 2` gives
+      `LeftGlove:MUG1G0` and `LeftHand:MUG1`. The picture shows the glove.
+   b. The Pip-Boy up: the bare hand in the tone of the plain copy's picture (`probe_b_open.png`);
+      `GetNifBlockFlag "LeftHand:MUG1" 0 2` is 0 and the glove's is 1. Down again: the glove.
+   c. Leather Armor with the rifle: the fingers' skin (`LeftHand01:MUG1G1`) in the tone it has with the mod off.
+   d. The Space Suit, NCR Ranger Patrol Armor, one armor as a female player, as in the first plan.
+   e. After four changes of armor, among them the Radiation Suit twice: `GetChildBlocks "Scene Root" 2 1` has
+      nothing beyond `Bip01`, `UpperBody ...`, `LeftHand ...`, `RightHand ...`.
+   f. `falloutnv_error.log` (MO2's `overwrite\Root`): no "Bad skin name" line that names an `MUG1` block. The
+      log is written late: the first trial's last two armor changes are missing from it. So read it for armors
+      put on at least two minutes before the game ends.
+   g. Chinese Stealth Armor (0015FD5C, `reference/wildcard/g1/left-addons.txt`): glove with the rifle, hand
+      in the pose.
+   Then items c to g of the first plan's trial.
+5. and 6. as in the first plan: the sweep (light lane), then README, G1 and `MODLOG.md`.
+
+Not to touch: as in "The swap, decided", and `TABLE`'s 65 lines.
+
+Stop and hand up (heavy lane): in item 4 a or e the hand's first parent is `Scene Root` or a stray block stays;
+a "Bad skin name" line names an `MUG1` block; the hand in the pose has another tone than the plain copy's; a
+glove's skin part has another tone than with the mod off; a crash at the body's build; two tries at one
+obstacle. Then `--plain` again.
+
+Not known: whether bit 0 hides a shape below a slot's node as it hides one under `Scene Root` (the probe hid
+`LeftHand 00053367` and `Weapon`; item 4 b shows it); the seam at the wrist, as before.
+
+The swap, built the second time and stopped (middle lane, 2026-12-11; `MODLOG.md`, that day's last entry).
+Items 1 to 3 done with their checks. Item 4: the engine makes the slot's node for every glove tried, the hand's
+first parent is that node, no stray block after seven armor changes, no "skin name" line, bit 0 hides a shape
+below the node (the open point above), the swap holds when apparel changes inside the open Pip-Boy, and the 60
+fps capture has no frame of device and glove together. Stopped on one point: with the mod on, the Radiation Suit's
+glove (`armor/enclavescientist/leftglove.nif`, one shape) is darker and smoother with the rifle out than the game
+draws it with the mod off; Leather Armor, the Space Suit, the Ranger and Chinese Stealth Armor keep their tone
+(`reference/wildcard/g1/swap/t2_on_off_weapon.png`). For the heavy lane: why the same blocks draw in another tone
+from the combined file (lead, not tested: of the five, only that glove's shader has its second flag word at 0).
+The copy is on `--plain`; the sweep waits.
+
+The swap, the texture swap a `1st` file loses, and the third build (heavy lane, 2026-12-11, after the second
+trial; the game did not run; `MODLOG.md`, that entry). The Radiation Suit's glove is darker with the mod on
+because the engine gives a first-person file none of its record's texture swaps. The design holds; the build gets
+a third change. The lead handed up (the shader's second flag word) is not the cause by this reading and was not
+tested.
+
+- The record. In the profile the Radiation Suit's left glove is ARMA 00053367 `RadiationSuitGloveL` as YUP has
+  it: the model `Armor\EnclaveScientist\LeftGlove.NIF` with one swap entry (field MODS: name `leftglove`, texture
+  set 00053364 `RadiationSuitGloves`, 3D index 0), and the same entry for the female model (MO3S). The set's
+  textures are `Armor\EnclaveScientist\RadiationGlovesM.dds` and `GlovesM_n.dds`; the file's own are
+  `glovesm.dds` and `glovesm_n.dds`. The same file without a swap is the Enclave Scientist Outfit's glove (ARMA
+  0001B5C0).
+- The engine, read in the exe image (`reference/fnv/probe/mem/`):
+  - 0x4ABAD0 puts a form into its slots. For the player's first-person body it asks 0x4AF950 for
+    `<model>1st.nif`. When that file exists, the slot's model object is no longer the record's: it is one of 20
+    fixed objects at 0x11C5D10 (0x18 bytes each, vtable 0x101CF44, a plain `TESModel`), and 0x4AFA20 gives it the
+    path and nothing else.
+  - 0x4AC1E0 builds the body. It loads the slot's model by that object's path, copies it, asks the object for
+    its swap list (vtable entry 0x1C) and, when there is one, calls 0x48AFE0 with the copy (0x4AC7F0 to
+    0x4AC848). `TESModelTextureSwap` (vtable 0x101D124) answers with itself. The plain model's entry is 0xACBB70,
+    `xor eax, eax; ret`. So a `1st` file gets no swap. The attach (0x4AD290) comes after.
+  - 0x48AFE0 and 0x48B130 are the swap, and it goes by 3D index, not by name. The entries go into a map by
+    index. The copy is walked depth first in child order and every shape counts from 0. A shape whose count is in
+    the map gets the set when its shader property is of kind 8 to 12 (0x48B2F0 stores the set at the property +
+    0xA4 and changes nothing else); an entry whose set is the null set hides the shape. The entry's name is not
+    read.
+- Why it fits the trial:
+  - Mean RGB of the two diffuse textures (both from `Fallout - Textures.bsa`): `RadiationGlovesM.dds` 55/52/49,
+    `glovesm.dds` 29/30/27. The file's own texture is the darker one, and the trial measured 0.83 with the mod on
+    against 1.01 with it off.
+  - The records of the trial's other four gloves have no swap entry (Leather Armor's 00029387, the Space Suit's,
+    the Ranger's, Chinese Stealth Armor's), and those gloves kept their tone.
+  - Not seen in a test made for it. Item 4 a of the third trial is that test.
+- It was so since 2026-11-29: the plain hand copies are `1st` files too. Nothing showed, because the hand drawn
+  there has no swap of its own.
+- How many lines (`tools/g1_alt_textures.py`, new; its output: `reference/wildcard/g1/swap/alt_textures.txt`):
+  6 of the 65 models are drawn by a record with a swap, and each of the six also by a record without one.
+
+  | model | record with the swap | the shape at index 0 | the set |
+  |---|---|---|---|
+  | `armor/enclavescientist/leftglove.nif` | ARMA 053367 `RadiationSuitGloveL` (YUP), MODS | `LeftGlove` | `RadiationSuitGloves`: TX00, TX01 |
+  | `armor/enclavescientist/leftglovef.nif` | the same, MO3S | `Leftglove` | the same |
+  | `armor/leatherarmor/m/glovel.nif` | ARMA 00A59B `PWBDLCxGeckoLeatherGloveL` (DLC Enhancements.esp), MODS | `LeftGlove` | `geckoglv.dds`, `glovesm_n.dds` |
+  | `armor/leatherarmor/f/glovel.nif` | the same, MO3S | `LeftHand:0`, a skin shape (the entry's name says `LeftGlove:0`; the file is TYPE4's) | the same |
+  | `armor/mechanist/gloveml.nif` | ARMA 006224 `DLCPittMinerGloveL` (YUP), MODS | `leftglove` | TX00 alone: `dlcpitt\armor\minerarmor\minerglove.dds` |
+  | `armor/mechanist/glovefl.nif` | the same, MO3S | `LeftHand`, a skin shape (the entry's name says `gloveL`) | the same |
+
+  The records without a swap on these models: `EnclaveScientistGloveL` (01B5C0), `LeatherArmorGloveL` (029387,
+  37 armors), `MechanistGloveL` (0768F0) and `FieldHandGloveL` (000E01, TYPE4 - YUP Patch.esp).
+
+Decided (Claude): the file holds a second copy of the swapped shape for the record that swaps it, with the
+set's textures, and the script shows the copy that belongs to the record in the slot.
+
+- Why not the set's textures on the file's own shape: one `1st` file serves every record that names the model,
+  and each of the three male models is drawn by one record with the swap and at least one without. Whichever
+  texture the file had, one outfit would be wrong (the Radiation Suit or the Enclave Scientist Outfit).
+- Why not left as it is: the Radiation Suit is the suit of the user's report.
+- Why not a plugin that gives the record a model path of its own, or a DLL that keeps the swap list: the mod has
+  no plugin and no DLL ("The swap, decided").
+- What makes it possible: the engine names the slot's node `LeftHand <form ID>` after the form in the slot (the
+  probe and the trials: `LeftHand 00053367`, `LeftHand 9F000E01`). The last six digits are the record's own and
+  do not change with the load order.
+
+Three changes; everything else of the two "Decided" above stands:
+
+1. The data. `build.py` reads the swaps with `read_swaps`, `root_shapes` and `variant_verdict` of
+   `tools/g1_alt_textures.py` (move them where both can import them) and gives `combine.combine`, per model, a
+   list of (the record's last six hex digits, the 3D index, the set's two paths). An entry gets a copy (a
+   "variant") when `variant_verdict` is empty: the set is found, it has TX00 and TX01 and no other texture
+   field, it has no flags, and the index names a shape. Every other entry is printed with its reason and gets
+   none; that record then draws the file's own texture in first person. Today: 4 variants, and none for the Pitt
+   miner glove's two entries (the set has no TX01, and how the engine fills a set from fewer fields was not
+   read).
+2. `combine.py`, for each variant:
+   - The shape is the one at that index among the root's shapes in child order. That is the engine's count,
+     since every glove shape is a child of the root (checked already).
+   - It is copied with every block it needs, as the hand's blocks are copied now: its properties, geometry
+     data, skin instance, skin data and skin partition. Its bones are the base shape's.
+   - The copy's shader points at a new `BSShaderTextureSet` with as many paths as the base's set: the first two
+     are `textures\` + TX00 and `textures\` + TX01, the others empty (the engine puts the whole set in place of
+     the file's). The base's shader must be a `BSShaderPPLightingProperty`, the type the game's swap is seen to
+     work on; another type: no variant, printed.
+   - The copy's name is the base shape's new name plus `:MUG1V` and the six digits in upper case:
+     `LeftGlove:MUG1G0:MUG1V053367`. So it keeps the start the skin rule and the Pip-Boy rule read. Bit 0 is set
+     (hidden in the file). It goes to the end of the root's child list; the hand stays at index 1.
+   - New checks: a variant's geometry data, skin data and skin partition equal the base's bytes; it is hidden;
+     its name has that form; no two shapes share a name; child 1 of the root is still the hand; the base
+     shape's blocks are unchanged.
+3. The script, `MUGlove/frame.txt`. The gate, the slot's node and the wanted state stay. `id` is the last six
+   characters of the slot node's name. The walk over the slot's children leaves the branch that runs only when
+   the hand's bit is wrong: it runs every frame, reads each child's bit 0 and writes only on a difference.
+   - The hand (`LeftHand:MUG1`): shown when the hand is wanted, as now.
+   - A child whose name holds `:MUG1V`: shown when the glove is wanted and the name ends with `:MUG1V` + `id`.
+   - Any other child (a base shape): shown when the glove is wanted and no block named `<its name>:MUG1V<id>` is
+     found (`GetNifBlockScale` gives 0 for a missing block, the probe's item d).
+   - Why every frame: after a body is built again with the device down, the hand's bit already fits (hidden in
+     the file) while the file shows the base shape. Only reading the children finds that. A slot has 2 to 5
+     children.
+   - How the six characters are cut and the names joined is the middle lane's choice (the forms that compile:
+     `MODLOG.md`, 2026-12-11, items 2 to 4).
+   - Without the script the file draws the base shape, so the Radiation Suit's glove then looks as in the
+     second trial.
+
+To build, the third time (middle lane), in this order; the copy stays on `--plain` until item 4:
+
+1. `build.py` and `combine.py` as above. Checks: `tools/g1_alt_textures.py` prints what `alt_textures.txt`
+   holds; `build.make` in memory gives 65 combined files and 4 variants in 4 files (the two `enclavescientist`
+   files, the two `leatherarmor` files), all checks pass; `tools/g1_attach_rule.py --combined` prints `node=1`
+   on all 65 lines and no "BAD SKIN NAME" beyond Raider armor 03's own.
+2. `tools/g1_swap_draw.py`: the ten pairs as before, and the Radiation Suit's variant alone against the source
+   glove: 0 pixels differ.
+3. `frame.txt`. Check: nvse.log says "successfully precompiled".
+4. `--install`, then the trial (driver `tools/wc_g1_swap.py`, tag `t3_`, the save and the view of `t2_`):
+   a. The Radiation Suit (00033078), the rifle out. The slot's children are `LeftGlove:MUG1G0`,
+      `LeftHand:MUG1` and `LeftGlove:MUG1G0:MUG1V053367`, with bit 0 at 1, 1 and 0. The glove's brightness over
+      the ground's beside it is within 0.05 of the picture with the mod off (1.01,
+      `t2_off_00033078_weapon.png`), and its wrinkles are there.
+   b. The Pip-Boy up: the bare hand in the tone of `probe_b_open.png`, bits 1, 0, 1. Down again: as in a.
+   c. The Enclave Scientist Outfit (0001B5BD), the rifle out: bits 0, 1, 1 (the base shape), the glove as with
+      the mod off.
+   d. The Gecko-backed Leather Armor (`NVDLC02ArmorLeatherGecko`, object 0110FE of HonestHearts.esm), the rifle
+      out: `LeftGlove:MUG1G0:MUG1V00A59B` is shown and the glove is as with the mod off. Its glove record is a
+      plugin's, so the slot's name starts with that plugin's index. Then Leather Armor (00020423): the base
+      shape.
+   e. As in the second trial: after six armor changes, the Radiation Suit three times among them, `Scene Root`
+      holds only `Bip01`, `UpperBody ...`, `LeftHand ...`, `RightHand ...`; `falloutnv_error.log` has no "skin
+      name" line with `MUG1`; an armor put on through the open Pip-Boy's list shows the hand, and the glove with
+      the device down.
+   f. One capture at 60 frames a second, the Radiation Suit, the rifle out, an opening and a closing, read frame
+      by frame: no frame with the device and the glove, and no frame with the bare hand in the picture after
+      the device's node is hidden. Frames in which the hand follows the device out of the picture's bottom edge
+      do not count (the ruling below). Kept as two sheets of stills around the two changes; the clip is deleted
+      after.
+   g. One session with `--off` for the pictures that c and d compare with (the two outfits, the rifle out).
+   h. The stop rule as in every step.
+5. and 6. as in the first plan: the sweep (light lane), then README, G1 and `MODLOG.md`. In the sweep's sheet
+   with a weapon out, the Radiation Suit's line is read for the glove's tone.
+
+Not to touch: as in "The swap, decided"; `TABLE`'s 65 lines; the names `LeftHand:MUG1` and `:MUG1G<k>`; the
+hand's place at index 1.
+
+Stop and hand up (heavy lane): the glove of item 4 a is still darker than with the mod off by more than 0.05
+(the reading is then wrong; no other texture is tried); a variant or a base shape is shown for the wrong record;
+a stray block; a "skin name" line with `MUG1`; a crash at the body's build; two tries at one obstacle. Then
+`--plain`.
+
+The third build, done (middle lane, 2026-12-11; `MODLOG.md`, that entry). Items 1 to 4 pass; no stop rule.
+
+- Built as above; the swap data in `glove-first-person/swaps.py` (new), which `build.py` and the tools import.
+  4 variants in 4 files; the Pitt miner glove's two entries get none, printed.
+- In the game: the Radiation Suit's glove over the ground beside it is 0.97 to 0.99 with the mod on and 0.93 to
+  0.97 with it off, from the same save and hour (fixed boxes; the second trial's on picture gives 0.72 to 0.76
+  by the same boxes). The Enclave Scientist Outfit shows the base shape and the Gecko-backed Leather Armor its
+  variant, each as with the mod off. The slot of a plugin's record is `LeftHand 1500A59B`: it ends in the
+  record's own six digits (the open point above, shown for one plugin's record).
+- The capture: no frame with the device and the glove; at the closing the bare hand leaves through the bottom
+  edge for two frames after the device's last strip, as in the second trial (frames that do not count).
+- A `--off` session for comparison must load the same save as the session with the mod on: the game writes an
+  autosave at the exit, CONTINUE then loads a later hour, and the light changes the ratios.
+
+Ruled on the second trial's capture (first plan e; the heavy lane read the clip again and kept 28 frames as
+`swap/t2_e_open_frames.png` and `swap/t2_e_close_frames.png`): it passes. At the opening the hand enters the
+picture at n=87 and 88 already bare, and no frame has the device and the glove. At the closing the device's last
+strip is at the bottom edge at n=279, and n=280 and 281 show the bare hand leaving through the same edge, still
+moving down. The device was below the picture there, not hidden. The limit of one frame was meant for a hand
+left in view after the device's node is hidden; item 4 f above says so now. The clip, its sound file and its
+side files were deleted after the sheets were made: `reference/` keeps stills and text, and `.gitignore` leaves
+clips out of the repository.
+
+Not known: that the slot's name ends in the record's six digits for every record (seen for two; item 4 d shows
+it for a plugin's record with a variant); what the engine draws for a set with TX00 alone, and whether the Pitt
+miner glove's texture file is in this game (not checked); whether the base shape is seen for a frame after a
+body is built again in the Radiation Suit (not measured unless it is seen); the variant on a skin shape (the
+female Leather Armor file) is built by the same rule and is not tried in the game before the sweep.
+
 What could matter later, and what to do then:
 
 - Taking the mod out is safe at any time: mesh files only, no plugin slot, no script, nothing in a save, so a
@@ -1031,6 +1517,340 @@ What could matter later, and what to do then:
 Left unlooked at, since the verdict needs none of them: the seam at the wrist (seen close up only), Metal
 Armor's left hand in third person and the female models of the sweep. Metal Armor's glove is the list's own
 file, which the mod does not change; the seam is cosmetic.
+
+The sweep after the third build, stopped (middle lane, 2026-12-11; `MODLOG.md`, that entry). 52 armors
+(`swap/t3s_ids.txt`: `sweep-ids.txt`, the Space Suit, the Gecko-backed Leather Armor, one per Dragbody model of
+`TABLE`); 51 taken, sheets `swap/t3s_sheet_weapon.png` and `swap/t3s_sheet_open.png`.
+
+- The game crashed at the body's build 4 s after Raul's Mariachi Outfit (A700109D, the last) was put on
+  (`swap/t3s_crash_A700109D.log`). Lead, not tested: its combined file's only glove shape is
+  `UpperBody.Skin.001:MUG1G0`, and the engine removes `UpperBody*` shapes from the first-person body (read
+  2026-12-11). Not tried with `--plain` or the mod off. The copy is on `--plain`.
+- Passed: in the 42 armors with `LeftHand:MUG1` the console's bits show the hand exactly while the device is up;
+  with the weapon out every armor shows its own glove; the Radiation Suit's glove is not darker (new boxes: 1.11
+  to 1.41, the third trial's on and off pictures 1.05 to 1.25 and 1.14 to 1.28 by the same boxes).
+- Found: Armor of the 87th Tribe and Roving Trader Outfit draw a blown-up glove over the device; their male
+  add-ons in this profile draw models that are not in `TABLE`. New pieces beside the bare hand, likely the
+  outfits' body meshes (not checked): Revolutionary Road, Formal Wear, NCR Trooper Armor, Legion Explorer Armor.
+- For the heavy lane: the crash; whether the two armors get lines; whether Raider Badlands Armor's own
+  `LeftGlove:1:MUG1G1` "skin name" line counts against the stop rule's "no skin name line with `MUG1`".
+
+The sweep's three questions, decided (heavy lane, 2026-12-11, after the stopped sweep; the game did not run;
+`MODLOG.md`, that entry). The crash is the engine's and comes from the outfit's right hand, a file the mod does
+not make. The lead handed up (the left file's `UpperBody` shape) names the right rule and the wrong hand.
+
+- The engine's fault, read in the exe image (`reference/fnv/probe/mem/`):
+  - 0x4AD4A0 removes, for the player's first-person body, every shape whose name starts with `UpperBody`
+    (0x4AD77E to 0x4AD814; the string at 0x101F5F8). It gives back the slot's node when it made one (child 1 of
+    the root is a shape, 0x4AD53F to 0x4AD604), else the first skinned shape it kept (0x4ADBA5), else 0.
+  - 0x4AD290 releases the model when what came back is not the model itself (0x4AD43D to 0x4AD454). The model
+    is the copy made at 0x4AC7B4 and nothing else holds it, so it is freed. That is right when shapes were
+    moved out of it. It is also done when 0 came back.
+  - 0x4AC1E0 reads 0 as "this model is not skinned" (0x4AC8F9 to 0x4AC906): it puts the model, now freed, into
+    the slot and hands it to 0x4AE250 (0x4ACB92), which looks up a name in it (0x4AE441, through 0x4AAE30 and
+    0xC4B310).
+  - So a skinned model without a slot node, all of whose shapes are removed, is used after it is freed.
+- The crash log fits it (`swap/t3s_crash_A700109D.log`). The return address 0x00C4B3FE follows the call
+  through the object's vtable + 0x9C in 0xC4B310; ecx is the object, its first word is a heap address and the
+  entry read from it is 0. The clone maps at the stack's 0x8E and 0x8F put 0x4AC1E0's frame at 0x1AF40C. Its
+  loaded model (`Scene Root`) is at 0x97. The next two words, the copy and its node, are missing from the
+  log's list: they pointed at no object.
+- Which model. The outfit's body (`MariachiOutfit.nif`) has three shapes, all `UpperBody...`, and child 1 is a
+  shape: a node comes back, not 0. The left hand's combined file has the hand at child 1: a node. The right
+  hand, `dragbody_nv\races\ghoulraul\F4GhoulHandR.nif`, has one shape, `UpperBody.Skin`, and 18 bone nodes: no
+  node, the shape removed, 0. The mod has no file for a right hand.
+- What follows, read and not seen: the outfit crashes with `--plain` too; with the mod off the left hand
+  (`F4GhoulHandL.nif`, the same build) takes the same path as well.
+- The outfit in play (`DragbodyMerge.esp`, records read): `00MariachiGhoulOutfit` (00109D) is playable and
+  lies in the container `0RaulTrunk` (00137E). Its add-on list `00RaulGhoulHands` (00109C) holds `00RaulHandR`
+  (00109A) and `00RaulHandL` (00109B), male models only. `OutfitRaul` names the same list and is not playable.
+  So a player who takes the outfit from the trunk and wears it crashes. D1 brought it into the list.
+
+Decided (Claude):
+
+a. Raul's hands. The line stays in `TABLE`, and two things change in `build.py`:
+   - A glove none of whose shapes the engine keeps in first person (every shape's name starts with `UpperBody`,
+     any case) gets the plain hand copy, printed with that reason. The swap has no glove to show there.
+   - A new table `GUARDS` (a model, the first-person file to copy): `dragbody_nv/races/ghoulraul/
+     f4ghoulhandr.nif` gets `f4ghoulhandr1st.nif`, a copy of the profile's winning
+     `characters/_male/righthand1st.nif`. `--install` and `--plain` write it; the manifest and `--status` know it.
+   - What the player then sees in that outfit in first person: two bare hands and no arms, since the body has
+     no shape the engine keeps. Not repaired. With `--off` the list's crash is back; the README says so.
+   - Not chosen: the line out of `TABLE` (the left hand then crashes as the right one does); the shape renamed
+     to `Arms...` so that the ghoul hand is drawn (hands without arms either way, and a second design for one
+     companion outfit); the outfit made not playable in `MU Dragbody Patch.esp` (it lies in a trunk, so it is
+     likely meant to be handed to Raul; that a container hides such an item is from memory, not read).
+   - Why in the glove mod and not in D1's patch: the mod owns the first-person hand files, their build and
+     their checks.
+b. Two lines, both `M`: `dragbody_nv/gamingundergroundnetwork/misc/malcolm/rovingtraderglovel.nif` (shape
+   `Glove.L.Scav 1`) and `dragbody_nv/gamingundergroundnetwork/wearelegion/armor/wallegateglovel.nif` (shape
+   `Glove.L`). `TABLE` then has 67 lines. `DragbodyMerge.esp` overrides the game's `WastelandMerchant01GloveL`
+   and `LegateArmorLefth` with these male models; the female models are in `TABLE` already. D1 missed them
+   because it counted armors inside the plugin, and these two records' armors are in the masters
+   (`reference/wildcard/d1/left-addons-dragbody.txt`: "armors 0"). G1's rule since 2026-11-29 gives a glove
+   that covers the device a line. Other plugins were never checked for such records; item 2 d does it.
+c. The line `LeftGlove:1:MUG1G1` does not count. The engine reads the start of a name, and Raider armor 03's
+   own file gives that skin shape the name `LeftGlove:1`: the game logs it with the mod off (2026-11-29, and
+   this sweep's log) and takes the body's texture both ways. The rule was written for names the build breaks.
+   Its new wording: a "skin name" line with `MUG1` counts unless the name, without its `:MUG1G<k>` or
+   `:MUG1V<id>` ending, is the name of a shape of that glove's source file. `g1_attach_rule.py --combined`
+   prints those names as "BAD SKIN NAME"; it has to test each one that way itself.
+d. The four outfits with a piece beside the bare hand (Revolutionary Road, Formal Wear, NCR Trooper Armor,
+   Legion Explorer Armor): the ruling of 2026-11-29 on the five outfits holds for them when the piece is not
+   the glove's. Item 3 c tests that. The sweep read only the hand's bit.
+e. The female files get one short pass (item 3 d). A wrong tone there is written into the README's limits and
+   stops nothing: the user's character is male, and the files pass the build's checks. A crash stops.
+
+To build (middle lane), in this order; the copy stays on `--plain` until item 3:
+
+1. The crash, shown before any change. The copy as it is, saves copied as before, `Autosave - 3` by console,
+   first person, `player.additem A700109D 1 1`, `player.equipitem A700109D 0 1`. Expected: the game crashes
+   within about 10 s. A log whose stack line 00 is `0x00C4B3FE` is the same crash; another log counts too,
+   since the freed block's first word decides where the jump lands. Kept as `swap/t4_crash_plain_A700109D.log`.
+   No crash: take the outfit off (Leather Armor), put it on again, then one more session. Still none: stop and
+   hand up; nothing below is built.
+2. `glove-first-person/build.py` and the tools:
+   a. The two lines of b.
+   b. The plain rule and `GUARDS` of a. The guard's file is checked like a plain copy and by
+      `g1_attach_rule.py`: one shape, its name starts with `RightHand`, no "BAD SKIN NAME".
+   c. `g1_attach_rule.py`: the test of c.
+   d. `tools/g1_table_gaps.py` (new), output `reference/wildcard/g1/swap/table_gaps.txt`. From the winning
+      version of every ARMA of the profile's active plugins that takes the left-hand (0x08) or right-hand
+      (0x10) slot: each distinct male and female model with its record and plugin, how many armors and how many
+      playable ones reach it through their winning add-on lists, whether `TABLE` has it (left hand), and the
+      mark `REMOVED` when the engine would make no slot node (fewer than two children, or child 1 is not a
+      shape) and every skinned shape's name starts with `UpperBody`.
+      Its output is acted on by these rules, without another decision:
+      - a left-hand model not in `TABLE`, reached by a playable armor that is not power armor, found as a file,
+        and not the body's own hand: a line (`M`; `F` for a model only females draw);
+      - a `REMOVED` model that a playable armor reaches: left hand, a line (the plain rule then applies); right
+        hand, a line in `GUARDS` with the right hand (`femalerighthand1st.nif` for a model only females draw);
+      - everything else is listed and left.
+      Expected today: no line beyond a's and b's. More than 8 new lines: stop and hand up.
+   e. Checks: before the code changes, `build.make` once in memory with the code as it is, and the 65 hashes
+      kept. After: 66 combined files, 1 plain by the rule (Raul's left hand), 1 guard, 4 variants as before, all
+      checks pass; the 64 other files of before have their hashes; `g1_attach_rule.py --combined` prints
+      `node=1` on the 66 lines; `g1_swap_draw.py`: 0 pixels differ.
+3. `--install`, then one session (driver `tools/wc_g1_swap.py`, tag `t4_`, the save and the view of `t3s`):
+   a. Raul's Mariachi Outfit: no crash in 60 s; the rifle out, the device up, down: a bare left and a bare
+      right hand in all three, `LeftHand:MUG1 found 0`. Off (Leather Armor) and on once more: no crash.
+   b. Armor of the 87th Tribe (0400C716) and Roving Trader Outfit (0002B385): with the rifle the glove of the
+      sweep's picture (`t3s/`, taken without a line); the device up: the bare hand, the hand's bit 0, no glove
+      over the device; down: the glove. The slot's children and their bits printed.
+   c. The four outfits of d (A70019AA, 001258C2, 000EE692, 000EE47B), the device up: the slot's children and
+      their bits. Expected: only `LeftHand:MUG1` is shown. Then the piece is the outfit's own and stays.
+   d. `SexChange`, then the Radiation Suit (00033078), the Gecko-backed Leather Armor (020110FE) and Leather
+      Armor (00020423): the rifle out and the device up, the slot's children and bits, one third-person picture
+      each for the glove's tone. Expected with the rifle: the hand hidden, the record's shape shown (the variant
+      in the first two, the base shape in the third). Not saved.
+   e. One armor for each line item 2 d added: rifle, device up, down.
+   f. The stop rule as in every step, with c's wording for the error log.
+4. Item 6 of the first plan: `glove-first-person/README.md` (the swap, the variants, the plain rule, the guard,
+   the limits), G1 ("The swap, taken"), `MODLOG.md`. In "Open", D1's item gets one line: Raul's Mariachi Outfit
+   crashes the player's first-person body in the list as Dragbody ships it; the glove mod guards both hands.
+   The user's look in normal play closes G1.
+
+Not to touch: as in "The swap, decided"; `TABLE`'s 65 lines; `DragbodyMerge.esp` and `MU Dragbody Patch.esp`;
+Dragbody's mesh files; the third-person models.
+
+Stop and hand up (heavy lane): item 1 shows no crash; a crash with the guard installed; in item 3 b or c a
+glove shape is shown while the device is up; a "skin name" line that counts by c; more than 8 new lines from
+item 2 d; two tries at one obstacle. Then `--plain`.
+
+Not known: that the right hand is the model in the crash log (it follows from the three files' shapes; item 1
+and item 3 a show it together); what a female player's body draws for an add-on without a female model; whether
+other slots' models in the list have the `REMOVED` build (item 2 d reads the two hand slots only; a body mesh
+with one `UpperBody` shape and no other would crash the same way; a scan of every playable armor's models is
+D1's, if wanted).
+
+"To build", items 1 and 2, stopped on item 2 d (middle lane, 2026-12-11; `MODLOG.md`, that entry). Item 1 shows
+the crash; items 2 a to c are built and pass item 2 e; item 2 d gives 15 new lines, more than 8, so the work
+stops before item 3. Nothing was installed; the copy is on `--plain` as before (the three new files are not in
+MO2).
+
+- Item 1: the copy as it was, `Autosave - 3` loaded by console, first person, the outfit added and put on by
+  console at 18:51:50; the game died at 18:51:55 (`swap/t4_crash_plain_A700109D.log`). eip `0x00C4B3F6`, one
+  instruction before the call of the sweep's log (the vtable read, not the jump to 0); ebp, ebx and edi as in
+  the sweep's log. This log has a call trace, and it is the path read on 2026-12-11: `0x004ACBB3` (0x4AC1E0)
+  calls `0x004AE494` (0x4AE250), which calls `0x004AAE42` (0x4AAE30), which calls into 0xC4B310. No save was
+  written.
+- Item 2 a to c (`glove-first-person/build.py`, `combine.py`, `tools/g1_attach_rule.py`): the two lines (`TABLE`
+  67), the plain rule (`combine.all_removed_in_first_person`), `GUARDS` with `check_guard` (one shape, its name
+  starts with `RightHand`), written by `--install` and `--plain`, kind `guard` in the manifest, read by
+  `--status`; an entry that is plain by the rule keeps the glove's hash, so `--status` sees a changed glove.
+  `g1_attach_rule.py --combined` prints the plain-by-rule line as the hand's file, tests each "bad skin name"
+  against the source's own shape names and prints `GUARD` lines.
+- Item 2 e: before the change 65 combined files and 4 variants. After: 66 combined, 1 plain by the rule
+  (`f4ghoulhandl1st.nif`), 1 guard (`f4ghoulhandr1st.nif`, a copy of `[VO] [2K] Character Kit Remake - IVMB -
+  T4`'s `righthand1st.nif`), 4 variants; the 64 other files keep their hashes. `g1_attach_rule.py --combined`:
+  `node=1` on 66 lines, one "bad skin name", Raider armor 03's `LeftGlove:1:MUG1G1`, "the source's own: does not
+  count"; the guard `Sn(18) node=0 RightHand:0*`. `g1_swap_draw.py` (to the scratch folder, the sheet in
+  `swap/` not rewritten): 0 pixels differ in every pair and in the variant.
+- Item 2 d (`tools/g1_table_gaps.py`, `swap/table_gaps.txt`): 239 active plugins, 305 (slot, model) pairs.
+  Raul's left hand is `REMOVED`, "in TABLE (plain rule)"; his right hand is `REMOVED`, "in GUARDS"; no other model
+  of either slot is `REMOVED`. The two lines of b show "in TABLE". The rule for left-hand models not in `TABLE`
+  gives 15 lines (6 `M`, 9 `F`):
+  - Metal Armor, `armor/metalarmor/m/glovel.nif` and `f/glovel.nif` (7 playable armors). The sweep wore Metal
+    Armor (0003307F) and recorded no fault for it, only that it has no `LeftHand:MUG1`.
+  - `ArmorMerge.esp`'s armors, from `Wild Card Optimization Patch 02`'s archive: `armor/mccombatarmor/
+    lhanddark_bos.nif` and `_f` (Brotherhood Armor, 5 armors), `armor/mcmetalarmor/classicmk2/glovel.nif` and
+    `_f` (Metal Armor, Reinforced), `armor/mcmetalarmor/classictesla/mcmetal_tesla_glovel.nif` and `_f` (Tesla
+    Armor). Never worn in a sweep.
+  - `PAVE_NV.esp`: `armor/pave/reconarmor/m/glovel.nif` (7 armors, one is Bright Brotherhood Robe) and
+    `armor/pave/t45pasalvagedncr/glovel.nif` (NCR Salvaged Power Armor; 3 of its 4 playable armors have no power
+    armor flag). Never worn in a sweep.
+  - Female models whose male model is in `TABLE`: `armor/spacesuit/ltspacehandf.nif`, `armor/vaultsecurity/f/
+    glovel.nif`, `armor/wastelandclothing03/glovefl.nif`, `dlcanch/armor/chinesestealtharmor/f/glovel.nif`,
+    `nvdlc04/armor/markedmen/markedmen_rangerglovelf.nif`. The female files were never swept.
+  - What this shows: the rule gives a line to every left-hand model not in `TABLE`, while `TABLE`'s rule since
+    2026-11-29 gives one only to a glove that does not hold in the Pip-Boy pose. Metal Armor's glove holds by
+    the sweep's picture and still gets a line.
+- Also counted, not read further: 23 playable armors take a hand slot with no add-on list (their own model).
+- For the heavy lane: which of the 15 get lines (or a rule that tells it, such as a look in the pose for the
+  ones never worn); whether the guard and the plain rule may be installed before that, so that the outfit stops
+  crashing in the copy. Items 3 and 4 wait.
+
+The gaps tool's 15 lines, decided (heavy lane, 2026-12-11, after the stop on item 2 d; the game did not run;
+`MODLOG.md`, that entry). 13 of the 15 get lines, so `TABLE` has 80. The guard and the plain rule are not
+installed on their own: item 3 installs everything once.
+
+Read for it (files and the sweep's pictures):
+
+- The 15 models' skins (`tools/nif_skin.py skin`). 14 name a skeleton root. `armor/metalarmor/m/glovel.nif` names
+  none (-1, as on 2026-11-29). The female file `armor/metalarmor/f/glovel.nif` names one (`glovel`, its root).
+- Metal Armor in the sweep (`swap/t3s/t3s_0003307F_weapon_small.png`, `_open_small.png`): a bare left hand with
+  the rifle out and in the pose, `LeftHand:MUG1 found 0`. The engine draws no glove from the male file, with the
+  mod off or on. A line could only take the hand away there: the script hides the hand with a weapon out, and
+  the glove it shows instead is not drawn.
+- The armors behind each model (the winning records, `g1_table_gaps.read_forms`):
+  - `ArmorMerge.esp`: Brotherhood Armor and four more of its kind (BC00103C, 3D, 3E, 48, 49), Metal Armor,
+    Reinforced (BC00103A), Tesla Armor (BC001014). Playable, no power armor flag, a male and a female file each.
+  - `PAVE_NV.esp`'s version of `ReconArmorLeftHand` (00029624): seven playable armors, none with the power armor
+    flag (Composite Recon Armor 000CB5FA, Broken Recon Armor, the two Sierra Madre armors, Bright Brotherhood
+    Robe, BoS Infantry Armor, Loyal's Outfit). No female model. The same kind as b's two lines: a plugin gives
+    one of the game's add-ons another male model.
+  - `PAVE_NV.esp`'s `ArmorPowerNCRSalvagedGloveL` (90001458): Scorched Sierra Power Armor (0400C717, power armor
+    flag set), NCR Salvaged Power Armor (0013316A) and Van Graff Salvaged Power Armor (two records), flag clear.
+    Its one shape is `paglove_low.001`, the shape name of PAVE's T-45 gauntlets.
+  - The five female models whose male model has a line: four come from `T4-plugin.esp`'s versions of the
+    add-ons, one (`wastelandclothing03/glovefl.nif`, `Slaver03GloveL`) is the game's own. `left-addons.txt` has
+    one row per male model and does not show them.
+- No model of `TABLE`'s 67 lines is reached by an armor with the power armor flag.
+- The Holo Panel is off in the copy (`docs/wildcard-port.md`, S4, way A), so the reason of 2026-11-28 "the Holo
+  Panel replaces the device there" does not hold here. The other reason holds: a bare hand in a gauntlet's place
+  was never decided, and "The swap, decided" lists power armor under "Not to touch".
+- A dry run in memory (a scratch script, nothing kept): `combine.combine` and `combine.check` pass for all 13
+  lines below; every combined file reads `SS(...) node=1`; none needs a variant.
+
+Decided (Claude):
+
+a. The rule for a line. A left-hand add-on model gets a line when all of these hold: a playable armor reaches it
+   through its winning add-on list; the file is found; it is not the body's own hand (a model under
+   `characters/`); at least one of its skinned shapes names a skeleton root; no armor with the power armor flag
+   reaches it. `M`, or `F` for a model only females draw.
+   - Why no look in the pose first. The verdict of 2026-11-29 is the bare hand in the pose for every glove. In
+     that sweep the glove held in none of the armors whose glove the engine draws (26 of the 29 without power
+     armor, and Leather Armor before the mod), and "The cause" says why: they are third-person meshes, the hand
+     plus a cuff, 26 cm from the camera. The three that held drew a bare hand already. So "does it hold" has
+     one answer for a drawn glove, and the two file tests tell a drawn glove from the rest. Since the swap a
+     line also costs nothing with a weapon out. Item 3 looks at each new male line after the install.
+   - The item 2 d rule lacked the last two conditions. They take out exactly two of the 15.
+b. 13 lines: the six of `ArmorMerge.esp`, `armor/metalarmor/f/glovel.nif`, `armor/pave/reconarmor/m/glovel.nif`,
+   and the five female models (item 2 f lists them).
+c. No line:
+   - `armor/metalarmor/m/glovel.nif`: no skeleton root. A man in Metal Armor and its six relatives has a bare left
+     hand in first person, as with the mod off. That is the list's file (`[ESP] [FOMOD] [1k] skinned mesh
+     improvement mod`); the mod does not change it. A woman's file is drawn and gets its line.
+   - `armor/pave/t45pasalvagedncr/glovel.nif`: a power armor reaches it. The gauntlet is the same on the three
+     salvaged armors without the flag, so they follow power armor: the gauntlet holds the device.
+d. The guard and the plain rule before the lines: not on their own. The lines are decided here, so nothing
+   waits for them. An install of its own would need its own game session for the check item 3 a makes, in the
+   copy the user plays. Nothing forces it: the outfit lies in Raul's trunk and crashes only when the player wears
+   it. A new line is read only while its armor is worn, so the 13 lines cannot disturb the guard or the 67
+   lines. From item 3 on, `--plain` as the step back writes the guard too.
+e. The 23 playable armors that take a hand slot with their own model stay as they are. Their hand is part of the
+   outfit's mesh, which a line cannot reach; the ruling of 2026-11-29 on the five outfits covers that kind.
+
+To build (middle lane); it follows items 1 and 2 a to e above and replaces item 2 d's rules, item 3's order and
+item 3 e:
+
+2. f. `glove-first-person/build.py`, 13 lines after b's two, under a comment that names this section:
+      `armor/mccombatarmor/lhanddark_bos.nif` `M`, `armor/mccombatarmor/lhanddark_bos_f.nif` `F`,
+      `armor/mcmetalarmor/classicmk2/glovel.nif` `M`, `armor/mcmetalarmor/classicmk2/glovel_f.nif` `F`,
+      `armor/mcmetalarmor/classictesla/mcmetal_tesla_glovel.nif` `M`,
+      `armor/mcmetalarmor/classictesla/mcmetal_tesla_glovel_f.nif` `F`, `armor/metalarmor/f/glovel.nif` `F`,
+      `armor/pave/reconarmor/m/glovel.nif` `M`, `armor/spacesuit/ltspacehandf.nif` `F`,
+      `armor/vaultsecurity/f/glovel.nif` `F`, `armor/wastelandclothing03/glovefl.nif` `F`,
+      `dlcanch/armor/chinesestealtharmor/f/glovel.nif` `F`,
+      `nvdlc04/armor/markedmen/markedmen_rangerglovelf.nif` `F`.
+      The comment above `TABLE` ("One line per add-on model that does not hold...") gets a's rule.
+   g. `tools/g1_table_gaps.py`: the left-hand verdict follows a. `LINE` needs the two new conditions; a model
+      that fails one of them prints the reason in its verdict (`- (no skeleton root)`, `- (a power armor reaches
+      it)`). Run again into `swap/table_gaps.txt`. Expected: no `LINE`; `in TABLE` 78; `in TABLE (plain rule)` 1;
+      `in GUARDS` 1; the two models of c with their reasons.
+   h. Item 2 e's checks again: 79 combined files, 1 plain by the rule, 1 guard, 4 variants; the 68 files of the
+      build before 2 f keep their hashes; `g1_attach_rule.py --combined` prints `node=1` on 79 lines and no "bad
+      skin name" that counts by c of the three questions.
+3. As written, in the order a, b, c, e, d (d changes the player's sex and is not saved, so it is last), with:
+   e. The new male lines, one armor each: Brotherhood Armor (BC00103C), Metal Armor, Reinforced (BC00103A,
+      `ArmorMerge.esp`'s), Tesla Armor (BC001014), Composite Recon Armor (000CB5FA). `BC` is `ArmorMerge.esp`'s
+      place in the load order; `table_gaps.txt` prints the ids if it has moved. Each: the rifle out, the device
+      up, down, with the slot's children and their bits. Expected with the rifle and down: a glove at the left
+      hand's place, the hand's bit 0 set and the glove's clear. Up: the bare hand holds the device, the bits the
+      other way, no glove over the device.
+      Then one look without a verdict: NCR Salvaged Power Armor (0013316A), the rifle out and the device up.
+      Expected `LeftHand:MUG1 found 0`. Only a crash counts; the picture is for the README's line on power armor.
+   d. Two more armors as a woman: Metal Armor (0003307F) and Vault 34 Security Armor (00138DC2), expected as for
+      Leather Armor there (the base shape with the rifle, the hand with the device up). A woman in Metal Armor
+      has the glove where a man has the bare hand: the two files differ. Written down, no fault.
+   g. A fault of one new line in e or in d's two armors that is not a crash and not a glove shape shown while
+      the device is up: with the rifle no left hand in the picture, or a glove that is not at the hand's place.
+      The line is taken out, `--install`, the same armor once more. The fault still there: it is the list's own
+      file, the line goes back in and the fault goes into the README's limits. The fault gone: the line stays
+      out, both pictures go to the heavy lane, and the rest of item 3 goes on.
+4. As written. The README also gets: a's rule; c's two models and what the player sees in them; which female
+   files were looked at in the game (item 3 d's five armors) and that the others pass the tools' checks only.
+
+Not to touch: as in "The sweep's three questions, decided"; `TABLE`'s 67 lines; `plugin/`.
+
+Stop and hand up (heavy lane): as there, and: a line of 2 f fails a check of the build (the dry run passed all
+13); the gaps tool prints a `LINE` after 2 f and 2 g; a glove shape shown while the device is up in 3 e or d; a
+third new line taken out by 3 g. Then `--plain`.
+
+Not known: why the engine draws the body's hand for a skin without a skeleton root (seen for one file in three
+sessions, not read in the exe); what the gloves of `ArmorMerge.esp` and PAVE's recon glove look like in the
+game (never worn; item 3 e is their first look); what a woman draws for PAVE's recon glove, which has no female
+model; what the 23 armors of e show in the pose.
+
+The swap, taken (middle lane, 2026-12-11; `MODLOG.md`, that entry). Items 2 f to h, 3 and 4 done; no stop rule.
+The copy is on `--install`. The user's look in normal play closes G1.
+
+- 2 f to h: `build.py` 80 lines; `g1_table_gaps.py` prints no `LINE`, `in TABLE` 78, `in TABLE (plain rule)` 1,
+  `in GUARDS` 1, `- (no skeleton root)` for Metal Armor's male glove, `- (a power armor reaches it)` for the
+  salvaged gauntlet. In memory: 79 combined, 1 plain, 1 guard, 4 variants; the 68 files from before keep their
+  hashes; `g1_attach_rule.py --combined` `node=1` on 79 lines, one "bad skin name", Raider armor 03's own;
+  `g1_swap_draw.py` 0 pixels differ.
+- 3, three game sessions (driver `tools/wc_g1_swap.py`, pictures `reference/wildcard/g1/swap/t4/`, the bits in
+  `t4_bits.txt`, `t4f_bits.txt`, `t4g_bits.txt`):
+  a. Raul's Mariachi Outfit: 60 s, no crash; two bare hands, no arms; `LeftHand:MUG1 found 0` in all three
+     pictures. Leather Armor, then the outfit again: no crash.
+  b. Armor of the 87th Tribe and Roving Trader Outfit: the glove with the rifle and down (glove bit 0 = 0, hand
+     1), the bare hand with the device up (hand 0, glove 1). Slot children: the glove shape and the hand.
+  c. The four outfits: the slot holds the glove shapes and `LeftHand:MUG1`; with the device up only the hand is
+     shown. The pieces in the picture are the outfits' own.
+  e. Brotherhood Armor, Metal Armor, Reinforced, Tesla Armor, Composite Recon Armor: as in b; each glove at the
+     hand's place with the rifle (`t4e2_*`). Composite Recon Armor shows a dark cuff beside the bare hand with
+     the device up; its glove's bit is 1 there, so the cuff is the outfit's. NCR Salvaged Power Armor:
+     `LeftHand:MUG1 found 0`, the gauntlet over the device, no crash.
+  d. As a woman. Radiation Suit (`t4g_*`, after Leather Armor so that the body is built again): the female
+     file's shapes; with the rifle the variant shown, the base shape and the hand hidden; the device up: the
+     hand. Gecko-backed Leather Armor: the variant; Leather Armor: the base shape (`t4f_*`). Vault 34 Security
+     Armor swaps; both its files name the glove `LeftGlove`, so the file is not told. Metal Armor: no slot node,
+     `LeftHand:MUG1 found 0`, a bare hand with a bracer with the rifle and with the device up, as for a man.
+     Not a fault by g (a hand at the hand's place); the plan expected the female glove. Third-person pictures:
+     `t4f_*_third.png`.
+  f. No crash in the three sessions; `falloutnv_error.log` has no "skin name" line with `MUG1`.
+- 4: `glove-first-person/README.md` rewritten for the swap; "Open" (G1 and D1).
 
 ## P3. The aim camera while sneaking and walking sideways
 
@@ -12580,6 +13400,32 @@ Repaired. Everything in `reference/wildcard/lod-pop/take3/RESULT.md`.
 
 ## Open
 
+- G1, the left glove in first person (reopened 2026-12-11): the user wants the armor's glove with a weapon out
+  and the bare hand only with the device up. Decided the same day (G1, "The swap, decided"): one first-person
+  file per glove that holds both, and a script in the glove mod that follows the device's node. Built twice
+  that day. The second build swaps glove and hand in the game; it stopped because the Radiation Suit's glove
+  draws the file's own, darker texture: the engine gives a `1st` file none of its record's texture swaps (G1,
+  "The swap, the texture swap a `1st` file loses, and the third build"). Decided: a second copy of the swapped
+  shape per record, which the script picks by the slot's name; 4 copies in 4 of the 65 files. Built and tried
+  the same day: items 1 to 4 pass (G1, "The third build, done"). The sweep the same day stopped on a crash at
+  the body's build in Raul's Mariachi Outfit (G1, "The sweep after the third build, stopped"). Decided the same
+  day (heavy lane; G1, "The sweep's three questions, decided"): the crash is the engine's use of a freed model
+  and comes from the outfit's right hand, which the mod does not make; the mod gets a guard file for that hand
+  and the plain hand for the left one; `TABLE` gets two lines for gloves that `DragbodyMerge.esp` puts on the
+  game's own records; Raider armor 03's own skin name line does not count. Items 1 and 2 of its "To build" done
+  the same day (G1, "To build, items 1 and 2, stopped on item 2 d"): the outfit crashes on `--plain` by the path
+  read; the guard, the plain rule and the two lines are built and pass their checks; `tools/g1_table_gaps.py`
+  gives 15 more left-hand lines by the plan's rule (Metal Armor among them, whose glove holds in the pose), more
+  than the 8 that stop the work. Decided the same day (heavy lane; G1, "The gaps tool's 15 lines, decided"): a
+  line goes to every left glove the engine draws that no power armor wears, told by two file tests; 13 of the 15
+  get one (`TABLE` 80), Metal Armor's male glove (no skeleton root, the engine draws the bare hand) and the
+  salvaged power armor gauntlet get none; the guard goes in with the rest in item 3. Built, installed and taken
+  the same day (middle lane; G1, "The swap, taken"): 79 combined files, the plain rule, the guard; Raul's outfit
+  no longer crashes; every new line swaps; no stop rule. Found and written down: a woman in Metal Armor does not
+  get the female file's `1st` file (a bare hand, as for a man). The user, the same day: likely a test effect (a
+  mod may pick the armor's model by the player's sex when the item is added, and the test changed the sex by
+  console); not looked into now, only if a female character shows it.
+  The copy is on the swap (`--install`). What is left: the user's look in normal play, which closes G1.
 - The order from here (2026-12-04, heavy lane, from the user's answers of that day; it replaces the order of
   `20261204-next-session-roadmap.md`, whose item 1, rumble, is taken). The user wants more tempo: fewer takes of
   one thing, no extra A/B test unless the heavy lane asks for it.
@@ -12772,6 +13618,8 @@ Repaired. Everything in `reference/wildcard/lod-pop/take3/RESULT.md`.
   two stills and the first-person view of a male player in the outfit taken the same day, all pass (`MODLOG.md`,
   2026-12-04). FNVEdit's check of the patch
   is the final pass's. Not seen in the game: the Novac merc's eye piece (his copy goes away at once).
+  Raul's Mariachi Outfit (`DragbodyMerge.esp`, in Raul's trunk) crashes the player's first-person body in the
+  list as Dragbody ships it; the glove mod guards both hands since 2026-12-11 (G1, "The swap, taken").
 - The list's memory settings: the default heap is 800 MiB in the copy since 2026-12-01 (an MU copy of
   `nvse_config.ini`; the list and the original profile have 400; 600 for the first two passes of that night),
   watched in the final pass's three starts of the copy (2026-12-07): no freeze, used at most 624.6 MiB,
@@ -12927,7 +13775,7 @@ decided"); the search for an existing dynamic camera (none fits; P4); how P3 is 
 version 16; P3, "The repair").
 
 Closed on 2026-11-29: G1, the user's verdict: the bare hand as now, the five outfits as they are (G1, "The
-verdict").
+verdict"). Open again since 2026-12-11 for the view with a weapon out (the G1 item at the top).
 
 Closed on 2026-11-28 (night): M3 becomes the copy's everyday setting at the end of version 15's run (P2, "The
 everyday setting"); it is, from that run on. From version 15's run: xNVSE's message that a load starts comes at

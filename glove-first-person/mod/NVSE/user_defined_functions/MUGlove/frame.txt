@@ -1,0 +1,116 @@
+Begin Function {}
+
+	; MU First Person Left Glove, the frame function. Design: docs/feature-plan.md, G1, "The swap, decided",
+	; "The swap, the engine's two rules, and the build changed", item 3, and "The swap, the texture swap a 1st
+	; file loses, and the third build", item 3. Registered by ln_MUGlove.txt. Runs every frame, in the game and
+	; in menus.
+	;
+	; The first-person file of a left glove in the mod holds the glove's shapes (their own names with the ending
+	; :MUG1G<k>), the bare hand (LeftHand:MUG1, hidden in the file) at index 1 of the root's children, and for a
+	; record that draws the glove with a texture swap a copy of the swapped shape with the set's textures
+	; (<base name>:MUG1V<the record's six hex digits>, hidden in the file). The engine then makes a node for the
+	; slot, named "LeftHand <form ID>" after the form in the slot, and puts every shape of the file below it. The
+	; script finds that node as the hand's first parent; the last six characters of its name are the record's.
+	;
+	; Wanted: the hand while the Pip-Boy's node in the first-person tree is there and not hidden, else the glove.
+	; The engine renames the device's root to "PipBoy <form ID>" (MODLOG 2026-12-11, the probe), so it is found
+	; as the first parent of its shape PipBoyArm:0. YAPR hides and shows that node (bit 0).
+	;
+	; Every frame each child of the slot is read and written only when its bit 0 does not fit:
+	; - the hand: shown when the hand is wanted;
+	; - a variant (:MUG1V in its name): shown when the glove is wanted and the name ends with :MUG1V<id>;
+	; - a base shape: shown when the glove is wanted and no block <its name>:MUG1V<id> is in the tree.
+	; Reading every child (not only the hand) also repairs a body the engine built again from the file, where the
+	; hand's bit already fits while the file shows the base shape.
+
+	int iMUGloveWantHand = 0
+	int iMUGloveCount = 0
+	int iMUGloveAt = 0
+	int iMUGloveK = 0
+	int iMUGloveDeviceHidden = 0
+	int iMUGloveShow = 0
+	int iMUGloveBit = 0
+	float fMUGloveScale = 0
+	array_var aMUGloveParents
+	array_var aMUGloveKids
+	string_var sMUGloveDevice
+	string_var sMUGloveSlot
+	string_var sMUGloveName
+	string_var sMUGloveWantV
+	string_var sMUGloveTail
+	string_var sMUGloveTest
+
+	; the gate: no combined file on the first-person body, nothing to do (and no block of another mod is touched)
+	if (Player.GetNifBlockScale "LeftHand:MUG1" 2) == 0
+		return
+	endif
+
+	; the slot's node; when the hand's first parent is not "LeftHand <form ID>", the file was attached without a
+	; node and the hand's siblings would be Scene Root's children: nothing is done
+	; (written as the game compiles it, MODLOG 2026-12-11, the compile probes: "(ar_size a)" inside an if and a
+	; string variable given as "$s" to a JIP command do not compile; "let i := ar_Size a" and "(s)" do)
+	let aMUGloveParents := Player.GetNifBlockParentNodes "LeftHand:MUG1" 2
+	let iMUGloveCount := ar_Size aMUGloveParents
+	if iMUGloveCount < 1
+		return
+	endif
+	let sMUGloveSlot := aMUGloveParents[0]
+	let iMUGloveAt := Sv_Find "LeftHand ", sMUGloveSlot
+	if iMUGloveAt != 0
+		return
+	endif
+
+	; ":MUG1V" and the last six characters of the slot's name, the record's own digits
+	let iMUGloveAt := Sv_Length sMUGloveSlot
+	let iMUGloveAt := iMUGloveAt - 6
+	let sMUGloveTail := sMUGloveSlot[iMUGloveAt:-1]
+	let sMUGloveWantV := ":MUG1V" + sMUGloveTail
+
+	let aMUGloveParents := Player.GetNifBlockParentNodes "PipBoyArm:0" 2
+	let iMUGloveCount := ar_Size aMUGloveParents
+	if iMUGloveCount > 0
+		let sMUGloveDevice := aMUGloveParents[0]
+		let iMUGloveDeviceHidden := Player.GetNifBlockFlag (sMUGloveDevice) 0 2
+		if iMUGloveDeviceHidden == 0
+			let iMUGloveWantHand := 1
+		endif
+	endif
+
+	let aMUGloveKids := Player.GetChildBlocks (sMUGloveSlot) 2 1
+	let iMUGloveCount := ar_Size aMUGloveKids
+	let iMUGloveK := 0
+	while iMUGloveK < iMUGloveCount
+		let sMUGloveName := aMUGloveKids[iMUGloveK]
+		if eval (sMUGloveName != sMUGloveSlot)
+			let iMUGloveShow := 0
+			if eval (sMUGloveName == "LeftHand:MUG1")
+				let iMUGloveShow := iMUGloveWantHand
+			else
+				let iMUGloveAt := Sv_Find ":MUG1V", sMUGloveName
+				if iMUGloveAt >= 0
+					; a variant: shown for its own record
+					if iMUGloveWantHand == 0
+						let sMUGloveTail := sMUGloveName[iMUGloveAt:-1]
+						if eval (sMUGloveTail == sMUGloveWantV)
+							let iMUGloveShow := 1
+						endif
+					endif
+				elseif iMUGloveWantHand == 0
+					; a base shape: shown unless the file has a variant of it for this record
+					let sMUGloveTest := sMUGloveName + sMUGloveWantV
+					let fMUGloveScale := Player.GetNifBlockScale (sMUGloveTest) 2
+					if fMUGloveScale == 0
+						let iMUGloveShow := 1
+					endif
+				endif
+			endif
+			; bit 0 is "hidden": it fits when it is the opposite of iMUGloveShow
+			let iMUGloveBit := Player.GetNifBlockFlag (sMUGloveName) 0 2
+			if iMUGloveBit == iMUGloveShow
+				Player.SetNifBlockFlag (sMUGloveName) 0 (1 - iMUGloveShow) 2
+			endif
+		endif
+		let iMUGloveK := iMUGloveK + 1
+	loop
+
+End
