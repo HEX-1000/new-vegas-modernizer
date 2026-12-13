@@ -1,0 +1,19 @@
+; MU Probe: run at every game load by JIP LN's script runner (the gl_ prefix). See gr_MUProbe.txt.
+; The two key handlers are removed and added again, so each stands once whether or not a load clears them, and
+; key 2 starts again at release 1 after every load.
+
+ref rMUPRFn
+
+Player.AuxVarSetFlt "*_MUPR_Step" 0
+
+rMUPRFn = Player.AuxVarGetRef "*_MUPR_Read"
+if IsFormValid rMUPRFn
+	SetOnKeyDownEventHandler rMUPRFn 0 70
+	SetOnKeyDownEventHandler rMUPRFn 1 70
+endif
+
+rMUPRFn = Player.AuxVarGetRef "*_MUPR_Lift"
+if IsFormValid rMUPRFn
+	SetOnKeyDownEventHandler rMUPRFn 0 66
+	SetOnKeyDownEventHandler rMUPRFn 1 66
+endif

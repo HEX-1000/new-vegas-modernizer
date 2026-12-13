@@ -1,0 +1,59 @@
+Begin Function {int iMUPRKey}
+
+	; MU Probe, key 1 (Scroll Lock). Reads and changes nothing; opens no menu. Design: docs/modern-into-needs-on.md,
+	; Part 1b. Every value is one console line "MUPR <name> <number>"; each part ends with "MUPR part <name> done",
+	; so a part that stopped on a line shows where. A part that did not compile at the game start prints
+	; "MUPR part <name> missing".
+
+	int iMUPRN = 0
+	float fMUPRX = 0
+	float fMUPRY = 0
+	ref rMUPRPart
+
+	iMUPRN = Player.AuxVarGetFlt "*_MUPR_Reads"
+	iMUPRN = iMUPRN + 1
+	Player.AuxVarSetFlt "*_MUPR_Reads" iMUPRN
+	fMUPRX = Player.GetPos X
+	fMUPRY = Player.GetPos Y
+	PrintC "MUPR read %.0f" iMUPRN
+	PrintC "MUPR x %.1f" fMUPRX
+	PrintC "MUPR y %.1f" fMUPRY
+
+	rMUPRPart = Player.AuxVarGetRef "*_MUPR_Ctl"
+	if IsFormValid rMUPRPart
+		Call rMUPRPart
+	else
+		PrintC "MUPR part ctl missing"
+	endif
+
+	rMUPRPart = Player.AuxVarGetRef "*_MUPR_Input"
+	if IsFormValid rMUPRPart
+		Call rMUPRPart
+	else
+		PrintC "MUPR part input missing"
+	endif
+
+	rMUPRPart = Player.AuxVarGetRef "*_MUPR_Actor"
+	if IsFormValid rMUPRPart
+		Call rMUPRPart
+	else
+		PrintC "MUPR part actor missing"
+	endif
+
+	rMUPRPart = Player.AuxVarGetRef "*_MUPR_Aux"
+	if IsFormValid rMUPRPart
+		Call rMUPRPart
+	else
+		PrintC "MUPR part aux missing"
+	endif
+
+	rMUPRPart = Player.AuxVarGetRef "*_MUPR_UI"
+	if IsFormValid rMUPRPart
+		Call rMUPRPart
+	else
+		PrintC "MUPR part ui missing"
+	endif
+
+	PrintC "MUPR read %.0f end" iMUPRN
+
+End

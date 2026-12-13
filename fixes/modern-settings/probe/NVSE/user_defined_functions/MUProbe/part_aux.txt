@@ -1,0 +1,25 @@
+Begin Function {}
+
+	; MU Probe, key 1, part aux: other mods' state flags, read by the names their scripts use.
+	; Design: docs/modern-into-needs-on.md, Part 1b (D17).
+	; qs_open: Quick Select's menu open (Goo1 "*_QSOPN"). b42_intdsb: B42 Interact loaded a save with controls
+	; disabled and speed lowered (Goo1 "IntDSB"). b42_lc: B42 Interact's stop of every activation (Goo1 "*LC").
+	; b42_inb: B42 Inject busy (Goo1 "*InB"). jam_info_disable: JAM's loot list counter (the player's
+	; "_JAMInfoDisable").
+
+	float fMUPRV = 0
+
+	fMUPRV = Goo1.AuxVarGetFlt "*_QSOPN"
+	PrintC "MUPR qs_open %.0f" fMUPRV
+	fMUPRV = Goo1.AuxVarGetFlt "IntDSB"
+	PrintC "MUPR b42_intdsb %.0f" fMUPRV
+	fMUPRV = Goo1.AuxVarGetFlt "*LC"
+	PrintC "MUPR b42_lc %.0f" fMUPRV
+	fMUPRV = Goo1.AuxVarGetFlt "*InB"
+	PrintC "MUPR b42_inb %.0f" fMUPRV
+	fMUPRV = PlayerRef.AuxVarGetFlt "_JAMInfoDisable"
+	PrintC "MUPR jam_info_disable %.0f" fMUPRV
+
+	PrintC "MUPR part aux done"
+
+End

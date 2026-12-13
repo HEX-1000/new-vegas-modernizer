@@ -1,0 +1,38 @@
+Begin Function {}
+
+	; MU Probe, key 1, part actor: time, speed and the player's state. Design: docs/modern-into-needs-on.md,
+	; Part 1b. "weapon" is the form ID of the equipped weapon (0 for none).
+
+	float fMUPRV = 0
+	ref rMUPRWeap
+
+	fMUPRV = GetGlobalTimeMultiplier
+	PrintC "MUPR timemult %.3f" fMUPRV
+	fMUPRV = Player.GetAV SpeedMult
+	PrintC "MUPR speedmult %.1f" fMUPRV
+	fMUPRV = Player.GetBaseAV SpeedMult
+	PrintC "MUPR speedmult_base %.1f" fMUPRV
+	fMUPRV = Player.GetAV InventoryWeight
+	PrintC "MUPR inventoryweight %.1f" fMUPRV
+	fMUPRV = Player.GetAV CarryWeight
+	PrintC "MUPR carryweight %.1f" fMUPRV
+	fMUPRV = Player.GetAnimAction
+	PrintC "MUPR animaction %.0f" fMUPRV
+	fMUPRV = Player.IsWeaponOut
+	PrintC "MUPR weaponout %.0f" fMUPRV
+	rMUPRWeap = Player.GetEquippedObject 5
+	PrintC "MUPR weapon %i" rMUPRWeap
+	fMUPRV = Player.GetRestrained
+	PrintC "MUPR restrained %.0f" fMUPRV
+	fMUPRV = Player.GetKnockedState
+	PrintC "MUPR knocked %.0f" fMUPRV
+	fMUPRV = Player.GetSitting
+	PrintC "MUPR sitting %.0f" fMUPRV
+	fMUPRV = IsPC1stPerson
+	PrintC "MUPR firstperson %.0f" fMUPRV
+	fMUPRV = GetController
+	PrintC "MUPR controller %.0f" fMUPRV
+
+	PrintC "MUPR part actor done"
+
+End

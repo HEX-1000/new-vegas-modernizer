@@ -299,12 +299,15 @@ class Game:
         self.load_save(SAVE3)
 
     def set_console(self, want_open: bool) -> bool:
-        """Open or close the console and check it by the picture (an open console darkens it)."""
+        """Open or close the console and check it by the picture (an open console darkens it). In a dark view
+        the change is small: 9.28 -> 7.17 facing the clinic's blackboard (2026-12-13), so a change of 15 % counts
+        too."""
         for _ in range(3):
             b0 = brightness()
             self.key(VK_CONSOLE, pause=0.6)
             b1 = brightness()
-            if (want_open and b1 < b0 - 3) or (not want_open and b1 > b0 + 3):
+            if (want_open and (b1 < b0 - 3 or b1 < b0 * 0.85)) or \
+                    (not want_open and (b1 > b0 + 3 or b1 > b0 / 0.85)):
                 return True
         return False
 

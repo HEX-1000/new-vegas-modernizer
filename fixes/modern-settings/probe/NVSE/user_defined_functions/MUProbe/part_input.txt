@@ -1,0 +1,75 @@
+Begin Function {}
+
+	; MU Probe, key 1, part input: controls, keys, pad buttons, triggers and sticks disabled by scripts.
+	; Design: docs/modern-into-needs-on.md, Part 1b. IsControlDisabled (xNVSE): 0 forward, 1 back, 2 left, 3 right,
+	; 4 attack, 7 ready item (draw and reload), 12 jump; "controls" is the mask of all 28 (bit n = control n). IsKeyDisabled
+	; (xNVSE): 17 W, 31 S, 30 A, 32 D. IsButtonDisabled (JIP LN) answers for a mask of pad buttons: 4096 A,
+	; 16384 X; "buttons" is the mask of the 16 bits. IsTriggerDisabled and IsStickDisabled (JIP LN): 0 left, 1 right
+	; (Quick Select: "SetStickDisabled 1 1 ; Disable right stick movement").
+
+	int iMUPRV = 0
+	int iMUPRCtl = 0
+	int iMUPRBit = 0
+	int iMUPRMask = 0
+
+	iMUPRV = IsControlDisabled 0
+	PrintC "MUPR ctl0 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 1
+	PrintC "MUPR ctl1 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 2
+	PrintC "MUPR ctl2 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 3
+	PrintC "MUPR ctl3 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 4
+	PrintC "MUPR ctl4 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 7
+	PrintC "MUPR ctl7 %.0f" iMUPRV
+	iMUPRV = IsControlDisabled 12
+	PrintC "MUPR ctl12 %.0f" iMUPRV
+	iMUPRCtl = 0
+	iMUPRBit = 1
+	iMUPRMask = 0
+	while iMUPRCtl <= 27
+		if IsControlDisabled iMUPRCtl
+			iMUPRMask = iMUPRMask + iMUPRBit
+		endif
+		iMUPRCtl = iMUPRCtl + 1
+		iMUPRBit = iMUPRBit * 2
+	loop
+	PrintC "MUPR controls %.0f" iMUPRMask
+
+	iMUPRV = IsKeyDisabled 17
+	PrintC "MUPR key17 %.0f" iMUPRV
+	iMUPRV = IsKeyDisabled 31
+	PrintC "MUPR key31 %.0f" iMUPRV
+	iMUPRV = IsKeyDisabled 30
+	PrintC "MUPR key30 %.0f" iMUPRV
+	iMUPRV = IsKeyDisabled 32
+	PrintC "MUPR key32 %.0f" iMUPRV
+
+	iMUPRV = IsButtonDisabled 16384
+	PrintC "MUPR btn16384 %.0f" iMUPRV
+	iMUPRV = IsButtonDisabled 4096
+	PrintC "MUPR btn4096 %.0f" iMUPRV
+	iMUPRBit = 1
+	iMUPRMask = 0
+	while iMUPRBit <= 32768
+		if IsButtonDisabled iMUPRBit
+			iMUPRMask = iMUPRMask + iMUPRBit
+		endif
+		iMUPRBit = iMUPRBit * 2
+	loop
+	PrintC "MUPR buttons %.0f" iMUPRMask
+
+	iMUPRV = IsTriggerDisabled 0
+	PrintC "MUPR trigger0 %.0f" iMUPRV
+	iMUPRV = IsTriggerDisabled 1
+	PrintC "MUPR trigger1 %.0f" iMUPRV
+	iMUPRV = IsStickDisabled 0
+	PrintC "MUPR stick0 %.0f" iMUPRV
+	iMUPRV = IsStickDisabled 1
+	PrintC "MUPR stick1 %.0f" iMUPRV
+
+	PrintC "MUPR part input done"
+
+End

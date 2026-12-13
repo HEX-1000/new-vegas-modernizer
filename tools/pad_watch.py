@@ -1,11 +1,13 @@
 r"""Watch the user's play on the gamepad (F6): read the virtual Xbox pad by XInput while the game runs.
 
     python -I tools/pad_watch.py rest                      # two seconds of the pad at rest
-    python -I tools/pad_watch.py watch <out dir> [--mo2 <instance dir>] [--shot-every 5]
+    python -I tools/pad_watch.py watch <out dir> [--mo2 <instance dir>] [--shot-every 5] [--wait 300] [--idle 15]
+                                       [--max 360]
 
 rest:  prints min and max of every axis over 2 s and the largest stick radius, in % of full.
-watch: waits up to 300 s for any change on the pad, then logs every change to <out dir>/f6_pad.csv until the pad
-       has been idle (all zero) for 15 s (at most 360 s). With --mo2 it takes a game picture every --shot-every
+watch: waits up to --wait s for any change on the pad, then logs every change to <out dir>/f6_pad.csv until the
+       pad has been idle (all zero) for --idle s (at most --max s; start A3 of docs/modern-into-needs-on.md runs
+       with longer limits than the defaults). With --mo2 it takes a game picture every --shot-every
        seconds through fnv_drive.py (PYTHONPATH must then hold D:\Projects\universal-modder and this folder).
        Prints the time played, the buttons used, the largest stick radii and trigger values.
 """
@@ -62,7 +64,7 @@ def cmd_rest():
         print(f"{nm} stick largest radius {max(math.hypot(r[a], r[b]) for r in rows) / 327.67:.1f} %")
 
 
-def cmd_watch(out: Path, mo2, every: float):
+def cmd_watch(out: Path, mo2, every: float, wait: float = 300, idle: float = 15, cap: float = 360):
     out.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([r"D:\Projects\universal-modder", str(HERE)]))
 
@@ -76,8 +78,8 @@ def cmd_watch(out: Path, mo2, every: float):
         sys.exit("no XInput pad in slot 0")
     print("start state", start, flush=True)
     while get() == start:
-        if time.time() - t0 > 300:
-            sys.exit("no input in 300 s")
+        if time.time() - t0 > wait:
+            sys.exit(f"no input in {wait:.0f} s")
         time.sleep(0.02)
     ts = time.time()
     print(f"input after {ts - t0:.1f} s", flush=True)
@@ -95,10 +97,10 @@ def cmd_watch(out: Path, mo2, every: float):
             seen.update(n for b, n in NAMES.items() if v[0] & b)
             maxt = [max(maxt[0], v[1]), max(maxt[1], v[2])]
             maxr = [max(maxr[0], math.hypot(v[3], v[4]) / 327.67), max(maxr[1], math.hypot(v[5], v[6]) / 327.67)]
-        if v == IDLE and now - last_change > 15:
+        if v == IDLE and now - last_change > idle:
             break
-        if now - ts > 360:
-            print("cut at 360 s")
+        if now - ts > cap:
+            print(f"cut at {cap:.0f} s")
             break
         if mo2 and now >= next_shot and (th is None or not th.is_alive()):
             nshot += 1
@@ -125,11 +127,14 @@ def main():
     w.add_argument("out", type=Path)
     w.add_argument("--mo2", type=Path)
     w.add_argument("--shot-every", type=float, default=5.0)
+    w.add_argument("--wait", type=float, default=300.0)
+    w.add_argument("--idle", type=float, default=15.0)
+    w.add_argument("--max", type=float, default=360.0)
     a = p.parse_args()
     if a.cmd == "rest":
         cmd_rest()
     else:
-        cmd_watch(a.out, a.mo2, a.shot_every)
+        cmd_watch(a.out, a.mo2, a.shot_every, a.wait, a.idle, a.max)
     return 0
 
 

@@ -1,6 +1,7 @@
 """Sample the game's default heap from outside the running game: how full it is, and its peak through a load.
 
     python tools/fnv_heap.py once                               one reading, printed
+    python tools/fnv_heap.py vm                                 the process's address space, one walk, printed
     python tools/fnv_heap.py watch <out.csv> [--ms 20] [--seconds N] [--stop FILE]
 
 `watch` reads every --ms milliseconds until the game ends, N seconds pass, the --stop file appears or Ctrl+C. It
@@ -21,6 +22,11 @@ Addresses, read from the game's own statistics function (0x00AAA0E0, behind entr
     heap + 0x30          first address of the heap's memory
 Crash Logger asks for the walk, so its number can differ a little from heap + 0x2C. Check a first reading against
 what its logs showed: size 419,430,400; about 84 MiB used at the main menu, 240 to 270 MiB in the world.
+
+`vm` (docs/final-pass-needs-on.md, N-A item 4; decision 20 of docs/final-pass.md names it as the first measurement
+before a larger heap is decided): one VirtualQueryEx walk of the game's address space below 4 GiB (the 32-bit
+process; FalloutNV.exe is large-address-aware in this list), printing the free space in all, the largest free block,
+the number of free blocks of 64 MiB or more, and the committed and reserved totals. It only reads.
 """
 import ctypes
 import ctypes.wintypes as wt
@@ -81,6 +87,54 @@ class Game:
         return heap, size, committed, used, base
 
 
+class MBI(ctypes.Structure):
+    _fields_ = [("BaseAddress", ctypes.c_void_p), ("AllocationBase", ctypes.c_void_p), ("AllocationProtect", wt.DWORD),
+                ("PartitionId", wt.WORD), ("RegionSize", ctypes.c_size_t), ("State", wt.DWORD),
+                ("Protect", wt.DWORD), ("Type", wt.DWORD)]
+
+
+k32.VirtualQueryEx.restype = ctypes.c_size_t
+k32.VirtualQueryEx.argtypes = [wt.HANDLE, ctypes.c_void_p, ctypes.POINTER(MBI), ctypes.c_size_t]
+MEM_COMMIT, MEM_RESERVE, MEM_FREE = 0x1000, 0x2000, 0x10000
+TOP = 0x100000000
+
+
+def vm_walk(pid: int) -> dict:
+    """One walk of the regions below 4 GiB: free, committed and reserved totals, the largest free block."""
+    h = k32.OpenProcess(0x0400 | 0x0010, False, pid)     # PROCESS_QUERY_INFORMATION | PROCESS_VM_READ
+    if not h:
+        raise SystemExit("OpenProcess for VirtualQueryEx failed: error %d" % ctypes.get_last_error())
+    try:
+        tot = {MEM_FREE: 0, MEM_COMMIT: 0, MEM_RESERVE: 0}
+        big, n_big, regions, addr = (0, 0), 0, 0, 0
+        mbi = MBI()
+        while addr < TOP:
+            if not k32.VirtualQueryEx(h, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
+                break
+            base = mbi.BaseAddress or 0
+            size = min(mbi.RegionSize, TOP - base)
+            regions += 1
+            tot[mbi.State] = tot.get(mbi.State, 0) + size
+            if mbi.State == MEM_FREE:
+                if size > big[1]:
+                    big = (base, size)
+                if size >= 64 * 1048576:
+                    n_big += 1
+            addr = base + mbi.RegionSize
+        return {"free": tot[MEM_FREE], "committed": tot[MEM_COMMIT], "reserved": tot[MEM_RESERVE],
+                "largest_free_at": big[0], "largest_free": big[1], "free_blocks_64mib": n_big, "regions": regions,
+                "walked_to": addr}
+    finally:
+        k32.CloseHandle(h)
+
+
+def vm_line(v: dict) -> str:
+    return ("address space below 4 GiB: free %.1f MiB in all, largest free block %.1f MiB at %08X, %d free blocks of "
+            "64 MiB or more; committed %.1f MiB, reserved %.1f MiB; %d regions, walked to %09X" % (
+                v["free"] / MIB, v["largest_free"] / MIB, v["largest_free_at"], v["free_blocks_64mib"],
+                v["committed"] / MIB, v["reserved"] / MIB, v["regions"], v["walked_to"]))
+
+
 def line(r):
     heap, size, committed, used, base = r
     return "default heap at %08X: used %.2f MiB, committed %.2f MiB, size %.2f MiB (%.1f %% used), memory %08X..%08X" % (
@@ -95,9 +149,12 @@ def opt(args, flag, default, cast):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("once", "watch"):
+    if not a or a[0] not in ("once", "watch", "vm"):
         raise SystemExit(__doc__)
     game = Game()
+    if a[0] == "vm":
+        print(time.strftime("%Y-%m-%d %H:%M:%S ") + vm_line(vm_walk(game.pid)))
+        return
     if a[0] == "once":
         r = game.heap()
         print(line(r) if r else "the default heap cannot be read yet")

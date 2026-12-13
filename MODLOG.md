@@ -4794,7 +4794,7 @@ screenshot of each options page that affects camera or aim.
   S3 left, halved right, side by side: walk and run, the run start and the run stop at half speed, the sprint,
   F13. The pairs start their motion within one frame (frame difference: F03a 9.383 / 9.400 s, F03s1 1.883 /
   1.867, F13 1.883 / 1.850).
-- The user's verdict, same night: start, stop and the sprint's build all right ("hepsi doğru"). Written into
+- The user's verdict, same night: start, stop and the sprint's build all right ("hepsi doÄŸru"). Written into
   `plugin/NVCombat.ini` (`[Weight]`, `bEnable` stays 0 there) and the M2 table of `docs/movement-design.md`
   ("Start value" column, with the date and the old value; the walk stop note gets 0.10 s and 6 units).
   The copy's `NVCombat.ini` already holds them. S3 is done and judged.
@@ -4990,9 +4990,9 @@ screenshot of each options page that affects camera or aim.
   the speed and for the start and stop apart; is the swap wanted as it is.
 - The user's verdict, same night, after the review video: the speed difference between Agility 1 and 10 is
   right; the start and stop difference is right. `fRunPerPoint` 0.025, `fWalkPerPoint` 0, `fAccelPerPoint` 0.06
-  stay (copy's INI, `plugin/NVCombat.ini` comment, `docs/movement-design.md`, "Agility"). The swap: "kayma hızında
-  sorun yok bence ama omuz değişiminin mantığı silahı diğer ele almaktır, yani sol ele geçmiyor bizde silah omuz
-  değiştirdiğimizde, bi mantığı kalmıyor sanki öyle olunca da" (the glide's speed is fine, but the point of a
+  stay (copy's INI, `plugin/NVCombat.ini` comment, `docs/movement-design.md`, "Agility"). The swap: "kayma hÄ±zÄ±nda
+  sorun yok bence ama omuz deÄŸiÅŸiminin mantÄ±ÄŸÄ± silahÄ± diÄŸer ele almaktÄ±r, yani sol ele geÃ§miyor bizde silah omuz
+  deÄŸiÅŸtirdiÄŸimizde, bi mantÄ±ÄŸÄ± kalmÄ±yor sanki Ã¶yle olunca da" (the glide's speed is fine, but the point of a
   shoulder swap is to take the weapon into the other hand; here it does not go to the left hand, so the swap
   seems to have no point). That is outside the light lane's ranges: to the heavy lane (`docs/camera-design.md`,
   "Shoulder swap"; `docs/wildcard-port.md`, "Open"). `fSwapTime` 0.25 stays; the copy keeps `iSwapKey = 45` until
@@ -5156,7 +5156,7 @@ screenshot of each options page that affects camera or aim.
   fault before too ("eskiden de bu hata oluyordu") and asks whether it can be fixed. Not diagnosed: which mod's
   file draws the first-person leather arm, and whether the fault needs the handheld pose, were not read.
 - The user then played the copy by hand (game started by `fnv_drive.py start`): the Items page is reached the
-  user's way, "sıkıntı yok"; the game looks good. So (a) is closed for the device. Who takes F2 (the user was
+  user's way, "sÄ±kÄ±ntÄ± yok"; the game looks good. So (a) is closed for the device. Who takes F2 (the user was
   curious): not found. Searched in the 1,008 enabled mods: every loose INI, TXT, JSON, TOML, CFG and XML for a
   key setting of 60 / 0x3C / F2, and the script source (SCTX) of every plugin for IsKeyPressed, OnKeyDown,
   DisableKey and the key event handlers with 60. One hit only, our inactive `pipboy2500_edisleado.esp`, which
@@ -5289,8 +5289,8 @@ screenshot of each options page that affects camera or aim.
   list's autosaves hold these sessions (console items, T-45d, the perk, the time set to 22:00).
 - For the user: the size of the opened device with the panel (FOV 47); the panel in power armor against the
   Tab-hold light. For the heavy lane, open: the leather glove; the light with the panel, if the user wants both.
-- The user's answers (same day): (1) keep the larger opened device ("yakın daha iyi, en azından net görürüm");
-  (2) the light is needed ("oyunda bazı yerler karanlık sırf fener kullanılsın diye"); (3) nothing else wrong in
+- The user's answers (same day): (1) keep the larger opened device ("yakÄ±n daha iyi, en azÄ±ndan net gÃ¶rÃ¼rÃ¼m");
+  (2) the light is needed ("oyunda bazÄ± yerler karanlÄ±k sÄ±rf fener kullanÄ±lsÄ±n diye"); (3) nothing else wrong in
   the video. Read for the choice in (2): the panel's closer view is only `fPipboy1stPersonFOV:Display` set to 47
   by its script (`gr_zpipboypanelmini.txt` lines 189 to 190, 547 to 548, 619 to 632); without the panel the
   copy's `falloutcustom.ini` gives 55 (line 49). So the panel off plus that one line at 47 would keep the closer
@@ -5405,7 +5405,7 @@ screenshot of each options page that affects camera or aim.
   or leaving it). The plan's item 3 expected the values to stay as they were; they go to 0 at the load instead.
 - For the user: `S5_compare.png` and the verdict on S5.
 - The user's answers (same day): (1) needs fully off with the counters at 0 is right, (2) the 8-hour wait limit does
-  not bother them ("1 evet, 2 hayır; S5 tamam"), on the condition that switching the needs off does not break the
+  not bother them ("1 evet, 2 hayÄ±r; S5 tamam"), on the condition that switching the needs off does not break the
   list or the game. Checked below; S5 is done and judged. The 8-hour limit stays as it is (the user's choice).
 - The check: which enabled mods read or write the needs (`s5/needs-readers/scan.txt`: 1,041 enabled mods, 3,607
   script, plugin and config files, 22 files with hits besides ours). Read: the game's own GMST records; MAPMO, Pip-Boy
@@ -5853,8 +5853,8 @@ screenshot of each options page that affects camera or aim.
 
 ### 2026-11-28 (light lane): the user's verdict on P1's picture; P1 done
 
-- The user, after `reference/wildcard/p1/p1_review.jpg` and `p1_clips.mp4`: "görüntüye baktım, kamera iyi, böyle
-  kalsın" (I looked at the picture, the camera is good, keep it as it is). Side 70 and aim distance 110 in T-45d
+- The user, after `reference/wildcard/p1/p1_review.jpg` and `p1_clips.mp4`: "gÃ¶rÃ¼ntÃ¼ye baktÄ±m, kamera iyi, bÃ¶yle
+  kalsÄ±n" (I looked at the picture, the camera is good, keep it as it is). Side 70 and aim distance 110 in T-45d
   stay; nothing in the copy changes. P1 is done (`docs/feature-plan.md`, the P1 row and P1).
 - Next: plugin version 11 (M3), heavy lane (`.claude/handoffs/20261127-heavy-p2-m3-build.md`).
 
@@ -7688,7 +7688,7 @@ screenshot of each options page that affects camera or aim.
   16.68, p95 16.81, p99 16.92, largest 55.96 (version 18: 16.68, 16.82, 16.92, 67.82).
 - The copy: version 19 (CB03CEA6E862C0A2), the six keys, `fSneakHeightTime = 0.15`, logs off.
 - The user closed the first game session at about 23:14 and said they cannot see Claude Code's questions while
-  the game is fullscreen; a windowed mode was offered and then dropped by the user ("bitirdik sayılır").
+  the game is fullscreen; a windowed mode was offered and then dropped by the user ("bitirdik sayÄ±lÄ±r").
 - New tools: `tools/wc_p4_v19.py` (`stance`, `aimin`, `keep`, `keepcon`, `review`, `heads`, `an`),
   `tools/review_video_p4v19.py`. Review video: `reference/wildcard/p4/v19/p4v19_review.mp4` (38 s).
 - Changed files: `docs/feature-plan.md` (header, the P4 row, "Version 19's take", "Open"), `NOTES.md` (tool
@@ -7698,7 +7698,7 @@ screenshot of each options page that affects camera or aim.
 
 ### 2026-11-29 (night, the user): verdict on version 19; all right, nothing to build
 
-- The user, after `p4v19_review.mp4`: "1 doğru, 2 akıcı, 3 rahatsız etmiyor". The six pictures in one clip are
+- The user, after `p4v19_review.mp4`: "1 doÄŸru, 2 akÄ±cÄ±, 3 rahatsÄ±z etmiyor". The six pictures in one clip are
   right, the rifle's move between the stances at 0.15 s is smooth, the head cut at standing up does not bother.
 - Version 19 stays in the copy as the take left it. `docs/feature-plan.md`: the header, the P4 row, P4 ("The
   verdict on version 19"), "Open".
@@ -8130,7 +8130,7 @@ screenshot of each options page that affects camera or aim.
 
 ### 2026-11-30, evening (light lane): the aim assist's take with the user's fight: it works; no stop rule; no value changed; on in the copy; step 2 done
 
-- Result: the user fought about 20 minutes on the pad and wrote "aim assist süper"; the four answers (the
+- Result: the user fought about 20 minutes on the pad and wrote "aim assist sÃ¼per"; the four answers (the
   enemy meant, a running enemy, the stick free, the turn's speed) keep every value. 82 targets taken, 33 let go
   when they died, 1 out of sight. No crash, `NVCombat.log` "70266 camera frames, 0 faults", no error line in
   `nvse.log` after the load. Per part: `docs/feature-plan.md`, F6, "Step 2's repair, the take with the user's
@@ -8209,7 +8209,7 @@ screenshot of each options page that affects camera or aim.
 
 - Result: no stop rule. Both scripts compile; every RB tap in the two pad logs was passed on to JAM's bullet time
   (20 "MUPT: tap" lines in the session) and none of 4 holds (0.32 to 0.94 s); no RB press opened VATS. The user
-  played about 17 minutes: "oyun cillop gibi çalışıyor dost, bitirip oynayasım geldi muazzam iş". No value
+  played about 17 minutes: "oyun cillop gibi Ã§alÄ±ÅŸÄ±yor dost, bitirip oynayasÄ±m geldi muazzam iÅŸ". No value
   changed. Per part: `docs/feature-plan.md`, F6, "R1 on the pad, the take"; evidence in `reference/wildcard/f6/r1b/`.
 - Install: the lists and `NVCombat.ini` saved in `r1b/lists-before/`; the mod from `pad-tap/mod/` with
   `bDebug=1`, its line at the top of `modlist.txt`, the frame log on. 232 active plugins.
@@ -8331,7 +8331,7 @@ screenshot of each options page that affects camera or aim.
 ### 2026-12-01 (light lane): the user's verdict on D1's sheets: keep every overhaul and the five shared files
 
 - The user: every overhaul with all its NPCs, and the files replaced for everyone, stay ("dragbody olanlar
-  diğerlerinden çok daha iyi"). No `--restore-npc`; the copy stays as it is (Dragbody on, 234 active plugins).
+  diÄŸerlerinden Ã§ok daha iyi"). No `--restore-npc`; the copy stays as it is (Dragbody on, 234 active plugins).
 - The one repair: the wearable Boomer outfit (no body drawn, missing model). The user asked that the check
   after it look at that outfit only, not at every NPC again.
 - Changed: `docs/feature-plan.md` (header, the D1 row, D1 "The verdict", "Open"), this entry, the handoff file.
@@ -8502,8 +8502,8 @@ screenshot of each options page that affects camera or aim.
   (`docs/feature-plan.md`, D1, "The web search and the three repairs", the last list).
 - Changed: `docs/feature-plan.md` (the D1 row, D1's new section, "Open"), `docs/wildcard-port.md` (two register
   lines, the final pass's heap item), `NOTES.md`, this entry.
-- The user, after the report: Christine keeps the list's own look ("christine listenin kendi görünüşünde
-  kalsın"). The restore stays; nothing rebuilt.
+- The user, after the report: Christine keeps the list's own look ("christine listenin kendi gÃ¶rÃ¼nÃ¼ÅŸÃ¼nde
+  kalsÄ±n"). The restore stays; nothing rebuilt.
 
 ### 2026-12-01, 02:41 to 03:12 (light lane): D1's check at 600 and 800 MiB: no freeze in four loads of the frozen path; the stills and the race menu right; the default heap 800 MiB at the user's yes; D1 done
 
@@ -8949,7 +8949,7 @@ screenshot of each options page that affects camera or aim.
 ### 2026-12-02 (heavy lane, Opus 5.5): F3 version 25; M2's ganger came back because his fight ended and a new one forgot him; a man who fled stays weighed, and a key weighs every man at sight
 
 - Step 6b (light lane, the same day; `reference/wildcard/f3/step6b/NOTES.md`): items 3 to 5 done. The user's
-  answers: M1's notice was true; the text stays; the notice on at 7, 50, 8; M2's return was senseless ("saçma"):
+  answers: M1's notice was true; the text stays; the notice on at 7, 50, 8; M2's return was senseless ("saÃ§ma"):
   a hurt man who fled must not come back alone unless something changed, for example with allies, and the user
   wants a clear rule, not a dial; men should weigh the odds at sight. In the copy: `bFlankNotice=1`, `bLog=0`.
 - Read (`step6/m2/squad.csv` and the image of 2026-11-25): FF0023C1's first fight ended at 646.3 s (his group of
@@ -9094,7 +9094,7 @@ screenshot of each options page that affects camera or aim.
 - F8, read in the exe's image of 2026-11-25: detection runs only within 8,192 units (117 m) of the player, a
   constant of the code (0x1084D28) compared at four places; the formula (0x642ED0) scales sight, sound and
   Perception by (1 - distance / Dmax)^2 with Dmax = `fSneakMaxDistance` (3,066, The AI Merge Lite) times 2
-  outdoors; seen when v > 0 with v = -35 + 1.4 × light × d + ... Estimated today (light guessed): about 41 m at
+  outdoors; seen when v > 0 with v = -35 + 1.4 Ã— light Ã— d + ... Estimated today (light guessed): about 41 m at
   light 70, 11 m at light 15, never by sight at light 7 or less. NPC to NPC uses the same path. `uGridsToLoad` 5
   keeps NPCs within 117 to 175 m, so the user's 200 to 300 m needs a bigger grid; three choices written.
 - F8's design: plugin version 28, a scale of the distance by light for a seen target outdoors (hook at 0x8A152D),
@@ -9404,7 +9404,7 @@ screenshot of each options page that affects camera or aim.
 
 - Step 6's rerun prepared: Auto Move taken off Q in the copy, `tools/wc_f5.py` with the pad gate, the parse fix
   and the quest-variable reads (stub test 44 checks). In the game: `GetController >> 0`; `ref0` Q alone 0.0 units.
-- The user then tried the mod by hand for about three minutes and dropped it ("bu mod baya kötü").
+- The user then tried the mod by hand for about three minutes and dropped it ("bu mod baya kÃ¶tÃ¼").
 - Reverted with MO2 and the game closed: the mod's lines in `modlist.txt`, `plugins.txt`, `loadorder.txt`
   (235 active again); `mods\[NoDelete] MU Take Cover` deleted (the archive stays in `D:\Downloads`);
   `falloutprefs.ini` from its backup (Auto Move on Q again); `NVCombat.ini` `bLog = 0`. `overwrite` still 711
@@ -10318,3 +10318,819 @@ screenshot of each options page that affects camera or aim.
   line in the crash register (`docs/wildcard-port.md`) with the instruction for next time: Task Manager,
   Details, `FalloutNV.exe`, "Create memory dump file", then "End task".
 - Logs copied to `reference/wildcard/crash/20261212/` (not tracked). Nothing in the copy changed.
+
+### 2026-12-12 (middle lane, Opus 5.5): the light adaptation on cell change and the cyan Hidden Valley bunker read offline; no cause found in files, the in-game A/B test is next
+
+- Report: on each cell change and at dusk/dawn the image is too dark or bright for 1-4 s; in the Hidden Valley
+  bunker McNamara's face stayed cyan-white for about 10 min (`D:\Videos\Captures\Fallout_ New Vegas 12.12.2026
+  15_35_43.png`). Rose (ReShade, N), the Ranger helmet lights and the profile INIs were ruled out before.
+- `[NoDelete] MU Hardcore Performance Needs On` was made on 2026-12-07, the day the user dates the problem from.
+  Against `[NoDelete] MU Hardcore Performance` it adds Another Millenia (mil.esp, mil-Shop.esp, mil_Add-On.esp,
+  the compat esp), `[H] Sleep Wait Hardcore Needs` and the Lumen helmet lights, and drops `MU Needs Off`
+  (needs rates 0, two doctor lines). The INIs differ only in the HUD and Pip-Boy colour.
+- IMAD and IMGS records in the active plugins: only the base ESMs, YUP, New Blood, Atmospheric Lighting Tweaks
+  and DNWeathers.esp. None of the MU mods and none of Another Millenia carry any. Scripts and DLLs of the added
+  mods: no imagespace, weather or HDR call; `MU Dynamic Camera Shake` only zeroes the GetHit radial blur.
+- Common to both profiles and to the stock Wild Card profile: `Rose FNV INI Tweaks` wins over DN's own
+  `HDRWeatherAndColor.ini` and sets `bInteriorColorMod = 1`, so DN applies `DNInteriorColorModIS` on every
+  interior cell entry; `bFaceLight = 1` lights NPC faces in dialogue; High Resolution Bloom and ILS are on.
+  These may be the bunker's normal look, not a regression; not shown.
+- Next, in game: the same door in `FNV Wild Card - Hardcore - Performance Mode`; in the bunker, console
+  `rimod DNInteriorColorModIS` to see whether the cyan goes. No files of the modlist were changed.
+- The user, after the entry: `rimod DNInteriorColorModIS` in the bunker changed nothing. At the user's request
+  `[PH] Ranger Helmet Lumen Lights` is now disabled in `[NoDelete] MU Hardcore Performance Needs On`
+  (`modlist.txt` line 52, `+` to `-`, CRLF kept; backup `modlist.txt.bak-20261212-rangerlights`). The mod has
+  no active plugin (`NCRRangerEyeLights.esp.mohidden`), only two eye-light meshes, so saves do not depend on it.
+- The user's test with the mod off: the colour jump at cell changes is nearly gone (a small brightness change
+  stays; the in-game brightness was reset too); the bunker's cyan light and the bright face stay, so those are
+  not this mod. The Ranger Helmet then showed the red missing-model mark: Wild Card's `Merges/ArmorMerge.esp`
+  holds the mod's records (helmet 00145EC5 override with a biped model list `NCRCombatRangerEyeGlowRedList` /
+  `GreenList`, addons `NCRCombatRangerEyeGlowRed`/`Green` pointing at the two meshes). Each mesh has an
+  `NiPointLight` on `Bip01 Head` (`LIGH_EDID` `EyeGlowRedLight`): a light at the player's camera, which fits
+  the HDR jump.
+- Fix: `fixes/ranger-eye-light/build.py` copies the two meshes into the new mod
+  `[NoDelete] MU Ranger Helmet No Eye Light`, sets the NiNode's child and effect refs to the light to -1 and the
+  light's dimmer to 0 (layouts checked against the block sizes; file sizes unchanged). The mod is enabled at the
+  top of the profile; `[PH] Ranger Helmet Lumen Lights` stays off. Not yet seen in game.
+- 2026-12-12, the user's three tests after the eye-light fix: the stock profile (new character, Goodsprings
+  saloon) looks normal; Dustin in Needs On still has the absurd interior colours with the helmet mod gone.
+- Cause found: Dustin has Friend of the Night (00165118, added 2026-12-08 with `mu_perks2`). The winning
+  `FriendOfTheNightQuestScript` is DNWeathers.esp's (same text as YUP's fix): while the player has the perk it
+  applies `FriendOfTheNightInteriorISFX` in every interior at any hour and `FriendOfTheNightISFX` outdoors from
+  20:15 to 05:45; DNWeathers also overrides both IMADs. That fits the jump on every door, at dusk and dawn, and
+  the bunker. Not yet confirmed in game.
+- The load order moved since `perks.md` (2026-12-08): 89 of the perk IDs in `mu_perks2` are no longer valid
+  (B42Bash C2 > C5, S6S and others). `tools/perk_batch.py` maps the old batch to current IDs by local id + name.
+- New in the game root: `mu_perks3.txt` (new character: Dustin's 191 perks minus Friend of the Night, Light Step,
+  Wild Swings = 188 perks, 206 lines; Animal Friend and Terrifying Presence were never taken) and
+  `mu_dustin_fix.txt` (removes those three from Dustin, then `rimod` of both Friend of the Night IMADs).
+- After `mu_dustin_fix`, the user: Dustin's colours are right. Friend of the Night was the cause. At the user's
+  request the original `[PH] Ranger Helmet Lumen Lights` is enabled again and the mod
+  `[NoDelete] MU Ranger Helmet No Eye Light` is removed from the profile and from `mods/` (rebuild with
+  `fixes/ranger-eye-light/build.py` if wanted). `modlist.txt` is now the same as before today's changes
+  (backups `.bak-20261212-rangerlights`, `.bak-20261212-eyelightswap`). Next: the user tests in the BoS bunker.
+- The user's test in the BoS bunker after the swap back: colours normal with the original helmet lights. Closed.
+  Left open, not urgent (`docs/feature-plan.md`, "Open", media colours): shots taken with Dustin from 2026-12-08
+  to 2026-12-12 carry the Friend of the Night tint.
+
+### 2026-12-12 night (middle lane, Opus 5.5): wrong models in game; the user deleted all saves; the old footage, save backups and character files removed, both MU profiles' INIs back to the list's values
+
+- Seen (12 s capture, Dustin, New Vegas Medical Clinic): `NVMedicalStudentAM`, whose only outfit is
+  `OutfitFollowersDoctor` (FalloutNV.esm 10C876; NVR2 CKR does not change it), was drawn for seconds at a time as a
+  plain lab coat and as a dark patterned suit, switching between frames. The user saw the same at the Crimson
+  Caravan's door. Not perk removal, not the helmet mod (`modlist.txt` was already back). A fresh start showed it
+  too, and so did a start with `[NoDelete] MU First Person Left Glove` off (`-` and back to `+`, CRLF kept).
+  Cause not known; open in `.claude/handoffs/20261212-medium-to-heavy-needs-on-final-pass.md`.
+- The user deleted the saves of both MU profiles and starts a new character for the video. At the user's order:
+  deleted `showcase/play-20261210` (9 takes and a test, 28 GB; `docs/video-plan.md` still names them), every
+  picture, video and `.audio.raw` under `reference/` here and `showcase/reference`, `showcase/docs` (694 files;
+  text logs and data kept), `overwrite\Root\Screenshots` (7), the `.fos.bak` left in both profiles' saves, 21
+  save backup folders in `C:\Modlists\_backup` (`saves-*`, `needs-on-saves-*`), `overwrite\CharacterBuildPresets\
+  Dustin.ini`, the `mu_*.txt` batches in `overwrite\Root` and in `[NoDelete] Stock New Vegas`, NVCombat's CSVs and
+  the console logs. Kept for now: `docs/media` (README and Nexus page), until new footage replaces it.
+- `falloutprefs.ini` and `falloutcustom.ini` of both MU profiles: the list's files of install day
+  (`C:\Modlists\_backup\20261126-original\`, equal to the stock Hardcore Performance profile today) with three
+  project keys: `bDisable360Controller=0` (pad), `bGamePadRumble=1` (NVCombat rumble), `fPipboy1stPersonFOV=47.0`.
+  That puts back full screen (the user's choice), gamma, HUD and Pip-Boy colour, shadows, decals, LOD fades,
+  reflections and draw distance. The INIs before: `C:\Modlists\_backup\20261212-before-reset\`.
+- Next: heavy lane, the final pass question for the needs-on profile (handoff above).
+
+### 2026-12-12 night (heavy lane, Fable 5.2): the needs-on profile gets a reduced pass; the plan written; nothing in the instance changed
+
+- Question (`.claude/handoffs/20261212-medium-to-heavy-needs-on-final-pass.md`): the full pass of 2026-12-07 for
+  `[NoDelete] MU Hardcore Performance Needs On`, or a reduced one. Decided: reduced. Plan and reasons:
+  `docs/final-pass-needs-on.md` (decisions N1 to N10); `docs/final-pass.md` got a pointer to it.
+- Dropped: legs 3 to 7, the lab tries, the original profile. `NVCombat.dll` (version 37, SHA-256 6A05D622...) and
+  the five plugins of the MU profiles are the frozen bytes of 2026-12-07, and the user played the profile from
+  2026-12-08 to 2026-12-12.
+- Kept: a new freeze; checks on disk for the Another Millenia set (masters, record overlaps, file winners, MOPP,
+  builds against installed files, unit tests); xEdit's "Check for Errors" on the four Another Millenia plugins by
+  the user's hand, not on ours again; one driven start of about 40 minutes from the Spike save (legs 0, 1, 2, the
+  New Vegas Medical Clinic for the wrong models, the Another Millenia shop) with the heap watched; the new
+  character's first sitting with the heap watched and one light read after it.
+- Read the same night, read-only: `esp_overlap.py --check-masters` in needs-on: `no master fault`, 239 plugins.
+  `esp_overlap.py --in-place` for `mil.esp`, `mil_Add-On.esp`, `mil-Shop.esp` and the compat plugin: 44, 12, 7 and
+  339 lines, none names one of our five plugins; the conflicts are the authors' and stand in the same relative
+  order in the list's Modern Mode profile. `final_freeze.py verify` against the freeze of 2026-12-07: 124
+  `DIFFERENCE` lines, each class listed in the plan with its entry; two without one (MAPMO's INI in `Wild Card
+  Base INI Tweaks` written 2026-12-12 17:55:31; who switched `[PH] Ranger Helmet Lumen Lights` on in needs-on
+  between 2026-12-07 and 2026-12-08).
+- Correction to the entry above (the INI reset): only `falloutprefs.ini` changed; `falloutcustom.ini` is the
+  frozen file. It holds `bFull Screen=0`, the shadow keys at 0 and seven more of the keys the reset put into
+  `falloutprefs.ini` with other values, and the frozen `falloutprefs.ini` held `falloutcustom.ini`'s values. So
+  by reading, the game still runs in the list's borderless window without shadows, and the reset changes the HUD
+  and Pip-Boy colour only. Not tried in the game; the driven start's first exit shows it (decision N9).
+- Heap lines for a hand-up (Claude): 680 MiB committed after leg 2 (the copy: 638.2), 780 MiB at any time.
+- Next: middle lane, Part N-A of the plan (`.claude/handoffs/20261212-heavy-to-medium-needs-on-pass.md`).
+
+### 2026-12-13 morning (middle lane, Opus 5.5): Part N-A of the needs-on pass; nothing under `C:\Modlists` changed
+
+- `tools/final_freeze.py`: the needs-on profile's expected difference is the 14 `modlist.txt` lines of the plan
+  (decision 16's two, `[PH] Ranger Helmet Lumen Lights`, the 11 Another Millenia mods); `plugins.txt` and
+  `loadorder.txt` pass when they are the copy's plus `mil.esp`, `mil_Add-On.esp`, `mil-Shop.esp` and `Another
+  Millenia+Addon Compat.esp`; `lockedorder.txt` is hashed and not compared; `*.bak-*` files of either profile are
+  not counted; the four winning plugin files are in the manifest; the needs-on profile reads the copy's keys (heap
+  800). This game's `plugins.txt` has no `*`: a listed plugin is an active one (a first try that asked for `*`
+  named all four as inactive). Stub test: ALL PASSED. `make` into a scratchpad folder: the copy's and the
+  original's counts as Part B (39, 10, 5, 5), the needs-on line with 14 lines and the 4 plugins, decision 13's
+  line, and one more: `needs-on differs: fallout.ini: differs` (below); `verify` right after: "frozen set
+  unchanged"; no key DIFFERS.
+- `tools/wc_final.py`: `--profile <name>` (default the copy) for the saves folder; `--original` keeps its meaning and
+  is refused with `--profile`. Of the legs `start`, `frame`, `travel` and `end`, only the saves folder and the stop
+  text of `start` assumed the copy; no leg reads the needs. The needs-on reload answers the "content no longer
+  present" dialog as the copy's does (its FinalStart is the original's Spike save). Stub test with the new case
+  (FinalStart from the needs-on saves with the copy's folder empty; the stop names the profile): ALL PASSED.
+- `tools/vfs_winners.py`, new, with `tools/test_vfs_winners.py` (ALL PASSED): overwrite first, then the enabled mods
+  by priority; top `meta.ini` and `.mohidden` paths left out. `--only-against <profile>` takes the mods enabled
+  only in `--profile`: against the copy that is 13 mods (the plan's 12 and `[H] Sleep Wait Hardcore Needs`, decision
+  16). A trial run against Modern Mode, 2 s: 7365 files, 131 LOSES, 29 DIFFERS; read in N-B step 3.
+- `tools/fnv_heap.py vm`: one `VirtualQueryEx` walk below 4 GiB (free in all, largest free block, free blocks of 64
+  MiB or more, committed, reserved). Tried on a 32-bit `cmd.exe`: the regions add up to 4096 MiB. Both
+  `FalloutNV.exe` files (`overwrite\Root`, the stock folder) are large-address-aware (characteristics 0x122).
+- Read for N-C (`reference/wildcard/final-needs-on/offline/places.md`): the clinic `coc
+  NewVegasMedicalClinicInterior`, `NVMedicalStudentAM`'s reference 000ED4DF; `OutfitFollowersDoctor` is ARMO
+  0010C876; the shop `coc aaaMilleniaShopNV`, its vendor "Century" 5300C5DB in the game (`mil-Shop.esp` at 0x53).
+- Found: the needs-on profile's `fallout.ini` is no longer the frozen file (7ca82259...) but `Fallout_default.ini`
+  byte for byte (a701c3a9..., write time 2026-11-26 02:15:25 like that file's): no `__MO_Saves\`, no
+  `bUseMyGamesDirectory`, the old `SArchiveList`. `20261212-before-reset` still held the frozen bytes at 21:55:56.
+  After it an MO2 session (started 19:42:32) ran `FalloutNV.exe` and then `FalloutNVLauncher.exe` (usvfs log
+  `usvfs-2026-12-12_19-42-32.log`, ended 22:52:49), and the launcher's `CopyFileExW` of the default INIs is in that
+  log; so by reading the launcher copied the default over it. The copy's file is unchanged. The same session wrote
+  needs-on's `archives.txt` (22:42:57), `falloutprefs.ini` (22:52:45, the same bytes as the copy's reset file) and
+  `SweetStewie.ini` (22:43:05). `verify` against the freeze of 2026-12-07 now prints 126 `DIFFERENCE` lines: the
+  plan's 124, needs-on's `fallout.ini` and its `archives.txt`.
+- Next: N-B. Before step 9 the needs-on profile's `fallout.ini` gets the frozen bytes back from the copy's file,
+  read-only, as on 2026-12-07 (`reference/wildcard/final/offline/README.md`, "Part C start 1"). Step 3 runs as
+  `vfs_winners.py --mo2 $M --profile $N --against-profile $MM --only-against $C --out $R\offline\winners.txt`.
+- The user's decision (2026-12-13): full screen and shadows stay as the list sets them; every list profile's
+  `falloutcustom.ini` has `bFull Screen=0` and the shadow keys at 0, and the list's settings are followed to the
+  letter. N9 stands: no edit of `falloutcustom.ini` or `falloutprefs.ini`.
+
+### 2026-12-13 morning (middle lane, Opus 5.5): Part N-B steps 0 to 9 of the needs-on pass; no hand-up
+
+Run from `D:\Projects\New Vegas Mods\mash-ups` with the plan's variables, the game and MO2 closed. Results in
+`reference/wildcard/final-needs-on/offline/`.
+
+- Step 0: no game or MO2 process. Newest crash logs (both folders): `CrashLogger.2026-12-11-18-51-55.log`,
+  `-18-19-55`, `2026-12-09-21-04-59`; `CrashDumps`: `FalloutNV.exe.13516.dmp` (2026-12-11 18:51:57),
+  `FalloutNV.exe.17020.dmp`, `DS4Windows.exe.3964.dmp`. The needs-on `saves` folder was not empty: 10 files of a
+  character "Pete" (Doc Mitchell's house, 0:08), written 2026-12-12 22:44 to 22:51 in the session that also ran
+  the launcher. The user: a test character; it stays until the pass is done and the set is frozen, then it is
+  deleted and the character starts from zero. Nothing in `saves` was touched. `final_freeze.py` leaves the MU
+  profiles' `saves` out, so the freeze does not hold these files.
+- Step 1: `239 active plugins ...; files not found: none`, `no master fault`.
+- Step 2: the tool needs each plugin's full path (`mods\<winning mod>\<file>`). 44, 12, 7 and 339 lines; none of
+  our five plugin names in the four outputs.
+- Step 3: `7365 files, 131 LOSES, 29 DIFFERS`; read in `winners.md`. No plugin, script, INI or `.json` of the set
+  loses except the two AM config INIs to `[NoDelete] MU Settings`. 24 `Config\ISControl\*.ini` files and
+  `gr_hitAMattackanimmult.txt` go to `[M] Iron Sights Aligned - Mod Support` in Modern Mode; that mod is off in
+  needs-on, the copy and the stock profile. The list's Classic Hardcore Performance profile runs the AM guns with
+  `[Classic] Iron Sights Aligned - Mod Support` on; needs-on has neither patch, so the AM guns use their authors'
+  sight files. Written down for the user's play (the plan's open item on how the guns' sights look).
+- Step 4: `nifs 24684 trees 5356 packed 5329 over 2 problems 0 errors 0` (the copy: 22774 nifs); the two rows
+  over 0 are `parkinglotlight02.nif` and `nv_parkinglotlight02.nif` of `World7.bsa`.
+- Step 5: the glove 79 combined, 1 guard, 1 plain "same", 2 of 2 script files as in the repository;
+  `needs_off_menu.py ... above Vanilla UI Plus none`; `pad-tap/mod/` 7 of 7 files, `fixes/another-millenia-balance/out/`
+  4 of 4, `fixes/fast-travel-expenses/gr_Fast Travel Expenses.txt` (807A7DA2DEC11575) equal to the installed files.
+- Step 6: `ALL TESTS PASSED`, `STUB TEST PASSED`, `exit 0`, `installed NVCombat.dll SHA-256 6A05D62293321923...`.
+- Step 7: `Wild Card Base INI Tweaks\Config\Main And Pause Menus Overhaul.ini` (3D7FCD74AF71C283, 2026-12-12
+  17:55:31) wins in needs-on and the copy. No archive of the list's mod in `$M\downloads` (the folder is empty)
+  and no backup holds the file; the content is kept as `MAPMO_WildCardBaseINITweaks_20261212-1755.ini`. Not put
+  back; the user is asked what was changed.
+- Step 8: `C:\Modlists\_backup\20261213-needs-on-frozen\` (profile without `saves`, 16 files; the 23 MU folders
+  under 200 MiB; robocopy exit 1 each).
+- Before step 9: the needs-on `fallout.ini` got the copy's bytes (7CA82259..., write time 2026-12-07 20:34:23),
+  read-only.
+- Step 9: `make` into `reference/wildcard/final-needs-on/freeze`: counts 39, 10, 5, 5; the needs-on line with 14
+  lines and the 4 plugins; under "not as expected" decision 13's line only (so exit 1); no `needs-on differs:`
+  line. `verify`: "frozen set unchanged".
+- Step 10, before: `fallout.ini` 7CA82259..., `plugins.txt` 38AFC62B..., `loadorder.txt` E037B127...;
+  `FNVEdit_log.txt` written 2026-12-07 20:01:59.
+- Step 10, the user's xEdit session (FNVEdit 4.1.5f, the four AM plugins only; `[PH] Ranger Helmet Lumen Lights`
+  has no plugin to check, its `NCRRangerEyeLights.esp` is `.mohidden`): log written 08:50:21, "Errors found: 0"
+  for `mil.esp` (684 records), `mil_Add-On.esp` (337), `mil-Shop.esp` (367) and the compat plugin (47); copied to
+  `offline/xedit.txt`. After: the three hashes unchanged (`fallout.ini` stayed the frozen bytes; it is read-only).
+  `verify`: "frozen set unchanged", with notes of new write times and the same bytes for `modlist.txt`,
+  `plugins.txt`, `lockedorder.txt` and `settings.ini`. N-B passed. Next: N-C.
+- The user's answers (2026-12-13): (1) at about 17:55 on 2026-12-12 the user reset MAPMO's settings in its in-game
+  menu (looking for a brightness change before the perk was found); after it the HUD showed extra UI (four needs
+  bars, a clock, the location and more). The user wants the list's file. (2) The game always ran full screen
+  since the list's install. That is OneTweak's borderless window (`Wild Card Base INI Tweaks\NVSE\plugins\
+  OneTweak.ini`: `BorderlessWindow = true`; the DLL sets `bFull Screen` to 0 itself), so `bFull Screen=0` is
+  the list's value and what the user saw.
+- The list's own record: `C:\Modlists\Wabbajack\4.3.2.2\downloaded_mod_lists\WildCardFNV_@@_FNVWildCard.wabbajack`
+  (FNV Wild Card 5.8). Its directives give every installed file's size and xxHash64. Of the 186 files of `Wild
+  Card Base INI Tweaks`, 184 match. The two others: `Main And Pause Menus Overhaul.ini` (the list: 8579 bytes,
+  `lxFc+Kt5w5M=`, from `Wild Card Base INI Tweaks-85177-5-6-1748400712.7z`, Nexus mod 85177, file 1000152589;
+  the archive is not on disk) and `TNW_Titans_StoredValues.ini` (the mod's own store, written at the game's
+  start; the same bytes as in the freeze of 2026-12-07). The check is `tools/wj_cmp.py <wabbajack> <instance> <mod>`,
+  run with `uv run --with xxhash python -I`). Next: the user downloads the archive; its file is checked against
+  the list's hash and put back, then the freeze is made again.
+- Done 09:06 to 09:15, MO2 and the game closed. The user downloaded the archive to `D:\Downloads` (115329 bytes,
+  xxHash64 `c2iUK+6g/f4=`, the list's). 7-Zip took out only `Config\Main And Pause Menus Overhaul.ini` into the
+  scratchpad: 8579 bytes, `lxFc+Kt5w5M=`, the list's. Put back in `Wild Card Base INI Tweaks\Config\` (SHA-256
+  7F03424D5E9FED7B, write time 2025-05-25 from the archive); a copy in `offline/MAPMO_list_original_5.6.ini`.
+  The one exception to "every mod folder of the list" in the plan, by the user's decision (the list's settings).
+  44 keys return to the list's: MAPMO's needs display off (`bShowHardcoreNeeds=0`), the pause menu's quest,
+  XP, caps, weight and location off, the clock's dial and date off, the HUD, pause and Pip-Boy colour amber
+  (253, 181, 66), the quest on the HUD. All 186 files of the mod now match the list but `TNW_Titans_StoredValues.ini`.
+- `tools/final_freeze.py verify` missed it: a file written after the install at the freeze that gets an older
+  write time drops out of `list_touched` and no line named it (the 08:41 freeze said "unchanged"). Fixed: such a
+  file, or one deleted, is a `DIFFERENCE` line; two stub cases; ALL PASSED. Against the 08:41 freeze (kept as
+  `freeze-20261213-0841`) `verify` now prints that one line. The freeze was made again in
+  `reference/wildcard/final-needs-on/freeze` (30 list files touched, decision 13's line only); `verify`: "frozen
+  set unchanged".
+
+### 2026-12-13 late morning (middle lane, Opus 5.5): Part N-C of the needs-on pass; handed up
+
+Driven 09:19 to 10:39 in three game processes (the second and third started by the lane through the user's open MO2
+while the user was away, at the user's word "do everything until the test run ends"). Report with every number:
+`reference/wildcard/final-needs-on/N-C-handup.md`; files in `start1/`.
+
+- Hand up 1: leg 1's pass 2 has a 36.81 ms frame at 27.0 s, in view 1's Shift+W run; it is in every recording of
+  the start at the same place (pass 1s: 36.60, 35.58, 50.93 ms) and is neither a console step nor one of the 65.5 s
+  pair, so a stop event by the rule. Median 16.68 and p99 16.91 are S0's; the copy's pass 2 had no frame over 33.4.
+- Hand up 2: `coc aaaMilleniaShopNV` crashes the game about 1 s after the line, twice (10:35:14, 10:39:22): C0000417
+  at `FalloutNV.exe` 0x00EC7C62 with the cell, the vendor 5300BFE2 and the queued texture
+  `textures\characters\bodymods\mil-shop.esp\0000bfe2modbodymale.dds` on the stack (the mod's own 824-byte DXT1
+  32x32 file). Nothing of ours on the trace. Until decided, the user does not enter Millenia Arms.
+- A third crash, at `coc FreesideCentral` (09:58:29), no Crash Logger file: from Windows' dump, an access violation
+  reading 0x60 at 0x00CC0E29 in the cell load, and then Crash Logger's own handler died in `vsprintf_s` (C0000409),
+  so no log. The 2026-12-11 11:21 crash without a log fits the same path. Leg 2's second run passed all 14 places.
+- Met: the heap (peak committed 755.9 MiB, 658.8 after leg 2; the lines 780 and 680), places' p99 within 3.0 ms
+  of the copy's, `nvse.log` the same 7 texts, the clinic's student in one coat in 12 pictures, `verify` unchanged.
+- Not run: step 7 and the user's quit (no clean exit, so `falloutprefs.ini` was not written; N9 not tried).
+- Tools: `wc_final.py` (the pause menu also needs its dark box; `--yes-dialog`), `fnv_drive.py` (`set_console`
+  takes a 15 % brightness change). `test_wc_final.py` ALL PASSED.
+- The user saw: the Goodsprings exit message several times in leg 2 (clicked "Travel onward"); the player inside
+  geometry or near the ceiling for a while at McCarran, the yard and the saloon.
+- `$S` left as it is (hand-up): Pete's files and the pass's saves. Pete's `Autosave - 7` and `- 8` were overwritten.
+
+### 2026-12-13 midday (heavy lane, Fable 5.2): N-C's hand-up decided
+
+Read only: nothing under `C:\Modlists` changed, the game and MO2 not started. Decisions N11 to N15 and Part N-C2
+are in `docs/final-pass-needs-on.md`; the stop rule has a paragraph "Added 2026-12-13" in `docs/wildcard-port.md`.
+
+- The 27.0 s frame is the list's Shift+W frame and no stop event (N11). Frames of 22 ms or more near it, from the
+  four `rtss.csv`: try 1 (the process's first pass) 26.74 s 31.71, 26.80 50.93, 26.83 26.90, 27.11 23.07, 27.15
+  38.55, 27.23 41.54; try 2 26.76 s 24.12, 27.09 35.58; pass 1 27.00 s 36.59; pass 2 27.02 s 36.80, one frame
+  each time in the last two. Earlier counted passes had it at 33.8 and 35.1 ms (2026-12-02) and 36.0 to 37.7 ms
+  (F3 step 3). The reload before pass 2 took 20.5 s (`frame-console.txt`); the copy's took 25.6 s on 2026-12-07.
+- The shop's crash, read from both crash logs, the dump of 10:35 and the game's code (`mdmp_read.py dis` with
+  the memory image). The call trace is the same in both logs. 0x006578B0 is an array access with a range check:
+  the count is (end - begin) / 4 from +0x10 and +0x0C of the array object (0x00662820), and an index not below
+  it calls 0x00EC7C56, where C0000417 is raised (eip 0x00EC7C62). Its caller 0x00652AF0 runs two loops of two
+  over array objects of 32 bytes, takes the counts from its first argument, sizes its third and writes first[k]
+  + second[k]; the failing access is the second argument's, at 0x00652D1C. On the stack at 0x001AA79C: the first
+  argument 0x80C6954C is the race object 0x80C690D4 + 0x478, the second 0x81FA4C78 is the NPC object 0x81FA4B44
+  + 0x134, the third a stack buffer. The dump holds no heap, so the counts come from the files: the male
+  `FGGS`, `FGGA`, `FGTS` of race Caucasian in `CharacterKitRemake-Hair.esp` are 200, 120 and 200 bytes; the
+  vendor's in `mil-Shop.esp` (NPC_ 0700BFE2, 751 bytes, not compressed) are 84, 120 and 84. The loop runs to 50
+  and the vendor's array ends at 21.
+- A scratch scan of every `*.esp` and `*.esm` file under `mods` and the game's `Data` (473 files, 11,219 NPC_
+  records with these fields; `esp_records.py`'s reader): three records are not 200, 120, 200. The vendor, and
+  `LvlSlaverMale` 0007E40B and `LvlRaiderRandomMale` 0007E40E of `[ESM] Fixed ESMs\FalloutNV.esm` with empty
+  fields. The other six NPCs of `mil-Shop.esp` are whole.
+- The list's `mil-Shop.esp`: 62,830 bytes, SHA-256 18DA1338315274783BB7909508EB5B75E20045F45317ADCE775EB41E65EA0A10,
+  Nexus 81057 version 1.6 by MO2's `meta.ini`; on in needs-on (line 941) and in Modern Mode (line 920).
+  `bLoadFaceGenHeadEGTFiles=1` in `falloutcustom.ini` of both. So by reading Modern Mode crashes in the shop too;
+  not tried. One web search found no report of the crash.
+- The repair (N12): a copy of the plugin with the two fields filled to 200 bytes with zeros, in a new mod
+  `[NoDelete] MU Millenia Shop Fix`, on in needs-on only, one new `modlist.txt` line. Not built yet (N-C2).
+- Crash Logger (N13): nothing changed. `HKLM\...\Windows Error Reporting\LocalDumps` has no `FalloutNV.exe`
+  entry, so Windows keeps the newest 10 dumps of all programs in `%LOCALAPPDATA%\CrashDumps`; it holds nine of
+  the game's from 2026-12-08 to today and none of 2026-12-11 11:21.
+- No new N-C (N14): legs 0, 1 and 2 stand; N-C2 is the repair, two entries of the shop, the clean exit and the
+  freeze. `$S` is moved to a backup folder at its end, not deleted.
+- Next: the middle lane, Part N-C2.
+
+### 2026-12-13 midday (heavy lane, Fable 5.2): Modern Mode beside needs-on, read from the two `modlist.txt`
+
+The user asked whether what Modern Mode has should be added to our profile. Read only. The user's decision is the
+last item.
+
+- `Modern Mode - Hardcore - Performance Mode` has 37 mods on that needs-on has off; needs-on has 52 on that it
+  has off (38 of them `[NoDelete] MU`). The 37 by group: the M.U.X. interface, 5 (OX Toolkit, Interface Overhaul,
+  Weapon Icons, Vanilla UI Extension, Transparent Power Armor Interface); camera and movement, 6 (Advanced 3rd
+  Person Camera, 360 Movement and its two patches, Walking Inertia, Enhanced FOV); Pip-Boy, 4 (Holo Panel ESPless
+  and its config, B42 Dynamic Pip-Boy, Pip-Boy Screen Always On); New Vegas Reloaded and graphics, 16 (NVR,
+  SSFBFX, Special FX NVR, Parallax Shaders, six `[NM]` fixes, Real Time Reflections and five RTR patches); scopes
+  and sights, 4 (B42 Optics, its two patch mods, `[M] Iron Sights Aligned - Mod Support`); other, 2 (Feminine
+  Sound Variants, Modern Mode Hardcore INI Tweaks).
+- NVR and its `[NM]` mods are on in that profile (`modlist.txt` lines 304, 340, 348, 359, 363, 372 and the RTR
+  patches), although the list's guide says the Performance preset has no NVR; in `FNV Wild Card - Hardcore -
+  Performance Mode` the same lines are off. `Modern Mode - Hardcore - Performance Mode` has 1,030 mods on and
+  `Modern Mode - Hardcore - NVR Mode` 1,049: the first has 8 `[PM]` mods the second lacks (Performance Textures
+  Max, Better Grass, Dusty Distance Redone and others), the second 27 `[PH]` and `[NM]` mods the first lacks
+  (Lumen, the Strip 2023 set, weathers and others). Whether NVR is meant to be on in the Performance profile is
+  not known.
+- Recommended (Claude), for after the freeze and N-D's first sitting: no move to Modern Mode and no wholesale
+  add. Camera, movement, Pip-Boy and interface are what NVCombat and the MU mods replace. Candidates: the iron
+  sights patch for the Another Millenia guns (INIs and one script, no plugin), then B42 Optics as a group against
+  PSRO, tried with NVCombat's aim. Trials in a third profile copied from needs-on, never in the played one.
+- Decided by the user the same day, against that recommendation: first the needs-on freeze, with nothing mixed
+  in. After it a new piece of work: `Modern Mode - Hardcore - Performance Mode` is repaired. What makes it crash
+  is found, in the code of OX Toolkit and the M.U.X. series if needed, it is repaired, and the profile is tried.
+  The user wants everything that profile has, the Performance one and not the NVR one. Handoff:
+  `.claude/handoffs/20261213-heavy-to-heavy-modern-mode.md`.
+
+### 2026-12-13 afternoon (heavy lane, Fable 5.2): Modern Mode, read on Nexus, Discord and disk
+
+Read only, in the user's signed-in browser at the user's word; no message sent, nothing downloaded.
+
+- No repair of Modern Mode has been released. The author's `modlists.json` (PsychoticNM/Wild-Card-FNV) still
+  says version 5.8, updated 2025-05-30, 1,395 archives, 41,986,158,632 bytes: the installed list. Discord
+  "Fallout: Wild Card": the last announcement is of 2025-09-23, `wild-card-patch-notes` has the one post "6.5"
+  (2025-06), `test-builds` shows no message to a member, a search for "6.6" finds nothing.
+- New on Nexus 85177, "Author's activity": 2026-12-11 21:28 "Mod version changed to 6.6", the same day 04:24 the
+  page's name changed, 2026-11-22 "Description changed". The changelog's newest entry is still 6.5 and "Last
+  updated" (the files) is still 2025-05-29. So an update may be near; none can be installed today.
+- A helper of the list (2026-05-25, thread "Improved console causes crash on modern mode"): "Just disable
+  Improved console and M.U.X Ox Toolkit on modern profiles. We are aware of these issues and have already fixed
+  them on our test build for the update." A user asked on 2026-11-18 whether that reached an update: no answer.
+  Others: "Its specifically Ox Toolkit for modern thats a little scuffed" (2026-01-30); "I only had to disable ox
+  toolkit and modern worked fine" (2026-01-21); "I disabled the MUX OX toolkit for modern but it still crashes"
+  (2026-01-01); a helper's guess, not tested by him (2025-08-30): OX Toolkit "is in a bad spot in the plugins
+  load order". The newest message with "oxtoolkit" is of 2026-11-08 (a Modern NVR profile that does not start).
+- NVR on in `Modern Mode - Hardcore - Performance Mode` is a fault of the profile, not meant, by two readings.
+  On disk: `Modern Mode - Casual - Performance Mode` has the same 15 `[NM]` mods off (New Vegas Reloaded,
+  SSFBFX - NVR 1.11, Special FX NVR, Parallax Shaders - Objects, Simple Total Fog Remover, Ash Pile Fixes, Flag
+  Alpha Fixes, Light Mesh Fixes, Minimal ENB Hair Fixes, Old World Bloom Fix, the Pip-Boy 3000 RTR patch and the
+  four weapon RTR patches); apart from them the hardcore profile differs from the casual one only in the `[H]`
+  and `[C]` mods and the INI tweak mod. On Discord (general, 2026-02-01): a user shows the same profile in MO2
+  with NVR ticked and asks how to make it like the casual one; "someone else reported the modern performance one
+  having NVR on by default"; a helper: "Disable it then". The author has not said so himself.
+- The user (2026-12-13): no NVCombat and no extra on Modern Mode. The profile is made to run and is tried as
+  the list has it; the user compares the two lists at the end.
+- The user, later the same day: no waiting for the list's 6.6; Modern Mode is repaired by us, after the needs-on
+  pass. Next is Part N-C2 in the middle lane.
+
+### 2026-12-13 afternoon (middle lane, Opus 5.5): Part N-C2 of the needs-on pass; the profile passes
+
+The repair and its checks with the game and MO2 closed, then a start 11:56 to 12:07 (pid 16064) that the user
+opened and quit at the cue. Result with every number: `reference/wildcard/final-needs-on/RESULT.md`; files in
+`start2/`. No line of "Hand up" met; the verdict is the middle lane's (N10).
+
+- The repair: `fixes/millenia-shop-vendor/build.py` (+ `test_build.py`, ALL PASSED). The list's `mil-Shop.esp`
+  (18DA1338...) in, NPC_ 0700BFE2's `FGGS` and `FGTS` padded 84 -> 200 bytes, out 63,062 bytes (3F1B57CB...),
+  installed as `mods\[NoDelete] MU Millenia Shop Fix\mil-Shop.esp`, the mod's only file. The needs-on
+  `modlist.txt` got one new line 2 `+[NoDelete] MU Millenia Shop Fix` (CRLF); no other profile's file written.
+- `tools/final_freeze.py`: a needs-on line whose mod the copy's file does not name is taken out before the
+  line-by-line compare and is a row of its own; `NEEDS_ON_LINES` has it as the 15th. Stub test ALL PASSED.
+- Step 5's checks all as written: `--status` the build, `no master fault`, the same 7 overlap lines,
+  `7365 files, 131 LOSES, 30 DIFFERS` (the new row `mil-Shop.esp`), `make` with 15 lines and 4 plugins, `verify`
+  unchanged. The 09:08 and 11:51 freezes kept as `freeze-20261213-0908` and `-1151`.
+- The start: `IsModLoaded "mil.esp"` 1, NVCombat 37 in `nvse.log`, the four AuxVars 1.00, guard installed,
+  `MU AM balance: 40 guns cut, 6 shop entries removed`. `coc aaaMilleniaShopNV`, `coc Goodsprings`,
+  `coc aaaMilleniaShopNV`: no crash; Century with head and body in `shop_1.png` and `shop_2.png`. Heap peak
+  371.9 used, 474.4 committed. The user quit 23 s after the cue; "exit message 1: ... 0 faults".
+- After: no new crash file; `nvse.log` the same 7 texts; exe 518C87F5. The 26 files of `$S` moved to
+  `C:\Modlists\_backup\20261213-needs-on-saves\` (hashes checked); `$S` is empty. `verify`, `make`, `verify`:
+  "frozen set unchanged".
+- N9 did not happen: the exit did not write `falloutprefs.ini` (still 2026-12-12 22:52:45, the launcher's reset,
+  `bFull Screen=1` and shadows on in it). By reading NVTF's `bFastExit = 1` ends the process before the game's
+  write. Which file the game reads for the nine keys stays unread; the user's N-D look (exclusive full screen or
+  shadows go to the heavy lane) covers it.
+- MO2 was still open after the quit; the user closed it at 12:13. `verify` after it (`start2/verify_after_mo2_close.txt`):
+  "frozen set unchanged", notes only (`initweaks.ini` and `lockedorder.txt` rewritten with the same bytes).
+- Next: N-D, the new character's first sitting.
+
+### 2026-12-13 afternoon (middle lane, Opus 5.5): Part N-D's read after the first sitting; clean
+
+The user started a new game in needs-on (about 12:21 to 12:27; NVCombat's exit line at 374 s) and said the checks
+of N-D were met (the handheld Pip-Boy, six Stats rows; nothing seen of exclusive full screen, shadows, the exit
+message or geometry). Read in this chat (a light-lane step kept here, as it was shorter than a new chat). Logs and
+`verify` in `reference/wildcard/final-needs-on/sitting1/`.
+
+1. needs-on `saves`: `Autosave - 9`, `- 10`, `- 1`, `0xC0_Init_Save` (12:26:13, the exit of Doc Mitchell's house),
+   `Autosave - 2` (12:27:05). The copy's and the original's `saves` are empty. `nvse.log` has NVCombat version 37.
+2. No crash file newer than N-C's in either crash log folder or `CrashDumps`.
+3. `NVCombat.log`: the guard's "installed" line, the three text matches, "exit message 1: 8585 camera frames,
+   0 faults"; no guard line for a reference.
+4. `nvse.log`: 13 lines, the 7 texts of `RESULT.md` rule 4, no other.
+5. Not read: the heap watch was not run in the sitting (no `sitting1/heap.csv`). For a sitting of six minutes
+   through the house, set against N-C's 80 minutes under N7's lines, this does not change the verdict. A heap
+   watch belongs to the next long sitting if the user wants N7's numbers for play.
+6. `verify`: "frozen set unchanged"; one note, `nvse_stewie_tweaks.ini` `_iAutoSaveIndex` 8 -> 2.
+
+Clean: the needs-on pass is done and the character is the video's.
+- Cleanup after the read, at the user's order: the 10 saves of the user's quick test character (needs-on `saves`,
+  12:22 to 12:27) and `C:\Modlists\_backup\20261213-needs-on-saves\` (26 files: Pete, `FinalStart`, the pass's
+  autosaves) deleted. The needs-on `saves` folder is empty; `verify` "frozen set unchanged". Kept at the user's
+  choice: the Spike saves in the four profile backups (the start save of S0 and `FinalStart`;
+  `20261126-original` is in `verify`'s compare) and the five crash saves in `reference/wildcard/crash/20261206/saves`.
+  The character for the video is started from zero in needs-on.
+
+### 2026-12-13 afternoon (heavy lane, Fable 5.2): Modern Mode's repair planned
+
+The needs-on pass is done, so the handoff `.claude/handoffs/20261213-heavy-to-heavy-modern-mode.md` was taken up.
+Read only; nothing under `C:\Modlists` changed, the game and MO2 closed. The plan: `docs/modern-mode-repair.md`.
+
+- Version 6.6 is not out: the author's `modlists.json` still says 5.8 (2025-05-30, last commit 2025-05-29); Nexus
+  85177 shows version 6.6 with "Last updated" 29 May 2025 and no activity after 2026-12-11 21:28. Discord not read.
+- With the 15 `[NM]` mods off no plugin leaves the load order of `Modern Mode - Hardcore - Performance Mode` and
+  no master is lost (236 active plugins). The 15 are off in every other Performance profile but two single lines.
+- Nothing of what only the Modern profiles have on is a DLL: it is menu XML, two plugins (`OX Toolkit.esm`,
+  M.U.X.'s), script runner files and INI files. The NVSE DLLs are needs-on's without our three, plus
+  `DynamicReflections.dll`. The root files are the same.
+- `OX Toolkit.esm`: ESM flag, no master, 21 scripts. Its start code and M.U.X.'s run at the first game frame after
+  a new game or a load, not at the main menu. By reading, a crash before the main menu has another source.
+- Every profile as the list ships it has `fallout.ini` with `STestFile2=FalloutNV_lang.esp` (a file this install
+  does not have) and `falloutprefs.ini` for an RTX 4060 Ti. Only the four profiles the launcher's step D4 reached
+  here (Dev Mode, the stock hardcore performance profile and our two copies of it) have the key empty. Whether
+  that crashes the game is not known; the list's FAQ names "re-run Configuring Game Settings" first.
+- Decided (M1 to M10 of the plan): a copy `[NoDelete] Modern Hardcore Performance` with the 15 off; start 1 as it
+  is for the crash log; then D4 on the copy; isolation starts only when the log names no cause; a repair leaves
+  every mod on and is a built file in `[NoDelete] Modern Repair`; the shop's repair goes on in the copy (Claude);
+  needs-on stays byte for byte through a snapshot and a restore around every Modern start, with the session's
+  files moved to `[NoDelete] Modern Output`; the heap stays 400 MiB.
+- The read scripts and their output: `reference/wildcard/modern-mode/read/`.
+- Next: the middle lane, Part M-A (the tools and the copy, no game). Handoff:
+  `.claude/handoffs/20261213-heavy-to-medium-modern-mode.md`.
+
+### 2026-12-13 afternoon (middle lane, Opus 5.5): Part M-A of Modern Mode's repair; no hand-up
+
+The game and MO2 closed throughout. Plan: `docs/modern-mode-repair.md`.
+
+0. M10: `modlists.json` still 5.8 (2025-05-30). `verify`: "frozen set unchanged" (notes only, among them
+   `_iAutoSaveIndex` 8 -> 2). The needs-on `saves` folder is empty (the user's cleanup of the morning).
+1. `tools/mm_copy.py` (`make`, `check` with `--also` lines for modlist.txt, `plugins.txt:` and `loadorder.txt:`,
+   and `--d4 <folder>` for the two INI files after D4) and `tools/test_mm_copy.py`: all passed.
+2. `tools/mm_guard.py` (`snap`, `check`, `restore`) and `tools/test_mm_guard.py`: all passed. A trial `snap` of the
+   real instance into a scratch folder (read only, deleted after): overwrite and 1015 mods, 75,211 files, 5,466
+   hashed, 5,456 kept, 505 MiB, 48 s; `check` right after: "as before", 7 s.
+3. `tools/final_freeze.py`: `[NoDelete] Modern Repair` and `[NoDelete] Modern Output` are left out of
+   `list_touched`; their disabled lines are taken out of both files in `needs_on_vs_copy` and named "not counted"
+   (key `modern_lines`, present only when a line is, so the freeze of 2026-12-13 still reads equal), and named beside
+   the MU lines in `original_vs_backup`. `tools/test_final_freeze.py`: all passed, with the new cases.
+4. The full SHA-256 of `$MM`'s three list files matched the prefixes of "What was read" item 2 and are now in
+   `mm_copy.py`. `make`: `C:\Modlists\FNV Wild Card\profiles\[NoDelete] Modern Hardcore Performance` (13 files,
+   the 15 `[NM]` lines `-` in place, lines 2 and 3 the two Modern mods) and the two mod folders, empty. `check`:
+   passed. Backup: `C:\Modlists\_backup\20261213-modern-copy\profile` (13 files). `esp_overlap.py
+   --check-masters`: "236 active plugins ...; files not found: none", "no master fault".
+5. `verify`: "frozen set unchanged".
+
+PowerShell note for the next sessions: paths with `[NoDelete]` need `-LiteralPath` in `Get-ChildItem` and
+`Get-Content` (with `-Path` they match nothing and print nothing).
+Next: Part M-B with the user present. Handoff: `.claude/handoffs/20261213-medium-to-medium-modern-mode-start1.md`.
+
+### 2026-12-13 afternoon (middle lane, Opus 5.5): Parts M-B and M-C item 1 of Modern Mode's repair; the copy runs; the user's decision: Modern's mods into needs-on
+
+Plan: `docs/modern-mode-repair.md`. Records: `reference/wildcard/modern-mode/start1/`, `d4/`, `start2/`.
+
+- Start 1 (13:31), the copy as shipped: no main menu, no crash. NVSE loaded the copy's DLLs, then the game opened its
+  own launcher with "Detecting Video Hardware": the shipped `falloutprefs.ini` names the author's RTX 4060 Ti.
+  `docs/wildcard-install.md` D13 names this case ("repeat D4"). No crash log, no dump.
+- D4 in that launcher (OK, Ultra, Windowed off, 1920 x 1080, EXIT). The detection replaced the copy's
+  `fallout.ini` with the game folder's `Fallout_default.ini` byte for byte (`STestFile2=` empty, but also MO2's
+  save path, invalidation BSA and `[Launcher]` lines gone; Dev Mode's file is in that state too). At the next Run MO2
+  wrote those six lines back: the copy's `fallout.ini` now equals the stock hardcore performance profile's (0 lines
+  differ), `falloutprefs.ini` too but `b30GrassVS=0`. `d4\fallout.ini` is the file after MO2's Run, the launcher's
+  reset kept as `d4\fallout.reset-by-launcher.ini`.
+- After D4: guard 1 change (Stewie's keys added to Modern's `nvse_stewie_tweaks.ini`) restored into
+  `[NoDelete] Modern Output`. MO2 wrote `-[NoDelete] Modern Repair` and `-[NoDelete] Modern Output` into the needs-on
+  `modlist.txt` (54 bytes, nothing else); old freeze kept as `final-needs-on\freeze-20261213-before-modern`, `make`
+  written again (its one "not as expected" line, the plugin order at index 94, was in the old summary too),
+  `verify`: "frozen set unchanged".
+- Start 2 (15:00 to 15:10), after D4: the user played about ten minutes from a new game. No crash, no new file in
+  the three crash folders; OX Toolkit and Improved Console on. `nvse.log` names `DynamicReflections.dll`,
+  `NVCombat.log` untouched. Guard: 2 changes in `overwrite` (`CellOffsets\mil-Shop.esp\WastelandNVmini.fco`,
+  zebumper's cross mods config) restored into `[NoDelete] Modern Output`; check "as before". `mm_copy.py check
+  --d4`: passed. Part M-E's checks (F11 menu, console, the shop) were not run.
+- So on this PC what kept the list's Modern profile from the main menu was its shipped INI files, not OX Toolkit.
+  Whether that is the crash other users report is not known.
+- The user's verdict: needs-on is better overall and NVCombat looks better than Modern's camera and movement mods,
+  but Modern's interface (compass, health and AP bars) is clearly better. needs-on's crosshair should be thicker and
+  easier to see.
+- The user's decision: the mods Modern has on and needs-on has off go into needs-on, all groups but the Pip-Boy
+  group (the Pip-Boy stays the handheld 2500), where they cause no conflict or fault; then the freeze and the xEdit
+  checks again, and the playthrough starts. Which mods pass that condition, and how, is left to the heavy lane.
+  Group 3 (camera and movement), the user's word after: these mods must not replace NVCombat; they only fill what
+  NVCombat does not have.
+  The 22 mods by group (the two Modern folders left out), against needs-on's `modlist.txt`:
+  1. Interface: OX Toolkit, M.U.X. Interface Overhaul, M.U.X. Weapon Icons, Vanilla UI Extension, Transparent Power
+     Armor Interface. Modern has off what needs-on has on for the HUD: The HUD Editor, Hardcore Needs Rearranged,
+     Two-Way Compass Fade, Condition Meter Icons, VUI+ Max Carry Weight Patch.
+  2. Sights: B42 Optics, B42 Optics NV Patches, B42 Optics - Laser Rifle Rebirth Patch, Iron Sights Aligned - Mod
+     Support. Modern has off: both PSRO mods, WAP Bozar scope, Christine's Sniper, Scope Aim Tweaks.
+  3. Camera and movement: Advanced 3rd Person Camera, 360 Movement, its two patches (3rd person animations, 3rd
+     Person Animation Fixpack), Walking Inertia, Enhanced FOV. NVCombat owns this ground.
+  4. Pip-Boy (not wanted): B42 Dynamic Pip-Boy, Pip-Boy Screen Always On, Pipboy Holo Panel ESPless and its config.
+  5. Graphics: Real Time Reflections - NVSE.
+  6. Other: Feminine Sound Variants; Modern Mode Hardcore INI Tweaks (in place of FNV Wild Card Hardcore INI Tweaks).
+  Modern also has off: Dynamic Controller Mod, Controller Support NVSE, Fallout 4 Controller Scheme, the two
+  `[WC] [Classic]` encounter mods, and every `[NoDelete] MU` mod.
+- End of session: profile box on needs-on. `verify` showed three lines: the needs-on `archives.txt`, empty since
+  2026-12-12 22:42 and frozen so, filled by MO2 at the switch from the copy (15:22, 1,323 bytes, the list's BSA order,
+  kept as `start2\needs-on-archives.txt.mo2-15-22`): put back empty with its old write time from
+  `_backup\20261213-needs-on-frozen`; two Modern INI files (`JustMods.ini`, `Reload Reloaded.ini`) with new write
+  times and equal bytes: `make` run again. `verify`: "frozen set unchanged".
+  For the next switch away from and back to needs-on: MO2 may fill `archives.txt` again.
+- Next: heavy lane. Handoff: `.claude/handoffs/20261213-medium-to-heavy-modern-into-needs-on.md`.
+
+### 2026-12-13 evening (heavy lane, Fable 5.2): Modern's mods into needs-on decided and planned
+
+- Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built. The plan:
+  `docs/modern-into-needs-on.md`. The read's scripts and output: `reference/wildcard/modern-into-needs-on/read/`.
+- In, each after its own trial step in a new profile `[NoDelete] MU Needs On Trial` (a copy of needs-on):
+  T1 interface: OX Toolkit, M.U.X. Interface Overhaul, M.U.X. Weapon Icons, Vanilla UI Extension, Transparent Power
+  Armor Interface on; The HUD Editor, Hardcore Needs Rearranged, Condition Meter Icons, Two-Way Compass Fade and
+  the VUI+ Max Carry Weight Patch off. T3 sights: the three B42 Optics mods and `[M] Iron Sights Aligned - Mod
+  Support` on; the three PSRO mods, the Bozar overlay scope and Christine's Sniper off; Scope Aim Tweaks stays on
+  with its two effects set to 0. T4: Real Time Reflections (by its measured frame cost) and Feminine Sound Variants.
+  T5, optional and last: Enhanced FOV with needs-on's FOV numbers, only for its third-person scope switch.
+- Out: Advanced 3rd Person Camera, 360 Movement and its two patches, Walking Inertia (each writes what NVCombat
+  owns; nothing NVCombat lacks can be taken from them as mods); Modern Mode Hardcore INI Tweaks (needs-on keeps its
+  own INI mod; two values come over as MU files); the four Pip-Boy mods (the user).
+- The needs: needs-on shows them today through the game's own labels (MAPMO's bars are off in the list's file).
+  M.U.X. and The HUD Editor replace the same HUD file, so The HUD Editor goes. Under M.U.X. the needs are four
+  status icons from the first stage on, and numbers on the Pip-Boy's Stats page. T1 tests this with set values.
+- The sights: B42 Optics and PSRO exclude each other. B42 gives a lens to the 84 scoped weapon records that have
+  its gun file; the other 98 (34 of `mil.esp`'s 37) keep the game's plain overlay, where PSRO's is lost.
+- The crosshair stays JAM's Just Dynamic Crosshair. With M.U.X. on, its outlined textures win. The size goes into
+  an MU copy of `JustMods.ini`; the user picks from a sheet (K1 12/36/6, K2 16/48/8, K3 16/72/8; today 8/24/3).
+- Method: a new MU mod `[NoDelete] MU Modern Settings` (built by script); the two new plugins take the plugin
+  slots of `TheHUDEditor.esm` and the Max Carry Weight Patch, so no other plugin's index moves and MO2's lock has
+  nothing to do; a tool applies the same tested edits to needs-on; then N-B's checks, the freeze and xEdit again.
+- Not known: how the status icons read in play, the lens's and Real Time Reflections' frame cost, whether M.U.X.'s
+  button calls disturb Dynamic Controller. Each has a trial line.
+- Next: middle lane, Part 1. Handoff: `.claude/handoffs/20261213-heavy-to-medium-modern-into-needs-on.md`.
+
+### 2026-12-13 night (middle lane, Opus 5.5): Modern's mods into needs-on, Part 1
+
+- Game and MO2 closed throughout. M10's check: `verify` printed "frozen set unchanged"; needs-on's `saves` empty.
+- New tools, each with a stub test that passes: `tools/trial_profile.py` (`make`, `step`, `undo`, `check`; the
+  steps t1, t3, t4, t5 as a table) and `fixes/modern-settings/build.py` (`--steps`, `--jdc`, `--check`,
+  `--status`; source sizes and SHA-256 fixed in the tool). `tools/mm_guard.py restore --keep <folder>` keeps the
+  session's bytes in a folder. `tools/final_freeze.py` names and does not count MO2's line
+  `-[NoDelete] MU Modern Settings` in needs-on. The older tests (`mm_copy`, `mm_guard`, `final_freeze`,
+  `vfs_winners`) pass; the freeze of today still reads equal.
+- `ccc_prefs.ini`'s `AntiOverlap` is in `[Optional]`, not `[Interface]`. The t1 build of that file has the bytes of
+  Modern Mode Hardcore INI Tweaks' file (SHA-256 FC8244827F91DC7E...), as D4 meant.
+- Built: `$M\mods\[NoDelete] MU Modern Settings` with t1's three files (`MUX.ini`, `ccc_prefs.ini`, `MU_MUX.ini`);
+  `--status`: the installed mod is the build.
+- Made: profile `[NoDelete] MU Needs On Trial` (13 files of needs-on, no `.bak-`, `fallout.ini` still read-only),
+  step t1 applied (10 mod lines switched, the new line 15 above `+[NoDelete] MU Settings`, plugin lines 40 and 120
+  replaced in place in `plugins.txt` and `loadorder.txt`); `check --steps t1`: passed. `esp_overlap.py
+  --check-masters`: 239 active plugins, no master fault. `vfs_winners.py` over `$X` and the five interface mods
+  (`reference/wildcard/modern-into-needs-on/t1/winners_t1.txt`): 1,740 files, 0 lose outside the set; `$X` wins its
+  three paths; M.U.X. loses only `MUX.ini` (to `$X`) and the two power armor textures (to the Transparent mod).
+- Start save: `FinalStart.fos` and `.nvse` in the trial's `saves` (`.fos` SHA-256 22C0D8FC6A383E8A...).
+- `verify` after: "frozen set unchanged". Backup of the trial profile: `C:\Modlists\_backup\20261213-trial\profile`.
+- Not touched: needs-on's profile folder, `[NoDelete] MU Settings`, list mod folders, `lockedorder.txt`, NVCombat.
+- Next: middle lane, Part 2, start A (the user at the game).
+
+### 2026-12-13 evening (middle lane, Opus 5.5): Modern's mods into needs-on, Part 2 start A (T1, T2); handed up
+
+Session 17:04 to 17:57 in `[NoDelete] MU Needs On Trial` (t1 on), the user at the game. Evidence in
+`reference/wildcard/modern-into-needs-on/t1/` (pictures, `ma-console.txt`, `legs.csv`, `heap.csv`, `logs/`,
+`list_files/`, `rtss_sum.txt`). New helper `tools/wc_ma.py` (`step` with console lines, keys, a click and a
+picture; `turn8`; `jdc`), no stub test (it only drives the game).
+
+- Before: no ollama, RTSS and Steam on, pad off (leg `start`: `GetController` 0), `FinalStart` dated now (hash
+  22C0D8FC6A383E8A...), `verify` "frozen set unchanged", `mm_guard snap` into `t1\snap` (1047 mods, 81,042 files).
+- Session was the trial's: `IsModLoaded` 1 for `OX Toolkit.esm`, `M.U.X. Series - Interface Overhaul.esp`,
+  `mil.esp`; first check 1.00 for the four AuxVars; NVCombat 37 and the guard; `MU AM balance: 40 guns cut, 6 shop
+  entries removed`. (PowerShell 5.1 dropped the inner quotes of the first `IsModLoaded` try: two "Error line 1" in
+  `nvse.log` are that.)
+- Item 1, the HUD: holds. M.U.X.'s HP and AP bars, one compass strip, the weapon block, no corner label; crosshair
+  with M.U.X.'s outlined lines in first and third person; none holstered.
+- Item 2, the needs: holds, with other numbers than written. Wild Card's stage thresholds are 400 (stage 1) and 550
+  (stage 2) (`GetHardcoreStageThreshold`), not the game's 200, so 250 shows no icon, as M.U.X.'s script reads it.
+  At 450 four faint icons (sleep, hunger, thirst, radiation), at 600 four solid ones, at 0 none. Pip-Boy 2500:
+  Stats with six rows (RAD, H2O, FOD, SLP red while set), Items and Data inside the screen, clock 13:41 to 13:48.
+- Item 3, the compass: holds. Fight leg (set 5 at the yard): red ticks for the attackers in front (16 pictures,
+  `fight_compass_sheet.png`). The eight turns there by `SetAngle` and by mouse were void: after the leg's
+  teleport the place was half loaded (the user: no ground, actors jumping in a loop, the player kept jumping), and
+  `GetAngle Z` stayed 180. After the user reloaded `FinalStart`, a mouse turn through 360 at the start spot moved
+  the letters right (`compass_gs_sheet.png`); the active quest (VCG02, Sunny inside the Prospector Saloon) shows
+  as the house marker toward town. `coc Novac` not done, by the user's word: no console teleports in tests.
+- Item 4, the menus: holds but one. Barter (`TrudyRef.ShowBarterMenu`), container (`TrudyRef.OpenTeammateContainer
+  1`, weight line 10/175), wait menu (needs shown), pause menu, world map (a click on Goodsprings gives "Travel to
+  Goodsprings?", answered No), OX Toolkit's bar on F11, closed again. The JAM loot list on a body was not tried
+  (no body without a teleport): left to the user in A2.
+- Item 5, frame time: holds. Pass 2 (`wc_run.py` after `FinalStart` reloaded from the pause menu): 7988 frames,
+  median 16.68, p99 16.82, largest 43.16 ms, four over 33.4: two console frames (56.08, 57.36 s) and two at
+  27.01 and 27.37 s (34.26, 35.15 ms), the Shift+W frame of N11 (2026-12-02 had 33.8 and 35.1 there too).
+  Needs-on's N-C pass 2: 16.68 / 16.91 / 41.96, three. The leg itself failed at its reload: Vanilla UI
+  Extension's load list ("Characters", rows `AUTO` and `#0002 FinalStart`) is not what `menu_seen` knows, so the
+  reload was done by hand (Enter on LOAD, a click on the row, Yes at 962 694) and pass 2 run by `wc_run.py`.
+- Item 6, the crosshair: the user picked 8 / 24 / 6 from `crosshair_sheet_1to1.png` (K0 8/24/3, KU 8/24/8, 8/24/6;
+  at width 8 the lines read as squares). Built: `build.py --steps t1,t2 --jdc 8 24 6` (only `JDCWidth=3` to 6 in
+  `$X`'s `JustMods.ini`); `--status` the build; `vfs_winners.py`: `$X` wins its four paths.
+- Item 7: the game ended 204 s after the cue, no crash file. Heap peak 401 MiB used. `NVCombat.log`: "exit message
+  1: 83945 camera frames, 0 faults", the same three "fault" texts as N-C.
+- **Not passed: `nvse.log` has a text beyond `RESULT.md` rule 4.** Ten lines `Division by zero` in
+  `1 / Goo1.AuxiliaryVariableGetFloat "*_CrSPS"` (B42 Recoil, `ln_B42Recoil.txt` 446, handler `B42RecM`), five after
+  each in-session reload of `FinalStart` (loads 2 and 3), none after the first. B42 Recoil is a list mod on in
+  needs-on and not touched by t1; M.U.X.'s plugin names neither the variable nor the events. Needs-on's N-C 1
+  `nvse.log` (5 loads, the frame leg's reload among them) and both Modern copy sessions have none. Cause not read.
+- After: the box was left on the trial at the first close; the user switched it and closed MO2 again. `mm_guard
+  check`: one change, `nvse_stewie_tweaks.ini` `_iAutoSaveIndex` 2 to 4 (the game's); `restore --keep t1\written`,
+  `check` "as before". `trial_profile.py check --steps t1`: passed. The session's two autosaves moved to
+  `t1\saves_written`. MO2 wrote `-[NoDelete] MU Modern Settings` into needs-on's `modlist.txt` (the only new line
+  against the freeze) and filled `archives.txt` (kept as `t1\needs-on_archives_written_by_mo2.txt`, put back empty
+  with its old time). Old freeze kept as `final-needs-on\freeze-20261213-before-t1`; `make`, then `verify`: "frozen
+  set unchanged" (its "shared plugins not in the same order" line is in the older freezes too).
+- Next: the heavy lane judges the B42 Recoil text; A2 and start B wait for it.
+
+### 2026-12-13 late evening (heavy lane, Fable 5.2): the B42 Recoil text of start A; T1 waits for a reload test
+
+- Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built. The plan is changed in
+  place: `docs/modern-into-needs-on.md` (State, D15, D16, starts A2 and R, the walk in starts B and C).
+- The text: `B42RecM` (`ln_B42Recoil.txt` 446) divides 1 by `*_CrSPS`, which only `CoreSPS` of `ln_B42Core.txt`
+  writes (566 to 570, JIP's `CalculateShotsPerSec` times two factors). Each line is a shots-per-second value of 0
+  at that moment. Why it was 0 after start A's two in-session loads is not read.
+- The effect, by reading only: `Nuker.txt` erases the fire delay `*_RcFD` at every load, a failed `B42RecM` leaves
+  it erased, and `OnFire.txt` then starts the recoil timer with a time below 0, until `CoreSPS` runs again (the
+  Pip-Boy closed, the view key, a perk or attachment change, the weapon equipped again). Not seen in the game.
+- The count over the nine `nvse.log` files on record: with t1 2 of 2 in-session loads (five lines each); without
+  t1 0 of 4 in N-C 1 (the frame leg's reloads after pass 1, as start A's second one was) and 0 of 3 in the play
+  session of 2026-12-12; none of the 8 first loads.
+- t1's mods: three hold no script; a search of the 64 script texts of `OX Toolkit.esm` and the M.U.X. plugin
+  finds no `Goo1`, no `*_Cr` variable, no `Core` event, no `CalculateShotsPerSec`, and no equip or weapon write
+  outside Controller Tweaks (off). So the count points at t1 or at start A's session, and reading finds no link.
+- Decided (D15): T1 is neither passed nor failed on the text. Start A2 (the user's pad session, t1 on) gets three
+  reloads of `FinalStart` from the pause menu and three shots after two of them. No line: T1 passes, the text is a
+  register line. Lines: start R, the same reloads with `undo t1`; lines there too mean the list's own (T1 passes,
+  known text 8 after in-session loads); none there means t1's set, and it comes back to the heavy lane.
+- Decided (D16): no console teleport of the player in any start. The leg `travel` of starts B and C becomes a walk
+  by the user's hand to the Prospector Saloon and back, RTSS recording; start C's p99 line is against start B's
+  walk. `coc Novac` and the fight leg are dropped.
+- Also in the plan: the JAM loot list is looked at on a container in start A2 (Claude: JAM lists containers as it
+  lists bodies); `tools/wc_final.py` learns Vanilla UI Extension's load list before start B.
+- Next: middle lane, start A2. Handoff: `.claude/handoffs/20261213-heavy-to-medium-b42-reload-test.md`.
+
+### 2026-12-13 late evening (middle lane, Opus 5.5): start A2 stopped at item 1 (the pad); handed up
+
+Session about 18:43:50 to 18:47:36 in `[NoDelete] MU Needs On Trial` (t1, t2 with JDC 8 / 24 / 6), the pad on, the
+user alone. Evidence in `reference/wildcard/modern-into-needs-on/a2/` (`logs/`, `list_files/`, `written/`,
+`saves_written/`, `snap/`). No heap watch: the user did not reach "hazır" before the fault.
+
+- Before: M10 `modlists.json` 5.8 (2025-05-30); no ollama; RTSS and Steam on; `FinalStart` dated now (hash
+  22C0D8FC6A383E8A...); `verify` "frozen set unchanged"; `mm_guard snap` into `a2\snap` (1047 mods, 81,043 files);
+  `trial_profile.py check --steps t1`: passed; `build.py --steps t1,t2 --jdc 8 24 6 --status`: the build.
+- The fault, by the user's words: in item 1, a press of the reload button (square on the DS4, X in the Xbox layout)
+  leaves the player unable to move forward or back. The world goes on smoothly; the camera turns and the player can
+  jump; the player stays on the spot and does not draw or fire. Not a freeze. The mouse turns the view; WASD does not
+  move the player either (the user, asked again), so it is not the pad's buttons alone. In needs-on the pad worked without fault through long
+  play, by the user's word. Items 2 to 4 (the loot list, the reload test) not done.
+- Logs: one load (`FinalStart`), no `Division by zero` line, no crash file, `NVCombat.log` "exit message 1: 7407
+  camera frames, 0 faults". One `sight` interval of 13.7 s in place of 10.0 s at 206 s (about 18:47:16): a stall of
+  about 3.7 s, cause not read. Three timed autosaves at 18:46:22, 18:47:22, 18:47:36: the list's Stewie setting
+  (`iAutoSaveTimer = 60`, `iMinAutosaveInterval = 60`), the same in needs-on.
+- Read after the session, not tested: M.U.X. calls `EnableButton 12303` (D-pad, LB, RB), `EnableButton 33728` (Y,
+  RB, LB, both sticks' clicks) and `EnableTrigger 1` in every menu frame and `EnableButton 14` at load (fact 9 of the
+  plan); X (0x4000) is in none of them. Dynamic Controller's `DCMuMenuDown` / `DCMuMenuUp` disable and enable
+  `DCM.iButtons` and the triggers around menus. Neither is shown to be the cause. The plan's Part 1 entry had already
+  named "whether M.U.X.'s button calls disturb Dynamic Controller" as not known.
+- After: `mm_guard check`: one change, `nvse_stewie_tweaks.ini` `_iAutoSaveIndex` 2 to 5 (the game's); `restore
+  --keep a2\written`, `check` "as before". Autosaves moved to `a2\saves_written`. `trial_profile.py check --steps
+  t1`: passed. MO2's profile box was left on the trial at the close: the user switches it back.
+- By the plan ("Hand up": a pad button that acts differently than in needs-on), start A2 stops and start R is not
+  run. Handoff: `.claude/handoffs/20261213-medium-to-heavy-a2-pad-movement.md`.
+
+### 2026-12-13 night (heavy lane, Fable 5.2): start A2's movement lock read; the cause is not found by reading; a probe sitting (start A3) decided
+
+- Read with the game and MO2 closed; nothing under `C:\Modlists` changed. The plan is changed in place:
+  `docs/modern-into-needs-on.md` (State, facts 20 to 24, D15's start names, D17, Part 1b, start A3 in place of start A2,
+  start R as the control, Part 4, "Hand up", "Not known"). New tool `tools/script_dump.py` (every script text a profile
+  loads; no stub test, reads only): the trial gives 239 plugins, 6,302 plugin scripts and 342 script runner texts.
+- Start A2's second session, which the entry above does not have: 18:52:39 to 18:55:04, one load, no `Division by zero`
+  line, `NVCombat.log` "exit message 1: 3189 camera frames, 0 faults", one autosave at the exit. After it: `mm_guard
+  check` one change (`nvse_stewie_tweaks.ini`, the game's), `restore --keep a2\session2\written`, "as before",
+  `trial_profile.py check` passed, `verify` "frozen set unchanged" (the earlier session's last command, its output read
+  here). What the user saw in it is not on record.
+- Session 1 from `NVCombat.log`: load done at 93.1 s, the weapon out of the hands at 150.3 s ("weapon none"), the 9mm
+  Pistol back at 206.3 s at the end of a sight interval of 13.7 s (Claude: a menu of about 3.7 s, which the entry above
+  calls a stall), view switches at 174.4, 176.5, 189.0 and 196.8 s, exit at 226.0 s. No autosave holds a new created
+  reference: the pistol was unequipped, not dropped.
+- Scripts read: OX Toolkit's 21, M.U.X.'s controller and setup scripts, Dynamic Controller's button scripts, Quick
+  Select (the Throwables version), Realtime Weapon Modding System, MU Pad Tap; all others searched for calls that stop
+  the player. With `[Preset4]` at 0 no script of M.U.X. disables a button, a control or the player's controls. A
+  correction to the entry above: `EnableButton 12303` is the D-pad, A and B, `33728` is Y, LB, RB and both stick clicks,
+  and `EnableButton 14` runs after the OX bar is closed, not at load.
+- Found, not shown to be the cause: OX Toolkit's F11 bar disables all 28 controls and its handler for every menu that
+  opens enables only two of them again and sets the time multiplier to 1 (fact 22). The list's own scripts that stop
+  movement from both devices are B42 Interact (speed), the reload fix of Unofficial Patch NVSE Plus (movement flag with
+  a pad, loop reloads only), B42 Bash, Enhanced Movement and Simple Death (fact 21); none is tied to X with a 9mm
+  Pistol. Quick Select's and Realtime Weapon Modding System's menus stop the camera, which the user saw turning (fact
+  24).
+- Decided (D17): no split of t1 and no keyboard-only repeat. Start A3 takes start A2's place: a probe in `$X` (build
+  step `probe`) reads the player's locks at a key press without a menu and lifts them one at a time; the user's answers
+  about A2 are asked first; the loot list and D15's reload test follow in the same sitting. The verdict table: no lock
+  in two passes, T1's pad line passes and the probe stays until the first sitting is read; a lock set by a script of OX
+  Toolkit or M.U.X., hand up; any other, start R with the same sequence and the probe. M.U.X. stays in T1 and goes out
+  only by the user's word after the cause is known.
+- D15 stays open: the reload test has not run yet; it is start A3's item 5.
+- Next: middle lane, Part 1b and start A3. Handoff: `.claude/handoffs/20261213-heavy-to-medium-a3-probe.md`.
+
+### 2026-12-13 night (middle lane, Opus 5.5): Part 1b, the probe, built into `$X`
+
+- The probe: `fixes/modern-settings/probe/` (two script runner files, `gr_MUProbe.txt` and `gl_MUProbe.txt`, and seven
+  functions under `NVSE\user_defined_functions\MUProbe\`), built by `build.py` step `probe`. Scroll Lock (70) reads,
+  Pause (197) lifts; no control and no mod of the trial uses either key (the dump of `script_dump.py` and the INI files
+  of the enabled mods searched). Key 1 prints `MUPR read <n>`, `x`, `y`, then five parts, each compiled on its own at
+  the game start (`ctl`, `input`, `actor`, `aux`, `ui`) and each ending in `MUPR part <name> done`; a part that did not
+  compile prints `MUPR part <name> missing`. At the game start the console shows `MUPR parts compiled <n> of 5` and
+  `MUPR on: Scroll Lock reads, Pause lifts`.
+- Middle lane's choices beside the plan: a `gl_` file removes and adds the two handlers at every load and sets key 2
+  back to release 1 (whether JIP LN keeps key handlers over a load was not confirmed); masks in place of single reads
+  where a loop is cheap (`controls`: the 28 controls, bit n = control n; `buttons`: the 16 pad bits; `alt_anymod` and
+  `alt_anymod_or_game`: xNVSE's per-mod flags, bits 0 to 20); `speedmult_base` added; the weapon printed as its form ID.
+- Names confirmed: every command, actor value and axis name of the nine files stands in `FalloutNV.exe`, `nvse_1_4.dll`
+  or `jip_nvse.dll` (`fixes/modern-settings/check_probe.py`, new; output in
+  `reference/wildcard/modern-into-needs-on/probe/check_probe.txt`). xNVSE's source (Commands_Game.cpp, Hooks_Gameplay)
+  gives `GetPlayerControlsDisabledAltEx <how> <bits>`: how 1 = set by any mod through the Alt functions, 2 = the same
+  or by the game's `DisablePlayerControls`; bits 0 movement, 1 looking, 2 Pip-Boy, 3 fighting, 4 POV, 5 rollover, 6
+  sneaking. Not confirmed from a document (the GECK wiki refused the fetch): the argument of JIP LN's
+  `IsStickDisabled` and `IsTriggerDisabled` (taken as 0 left, 1 right from Quick Select's and M.U.X.'s calls) and the
+  order of the game's seven `GetPlayerControlsDisabled` flags (taken from the list's own calls). Flags another mod set
+  through the Alt functions are read but cannot be lifted by key 2 (they are kept per mod).
+- `build.py`: step `probe` (with t1, or alone for start R); the install now removes nested empty folders (a build
+  without the probe left `NVSE\user_defined_functions` behind; found by the stub case). `tools/trial_profile.py`: step
+  `x` (the `$X` line alone above `+[NoDelete] MU Settings`; it stops while t1's mods are on, t1 stops while it is on,
+  `check` stops with both named). Stub tests: `test_build.py` 44 passed, `test_trial_profile.py` all passed.
+- Checks (the game and MO2 closed): `build.py --steps t1,t2,probe --jdc 8 24 6`, then `--status`: "the installed mod is
+  the build"; `vfs_winners.py` for `$X` and the five interface mods: 0 LOSES, `$X` wins its 13 paths and the nine probe
+  paths are in no other mod (`probe/vfs_winners.txt`); `trial_profile.py check --steps t1`: passed; `verify`: "frozen
+  set unchanged". needs-on's `saves` empty.
+- Next: start A3, item 0 (the user's answers about start A2).
+
+### 2026-12-13 night (middle lane, Opus 5.5): start A3, item 0 and Before
+
+- Item 0, the user's answers about start A2: (1) the lock came in the second session (18:52) too; (2) how it ended in
+  the first is not sure, perhaps after pressing square (reload) many times; (3) the user was walking forward and
+  pressing square stopped the character; (4) the user tried to take the weapon off and on through the Pip-Boy, and the
+  pistol never went back into the hands, neither while the player was stuck nor after; (5) left and right worked,
+  probably; (6) the HUD was on the screen; (7) time did not look slowed. The pad is a DS4 (square = X in the Xbox
+  layout).
+- Not to be touched holds the frame log off: NVCombat's frame log is `bLog` in `NVCombat.ini`.
+- `tools/pad_watch.py`: `--wait`, `--idle`, `--max` (defaults 300, 15, 360 as before); start A3 runs it with 600,
+  240 and 1200.
+- Before: no ollama; RTSS and Steam on; MO2 and the game closed; `FinalStart` dated now (hash 22C0D8FC6A383E8A...);
+  `verify` "frozen set unchanged"; `trial_profile.py check --steps t1` passed; `build.py --steps t1,t2,probe --jdc 8
+  24 6 --status` the build; `mm_guard snap` into `a3\snap` (1047 mods, 81,052 files); needs-on's `saves` empty. The
+  newest crash files: overwrite `CrashLogger.2026-12-11-18-51-55.log`; the game folder
+  `CrashLogger.2026-12-13-10-39-22.log`; CrashDumps `FalloutNV.exe.2104.dmp` (10:39:24). `ConsoleOut.txt`'s size at
+  the start is in `a3\consoleout_offset.txt` (the `MUPR` lines are read from there).
+
+### 2026-12-13 night (middle lane, Opus 5.5): start A3 driven; the lock read; start R prepared
+
+Session 19:51 to 20:06:19 in the trial (t1, `$X` = t1,t2,probe), the DS4 on, the user's quit (no crash file,
+`NVCombat.log` "exit message 1: 25796 camera frames, 0 faults"). Evidence in `reference/wildcard/modern-into-needs-on/a3/`
+(`consoleout_session.txt`, `ma-console.txt`, `p0.png`, `lock1.png`, `f6_pad.csv`, `pad_watch.txt`, `heap.csv`, `logs/`,
+`list_files/`, `written/`, `saves_written/`).
+- The session was the trial's: `IsModLoaded` 1 for both plugins, M.U.X.'s HUD in `p0.png`, `GetController` 1.
+- The probe compiled: all five parts printed and ended with "done". Four reads (19:53:59 at rest; 19:57:10, 19:58:07
+  and 20:04:25 at the lock). At the lock every value of the probe is as at rest: the seven movement flags 0, xNVSE's
+  per-mod flags 0 for any mod and the game, `controls` 134255008 at rest and at the lock (controls 5, 7, 8, 12, 15, 27
+  disabled for keys: Dynamic Controller's with a pad), the keys W, S, A, D not disabled, time 1.000, SpeedMult 100,
+  `animaction` -1, `restrained`, `knocked`, `sitting` 0, the aux flags of Quick Select, B42 Interact, B42 Inject and JAM
+  0, the HUD on, OX's bar off. `weaponout` 0 with the 9mm Pistol (000E3778) equipped in every read. One difference:
+  `buttons` 9996 at rest, 9984 at the lock (D-pad left and right no longer disabled; Quick Select enables them in
+  menus). A console read at the lock (20:01, `lock1`): no control and no key pressed, `GetLeftStickY` 0,
+  `IsMoving` 0, `GetAnimAction` -1.
+- Key 2 (Pause, 197) never reached the game: no `MUPR release` line, though the user pressed "8 or 9 times";
+  `f6_pad.csv` has the pad's Start pressed about 25 times every 3 to 4 s from 375 to 498 s of the watch. No release
+  was tried. Key 2 is now F8 (66) in the repository's probe (no mod or script of the list uses it).
+- The user's words: the lock comes the moment square (X, ready weapon) is pressed, and also at R2 (fire) with the
+  weapon holstered; the character never draws the weapon and stays stuck; with no weapon equipped, square frees it.
+  `f6_pad.csv`: the first X at 2.1 s of play with the stick forward. `NVCombat.log`: five lines "aim signal without
+  the aim camera: weapon not drawn". The user's guess: Modern's animation mods or Enhanced Movement. No animation or
+  movement mod of Modern is on in the trial (t1 is the five interface mods); Enhanced Movement's way to stop the player
+  (xNVSE's per-mod flags) reads 0 at the lock.
+- Not done: the loot list (item 4) and the reload test (item 5). One load (`FinalStart`), no `Division by zero` line.
+- After: `ModOrganizer.ini` on needs-on; no new crash file; `mm_guard check` one change (`nvse_stewie_tweaks.ini`, the
+  game's), `restore --keep a3\written`, "as before"; `trial_profile.py check --steps t1` passed; `verify` "frozen set
+  unchanged"; needs-on's `archives.txt` empty as before.
+- By D17's table (every value as at rest; the releases not tried, every read lock-kind 0): start R, then "Hand up"
+  with both folders. Prepared: `undo t1`, `step x`, `build.py --steps probe` (status: the build), `check --steps x`
+  passed, 239 plugins, no master fault, `FinalStart` dated now, `verify` "frozen set unchanged", `mm_guard snap` into
+  `r\snap`, the `ConsoleOut.txt` size in `r\consoleout_offset.txt`.
+
+### 2026-12-13 night (middle lane, Opus 5.5): start R, the control; the lock is t1's; handed up
+
+Session about 20:29 to 20:37 in the trial with step x (needs-on's lists and `$X` holding the probe alone, key 2 F8),
+the DS4 on, the user's quit. Evidence in `reference/wildcard/modern-into-needs-on/r/` (`consoleout_session.txt`
+taken at 20:31, `list_files/`, `written/`, `saves_written/`, `snap/`).
+- No lock: the user drew the weapon, walked and did the whole sequence and the reload test ("tamamen gitti hata,
+  her şey süper çalıştı"). The user did not press Scroll Lock, so no `MUPR` read; `nvse.log` shows all seven probe
+  functions precompiled. `NVCombat.log` of the session: "exit message 7: 6123 camera frames, 0 faults".
+- D15: `nvse.log` read at 20:31 held four `FinalStart` loads and no `Division by zero` line; the lines after that
+  moment are lost (below). The user: the gun kicked after the reloads, "I think, not sure". Start A3's own reload
+  test was not run (one load there, no line).
+- Lost: after start R the user played `[NoDelete] Modern Hardcore Performance` until 22:30 (a new game; its saves
+  in that profile), which wrote the game folder's logs again. The `logs_modern_session_2230/` folder under `r/` is
+  that Modern session's, not start R's. `mm_guard check` against `r\snap` found that session's writes to the
+  shared `overwrite`: `zebumper's cross mods config.ini` (`iModIndex` 97 -> 107) and a cell offset cache of
+  `mil-Shop.esp`, plus start R's `nvse_stewie_tweaks.ini` (the game's); `restore --keep r\written` put all back,
+  "as before". The Modern copy's own mods were not checked by this snap.
+- After: `trial_profile.py check --steps x` passed; `undo x`, `step t1`, `check --steps t1` passed; `build.py --steps
+  t1,t2 --jdc 8 24 6` and `--status`: the build (the probe out, D17's first row did not apply); `verify` "frozen set
+  unchanged"; needs-on's `saves` empty.
+- Verdict by D17's table, third row: the lock is in t1's set (OX Toolkit, M.U.X., Vanilla UI Extension, the two
+  texture mods, `$X`'s t1/t2 files), shown by the pair A3 / R; the probe read no lock kind at the lock, and its
+  releases were not tried (key 2 never reached the game in A3). "Hand up" with both folders. The user's word: M.U.X.
+  stays if it causes no trouble, it looks better.
+- Handoff: `.claude/handoffs/20261213-medium-to-heavy-a3-weapon-draw.md`.

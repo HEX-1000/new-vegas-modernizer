@@ -8,6 +8,10 @@ sets), `tools/wc_f3_frame.py`, `tools/fnv_proc264.py`, `tools/esp_overlap.py` (i
 The game and MO2 were closed. Nothing in the copy, the original profile or the list was changed.
 Replace this file when the plan changes; do not append. Lines marked (Claude) are choices without a test.
 
+Since 2026-12-12 the needs-on profile has a pass of its own, `docs/final-pass-needs-on.md`: the user plays the new
+character there, and the profile got Another Millenia on 2026-12-09. That file replaces decision 21 and, for that
+profile, rule 8. Nothing else here changes; the copy's verdict of 2026-12-07 stands for the set of that day.
+
 State (2026-12-07, heavy lane; Part A3's result added by the medium lane, Part E's verdict by the heavy lane that night): Part A is done, the rehearsal included (two starts; the first crashed in a list
 mod's menu script while the user switched windows, the second ran every leg of `--short` without a crash). The
 tools are checked outside the game and in it; the commands of Parts B, C, D and F are written; results in

@@ -13401,6 +13401,11 @@ Repaired. Everything in `reference/wildcard/lod-pop/take3/RESULT.md`.
 
 ## Open
 
+- Media colours (2026-12-12, not urgent): from 2026-12-08 to 2026-12-12 Dustin had Friend of the Night, whose script
+  (DNWeathers' version) put `FriendOfTheNightInteriorISFX` on every interior and `FriendOfTheNightISFX` on exteriors
+  at night. Pictures and footage taken with him in that time carry that tint: possibly the eight `docs/media` files
+  (committed 2026-12-10), the Nexus images and the YouTube recordings. To plan when the user wants: which shots date
+  from that window, and which to retake (MODLOG 2026-12-12, the light adaptation entry).
 - G1, the left glove in first person (reopened 2026-12-11): the user wants the armor's glove with a weapon out
   and the bare hand only with the device up. Decided the same day (G1, "The swap, decided"): one first-person
   file per glove that holds both, and a script in the glove mod that follows the device's node. Built twice

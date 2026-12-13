@@ -335,6 +335,15 @@ console loads and all had that frame at the same size (36.0 to 37.7 ms at 27.0 s
 that stop was lifted (`docs/feature-plan.md`, F3, "After step 3"). No second pass by this method has been taken
 since D1 and the 800 MiB heap; F3 step 4 takes the first.
 
+Added 2026-12-13 (heavy lane, after N-C of the needs-on pass): the Shift+W frame is not a stop event in any pass
+while it is one frame under 50 ms on view 1's Shift+W leg (24.8 to 28.8 s of the script), and it is not counted
+among the frames over 33.4 ms. The 33.4 ms line runs through its usual size: in counted passes it was 33.8 and
+35.1 ms on 2026-12-02 (layer on and off; a third pass had none), 36.0 to 37.7 ms in F3 step 3 and 35.6 to 36.8
+ms in the needs-on profile on 2026-12-13; the copy's pass 2 of 2026-12-07 had a largest frame of 31.79 ms whose
+place was not written down. The final pass's reload also takes 16 to 26 s with its dialog, not 2 s, so its pass 2
+reads the place from disk again. On that leg a frame of 50 ms or more, or more than one frame over 33.4 ms, in a
+counted pass is a stop event as before.
+
 The first pass's spike on the Shift+W leg is the list's own and is not a stop event (decided 2026-11-26 from
 the `rtss.csv` files and frame logs of S0 to S3). It comes in the first pass of a game session and in no
 second pass, at one place on the path: S1's first pass, with every layer off, has 51 ms in the frame log at

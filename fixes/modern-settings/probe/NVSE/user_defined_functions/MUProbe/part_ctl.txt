@@ -1,0 +1,46 @@
+Begin Function {}
+
+	; MU Probe, key 1, part ctl: the player's control flags. Design: docs/modern-into-needs-on.md, Part 1b.
+	; GetPlayerControlsDisabled takes seven flags (movement, Pip-Boy, fighting, POV, looking, rollover text,
+	; sneaking) and answers 1 when one of the flags given as 1 is disabled; one call for each flag.
+	; GetPlayerControlsDisabledAltEx <how> <bits> (xNVSE, Commands_Game.cpp): how 1 = disabled by any mod through
+	; xNVSE's Alt functions, how 2 = the same or by the game's own DisablePlayerControls. Bits: 0 movement,
+	; 1 looking, 2 Pip-Boy, 3 fighting, 4 POV, 5 rollover text, 6 sneaking, 7 and up xNVSE's own flags (OX
+	; Toolkit sets 1, 2 and 5 to 11; Enhanced Movement 6 and 7). One call for each bit, 0 to 20, summed into a mask.
+
+	int iMUPRV = 0
+	int iMUPRBit = 0
+	int iMUPRAny = 0
+	int iMUPRAll = 0
+
+	iMUPRV = GetPlayerControlsDisabled 1 0 0 0 0 0 0
+	PrintC "MUPR movement %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 1 0 0 0 0 0
+	PrintC "MUPR pipboy %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 0 1 0 0 0 0
+	PrintC "MUPR fighting %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 0 0 1 0 0 0
+	PrintC "MUPR pov %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 0 0 0 1 0 0
+	PrintC "MUPR looking %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 0 0 0 0 1 0
+	PrintC "MUPR rollover %.0f" iMUPRV
+	iMUPRV = GetPlayerControlsDisabled 0 0 0 0 0 0 1
+	PrintC "MUPR sneaking %.0f" iMUPRV
+
+	iMUPRBit = 1
+	while iMUPRBit <= 1048576
+		if GetPlayerControlsDisabledAltEx 1 iMUPRBit
+			iMUPRAny = iMUPRAny + iMUPRBit
+		endif
+		if GetPlayerControlsDisabledAltEx 2 iMUPRBit
+			iMUPRAll = iMUPRAll + iMUPRBit
+		endif
+		iMUPRBit = iMUPRBit * 2
+	loop
+	PrintC "MUPR alt_anymod %.0f" iMUPRAny
+	PrintC "MUPR alt_anymod_or_game %.0f" iMUPRAll
+
+	PrintC "MUPR part ctl done"
+
+End

@@ -13,7 +13,9 @@ hit are the rows chosen from the saves folder, the dialog's Yes at the start sav
 in the original (20 Pip-Boy openings, 10 quick pairs, 30 list clicks, two frame passes, the lamp lines before the
 gangers, no dialog); --from fight1; a process that dies in leg 2 (crashed, the run ends, exit 2); wait-check (the
 saloon, T, 30 Rights, Tab, three pictures, the needs read twice; a need over 0 gives exit 1); a start spot that is
-not the save's (exit 3).
+not the save's (exit 3). --profile (the needs-on pass, docs/final-pass-needs-on.md N-A item 2): the load list is
+that profile's saves folder (the copy's is empty there), the reload takes FinalStart with the dialog's Yes, the stop
+at a wrong spot names the profile; --original with --profile is refused.
 """
 import argparse
 import io
@@ -57,6 +59,7 @@ class Sim:
         self.pending = ""               # the save a dialog holds back
         self.loaded: list[str] = []     # saves loaded from the list, in order
         self.dialog_yes = 0
+        self.yes_at = wf.YES_DIALOG     # where the dialog's Yes stands (needs-on: 962 694, five plugin lines)
         self.die_after: str | None = None   # die when this console line is typed
         self.picked = None
         self.original = False
@@ -178,7 +181,7 @@ class FakeGame:
             else:
                 s.menu = None
                 s.loaded.append(name)
-        elif s.menu == "dialog" and self.near(wf.YES_DIALOG):
+        elif s.menu == "dialog" and self.near(s.yes_at):
             s.dialog_yes += 1
             s.menu = None
             s.loaded.append(s.pending)
@@ -218,9 +221,10 @@ class FakeProc:
         return 0
 
 
-def setup(root: Path, original: bool, sim_box: dict, final_start: bool = True) -> tuple[Path, Sim]:
+def setup(root: Path, original: bool, sim_box: dict, final_start: bool = True,
+          profile: str | None = None) -> tuple[Path, Sim]:
     mo2 = root / "mo2"
-    prof = wf.ORIGINAL if original else wf.COPY
+    prof = wf.ORIGINAL if original else (profile or wf.COPY)
     saves = mo2 / "profiles" / prof / "saves"
     saves.mkdir(parents=True)
     sim = Sim(saves)
@@ -364,6 +368,50 @@ def main():
         rc = wf.main(["--mo2", str(mo2), "--out", str(out), "--short", "frame"])
         check(rc == 0 and sim.loaded[:1] == ["S0Frame"] and sim.dialog_yes == 1,
               f"without FinalStart the reload takes S0Frame with the dialog ({sim.loaded[:1]}, exit {rc})")
+
+        # --profile: the needs-on profile's saves, the copy's folder empty
+        q = "[NoDelete] MU Hardcore Performance Needs On"
+        mo2, sim = setup(root / "needs", False, box, profile=q)
+        (mo2 / "profiles" / wf.COPY / "saves").mkdir(parents=True)
+        out = root / "needs" / "out"
+        calls.clear()
+        rc = wf.main(["--mo2", str(mo2), "--out", str(out), "--profile", q, "start"])
+        rc2 = wf.main(["--mo2", str(mo2), "--out", str(out), "--profile", q, "frame"])
+        legs = legs_csv(out)
+        check(rc == 0 and rc2 == 0 and [(r["leg"], r["result"]) for r in legs] == [("start", "ok"), ("frame", "ok")]
+              and sim.loaded[:1] == ["FinalStart"] and sim.dialog_yes == 1
+              and calls.get("frame") == ["frame_pass1", "frame_pass2"]
+              and not any(c.startswith("MessageBoxEx") for c in sim.typed),
+              f"--profile needs-on: FinalStart from its own saves with the dialog's Yes, two frame passes, no cue "
+              f"({sim.loaded[:1]}, yes {sim.dialog_yes}, exit {rc}/{rc2}, {calls.get('frame')})")
+        sim.x = START[0] + 500
+        buf = io.StringIO()
+        old_out, sys.stdout = sys.stdout, buf
+        try:
+            rc = wf.main(["--mo2", str(mo2), "--out", str(root / "needs" / "out2"), "--profile", q, "start"])
+        finally:
+            sys.stdout = old_out
+        check(rc == 3 and q in buf.getvalue(), f"--profile: a wrong spot stops and names the profile (exit {rc})")
+        try:
+            wf.main(["--mo2", str(mo2), "--out", str(out), "--original", "--profile", q, "start"])
+            refused = False
+        except SystemExit as e:
+            refused = e.code == 2
+        check(refused, "--original with --profile is refused")
+
+        # --yes-dialog: the needs-on dialog's Yes stands lower; the default spot misses it, the option hits it
+        mo2, sim = setup(root / "yes", False, box, profile=q)
+        sim.yes_at = (962, 694)
+        rc = wf.main(["--mo2", str(mo2), "--out", str(root / "yes" / "out1"), "--profile", q, "frame"])
+        missed = sim.dialog_yes == 0
+        mo2, sim = setup(root / "yes2", False, box, profile=q)
+        sim.yes_at = (962, 694)
+        rc2 = wf.main(["--mo2", str(mo2), "--out", str(root / "yes2" / "out"), "--profile", q,
+                       "--yes-dialog", "962", "694", "frame"])
+        check(missed and rc2 == 0 and sim.dialog_yes == 1 and sim.loaded[:1] == ["FinalStart"],
+              f"--yes-dialog 962 694 clicks the lower Yes; the default missed it ({missed}, yes {sim.dialog_yes}, "
+              f"exit {rc}/{rc2})")
+        wf.YES_DIALOG = (962, 624)
 
         # a crash in leg 2
         mo2, sim = setup(root / "crash", False, box)

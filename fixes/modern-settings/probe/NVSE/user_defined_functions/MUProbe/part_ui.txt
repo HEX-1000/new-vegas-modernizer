@@ -1,0 +1,20 @@
+Begin Function {}
+
+	; MU Probe, key 1, part ui: what the HUD shows. Design: docs/modern-into-needs-on.md, Part 1b.
+	; hud_visible: the HUD menu itself; ox_visible: OX Toolkit's bar; jlm_visible: JAM's loot list;
+	; act_alpha: M.U.X.'s HUD alpha.
+
+	float fMUPRV = 0
+
+	fMUPRV = GetUIFloat "HUDMainMenu\visible"
+	PrintC "MUPR hud_visible %.0f" fMUPRV
+	fMUPRV = GetUIFloat "HUDMainMenu\OX_Toolkit\visible"
+	PrintC "MUPR ox_visible %.0f" fMUPRV
+	fMUPRV = GetUIFloat "HUDMainMenu\JLM\visible"
+	PrintC "MUPR jlm_visible %.0f" fMUPRV
+	fMUPRV = GetUIFloat "HUDMainMenu\_ACT+Alpha"
+	PrintC "MUPR act_alpha %.0f" fMUPRV
+
+	PrintC "MUPR part ui done"
+
+End

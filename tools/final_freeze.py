@@ -18,17 +18,25 @@ make writes into <folder>:
   order.txt            whether the enabled mods and the plugins both profiles share stand in the same order
   manifest.csv         path, size, SHA-256, write time of: every file of the copy's and the needs-on profile's
                        folders except saves\, every file of each mod folder enabled only in the copy and of
-                       "[H] Sleep Wait Hardcore Needs", overwrite\Root\FalloutNV.exe and the ReShade DLL
+                       "[H] Sleep Wait Hardcore Needs", the four Another Millenia plugin files that win in the
+                       needs-on profile, overwrite\Root\FalloutNV.exe and the ReShade DLL
   needs_on_vs_copy.txt the modlist.txt lines that differ between the needs-on profile and the copy, and whether every
-                       other file outside saves\ is equal (the copy's *.bak-* files are not copied and not counted;
-                       archives.txt is MO2's own, written at each profile selection, and is not compared).
-                       Anything beyond decision 16's two lines is a line "needs-on differs: ..." and make exits 1
+                       other file outside saves\ is equal (*.bak-* files of either profile are not counted;
+                       archives.txt is MO2's own, written at each profile selection, and is not compared;
+                       lockedorder.txt is MO2's own priority lock, hashed in the manifest and not compared;
+                       plugins.txt and loadorder.txt must be the copy's once the four Another Millenia lines are
+                       taken out). Anything beyond the 15 modlist.txt lines of docs/final-pass-needs-on.md
+                       ("What was read", and Part N-C2's new line 2, a mod the copy's file does not name) is a line
+                       "needs-on differs: ..." and make exits 1
   ini_keys.txt         the keys of docs/final-pass.md "The set as it stands" (and Part A item 8), their values in the
                        file that wins in each profile, the expected value, ok or DIFFERS
-  list_touched.txt     every file under mods\ outside the "[NoDelete] MU" folders written after --since
+  list_touched.txt     every file under mods\ outside the "[NoDelete] MU" folders and the two Modern mods
+                       ("[NoDelete] Modern Repair", "[NoDelete] Modern Output") written after --since
   original_vs_backup.txt  the original profile's files against the backup: equal, or how they differ. modlist.txt
-                       lines that MO2 adds for new mods (disabled, "-[NoDelete] MU ...") are named and do not count
-                       as a difference of the enabled list
+                       lines that MO2 adds for new mods (disabled, "-[NoDelete] MU ..." and the two Modern mods)
+                       are named and do not count as a difference of the enabled list. In needs_on_vs_copy the two
+                       Modern mods' disabled lines, and "-[NoDelete] MU Modern Settings" (docs/modern-into-needs-on.md),
+                       are taken out of both files before they are compared and named
   freeze.json          all of it, for verify
 verify computes the same again and prints "frozen set unchanged" or each difference. A file whose bytes are equal
 and only its write time changed is printed as a note, not a difference (MO2 rewrites its list files with the same
@@ -49,12 +57,42 @@ ORIGINAL = "FNV Wild Card - Hardcore - Performance Mode"
 NEEDS_ON = "[NoDelete] MU Hardcore Performance Needs On"
 NEEDS_OFF_MOD = "[NoDelete] MU Needs Off"
 SWHC = "[H] Sleep Wait Hardcore Needs"
-# decision 16: the needs-on profile's modlist.txt is the copy's with these two lines the other way round
-NEEDS_ON_LINES = [("+" + NEEDS_OFF_MOD, "-" + NEEDS_OFF_MOD), ("-" + SWHC, "+" + SWHC)]
+RANGER_LIGHTS = "[PH] Ranger Helmet Lumen Lights"
+# the 11 Another Millenia mods on in the needs-on profile only (docs/final-pass-needs-on.md, "What was read")
+AM_MODS = ["[DUST] Another Mil Consistent Icons", "[Classic] [INI] [DUST] Hit - Millenia Animations - Part 2",
+           "[Classic] [DUST] Hit - Millenia Anim Pack 1",
+           "[Classic] [O] [DUST] Another Millenia - Weapon Hotkey Icons Patch",
+           "[2K] [Classic] [O] [DUST] Another Millenia - Lore Friendly Branding", "[Classic] Update 2.1e",
+           "[Classic] Update 2.6d", "[Classic] [DUST] [O] Another Millenia Addon Renamed",
+           "[Classic] [O] [DUST] Another Millenia Shop Add-on NV", "[DUST] [Classic] [O] 4k] Another Millenia Gun Add-on",
+           "[4k] [DUST] [Classic] [O] [INI] Another Millenia"]
+AM_PLUGINS = ["mil.esp", "mil_Add-On.esp", "mil-Shop.esp", "Another Millenia+Addon Compat.esp"]
+# the needs-on profile's modlist.txt is the copy's with these 14 lines the other way round: decision 16's two
+# (docs/final-pass.md), the Ranger helmet lights (on at the user's wish, 2026-12-12) and the 11 Another Millenia mods
+NEEDS_ON_LINES = ([("+" + NEEDS_OFF_MOD, "-" + NEEDS_OFF_MOD), ("-" + RANGER_LIGHTS, "+" + RANGER_LIGHTS)]
+                  + [("-" + m, "+" + m) for m in AM_MODS] + [("-" + SWHC, "+" + SWHC)])
+# Part N-C2 (decision N12): the shop vendor's repaired mil-Shop.esp, a line of the needs-on modlist.txt only (its
+# line 2). Lines whose mod the copy's modlist.txt does not name at all are taken out before the two files are
+# compared line by line, and each is a row of its own with no copy line.
+SHOP_FIX = "[NoDelete] MU Millenia Shop Fix"
+NEEDS_ON_LINES += [(None, "+" + SHOP_FIX)]
+PLUS_AM = f"equal but the {len(AM_PLUGINS)} Another Millenia plugins"
+NOT_COMPARED = ("MO2's own file, not compared", "hashed, not compared")
 BACKUP = Path(r"C:\Modlists\_backup\20261126-original")
 RESHADE = Path(r"C:\ProgramData\ReShade\ReShade32.dll")
 SINCE = "2026-11-26 14:53:17"
 MU = "[NoDelete] MU"
+# docs/modern-mode-repair.md, Part M-A item 3: the Modern copy's two mods, on only in "[NoDelete] Modern Hardcore
+# Performance". They are left out of list_touched; MO2 writes their disabled lines into a profile's modlist.txt when it
+# loads that profile, and those lines are named and not counted, as the disabled MU lines are.
+MODERN_MODS = ("[NoDelete] Modern Repair", "[NoDelete] Modern Output")
+MODERN_OFF = tuple("-" + m for m in MODERN_MODS)
+# docs/modern-into-needs-on.md, Part 1 item 3: the mod of D4, on only in the trial profile "[NoDelete] MU Needs On
+# Trial" until Part 3. MO2 may write its disabled line into a profile's modlist.txt; in needs_on_vs_copy that line is
+# taken out of both files and named, as the Modern mods' lines are (original_vs_backup counts it as a disabled MU
+# line, and list_touched leaves out every MU folder).
+MODERN_SETTINGS = "[NoDelete] MU Modern Settings"
+MO2_ADDED_OFF = MODERN_OFF + ("-" + MODERN_SETTINGS,)
 # mods_only_original is 10 since Part A2 (decision 15: [H] Sleep Wait Hardcore Needs off in the copy);
 # mods_only_copy is 39 since Part A3 (decision 16: [NoDelete] MU Needs Off on in the copy).
 EXPECT_COUNTS = {"mods_only_copy": 39, "mods_only_original": 10, "plugins_only_copy": 5, "plugins_only_original": 5}
@@ -78,6 +116,9 @@ KEYS += [("copy", r"Config\Dynamic_Controller_Mod.ini", "Options", "Debug_Mode",
 # decision 16: the sprint's water drain is off in the copy (MU Needs Off wins) and the list's value in the needs-on profile
 KEYS += [("copy", r"Config\EnhancedMovement.ini", "Sprint", "bDrainH2O", "0"),
          ("needs_on", r"Config\EnhancedMovement.ini", "Sprint", "bDrainH2O", "1")]
+# docs/final-pass-needs-on.md, N-A item 1: the needs-on profile reads the copy's rows too (the same files win),
+# the heap 800 among them; the sprint's drain is its own row above
+KEYS += [("needs_on",) + k[1:] for k in KEYS if k[0] == "copy" and k[1] != r"Config\EnhancedMovement.ini"]
 
 
 # ---- reading MO2's files
@@ -198,7 +239,14 @@ def state(a) -> dict:
     paths = files_under(cp, {"saves"}) + files_under(qp, {"saves"})
     for n in only_c + [SWHC]:
         paths += files_under(mo2 / "mods" / n)
-    paths += [mo2 / "overwrite" / "Root" / "FalloutNV.exe", a.reshade]
+    missing_am = []
+    for n in AM_PLUGINS:
+        w_ = winning(mo2, qp, n)
+        if w_ is None:
+            missing_am.append(str(mo2 / "mods" / f"(no enabled mod holds {n} in {a.needs_on})"))
+        else:
+            paths.append(w_)
+    paths += [mo2 / "overwrite" / "Root" / "FalloutNV.exe", a.reshade] + [Path(x) for x in missing_am]
     man = {}
     for p in dict.fromkeys(paths):
         if p.is_file():
@@ -222,7 +270,7 @@ def state(a) -> dict:
     with os.scandir(mo2 / "mods") as it:
         mods = sorted((e.name for e in it if e.is_dir()), key=str.lower)
     for n in mods:
-        if n.startswith(MU):
+        if n.startswith(MU) or n in MODERN_MODS:
             continue
         for root, _, names in os.walk(mo2 / "mods" / n):
             for fn in names:
@@ -278,21 +326,36 @@ def compare_backup(prof: Path, back: Path) -> list[dict]:
             a_, b_ = read_lines(p), read_lines(q)
             added = [ln for ln in a_ if ln not in b_]
             gone = [ln for ln in b_ if ln not in a_]
-            if not gone and all(ln.startswith("-" + MU) for ln in added) and [x for x in a_ if x in b_] == b_:
-                res["result"] = f"equal but {len(added)} disabled MU lines MO2 added"
+            if not gone and all(ln.startswith("-" + MU) or ln in MODERN_OFF for ln in added) \
+                    and [x for x in a_ if x in b_] == b_:
+                n_mu = sum(ln.startswith("-" + MU) for ln in added)
+                res["result"] = f"equal but {n_mu} disabled MU lines MO2 added" + "".join(
+                    f", and {ln!r}" for ln in added if ln in MODERN_OFF)
             res["added"], res["removed"] = added, gone
         rows.append(res)
     return rows
 
 
 def compare_needs_on(cp: Path, qp: Path) -> dict:
-    """The needs-on profile against the copy, outside saves\\ (decision 16): the modlist.txt lines that differ, and
-    every other file equal or not. The copy's *.bak-* files were not copied into the new profile and are skipped."""
+    """The needs-on profile against the copy, outside saves\\ (decision 16, docs/final-pass-needs-on.md N-A item 1):
+    the modlist.txt lines that differ, and every other file equal or not. *.bak-* files of either profile are
+    skipped (MO2's or our backups of the lists, not read by MO2 or the game)."""
     a_, b_ = read_lines(cp / "modlist.txt"), read_lines(qp / "modlist.txt")
-    if len(a_) != len(b_):
-        lines = [{"line": None, "copy": f"{len(a_)} lines", "needs_on": f"{len(b_)} lines"}]
+    # the Modern mods' disabled lines MO2 wrote into either file: taken out, then named (the key is there only when a
+    # line is, so that a freeze made before Part M-A reads the same)
+    modern = ([{"profile": "copy", "line": i + 1, "text": x} for i, x in enumerate(a_) if x in MO2_ADDED_OFF]
+              + [{"profile": "needs_on", "line": i + 1, "text": y} for i, y in enumerate(b_) if y in MO2_ADDED_OFF])
+    a_, b_ = [x for x in a_ if x not in MO2_ADDED_OFF], [y for y in b_ if y not in MO2_ADDED_OFF]
+    # a line of the needs-on file whose mod the copy's file does not name: a row with its needs-on line number;
+    # the other lines are compared by position and their rows carry the copy's line number
+    named = {ln[1:] for ln in a_ if ln and not ln.startswith("#")}
+    only_q = [(i + 1, y) for i, y in enumerate(b_) if y and not y.startswith("#") and y[1:] not in named]
+    rest = [y for y in b_ if not (y and not y.startswith("#") and y[1:] not in named)]
+    if len(a_) != len(rest):
+        lines = [{"line": None, "copy": f"{len(a_)} lines", "needs_on": f"{len(rest)} lines"}]
     else:
-        lines = [{"line": i + 1, "copy": x, "needs_on": y} for i, (x, y) in enumerate(zip(a_, b_)) if x != y]
+        lines = [{"line": i + 1, "copy": x, "needs_on": y} for i, (x, y) in enumerate(zip(a_, rest)) if x != y]
+    lines += [{"line": i, "copy": None, "needs_on": y} for i, y in only_q]
     rels = sorted({p.relative_to(cp).as_posix() for p in files_under(cp, {"saves"})}
                   | {p.relative_to(qp).as_posix() for p in files_under(qp, {"saves"})}, key=str.lower)
     files = []
@@ -302,18 +365,52 @@ def compare_needs_on(cp: Path, qp: Path) -> dict:
         if rel.lower() == "archives.txt":
             # MO2 writes it when a profile is selected (2026-12-07: 0 bytes in the copy at 18:52, 57 lines in the
             # needs-on profile at 19:00, before the game ran). The game does not read it: the copy runs with it empty.
-            files.append({"file": rel, "result": "MO2's own file, not compared"})
+            files.append({"file": rel, "result": NOT_COMPARED[0]})
+            continue
+        if ".bak-" in Path(rel).name:
             continue
         p, q = cp / rel, qp / rel
         if not q.is_file():
-            if ".bak-" not in Path(rel).name:
-                files.append({"file": rel, "result": "only in the copy"})
+            files.append({"file": rel, "result": "only in the copy"})
             continue
         if not p.is_file():
             files.append({"file": rel, "result": "only in the needs-on profile"})
             continue
+        if rel.lower() == "lockedorder.txt":
+            # MO2's lock of plugin priorities: its numbers move with the four extra plugins. Hashed in the manifest.
+            files.append({"file": rel, "result": NOT_COMPARED[1]})
+            continue
+        if rel.lower() in ("plugins.txt", "loadorder.txt"):
+            files.append({"file": rel, "result": compare_plus_am(p, q)})
+            continue
         files.append({"file": rel, "result": "equal" if sha256(p) == sha256(q) else "differs"})
-    return {"modlist_lines": lines, "files": files}
+    out = {"modlist_lines": lines, "files": files}
+    if modern:
+        out["modern_lines"] = modern
+    return out
+
+
+def compare_plus_am(p: Path, q: Path) -> str:
+    """q (the needs-on profile's plugins.txt or loadorder.txt) against p (the copy's): PLUS_AM when q is p's lines in
+    p's order plus the four Another Millenia lines, else "differs: ..." with what differs. In this game's plugins.txt
+    a listed plugin is an active one (MO2 writes no '*'), so a line present is the plugin on."""
+    am = {n.lower() for n in AM_PLUGINS}
+
+    def name(ln: str) -> str:
+        return ln.lstrip("*").strip()
+    a_, b_ = read_lines(p), read_lines(q)
+    rest = [ln for ln in b_ if name(ln).lower() not in am]
+    extra = [ln for ln in b_ if name(ln).lower() in am]
+    why = []
+    if rest != a_:
+        why.append(f"beyond the Another Millenia lines: {first_diff(a_, rest)}")
+    got = {name(ln).lower() for ln in extra}
+    gone = [n for n in AM_PLUGINS if n.lower() not in got]
+    if gone:
+        why.append("Another Millenia lines missing: " + ", ".join(gone))
+    if len(extra) != len(got):
+        why.append("an Another Millenia line repeats")
+    return PLUS_AM if not why else "differs: " + "; ".join(why)
 
 
 def needs_on_faults(nq: dict) -> list[str]:
@@ -322,7 +419,7 @@ def needs_on_faults(nq: dict) -> list[str]:
            for r in nq["modlist_lines"] if (r["copy"], r["needs_on"]) not in NEEDS_ON_LINES]
     out += [f"needs-on differs: modlist.txt has no line {c!r} -> {n!r}" for c, n in NEEDS_ON_LINES if (c, n) not in got]
     out += [f"needs-on differs: {r['file']}: {r['result']}" for r in nq["files"]
-            if r["result"] not in ("equal", "MO2's own file, not compared")]
+            if r["result"] not in ("equal", PLUS_AM) + NOT_COMPARED]
     return out
 
 
@@ -349,13 +446,18 @@ def write(out: Path, st: dict) -> list[str]:
     nq = st["needs_on_vs_copy"]
     bad += needs_on_faults(nq)
     n_eq = sum(r["result"] == "equal" for r in nq["files"])
-    n_nc = sum(r["result"] == "MO2's own file, not compared" for r in nq["files"])
-    n_ne = len(nq["files"]) - n_eq - n_nc
+    n_am = sum(r["result"] == PLUS_AM for r in nq["files"])
+    n_nc = sum(r["result"] in NOT_COMPARED for r in nq["files"])
+    n_ne = len(nq["files"]) - n_eq - n_am - n_nc
+    others = f"other files {n_eq} equal, {n_am} the copy's plus the Another Millenia plugins, {n_ne} not, " \
+             f"{n_nc} not compared"
     (out / "needs_on_vs_copy.txt").write_text(
         f"{st['needs_on']} against {st['copy']}, outside saves\\\n"
         f"modlist.txt, lines that differ ({len(nq['modlist_lines'])}):\n"
-        + "".join(f"  {r['line']}: {r['copy']} -> {r['needs_on']}\n" for r in nq["modlist_lines"])
-        + f"other files: {n_eq} equal, {n_ne} not, {n_nc} not compared\n"
+        + "".join(f"  {r['line']}: {r['copy'] or '(no line in the copy)'} -> {r['needs_on']}\n"
+                  for r in nq["modlist_lines"])
+        + "".join(f"  not counted: {r['profile']} line {r['line']}: {r['text']}\n" for r in nq.get("modern_lines", []))
+        + f"{others}\n"
         + "".join(f"  {r['file']}: {r['result']}\n" for r in nq["files"]), encoding="utf-8")
     for r in st["original_vs_backup"]:
         if r["file"].lower() in ("modlist.txt", "plugins.txt", "loadorder.txt") and not (
@@ -395,9 +497,13 @@ def write(out: Path, st: dict) -> list[str]:
                "counts: " + ", ".join(f"{k} {v}" for k, v in c.items()),
                f"manifest: {len(st['manifest'])} files; list files touched after the install: {len(st['list_touched'])}",
                f"shared order: mods {o['mods_same_order']}, plugins {o['plugins_same_order']}",
-               f"needs-on vs copy: modlist.txt lines differ: "
-               + ", ".join(f"{r['line']} {r['copy']} -> {r['needs_on']}" for r in nq["modlist_lines"])
-               + f"; other files {n_eq} equal, {n_ne} not, {n_nc} not compared",
+               f"needs-on vs copy: modlist.txt {len(nq['modlist_lines'])} lines differ: "
+               + ", ".join(f"{r['line']} {r['copy'] or '(no line in the copy)'} -> {r['needs_on']}"
+                           for r in nq["modlist_lines"])
+               + "".join(f"; not counted: {r['profile']} line {r['line']} {r['text']}" for r in nq.get("modern_lines", []))
+               + f"; plugins: the copy's plus {len(AM_PLUGINS)} ({', '.join(AM_PLUGINS)}) in "
+               + (", ".join(r["file"] for r in nq["files"] if r["result"] == PLUS_AM) or "no file")
+               + f"; {others}",
                "not as expected:" if bad else "everything as expected"] + [f"  {b}" for b in bad]
     (out / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
     (out / "freeze.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
@@ -451,6 +557,14 @@ def diff(old: dict, new: dict) -> tuple[list[str], list[str]]:
             notes.append(f"list file the game rewrites, new bytes: {r['path']} ({r['mtime']}){lines}")
         elif o["mtime"] != r["mtime"]:
             notes.append(f"list file the game rewrites, same bytes: {r['path']} ({r['mtime']})")
+    # A file written after the install at the freeze that now has an older write time (put back from the list's
+    # archive, 2026-12-13) or is gone left the list without a line before: a difference.
+    nt = {r["path"] for r in new["list_touched"]}
+    for p, o in ot.items():
+        if p not in nt:
+            gone = not Path(p).exists()
+            d.append(f"list file {'gone' if gone else 'no longer written since the install'}: {p} "
+                     f"(was {o['mtime']}, sha256 {o['sha256'][:16]})")
     ob = {r["file"]: r for r in old["original_vs_backup"]}
     for r in new["original_vs_backup"]:
         o = ob.get(r["file"])
