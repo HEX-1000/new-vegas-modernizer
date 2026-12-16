@@ -12865,3 +12865,27 @@ pushed or uploaded.
   v0.38.0 plugin/dist/NVCombat-0.38.0.zip --title "NVCombat 0.38.0" --notes-file
   plugin/release/release-notes-0.38.0.md`, then the Nexus form by `docs/nexus-page.md`; then the user posts
   `docs/findings/wildcard-report.md`.
+
+### 2026-12-17 (light lane, Sonnet 5.5): NVCombat 0.38.0 published on GitHub and Nexus
+
+After the user's yes on the texts of publish-order C 1 to C 3 and on the Uninstall note (kept: it is accurate and
+says the cause is not known).
+- Commit `8a47c4c` (116 files, everything pending since 2026-12-14; no binary or secret files), pushed to `main`.
+- `tools/make_release.py --copy-ini <the copy's NVCombat.ini>`: `release_ini_check` passed (0 problems). Zip
+  `plugin/dist/NVCombat-0.38.0.zip`, 284890 bytes, sha256
+  `c3b9c1ecefafe992e045af59e92bc7fa26a532afecc35b81bc2ad4f003f76bb7`; `NVCombat.dll` sha256
+  `afc898d8b2ed84518581170ca912cdd8e91745fe01a30869e5cd4148f84760e5`.
+- Release-plan step 4 byte check against `mods\[NoDelete] MU NVCombat`: the DLL is equal; both tables are equal
+  from line 3 on. `NVCombat_Tweaks.ini` differs only in line ends and blank lines (the settings are the same); the
+  plan's check does not cover it.
+- Tag `v0.38.0` pushed; GitHub Release "NVCombat 0.38.0" made with the zip (284890 bytes) and
+  `plugin/release/release-notes-0.38.0.md`. The repository `README.md` links to it.
+- Nexus (mod 100983), in the user's logged-in browser, by `docs/nexus-page.md` "Update to 0.38.0": the zip as an
+  update of "NVCombat 0.37.0" with "Archive existing file" (the old file is under File archive, not deleted); name
+  "NVCombat 0.38.0", version 0.38.0, category Main, the file description and the two changelog lines of the plan;
+  "Update mod version" ticked; the full description replaced through the editor's BBCode source (the text of
+  "Description" in the page draft). Both saves gave their success message.
+- Checked after the virus scan ended: "Safe to use", version 0.38.0, the changelog on the Logs tab, the link to
+  `docs/findings/list-empty-test.md` (href right; the GitHub page answers 200). Not checked logged out.
+- Not done: the user posts `docs/findings/wildcard-report.md` (publish-order A 4). The GitHub "About" line of the
+  repository is unchanged. Next: the episode (C 4, heavy lane).
