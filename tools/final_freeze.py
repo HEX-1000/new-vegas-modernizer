@@ -17,17 +17,21 @@ make writes into <folder>:
   plugins_only.txt     plugins.txt names only in each profile (an active plugin starts with '*'; both are counted)
   order.txt            whether the enabled mods and the plugins both profiles share stand in the same order
   manifest.csv         path, size, SHA-256, write time of: every file of the copy's and the needs-on profile's
-                       folders except saves\, every file of each mod folder enabled only in the copy and of
-                       "[H] Sleep Wait Hardcore Needs", the four Another Millenia plugin files that win in the
-                       needs-on profile, overwrite\Root\FalloutNV.exe and the ReShade DLL
+                       folders except saves\, every file of each mod folder enabled only in the copy, of
+                       "[H] Sleep Wait Hardcore Needs" and of "[NoDelete] MU Modern Settings", the four Another
+                       Millenia plugin files that win in the needs-on profile, overwrite\Root\FalloutNV.exe and the
+                       ReShade DLL
   needs_on_vs_copy.txt the modlist.txt lines that differ between the needs-on profile and the copy, and whether every
                        other file outside saves\ is equal (*.bak-* files of either profile are not counted;
                        archives.txt is MO2's own, written at each profile selection, and is not compared;
                        lockedorder.txt is MO2's own priority lock, hashed in the manifest and not compared;
                        plugins.txt and loadorder.txt must be the copy's once the four Another Millenia lines are
-                       taken out). Anything beyond the 15 modlist.txt lines of docs/final-pass-needs-on.md
-                       ("What was read", and Part N-C2's new line 2, a mod the copy's file does not name) is a line
-                       "needs-on differs: ..." and make exits 1
+                       taken out and step t1's two plugins are read as the two they replace, on the same indices).
+                       Anything beyond the 15 modlist.txt lines of docs/final-pass-needs-on.md ("What was read",
+                       and Part N-C2's new line 2, a mod the copy's file does not name) and the lines of steps t1,
+                       t3 and t4 of tools/trial_profile.py (docs/modern-into-needs-on.md, Part 3: 21 mods the other
+                       way round and the line of "[NoDelete] MU Modern Settings", which the copy's file does not
+                       name) is a line "needs-on differs: ..." and make exits 1
   ini_keys.txt         the keys of docs/final-pass.md "The set as it stands" (and Part A item 8), their values in the
                        file that wins in each profile, the expected value, ok or DIFFERS
   list_touched.txt     every file under mods\ outside the "[NoDelete] MU" folders and the two Modern mods
@@ -76,7 +80,6 @@ NEEDS_ON_LINES = ([("+" + NEEDS_OFF_MOD, "-" + NEEDS_OFF_MOD), ("-" + RANGER_LIG
 # compared line by line, and each is a row of its own with no copy line.
 SHOP_FIX = "[NoDelete] MU Millenia Shop Fix"
 NEEDS_ON_LINES += [(None, "+" + SHOP_FIX)]
-PLUS_AM = f"equal but the {len(AM_PLUGINS)} Another Millenia plugins"
 NOT_COMPARED = ("MO2's own file, not compared", "hashed, not compared")
 BACKUP = Path(r"C:\Modlists\_backup\20261126-original")
 RESHADE = Path(r"C:\ProgramData\ReShade\ReShade32.dll")
@@ -93,6 +96,21 @@ MODERN_OFF = tuple("-" + m for m in MODERN_MODS)
 # line, and list_touched leaves out every MU folder).
 MODERN_SETTINGS = "[NoDelete] MU Modern Settings"
 MO2_ADDED_OFF = MODERN_OFF + ("-" + MODERN_SETTINGS,)
+# docs/modern-into-needs-on.md, Part 3 item 3: the steps that passed in the trial (t1, t3 and t4, the user's choice of
+# 2026-12-15) stand in the needs-on profile, applied by tools/trial_profile.py, whose STEPS name their lines. Each
+# "on" mod is '-' in the copy and '+' in needs-on, each "off" mod the other way round; t1's line of MU Modern Settings
+# names a mod the copy's file does not name (its row has no copy line); t1's two plugins stand in needs-on's
+# plugins.txt and loadorder.txt on the indices of the copy's plugins they replace.
+from trial_profile import STEPS as TRIAL_STEPS  # noqa: E402
+PART3_STEPS = ("t1", "t3", "t4")
+for _s in PART3_STEPS:
+    NEEDS_ON_LINES += [("-" + m, "+" + m) for m in TRIAL_STEPS[_s].get("on", [])]
+    NEEDS_ON_LINES += [("+" + m, "-" + m) for m in TRIAL_STEPS[_s].get("off", [])]
+NEEDS_ON_LINES += [(None, "+" + MODERN_SETTINGS)]
+# (the copy's plugin, needs-on's plugin in its place)
+STEP_PLUGINS = [pp for _s in PART3_STEPS for pp in TRIAL_STEPS[_s].get("plugins", [])]
+PLUS_AM = (f"equal but the {len(AM_PLUGINS)} Another Millenia plugins and {len(STEP_PLUGINS)} plugins of step t1 "
+           f"in place of the copy's")
 # mods_only_original is 10 since Part A2 (decision 15: [H] Sleep Wait Hardcore Needs off in the copy);
 # mods_only_copy is 39 since Part A3 (decision 16: [NoDelete] MU Needs Off on in the copy).
 EXPECT_COUNTS = {"mods_only_copy": 39, "mods_only_original": 10, "plugins_only_copy": 5, "plugins_only_original": 5}
@@ -237,7 +255,7 @@ def state(a) -> dict:
     st["needs_on_vs_copy"] = compare_needs_on(cp, qp)
     # manifest
     paths = files_under(cp, {"saves"}) + files_under(qp, {"saves"})
-    for n in only_c + [SWHC]:
+    for n in only_c + [SWHC, MODERN_SETTINGS]:   # MU Modern Settings: Part 3 item 3, as the MU folders
         paths += files_under(mo2 / "mods" / n)
     missing_am = []
     for n in AM_PLUGINS:
@@ -392,18 +410,30 @@ def compare_needs_on(cp: Path, qp: Path) -> dict:
 
 def compare_plus_am(p: Path, q: Path) -> str:
     """q (the needs-on profile's plugins.txt or loadorder.txt) against p (the copy's): PLUS_AM when q is p's lines in
-    p's order plus the four Another Millenia lines, else "differs: ..." with what differs. In this game's plugins.txt
-    a listed plugin is an active one (MO2 writes no '*'), so a line present is the plugin on."""
+    p's order plus the four Another Millenia lines, with each plugin of STEP_PLUGINS on the index of the copy's plugin
+    it replaces, else "differs: ..." with what differs. In this game's plugins.txt a listed plugin is an active one
+    (MO2 writes no '*'), so a line present is the plugin on."""
     am = {n.lower() for n in AM_PLUGINS}
+    back_to = {new.lower(): old for old, new in STEP_PLUGINS}
 
     def name(ln: str) -> str:
         return ln.lstrip("*").strip()
+
+    def as_copy(ln: str) -> str:   # a step plugin's line read as the line of the plugin it replaces
+        old = back_to.get(name(ln).lower())
+        return ln if old is None else ln[:len(ln) - len(ln.lstrip("*"))] + old
     a_, b_ = read_lines(p), read_lines(q)
-    rest = [ln for ln in b_ if name(ln).lower() not in am]
+    rest = [as_copy(ln) for ln in b_ if name(ln).lower() not in am]
     extra = [ln for ln in b_ if name(ln).lower() in am]
     why = []
     if rest != a_:
         why.append(f"beyond the Another Millenia lines: {first_diff(a_, rest)}")
+    step_got = [name(ln).lower() for ln in b_ if name(ln).lower() in back_to]
+    step_gone = [new for _, new in STEP_PLUGINS if new.lower() not in step_got]
+    if step_gone:
+        why.append("plugin lines of step t1 missing: " + ", ".join(step_gone))
+    if len(step_got) != len(set(step_got)):
+        why.append("a plugin line of step t1 repeats")
     got = {name(ln).lower() for ln in extra}
     gone = [n for n in AM_PLUGINS if n.lower() not in got]
     if gone:
@@ -449,7 +479,7 @@ def write(out: Path, st: dict) -> list[str]:
     n_am = sum(r["result"] == PLUS_AM for r in nq["files"])
     n_nc = sum(r["result"] in NOT_COMPARED for r in nq["files"])
     n_ne = len(nq["files"]) - n_eq - n_am - n_nc
-    others = f"other files {n_eq} equal, {n_am} the copy's plus the Another Millenia plugins, {n_ne} not, " \
+    others = f"other files {n_eq} equal, {n_am} the copy's with the Another Millenia and t1 plugins, {n_ne} not, " \
              f"{n_nc} not compared"
     (out / "needs_on_vs_copy.txt").write_text(
         f"{st['needs_on']} against {st['copy']}, outside saves\\\n"

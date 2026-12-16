@@ -15,6 +15,12 @@ works on that copy, with the game closed.
     uv run tools/fnv_mem.py xref 0x884EB0             call / jump sites and data words that name an address
     uv run tools/fnv_mem.py f32 0x11D044C [count]     floats at an address (u32, str likewise)
     uv run tools/fnv_mem.py who 0x6DAE050             the loaded module that holds an address
+    python tools/fnv_mem.py dump <folder>             the copy into another folder (the trial's image, Part 1m)
+    uv run tools/fnv_mem.py --image <folder> func ... any reading command on the copy in <folder>
+    uv run tools/fnv_mem.py --image <new> cmp <old> 0x447330-0x447943 0x63F7B0+0x20 ...
+        the byte runs that differ between the copy in <old> and the one in <new> over each range (start-end, end
+        exclusive, or start+length); each run disassembled in <new>, with the module of every jump, call or
+        address it names outside the exe
 
 `dump` needs no packages. The dump is the user's own game image: it stays on this machine and is
 never part of a release. Game settings: the value of a setting is at its address + 4.
@@ -121,6 +127,7 @@ def cmd_dump(args):
 
 class Image:
     def __init__(self, folder=MEM_DIR):
+        self.folder = folder
         self.data = (folder / "FalloutNV_image.bin").read_bytes()
         self.mods = []
         mod_file = folder / "modules.txt"
@@ -297,15 +304,63 @@ def cmd_values(img, args, kind):
         print(f"{addr + 4 * i:08X}  " + (f"{value:.6g}" if kind == "f32" else f"{value:08X}"))
 
 
+def parse_range(text):
+    if "+" in text:
+        a, n = text.split("+", 1)
+        return num(a), num(a) + num(n)
+    a, b = text.split("-", 1)
+    return num(a), num(b)
+
+
+def diff_runs(old, new, start, end, gap=4):
+    """(run_start, run_end) of the bytes that differ between the two copies over [start, end); runs closer than
+    `gap` bytes are joined."""
+    a, b = old.bytes(start, end - start), new.bytes(start, end - start)
+    runs = []
+    for i in range(min(len(a), len(b))):
+        if a[i] == b[i]:
+            continue
+        if runs and start + i - runs[-1][1] < gap:
+            runs[-1][1] = start + i + 1
+        else:
+            runs.append([start + i, start + i + 1])
+    return [tuple(r) for r in runs]
+
+
+def cmd_cmp(new, args):
+    old = Image(Path(args[0]))
+    print(f"; old {args[0]}, new {new.folder}")
+    total = 0
+    for text in args[1:]:
+        start, end = parse_range(text)
+        runs = diff_runs(old, new, start, end)
+        total += len(runs)
+        print(f"== {start:08X}-{end:08X}: {len(runs)} differing run(s)")
+        for rs, re_ in runs:
+            print(f"-- run {rs:08X}-{re_:08X} ({re_ - rs} bytes)")
+            print(f"   old {old.bytes(rs, re_ - rs).hex(' ')}")
+            print(f"   new {new.bytes(rs, re_ - rs).hex(' ')}")
+            # disassemble the new bytes from a little before the run, so the instruction that holds it is whole
+            disasm(new, max(start, rs - 8), end=min(end, re_ + 16))
+    print(f"; {total} differing run(s) in all")
+
+
 def main():
     args = sys.argv[1:]
     if not args:
         print(__doc__)
         return 2
+    folder = MEM_DIR
+    if args[0] == "--image":
+        folder = Path(args[1])
+        args = args[2:]
     cmd = args.pop(0)
     if cmd == "dump":
         return cmd_dump(args)
-    img = Image()
+    img = Image(folder)
+    if cmd == "cmp":
+        cmd_cmp(img, args)
+        return 0
     if cmd == "dis":
         cmd_dis(img, args)
     elif cmd == "func":

@@ -370,6 +370,11 @@
 // bSet3DGuard 1 (built in) the address is stored only when the node's virtual at +0x10 returns the node (a BSFadeNode),
 // the test the engine's other callers make; a plain NiNode is skipped and logged ("set3d guard: ref ..."). With 0 every
 // call goes on to the old target, and version 37 does what version 36 does.
+//
+// Version 38 (docs/modern-into-needs-on.md, D29; docs/publish-order.md, B): the rivals' readiness no longer asks for
+// the first 16 bytes at 0x4839C0. Those were Stewie's Tweaks' inline ([Inlines] bMisc 1), so version 37's rival part
+// was off in every game without it. The plugin never calls that function; it walks the form map, and form 0x14 giving
+// the player stays the condition. The bytes are logged and named: as read in lab, the engine's own, or other.
 
 #include <windows.h>
 #include <intrin.h>
@@ -391,7 +396,7 @@
 
 using namespace fnv;
 
-static const UInt32 kVersion = 37;
+static const UInt32 kVersion = 38;
 static_assert(sizeof(sight::Args) == 0x64, "the sight formula's 25 arguments take 0x64 bytes on the stack");
 
 // ---- the part of the xNVSE plugin interface used here (layout from xNVSE PluginAPI.h)
@@ -6071,7 +6076,7 @@ static NVSESerializationInterface* g_ser = nullptr;
 static UInt32 g_pluginHandle = 0;
 static void* g_spawnFn = nullptr;            // the spawn function (a base, three whole-number offsets from the player)
 static void* g_countFn = nullptr;            // the count function (a radius)
-static bool g_lookupBytesOk = false, g_lookupPlayerOk = false, g_rivalSetupDone = false;
+static bool g_lookupPlayerOk = false, g_rivalSetupDone = false;
 static rival::Store g_rivals;                // saved in the co-save (record NVRV)
 static rival::Trail g_trail;                 // not saved
 static rival::PartyRun g_runs[rival::kSlots];
@@ -6917,7 +6922,7 @@ static void RivalReadyCheck() {
 	if (g_rivalReadyLogged || !g_rivalSetupDone || !g_rivalTableTried) return;
 	g_rivalReadyLogged = true;
 	rival::ReadyIn in = { g_console != nullptr, g_console ? g_console->version : 0u, g_script != nullptr, g_ser != nullptr,
-		g_spawnFn != nullptr, g_rivalTableOk, g_lookupBytesOk, g_lookupPlayerOk };
+		g_spawnFn != nullptr, g_rivalTableOk, g_lookupPlayerOk };
 	const char* why = rival::ReadyWhy(in);
 	g_rivalReady = why == nullptr;
 	if (why) Log("rival: OFF (%s)", why);
@@ -6925,11 +6930,12 @@ static void RivalReadyCheck() {
 		g_countFn ? "" : " but the count (fClearRadius does nothing)");
 	if (g_rivalReady && !g_countFn) Log("rival: the count function did not compile; the clear rule (fClearRadius) is off");
 }
-// At DeferredInit: the form lookup's bytes, the player by the map, the two functions.
+// At DeferredInit: the form lookup's bytes (logged; version 38: no condition), the player by the map, the two functions.
 static void RivalSetup() {
 	g_rivalSetupDone = true;
 	LogBytes("the game's form lookup (0x4839C0)", kLookupFormById);
-	g_lookupBytesOk = memcmp(reinterpret_cast<void*>(kLookupFormById), kLookupFormByIdBytes, sizeof(kLookupFormByIdBytes)) == 0;
+	const char* lookupKind = rival::LookupKind(reinterpret_cast<const unsigned char*>(kLookupFormById), kLookupFormByIdBytes,
+		kLookupFormByIdEngine);
 	__try { g_lookupPlayerOk = LookupForm(kPlayerRefId) == Player() && Player() != nullptr; }
 	__except (EXCEPTION_EXECUTE_HANDLER) { g_lookupPlayerOk = false; }
 	if (g_script && g_script->CompileScript) {
@@ -6939,8 +6945,8 @@ static void RivalSetup() {
 		}
 		__except (EXCEPTION_EXECUTE_HANDLER) { Log("rival: FAULT 0x%08X while the functions were compiled", GetExceptionCode()); }
 	}
-	Log("rival: the form lookup %s; form 0x14 %s; the spawn function %s, the count function %s",
-		g_lookupBytesOk ? "starts as read" : "does NOT start as read", g_lookupPlayerOk ? "is the player" : "is NOT the player",
+	Log("rival: the form lookup's bytes are %s (not called, not a condition); form 0x14 %s; the spawn function %s, the count "
+		"function %s", lookupKind, g_lookupPlayerOk ? "is the player" : "is NOT the player",
 		g_spawnFn ? "compiled" : "NOT compiled", g_countFn ? "compiled" : "NOT compiled");
 	RivalReadyCheck();
 }

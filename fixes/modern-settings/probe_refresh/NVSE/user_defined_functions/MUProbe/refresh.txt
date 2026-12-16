@@ -1,0 +1,65 @@
+Begin Function {}
+
+	; MU Probe, the refresh (D26, Part 1k item 3). Registered by gr_MUProbeRefresh.txt as a main loop callback,
+	; every frame of game mode. Its clock is the trace's: GetSessionTime since the load line of MUProbe/trace.txt,
+	; whose start "*_MUPR_TT0" is valid once "*_MUPR_TPend" is 0 again after a load ("*_MUPR_TLoads" counts the
+	; loads, gl_MUProbe.txt).
+	; - The refresh: once after every load line, "*_MUPR_RfAt" seconds after it, the candidate of fact 69 on the
+	;   player ("*_MUPR_RfCand": 1 PlayerRef.RefreshAnimData, 2 UpdatePlayer3D), then one console line
+	;   "MUPR refresh <load> 1 cand <candidate> t <seconds after the load line>" (1: called; neither call gives an
+	;   answer). "*_MUPR_RfLoad" holds the last load refreshed.
+	; - The second load: when "*_MUPR_RlAt" is above 0, once in a session, that many seconds after the first load
+	;   line: "MUPR reload <load> <seconds>", then con_LoadGame of the save FinalStart ("*_MUPR_RlDone" 1).
+
+	int iMUPRLoad = 0
+	int iMUPRDone = 0
+	int iMUPRCand = 0
+	float fMUPRT = 0
+	float fMUPRAt = 0
+	float fMUPRV = 0
+
+	iMUPRLoad = Player.AuxVarGetFlt "*_MUPR_TLoads"
+	if iMUPRLoad < 1
+		return
+	endif
+	fMUPRV = Player.AuxVarGetFlt "*_MUPR_TPend"
+	if fMUPRV
+		return
+	endif
+	fMUPRT = GetSessionTime
+	fMUPRV = Player.AuxVarGetFlt "*_MUPR_TT0"
+	fMUPRT = fMUPRT - fMUPRV
+
+	iMUPRDone = Player.AuxVarGetFlt "*_MUPR_RfLoad"
+	if iMUPRDone < iMUPRLoad
+		fMUPRAt = Player.AuxVarGetFlt "*_MUPR_RfAt"
+		if fMUPRT >= fMUPRAt
+			Player.AuxVarSetFlt "*_MUPR_RfLoad" iMUPRLoad
+			iMUPRCand = Player.AuxVarGetFlt "*_MUPR_RfCand"
+			if iMUPRCand == 2
+				UpdatePlayer3D
+			else
+				PlayerRef.RefreshAnimData
+			endif
+			PrintC "MUPR refresh %.0f 1 cand %.0f t %.2f" iMUPRLoad iMUPRCand fMUPRT
+		endif
+	endif
+
+	fMUPRAt = Player.AuxVarGetFlt "*_MUPR_RlAt"
+	if fMUPRAt <= 0
+		return
+	endif
+	if iMUPRLoad != 1
+		return
+	endif
+	fMUPRV = Player.AuxVarGetFlt "*_MUPR_RlDone"
+	if fMUPRV
+		return
+	endif
+	if fMUPRT >= fMUPRAt
+		Player.AuxVarSetFlt "*_MUPR_RlDone" 1
+		PrintC "MUPR reload %.0f %.2f" iMUPRLoad fMUPRT
+		con_LoadGame "FinalStart"
+	endif
+
+End

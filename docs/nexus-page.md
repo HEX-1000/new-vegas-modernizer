@@ -1,7 +1,34 @@
 # Nexus page draft: New Vegas Modernizer - NVCombat
 
-Draft of 2026-12-10 for step 3 of `docs/release-plan.md`. The form is filled from this file in step 7, after the
-user's yes. Nothing here is uploaded yet.
+Draft of 2026-12-10 for step 3 of `docs/release-plan.md`; the page went live from it the same day
+(https://www.nexusmods.com/newvegas/mods/100983) and the description below matches the live one as changed by hand
+on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for release 0.38.0 (`docs/publish-order.md`,
+C 3): the section "Update to 0.38.0" says what to do on the form, and the description below is the new text.
+Nothing of 0.38.0 is uploaded yet; the form is filled after the GitHub release and the user's yes.
+
+## Update to 0.38.0 (on the live page's edit form)
+
+1. Files tab, add a file: the zip `NVCombat-0.38.0.zip` downloaded from the GitHub release `v0.38.0` (its sha256 the
+   one `tools/make_release.py` printed). Name "NVCombat 0.38.0", version 0.38.0, category Main Files, description
+   "The DLL (version 38), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas
+   Script Extender (xNVSE), minimum 6.3.10b, as on 0.37.0's file. If the form offers to replace or update the old
+   file, choose "NVCombat 0.37.0".
+2. The old file "NVCombat 0.37.0": category Old Versions (not deleted).
+3. The mod's version: 0.38.0.
+4. Changelog, version 0.38.0, the two lines of "Changelog" below.
+5. Description: the text of "Description" below, pasted whole. What changed against the live text: the rival
+   bullet, the Stewie's Tweaks line under Requirements, the new section "Players of FNV Wild Card 5.8", and a
+   second paragraph under Uninstall.
+6. Check on the public page (not logged in): version 0.38.0, the new file "Safe to use" after the virus scan, the
+   requirement card, the changelog tab, the description's link to the note opens.
+
+## Changelog
+
+0.38.0:
+- Fixed: the rival part was off in a game without Stewie's Tweaks' inline at 0x4839C0 ([Inlines] bMisc = 1); NVCombat.log said "rival: OFF". NVCombat never calls that function, so 0.38.0 only logs which code it finds there. The rivals need no other mod now.
+- Nothing else changed: the INI, both tables and the Stewie's Tweaks fragment are the files of 0.37.0.
+
+0.37.0: first release.
 
 ## Form fields
 
@@ -9,10 +36,10 @@ user's yes. Nothing here is uploaded yet.
 |---|---|
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
-| Version | 0.37.0 |
+| Version | 0.38.0 (0.37.0 until the update) |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
-| Main file | `NVCombat-0.37.0.zip` from the GitHub release `v0.37.0` (step 6), name "NVCombat 0.37.0", description "The DLL, the INI, the two tables and the Stewie's Tweaks fragment." |
+| Main file | `NVCombat-0.38.0.zip` from the GitHub release `v0.38.0`, name "NVCombat 0.38.0" ("Update to 0.38.0", step 1). Until then `NVCombat-0.37.0.zip` from `v0.37.0`, name "NVCombat 0.37.0", description "The DLL, the INI, the two tables and the Stewie's Tweaks fragment." |
 | Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
 | AI content tag | AI-Generated Content (AI wrote most of the code); AI Media (AI wrote the page text and the README) |
 | AI training / tool use permission | Allowed (decision 9) |
@@ -61,7 +88,9 @@ patched; please attach it to a bug report.
   remember a lost fight, and take it up again from where they fled. Robots and turrets always fight.
 - NPCs outdoors who have you in their line of sight see you from further away, more by day than at night.
 - Rivals: a nameless gang man who gave way to you and got away comes back days later along your trail, with a
-  name, a better weapon and his men.
+  name, a better weapon and his men. Since 0.38.0 the rivals need no other mod (in 0.37.0 they stayed off in a
+  game without Stewie's Tweaks' `[Inlines] bMisc` inline); JIP LN NVSE gives them their names and their walk
+  toward you.
 
 **Other**
 - Pad rumble by kind (stronger hits, no rumble on every shot, a rumble at your death).
@@ -70,7 +99,13 @@ patched; please attach it to a bug report.
 **Requirements**
 - Fallout: New Vegas 1.4.0.525, xNVSE 6.3.10 or later.
 - Optional: JIP LN NVSE (rivals' names and their walk toward you), Stewie's Tweaks (keeps the mouse wheel from
-  changing the camera), a sprint mod (the sprint camera; Enhanced Movement in the author's list), a gamepad (rumble, the stick's turn).
+  changing the camera; since 0.38.0 nothing else of NVCombat needs it), a sprint mod (the sprint camera; Enhanced
+  Movement in the author's list), a gamepad (rumble, the stick's turn).
+
+**Players of FNV Wild Card 5.8.** The list ships Stewie's Tweaks 9.70 with `[Inlines] bMisc = 1`, which puts a
+faulty "is this list empty" test into the game; in the author's copy the player then, in some starts, could not
+draw a weapon. This is not NVCombat's fault and NVCombat does not change it. Cause, measurements and how to check
+your own game: https://github.com/HEX-1000/new-vegas-modernizer/blob/main/docs/findings/list-empty-test.md
 
 **Compatibility**
 - Use one third-person camera mod. NVCombat writes the game's camera settings every frame; another mod that
@@ -91,6 +126,9 @@ patched; please attach it to a bug report.
 **Uninstall.** Remove the files. Rivals live in NVCombat's record in the save's co-save; without the DLL nothing
 reads it. A gang man put away after his escape stays disabled in older saves, and a rival in the world loses his
 name. Details in `NVCombat_README.md`.
+
+One player reported broken camera and movement in a save after removing NVCombat in the middle of a game, while a
+save from before the install was fine. The cause is not known yet; keep a save from before you install NVCombat.
 
 **How it was made.** The code, the tools and the documents were written by Claude (Anthropic) in Claude Code,
 models Fable 5.2, Opus 5.5 and Sonnet 5.5, working under the author's direction. The author set the goals, made

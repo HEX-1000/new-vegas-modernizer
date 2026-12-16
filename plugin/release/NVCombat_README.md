@@ -1,4 +1,4 @@
-# NVCombat 0.37.0
+# NVCombat 0.38.0
 
 An xNVSE plugin (one DLL) for Fallout: New Vegas 1.4.0.525. It adds an over-the-shoulder third-person camera with
 an aim camera, movement with weight and turning, NPC group tactics and a flight decision, NPC sight by light,
@@ -14,6 +14,25 @@ has not been run without that list. By its source it needs only the game at 1.4.
 that also use another mod say so. If you run it in another setup, `NVCombat.log` (below) shows what it found and
 what it patched; a report with that log helps.
 
+## Changes in 0.38.0
+
+- Rivals no longer depend on Stewie's Tweaks. Version 37 (0.37.0) started the rival part only when the first 16
+  bytes of the game's function at 0x4839C0 were the code that Stewie's Tweaks writes there with `[Inlines] bMisc =
+  1`, as in the author's list. In any other game the rivals stayed off and `NVCombat.log` said "rival: OFF (the
+  game's form lookup (0x4839C0) does not start as read)". NVCombat never calls that function, so version 38 only
+  logs which code it found ("rival: the form lookup's bytes are ... (not called, not a condition)").
+- Nothing else changed. The INI, both tables and the Stewie's Tweaks fragment are the files of 0.37.0.
+
+## Players of FNV Wild Card 5.8
+
+FNV Wild Card 5.8 ships Stewie's Tweaks 9.70 with `[Inlines] bMisc = 1`. In 9.70 that setting replaces one of the
+engine's list tests with code that can call a list empty when it is not, so some lists can come out short while
+the game loads its data. In the author's copy the player then, in some starts, could not draw a weapon. This is not
+NVCombat's fault, and NVCombat does not change it. The DLL of Stewie's Tweaks 10.05 holds the right test (read in
+the file; 10.05 was not run in the author's copy). The cause, the
+measurements and how to check your own game:
+https://github.com/HEX-1000/new-vegas-modernizer/blob/main/docs/findings/list-empty-test.md
+
 ## Requirements
 
 - Fallout: New Vegas 1.4.0.525 (the plugin checks the runtime version and does not load on another).
@@ -22,7 +41,8 @@ what it patched; a report with that log helps.
   - JIP LN NVSE: rivals get their names and their order to walk toward you through two JIP commands
     (`SetRefName`, `TravelToRef`). Without JIP the rivals still come back, without a name and without that order.
   - Stewie's Tweaks: reads `NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini`, which stops the mouse wheel from
-    changing the camera distance or the view. Without it the file does nothing.
+    changing the camera distance or the view. Without it the file does nothing. Since 0.38.0 no other part of
+    NVCombat depends on Stewie's Tweaks.
   - A sprint mod (Enhanced Movement in the author's list): the dynamic camera's sprint pose reads speeds above
     the run speed, which the game alone does not reach.
   - A gamepad, for the rumble filter and the turn by the stick's angle.
@@ -109,10 +129,17 @@ settings, each patched place and any fault.
 
 ## Uninstall
 
-Remove the mod (MO2) or the files of the zip. The game is then as without it, except for rivals: NVCombat keeps
-its rivals in its own record in the save's co-save (the `.nvse` file); with the DLL gone nothing reads that record.
-A gang man who had been put away after his escape stays disabled in saves made before the removal, and a rival
-who is in the world keeps his gear but loses his name when the game is loaded.
+Remove the mod (MO2) or the files of the zip.
+
+Rivals: NVCombat keeps its rivals in its own record in the save's co-save (the `.nvse` file); with the DLL gone
+nothing reads that record. A gang man who had been put away after his escape stays disabled in saves made before
+the removal, and a rival who is in the world keeps his gear but loses his name when the game is loaded.
+
+Camera and movement: one player reported that after removing NVCombat in the middle of a game, the save they went
+on with had broken camera and movement (first person showed the character's own shoulder and hat; in third person
+the character did not face the camera's way, the keys walked the wrong way and the mouse look was fast and
+erratic), while a save from before the install was fine. The cause is not known yet. Until it is, keep a save from
+before you install NVCombat.
 
 ## Credits
 

@@ -18,6 +18,8 @@ rehearsal, to read the rows' places on the screen.
 the original profile's Spike save as the copy's does, so the reload answers the "content no longer present" dialog
 there too. --original is the same as --profile "FNV Wild Card - Hardcore - Performance Mode" plus the original's
 own rules (the lamps, no dialog); the two are not given together.
+--pad: leg start keeps a connected pad on (noted) instead of asking for it to go off; for a start the user plays
+with the pad. The other legs drive the mouse and keys and are not tried with a pad on.
 wait-check: Part A2. `coc` to the Prospector Saloon, the needs read, the wait menu by T, pictures at 1 and 24 hours
 (Right 30 times, the slider stops at 24) and after Tab closes it, the needs read again (wait-needs.json). Exit 1 if a need is not 0.
 
@@ -173,20 +175,31 @@ def dark(path: str, box: tuple) -> int:
     return sum(1 for r, g, b in im.getdata() if r + g + b < 330)  # type: ignore[misc]
 
 
-def menu_seen(path: Path) -> str:
-    """'list', 'pause' or 'world' from a picture. Measured in the rehearsal (2026-12-07): the pause menu's box has
-    over 2000 orange pixels (the world under 10), the load list's rows over 3000 (closed under 50).
+LIST_HEAD = (400, 5, 520, 28)   # the "Characters" title over the list of the needs-on profile and the trial
+
+
+def menu_kind(small: str) -> str:
+    """'list', 'pause' or 'world' from a 960x540 picture. Measured in the rehearsal (2026-12-07): the pause menu's
+    box has over 2000 orange pixels (the world under 10), the load list's rows over 3000 (closed under 50).
     The needs-on start (2026-12-13): Goodsprings' sand in the box at the end of frame pass 1 gave 2622 orange
     pixels, so the menu also needs its dark see-through box: open over sky and over sand 17372 and 17618 of 22876
-    pixels darker than 330 (r+g+b); the sand picture 1053, the Pip-Boy's 1326 (orange 2822)."""
-    shot(path)
-    small = str(path.with_name(path.stem + "_small.png"))
-    if orange(small, (400, 30, 620, 465)) > 1000:
+    pixels darker than 330 (r+g+b); the sand picture 1053, the Pip-Boy's 1326 (orange 2822).
+    The list of the needs-on profile and of the trial is titled "Characters" (one row per save, newest first, the
+    rows where the original's stand). With two rows (trial start A, 2026-12-13) its rows gave 511 orange pixels, under
+    the rows' line; the title gives 171 to 184 in needs-on's pictures and 280 in the trial's, every other picture of
+    reference/ (barter, container, wait, Pip-Boy, pause, world, the dialog's loading screen) 110 or fewer."""
+    if orange(small, (400, 30, 620, 465)) > 1000 or orange(small, LIST_HEAD) > 150:
         return "list"
     box = (812, 185, 945, 357)
     if orange(small, box) > 1000 and dark(small, box) > 10000:
         return "pause"
     return "world"
+
+
+def menu_seen(path: Path) -> str:
+    """A picture of the game, then menu_kind on its small copy."""
+    shot(path)
+    return menu_kind(str(path.with_name(path.stem + "_small.png")))
 
 
 def heap_now():
@@ -241,6 +254,7 @@ class Ctx:
         self.mo2: Path = a.mo2
         self.original: bool = a.original
         self.short: bool = a.short
+        self.pad: bool = getattr(a, "pad", False)
         self.profile = ORIGINAL if a.original else (getattr(a, "profile", None) or COPY)
         self.g = None
         self.leg = ""
@@ -477,7 +491,9 @@ def leg_start(c: Ctx):
                          f"LOAD list, then 'start' again")
     pad = "GetController"
     v = c.read([pad], "the pad")
-    if v.get(pad) == 1.0:
+    if v.get(pad) == 1.0 and c.pad:
+        c.note("the pad is connected; --pad: kept on (a start played by hand with the pad)")
+    elif v.get(pad) == 1.0:
         c.cue("Switch the pad off now (DS4Windows or unplug). Then wait.")
         for _ in range(12):
             c.wait(10.0)
@@ -782,6 +798,8 @@ def main(argv=None) -> int:
     p.add_argument("--original", action="store_true")
     p.add_argument("--profile", default=None, help=f"the MO2 profile (default {COPY!r})")
     p.add_argument("--short", action="store_true")
+    p.add_argument("--pad", action="store_true",
+                   help="leg start keeps a connected pad on instead of waiting for it to go off (a start by hand)")
     p.add_argument("cmd", choices=["run", "menu-probe", "wait-check"] + LEGS)
     p.add_argument("--from", dest="from_leg", choices=LEGS, default="start")
     p.add_argument("--yes-dialog", type=int, nargs=2, default=None, metavar=("X", "Y"),

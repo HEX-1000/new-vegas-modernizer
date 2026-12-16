@@ -1,10 +1,15 @@
 ; MU Probe: run at every game load by JIP LN's script runner (the gl_ prefix). See gr_MUProbe.txt.
-; The two key handlers are removed and added again, so each stands once whether or not a load clears them, and
-; key 2 starts again at release 1 after every load.
+; The three key handlers are removed and added again, so each stands once whether or not a load clears them. It also
+; counts the load for the trace (Part 1d) and switches the hide of RB off (Part 1h).
 
 ref rMUPRFn
+int iMUPRLoads = 0
 
-Player.AuxVarSetFlt "*_MUPR_Step" 0
+; the trace (Part 1d): count this load and let the trace's next game-mode frame print its "MUPT load <n>" line
+iMUPRLoads = Player.AuxVarGetFlt "*_MUPR_TLoads"
+iMUPRLoads = iMUPRLoads + 1
+Player.AuxVarSetFlt "*_MUPR_TLoads" iMUPRLoads
+Player.AuxVarSetFlt "*_MUPR_TPend" 1
 
 rMUPRFn = Player.AuxVarGetRef "*_MUPR_Read"
 if IsFormValid rMUPRFn
@@ -16,4 +21,16 @@ rMUPRFn = Player.AuxVarGetRef "*_MUPR_Lift"
 if IsFormValid rMUPRFn
 	SetOnKeyDownEventHandler rMUPRFn 0 66
 	SetOnKeyDownEventHandler rMUPRFn 1 66
+endif
+
+; the hide of RB (key 3, F7; Part 1h): its handler stands once, and every load begins with the hide off
+rMUPRFn = Player.AuxVarGetRef "*_MUPR_Hide"
+if IsFormValid rMUPRFn
+	SetOnKeyDownEventHandler rMUPRFn 0 65
+	SetOnKeyDownEventHandler rMUPRFn 1 65
+endif
+if Player.AuxVarGetFlt "*_MUPR_Hid"
+	Player.AuxVarSetFlt "*_MUPR_Hid" 0
+	EnableButton 512
+	PrintC "MUPR hide off at the load"
 endif

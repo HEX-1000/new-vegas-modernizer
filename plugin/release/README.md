@@ -10,6 +10,11 @@ where the value came from.
 Check: `python tools/release_ini_check.py "<the copy's NVCombat.ini>"`. On 2026-12-10 it printed 218 keys, no
 unknown key, no reader limit broken, and only the 29 lines below marked "start value"; `release_ini_check: passed`.
 
+0.38.0 (2026-12-17): the copy's INI is the same file (last written 2026-12-09 21:06), and the check printed
+`release_ini_check: passed (0 problems)` again. `plugin/release/NVCombat.ini`, both tables, the fragment,
+`plugin/THIRD_PARTY.md` and `LICENSE` have no change against the tag `v0.37.0`; only the DLL (version 38) and
+`NVCombat_README.md` differ.
+
 ## The rule
 
 A feature is on only if it is on in the copy's INI and `docs/feature-plan.md` or `MODLOG.md` records an in-game
@@ -87,3 +92,8 @@ Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and
 | Rivals in the co-save record; disabled put-aways; the name set again after each load | `plugin/src/main.cpp` `RivalSave`, `RivalLoad`, `RivalPutAwaySend`, the `SetRefName` after a load; `docs/feature-plan.md` F7 (JIP's name map keyed by address) |
 | Credits, AI disclosure, licence | `README.md`, `plugin/THIRD_PARTY.md`, `LICENSE` |
 | Nexus tags and permission fields | `docs/handoff-publish.md` (articles 28 and 180, read again on 2026-12-10); `docs/release-plan.md` decision 9 |
+| 0.38.0: version 37 started the rivals only with Stewie's code at 0x4839C0; its "rival: OFF" text; NVCombat never calls that function; version 38 logs the kind of code | `plugin/README.md`, "Version 38"; `ReadyWhy` in `plugin/src/rival_math.h` at the tag `v0.37.0`; `plugin/src/main.cpp` `RivalSetup` |
+| 0.38.0: nothing else changed; the INI, tables and fragment are 0.37.0's | `git diff v0.37.0` on those files, empty on 2026-12-17; `MODLOG.md`, 2026-12-15 night, "NVCombat 38 built" ("Nothing else of NVCombat changed" in `plugin/README.md`, "Version 38") |
+| Version 38 played: in needs-on since 2026-12-15, "rival: ready" | `MODLOG.md`, 2026-12-15 night (Part 3) and 2026-12-17 (Part 4: "rival: ready", Gage returned and died, "104326 camera frames, 0 faults") |
+| FNV Wild Card 5.8 ships Stewie's Tweaks 9.70 with `bMisc = 1`; short lists; the weapon not drawn; 10.05's DLL holds the right test, not run here | `docs/findings/list-empty-test.md` |
+| The report of broken camera and movement after removal mid-game; cause not known | `docs/handoff-publish.md`, comments of 2026-12-11 (Calixo69) and "Open" |

@@ -859,10 +859,13 @@ inline int LastStandRefs(const Store& st, int rankMax, unsigned* out, int n) {
 }
 
 // ---- what turns the part off (item 10): the first cause that holds, or null when every part is there
+// Version 38: the first 16 bytes of the game's form lookup (0x4839C0) are no cause. The plugin never calls that
+// function; it walks the form map itself, and lookupPlayer is the walk's own test. The bytes the check asked for were
+// Stewie's Tweaks' inline ([Inlines] bMisc 1), so the part was off in every game without it.
 struct ReadyIn {
 	bool console;          // the console interface is there
 	unsigned consoleVersion;
-	bool script, serialization, spawnCompiled, table, lookupBytes, lookupPlayer;
+	bool script, serialization, spawnCompiled, table, lookupPlayer;
 };
 inline const char* ReadyWhy(const ReadyIn& r) {
 	if (!r.console) return "the console interface is missing";
@@ -871,9 +874,15 @@ inline const char* ReadyWhy(const ReadyIn& r) {
 	if (!r.serialization) return "the serialization interface is missing";
 	if (!r.spawnCompiled) return "the spawn function did not compile";
 	if (!r.table) return "the table is missing or has no base";
-	if (!r.lookupBytes) return "the game's form lookup (0x4839C0) does not start as read";
 	if (!r.lookupPlayer) return "the form map does not give the player for form 0x14";
 	return nullptr;
+}
+// Version 38: what the form lookup's first 16 bytes are, for the log only. lab: the run read in the `lab` image
+// (Stewie's inline); engine: the game's own function (M2, bMisc 0).
+inline const char* LookupKind(const unsigned char* at, const unsigned char* lab, const unsigned char* engine) {
+	if (!memcmp(at, lab, 16)) return "as read in lab (Stewie's Tweaks' inline)";
+	if (!memcmp(at, engine, 16)) return "the engine's own";
+	return "other";
 }
 
 // ---- the co-save record (item 12): type NVRV, version 1

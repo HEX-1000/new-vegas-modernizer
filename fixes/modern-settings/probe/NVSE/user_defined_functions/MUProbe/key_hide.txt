@@ -1,0 +1,25 @@
+Begin Function {int iMUPRKey}
+
+	; MU Probe, key 3 (F7): the hide of RB (D24, leg H, phases b and c). Each press switches "*_MUPR_Hid". On: the
+	; trace (trace.txt) calls DisableButton 512 in every game-mode frame, as Dynamic Controller's DCMuMenuDown does.
+	; Off: EnableButton 512 once here. One line at each press: "MUPR hide on" or "MUPR hide off".
+	; gl_MUProbe.txt switches the state off at every load. Design: docs/modern-into-needs-on.md, Part 1h, item 2.
+
+	int iMUPRHid = 0
+
+	if MenuMode
+		return
+	endif
+
+	iMUPRHid = Player.AuxVarGetFlt "*_MUPR_Hid"
+	if iMUPRHid
+		Player.AuxVarSetFlt "*_MUPR_Hid" 0
+		EnableButton 512
+		PrintC "MUPR hide off"
+	else
+		Player.AuxVarSetFlt "*_MUPR_Hid" 1
+		DisableButton 512
+		PrintC "MUPR hide on"
+	endif
+
+End

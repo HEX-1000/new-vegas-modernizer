@@ -8,10 +8,24 @@ third and first person. Other games (Mafia: Definitive Edition among them) were 
 single mechanics; none is copied.
 
 Everything here was made for and tested in that one modlist copy. NVCombat, the xNVSE plugin in `plugin/`, is
-packaged: [NVCombat 0.37.0](https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.37.0), also on
+packaged: [NVCombat 0.38.0](https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.38.0), also on
 [Nexus Mods](https://www.nexusmods.com/newvegas/mods/100983) (the DLL, its
 INI and tables; install notes in the zip's `NVCombat_README.md`). The other parts are source only: several patch
 other authors' mods that you need to own and install yourself.
+
+The played profile is the copy's Hardcore Performance profile with the hardcore needs on (`[NoDelete] MU Hardcore
+Performance Needs On`), this repository's mods, and from the list's Modern Mode profile the interface (M.U.X.),
+the sights (B42 Optics in place of PSRO), Real Time Reflections and Feminine Sound Variants. It was confirmed in a
+play session on 2026-12-16 and is frozen; the plan and every check are in `docs/modern-into-needs-on.md`.
+
+## A fault found in the list
+
+FNV Wild Card 5.8 ships Stewie's Tweaks 9.70 with `[Inlines] bMisc = 1`. In 9.70 that setting puts a faulty
+"is this list empty" test into the game, and lists can come out short while the data loads. In this copy the
+player then, in some starts, could not draw a weapon. The note
+[`docs/findings/list-empty-test.md`](docs/findings/list-empty-test.md) has the two byte runs, the measurements,
+how to check your own game and the remedies; the DLL of Stewie's Tweaks 10.05 holds the right test. The played
+profile carries the project's own remedy, `zMUAnimList.dll` (`plugin/README.md`, last section).
 
 ## In the game
 
@@ -58,13 +72,13 @@ Before and after, the device raised:
 
 | Folder | What it is |
 |---|---|
-| `plugin/` | NVCombat, an xNVSE plugin (C++): third-person camera, aim and action camera, power armor camera, movement weight and turning, squad and flight behaviour of NPCs (F10), rumble filter, rivals, a load-crash guard. Settings in `NVCombat.ini`. Build and install notes in `plugin/README.md`. |
+| `plugin/` | NVCombat, an xNVSE plugin (C++): third-person camera, aim and action camera, power armor camera, movement weight and turning, squad and flight behaviour of NPCs (F10), rumble filter, rivals, a load-crash guard. Settings in `NVCombat.ini`. Build and install notes in `plugin/README.md`. Also the separate plugin `zMUAnimList.dll`, the remedy for the fault above. |
 | `aim-assist/` | MU Aim Assist: pad aim that takes the hostile nearest the crosshair and follows it while aim is held. |
 | `pad-tap/` | MU Pad Tap: on the pad, a tap of RB gives JAM's bullet time, a hold gives B42 Bash's melee hit. |
 | `flashlight/` | MU Flashlight: a reach light added to Pointlight Pip-Light, so the light reaches far walls and open ground. |
 | `glove-first-person/` | MU First Person Left Glove: builds first-person left-glove meshes that hold both the armor's glove and the bare hand, and a script that shows the hand while the handheld Pip-Boy is up and the glove otherwise. It also guards a Dragbody outfit that crashed the first-person body. |
 | `pipboy-clock-fix/` | Generator for a fixed clock script of Pip-Boy 2500 - High Poly Remake (the date drums turned from wherever they stood). |
-| `fixes/` | Another Millenia balance (no AM gun above 1.15x the DPS of its vanilla peer) and a map-menu crash fix for Fast Travel Expenses. |
+| `fixes/` | Another Millenia balance (no AM gun above 1.15x the DPS of its vanilla peer); a map-menu crash fix for Fast Travel Expenses; a repair of the Another Millenia shop vendor's face data, which crashed the game (`millenia-shop-vendor`); the settings of the Modern Mode mods in the played profile, among them the thicker crosshair, which also installs `zMUAnimList.dll` (`modern-settings`); and the Ranger helmet's eye meshes without their point light (`ranger-eye-light`, not in the played profile). |
 | `tools/` | Python and PowerShell tools used during development: ESP/NIF/BSA readers, measurement and video review scripts, game drivers, table generators. Many are one-off and tied to a step of the work. |
 | `playthrough/` | Item, perk and conflict lists for the current character. |
 | `docs/`, `reference/` | Designs, decisions, measurements and results. `MODLOG.md` is the full work log; `NOTES.md` holds engine and modlist facts. The captures and logs they name are not in the repository (`reference/DELETED.md`). |

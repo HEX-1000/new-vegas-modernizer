@@ -1,0 +1,192 @@
+Begin Function {}
+
+	; MU Probe, the trace (D19). Registered by gr_MUProbe.txt as a main loop callback, every frame of game mode;
+	; needs no key. Design: docs/modern-into-needs-on.md, Part 1d.
+	; At the first game-mode frame after a load (gl_MUProbe.txt raises "*_MUPR_TPend" and counts the loads in
+	; "*_MUPR_TLoads") one line "MUPT load <n> ... controller <GetController> x <X> y <Y>". After it one line each
+	; frame on which a field differs from the last line printed:
+	; "MUPT <s> fp <IsPC1stPerson> out <IsWeaponOut> act <GetAnimAction> idle <IsIdlePlaying> wpn <weapon form>
+	; sq <IsButtonPressed 16384> lt <left trigger over half> rt <right trigger over half> ls <IsButtonPressed 64>
+	; kr <IsKeyPressed 19, the R key> mv <IsMoving> clip <GetCurrentAmmoRounds> jvs <JVS.iSprint, -1 not read>
+	; ctl <controls mask> btn <buttons mask> hid <the probe's hide of RB> vm <GetVATSMode> x <player X> y <player Y>".
+	; <s> is the seconds since the load line
+	; (JIP LN's GetSessionTime, real time). The masks are part_input's: bit n of ctl is IsControlDisabled n (0 to
+	; 27), btn the pad buttons IsButtonDisabled answers 1 for. x and y are whole game units and take no part in the
+	; test for a change, so a walk prints no line by itself (Part 1e, item 1).
+	; The load line has no hid and vm (a format string takes at most 20 variables): a second line "MUPT load <n> hid
+	; <hid> vm <vm>" follows it. At most 3000 lines after each load line, then "MUPT cap" and nothing more until the next load.
+	; The hide of RB (Part 1h, key 3, F7): while "*_MUPR_Hid" is 1 every frame begins with DisableButton 512, before
+	; any read and also after the cap, so that btn shows it in the same frame. ctl is JIP LN's answer from the pad mask
+	; with a pad connected, 1 for a control whose button is not hidden (fact 54).
+	; The last values printed are kept in "*_MUPR_TL<field>" (temporary aux variables: a load does not clear them).
+
+	int iMUPRFp = 0
+	int iMUPROut = 0
+	int iMUPRAct = 0
+	int iMUPRIdle = 0
+	int iMUPRSq = 0
+	int iMUPRLt = 0
+	int iMUPRRt = 0
+	int iMUPRLs = 0
+	int iMUPRKr = 0
+	int iMUPRMv = 0
+	int iMUPRClip = 0
+	int iMUPRJvs = 0
+	int iMUPRCtl = 0
+	int iMUPRBtn = 0
+	int iMUPRPad = 0
+	int iMUPRHid = 0
+	int iMUPRVm = 0
+	int iMUPRI = 0
+	int iMUPRBit = 0
+	int iMUPRN = 0
+	int iMUPRLoad = 0
+	int iMUPRChg = 0
+	float fMUPRV = 0
+	float fMUPRT = 0
+	float fMUPRX = 0
+	float fMUPRY = 0
+	ref rMUPRWpn
+	ref rMUPRLastW
+	ref rMUPRJvsFn
+
+	iMUPRHid = Player.AuxVarGetFlt "*_MUPR_Hid"
+	if iMUPRHid
+		DisableButton 512
+	endif
+
+	iMUPRLoad = Player.AuxVarGetFlt "*_MUPR_TLoads"
+	if iMUPRLoad < 1
+		return
+	endif
+	iMUPRN = Player.AuxVarGetFlt "*_MUPR_TN"
+	if Player.AuxVarGetFlt "*_MUPR_TPend"
+		iMUPRN = 0
+	elseif iMUPRN > 3000
+		return
+	endif
+
+	iMUPRFp = IsPC1stPerson
+	iMUPROut = Player.IsWeaponOut
+	iMUPRAct = Player.GetAnimAction
+	iMUPRIdle = Player.IsIdlePlaying
+	rMUPRWpn = Player.GetEquippedObject 5
+	iMUPRSq = IsButtonPressed 16384
+	fMUPRV = GetLeftTrigger
+	if fMUPRV > 0.5
+		iMUPRLt = 1
+	endif
+	fMUPRV = GetRightTrigger
+	if fMUPRV > 0.5
+		iMUPRRt = 1
+	endif
+	iMUPRLs = IsButtonPressed 64
+	iMUPRKr = IsKeyPressed 19
+	iMUPRMv = Player.IsMoving
+	iMUPRClip = Player.GetCurrentAmmoRounds
+	iMUPRJvs = -1
+	rMUPRJvsFn = Player.AuxVarGetRef "*_MUPR_TJvsFn"
+	if IsFormValid rMUPRJvsFn
+		Call rMUPRJvsFn
+		iMUPRJvs = Player.AuxVarGetFlt "*_MUPR_TJv"
+	endif
+	iMUPRI = 0
+	iMUPRBit = 1
+	while iMUPRI <= 27
+		if IsControlDisabled iMUPRI
+			iMUPRCtl = iMUPRCtl + iMUPRBit
+		endif
+		iMUPRI = iMUPRI + 1
+		iMUPRBit = iMUPRBit * 2
+	loop
+	iMUPRBit = 1
+	while iMUPRBit <= 32768
+		if IsButtonDisabled iMUPRBit
+			iMUPRBtn = iMUPRBtn + iMUPRBit
+		endif
+		iMUPRBit = iMUPRBit * 2
+	loop
+	iMUPRVm = GetVATSMode
+	fMUPRX = Player.GetPos X
+	fMUPRY = Player.GetPos Y
+
+	if Player.AuxVarGetFlt "*_MUPR_TPend"
+		Player.AuxVarSetFlt "*_MUPR_TPend" 0
+		fMUPRV = GetSessionTime
+		Player.AuxVarSetFlt "*_MUPR_TT0" fMUPRV
+		iMUPRPad = GetController
+		PrintC "MUPT load %.0f fp %.0f out %.0f act %.0f idle %.0f wpn %i sq %.0f lt %.0f rt %.0f ls %.0f kr %.0f mv %.0f clip %.0f jvs %.0f ctl %.0f btn %.0f controller %.0f x %.0f y %.0f" iMUPRLoad iMUPRFp iMUPROut iMUPRAct iMUPRIdle rMUPRWpn iMUPRSq iMUPRLt iMUPRRt iMUPRLs iMUPRKr iMUPRMv iMUPRClip iMUPRJvs iMUPRCtl iMUPRBtn iMUPRPad fMUPRX fMUPRY
+		PrintC "MUPT load %.0f hid %.0f vm %.0f" iMUPRLoad iMUPRHid iMUPRVm
+		iMUPRChg = 2
+	else
+		rMUPRLastW = Player.AuxVarGetRef "*_MUPR_TLWpn"
+		if rMUPRWpn != rMUPRLastW
+			iMUPRChg = 1
+		elseif iMUPRFp != (Player.AuxVarGetFlt "*_MUPR_TLFp")
+			iMUPRChg = 1
+		elseif iMUPROut != (Player.AuxVarGetFlt "*_MUPR_TLOut")
+			iMUPRChg = 1
+		elseif iMUPRAct != (Player.AuxVarGetFlt "*_MUPR_TLAct")
+			iMUPRChg = 1
+		elseif iMUPRIdle != (Player.AuxVarGetFlt "*_MUPR_TLIdle")
+			iMUPRChg = 1
+		elseif iMUPRSq != (Player.AuxVarGetFlt "*_MUPR_TLSq")
+			iMUPRChg = 1
+		elseif iMUPRLt != (Player.AuxVarGetFlt "*_MUPR_TLLt")
+			iMUPRChg = 1
+		elseif iMUPRRt != (Player.AuxVarGetFlt "*_MUPR_TLRt")
+			iMUPRChg = 1
+		elseif iMUPRLs != (Player.AuxVarGetFlt "*_MUPR_TLLs")
+			iMUPRChg = 1
+		elseif iMUPRKr != (Player.AuxVarGetFlt "*_MUPR_TLKr")
+			iMUPRChg = 1
+		elseif iMUPRMv != (Player.AuxVarGetFlt "*_MUPR_TLMv")
+			iMUPRChg = 1
+		elseif iMUPRClip != (Player.AuxVarGetFlt "*_MUPR_TLClip")
+			iMUPRChg = 1
+		elseif iMUPRJvs != (Player.AuxVarGetFlt "*_MUPR_TLJvs")
+			iMUPRChg = 1
+		elseif iMUPRCtl != (Player.AuxVarGetFlt "*_MUPR_TLCtl")
+			iMUPRChg = 1
+		elseif iMUPRBtn != (Player.AuxVarGetFlt "*_MUPR_TLBtn")
+			iMUPRChg = 1
+		elseif iMUPRHid != (Player.AuxVarGetFlt "*_MUPR_TLHid")
+			iMUPRChg = 1
+		elseif iMUPRVm != (Player.AuxVarGetFlt "*_MUPR_TLVm")
+			iMUPRChg = 1
+		endif
+		if iMUPRChg == 0
+			return
+		endif
+		if iMUPRN >= 3000
+			PrintC "MUPT cap"
+			Player.AuxVarSetFlt "*_MUPR_TN" 3001
+			return
+		endif
+		fMUPRT = GetSessionTime
+		fMUPRV = Player.AuxVarGetFlt "*_MUPR_TT0"
+		fMUPRT = fMUPRT - fMUPRV
+		PrintC "MUPT %.2f fp %.0f out %.0f act %.0f idle %.0f wpn %i sq %.0f lt %.0f rt %.0f ls %.0f kr %.0f mv %.0f clip %.0f jvs %.0f ctl %.0f btn %.0f hid %.0f vm %.0f x %.0f y %.0f" fMUPRT iMUPRFp iMUPROut iMUPRAct iMUPRIdle rMUPRWpn iMUPRSq iMUPRLt iMUPRRt iMUPRLs iMUPRKr iMUPRMv iMUPRClip iMUPRJvs iMUPRCtl iMUPRBtn iMUPRHid iMUPRVm fMUPRX fMUPRY
+		iMUPRN = iMUPRN + 1
+	endif
+
+	Player.AuxVarSetFlt "*_MUPR_TN" iMUPRN
+	Player.AuxVarSetRef "*_MUPR_TLWpn" rMUPRWpn
+	Player.AuxVarSetFlt "*_MUPR_TLFp" iMUPRFp
+	Player.AuxVarSetFlt "*_MUPR_TLOut" iMUPROut
+	Player.AuxVarSetFlt "*_MUPR_TLAct" iMUPRAct
+	Player.AuxVarSetFlt "*_MUPR_TLIdle" iMUPRIdle
+	Player.AuxVarSetFlt "*_MUPR_TLSq" iMUPRSq
+	Player.AuxVarSetFlt "*_MUPR_TLLt" iMUPRLt
+	Player.AuxVarSetFlt "*_MUPR_TLRt" iMUPRRt
+	Player.AuxVarSetFlt "*_MUPR_TLLs" iMUPRLs
+	Player.AuxVarSetFlt "*_MUPR_TLKr" iMUPRKr
+	Player.AuxVarSetFlt "*_MUPR_TLMv" iMUPRMv
+	Player.AuxVarSetFlt "*_MUPR_TLClip" iMUPRClip
+	Player.AuxVarSetFlt "*_MUPR_TLJvs" iMUPRJvs
+	Player.AuxVarSetFlt "*_MUPR_TLCtl" iMUPRCtl
+	Player.AuxVarSetFlt "*_MUPR_TLBtn" iMUPRBtn
+	Player.AuxVarSetFlt "*_MUPR_TLHid" iMUPRHid
+	Player.AuxVarSetFlt "*_MUPR_TLVm" iMUPRVm
+
+End

@@ -1,0 +1,69 @@
+# What is published, and in which order
+
+Decided 2026-12-15 (heavy lane, Fable 5.2), after D29 of `docs/modern-into-needs-on.md` and the user's word of the
+same day: the page, the repository and the episode are done in order once the needs-on profile is confirmed and
+frozen. Replaced, not appended to. Nothing is posted, pushed, uploaded or released without the user's yes for
+that step.
+
+## A. The finding's report (does not wait for the freeze)
+
+The fault is in a file that every player of FNV Wild Card 5.8 loads, so the report goes out when it is right,
+not when the episode is ready. Three things make it right.
+
+1. Series N1 (D29): the one function shown by a patch of that function alone. Without it the report can only
+   name the group `bMisc`.
+2. Stewie's Tweaks 10.05 read as bytes (light lane; ten minutes). The user downloads the main file of Nexus mod
+   66347 by hand and unpacks it into `D:\Projects\New Vegas Mods\downloads\stewie-10.05\`, outside the instance
+   and the repository. It is never installed and never loaded. A byte search of its `nvse_stewie_tweaks.dll` for
+   9.70's run `0F 57 C0 66 0F 2F 01 0F 94 C0 C3` and for the right run `8B 41 04 0B 01 0F 94 C0 C3`; the page's
+   changelog between 9.70 and 10.05 read by eye for a line on this.
+
+   | the DLL holds | reading | the report goes to |
+   |---|---|---|
+   | the right run and not 9.70's | Fixed in the current version. | The makers of FNV Wild Card: 5.8 ships 9.70 with `[Inlines] bMisc = 1` in every profile. Not to lStewieAl. |
+   | 9.70's run | The current version has the fault. | lStewieAl, and the list's makers. |
+   | neither | The inline is built another way. | Nobody yet: the middle lane reads the routine that writes `0x8256D0` in 10.05, then this table again. |
+
+3. The note, `docs/findings/list-empty-test.md` (middle lane). For a reader outside the project: the versions;
+   the two runs with their instructions; why a NaN reads as empty and which pointers make one (0x7FF00000 to
+   0x7FFFFFFF, 0xFFF00000 up); what was seen (the counts of M1, M2, N1 and L3, a `nodes` line); how to check
+   one's own game (the 11 bytes at `0x8256D0` at the main menu); the remedies (the version step 2 names,
+   `[Inlines] bMisc = 0`, the plugin's fix, with the DLL's file name `zMUAnimList.dll` and why it has it: D30);
+   what is not known (which other lists are cut, how often outside
+   this profile). No claim beyond the record. Committed and pushed with the user's yes: the repository is
+   public, so the push is the publication.
+4. The report's text (middle lane), short, with the link to the note. Where each addressee takes bug reports
+   is read on their pages first. The user posts it, or says yes to its posting.
+
+Not reported: kNVSE's thread (D29).
+
+## B. NVCombat 38 (middle lane, its own session; after L3, before Part 3)
+
+D29: the rival's readiness no longer asks for the bytes at `0x4839C0`.
+
+- Files: `plugin/src/rival_math.h` (`ReadyWhy` loses the bytes as a condition), `plugin/src/main.cpp`
+  (`RivalSetup`, `RivalReadyCheck`: the compare becomes a log line that names `as read in lab`, `the engine's
+  own` or `other` with the bytes), the host test of `rival_math.h`, the version number, `plugin/README.md`.
+- Check: the host tests; the build clean. In the game: "rival: ready" in Part 3's short start. If
+  `vfs_winners.py` shows that an `NVCombat.dll` in `$X` wins over `[NoDelete] MU NVCombat`'s, one start by
+  script before Part 3 in M2's state (`bMisc = 0`, made and removed as M2 made it) with the DLL in `$X`:
+  "rival: ready" on the engine's own bytes. If it does not win, that start is left out and the entry says so.
+- Not touched: anything else of NVCombat; the 0.37.0 release's files; `[NoDelete] MU NVCombat` before Part 3.
+- Not in 38 unless it is ready by then: Calixo69's report on removal from a save (`docs/handoff-publish.md`,
+  "Open").
+
+## C. After Part 4 (the profile confirmed and frozen; the test saves and characters wiped)
+
+1. Release 0.38.0 of NVCombat, by the steps of `docs/release-plan.md` for the new version (the zip, the byte
+   check, the tag, the GitHub Release). The changelog's first line: the rival part was off in a game without
+   Stewie's Tweaks' inline at `0x4839C0`.
+2. The repository: `README.md` and `plugin/README.md` brought to the state of the frozen profile; a link to the
+   note of A 3. Whether the fix is offered as a file of its own depends on the list's answer to the report: if
+   the list moves to a Stewie's version with the right test, it is not published.
+3. The Nexus page: `docs/nexus-page.md` first, then the form: the new file, the changelog, the requirement
+   text for the rivals, a line for players of the list on the finding.
+4. The episode. First one heavy-lane chat that replaces `docs/video-plan.md`: the plan's character and saves
+   are gone, the footage is recorded in the frozen profile, and it decides whether the finding joins the
+   episode (Claude: it fits the plan's third step or its AI part, a fault found by about a hundred starts by
+   script and one compare instruction; not decided here). Then the plan's own steps.
+5. The Nexus Videos link and the sharing texts.

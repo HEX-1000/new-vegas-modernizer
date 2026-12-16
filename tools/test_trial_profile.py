@@ -11,7 +11,18 @@ passes after t1 with --steps t1 and fails with no steps; check names an extra sw
 changed settings file, names and passes MO2's disabled line of a new mod, passes changed archives.txt and
 lockedorder.txt, passes the nine N9 keys at falloutcustom.ini's values and fails another changed key. Step x puts
 only the new line above "+[NoDelete] MU Settings" and undoes to the first bytes; check passes with --steps x; x stops
-while t1 is on, t1 stops while x is on, and check stops with both named.
+while t1 is on, t1 stops while x is on, and check stops with both named. Step o switches OX Toolkit on and The
+HUD Editor and Hardcore Needs Rearranged off, puts the new line above "+[NoDelete] MU Settings", replaces only
+TheHUDEditor.esm in place in both plugin files, and undoes to the first bytes; check passes with --steps o; o stops
+while t1 or x is on, t1 and x stop while o is on, check stops with o and t1 named, and o is refused on needs-on's
+profile (by name and as a folder) with nothing written. Step c stops without t1 and on top of o; on top of t1 it
+switches its three lines off in place and leaves the plugin files; check passes with t1,c, fails with t1 alone and
+stops with c alone; undo t1 stops while c is on; c twice stops; undo c gives t1's bytes back; c is refused on
+needs-on's profile. Step p stops without t1 and d without p; p switches MU Pad Tap off in place and d the DLL's mod,
+both leave the plugin files; check passes with t1,p and t1,p,d and stops with p alone or with p and c named; p
+twice stops; undo t1 stops while p is on and undo p while d is on; c stops while p or d is on, p and d stop while c
+is on, undo p stops while c is on, and undo c is not blocked by p's line inside it; undo d, p and t1 give each
+earlier state's bytes back; p is not refused on needs-on's profile by name.
 """
 import argparse
 import io
@@ -43,7 +54,8 @@ def build(d: Path) -> Path:
     ml = ["-[NoDelete] Modern Repair", "+[NoDelete] MU Millenia Shop Fix", "+[NoDelete] MU Settings", "+Top Mod",
           "-" + S["t4"]["on"][0], "-" + S["t5"]["on"][0], "+Keep_separator"]
     ml += ["-" + n for n in S["t1"]["on"]] + ["-" + n for n in S["t3"]["on"]] + ["+" + n for n in S["t3"]["off"]]
-    ml += ["+Middle", "-Off Mod", "-" + S["t4"]["on"][1]] + ["+" + n for n in S["t1"]["off"]] + ["+Bottom"]
+    ml += ["+Middle", "-Off Mod", "-" + S["t4"]["on"][1]] + ["+" + n for n in S["t1"]["off"]]
+    ml += ["+" + n for n in S["c"]["off"]] + ["+Bottom"]
     w(q / "modlist.txt", HDR + "".join(x + "\r\n" for x in ml))
     pl = ["FalloutNV.esm", "TheHUDEditor.esm", "Scope Aim Tweaks.esm", "a.esp",
           "Vanilla UI Plus - Max Carry Weight Patch.esp", "z.esp"]
@@ -241,6 +253,139 @@ def main():
         check(rc == 2 and "never on together" in txt and lists(t) == before, f"x while t1 is on stops: {txt.strip()}")
         run(["undo", "t1", "--profile", tp.TRIAL] + common)
         check(lists(t) == first, "t1 undone: the first bytes back")
+        # step o: OX Toolkit alone
+        rc, txt = run(["step", "o", "--profile", tp.TRIAL] + common)
+        ml = (t / "modlist.txt").read_bytes().decode("utf-8").split("\r\n")
+        old = first["modlist.txt"].decode("utf-8").split("\r\n")
+        new_lines = [ln for ln in ml if ln not in old]
+        check(rc == 0 and ml[3] == "+" + tp.MODERN_SETTINGS and sorted(new_lines) == sorted(
+            ["+" + tp.MODERN_SETTINGS, "+" + S["t1"]["on"][0], "-[MI] The HUD Editor (v2.7.2)",
+             "-[H] [MI] Hardcore Needs Rearranged"]), f"o: its four lines: {new_lines}")
+        pl = (t / "plugins.txt").read_bytes().decode("utf-8").split("\r\n")
+        lo = (t / "loadorder.txt").read_bytes().decode("utf-8").split("\r\n")
+        check(pl[2] == "OX Toolkit.esm" and pl[5] == "Vanilla UI Plus - Max Carry Weight Patch.esp"
+              and lo[2] == "OX Toolkit.esm" and len(pl) == len(first["plugins.txt"].decode().split("\r\n")),
+              f"o: only TheHUDEditor.esm replaced, in place: {pl}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "o"] + common)
+        check(rc == 0 and "check passed" in txt, f"check with o passes: {txt.strip()[-80:]}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,o"] + common)
+        check(rc == 2 and "never on together" in txt, f"check with t1 and o stops: {txt.strip()}")
+        before = lists(t)
+        for n in ("t1", "x", "o"):
+            rc, txt = run(["step", n, "--profile", tp.TRIAL] + common)
+            check(rc == 2 and "never on together" in txt and lists(t) == before, f"{n} while o is on stops: {txt.strip()}")
+        rc, _ = run(["undo", "o", "--profile", tp.TRIAL] + common)
+        check(rc == 0 and lists(t) == first, "o undone: the first bytes back")
+        for n in ("t1", "x"):
+            run(["step", n, "--profile", tp.TRIAL] + common)
+            before = lists(t)
+            rc, txt = run(["step", "o", "--profile", tp.TRIAL] + common)
+            check(rc == 2 and "never on together" in txt and lists(t) == before, f"o while {n} is on stops: {txt.strip()}")
+            run(["undo", n, "--profile", tp.TRIAL] + common)
+        check(lists(t) == first, "t1 and x undone: the first bytes back")
+        qb = lists(q)
+        rc, txt = run(["step", "o", "--profile", tp.NEEDS_ON] + common)
+        check(rc == 2 and "never for needs-on" in txt and lists(q) == qb, f"o on needs-on by name refused: {txt.strip()}")
+        rc, txt = run(["step", "o", "--profile", str(q)] + common)
+        check(rc == 2 and "never for needs-on" in txt and lists(q) == qb, f"o on needs-on's folder refused: {txt.strip()}")
+        # step c: the controller set off, on top of t1 only
+        before = lists(t)
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "on top of t1 only" in txt and lists(t) == before, f"c without t1 stops: {txt.strip()}")
+        run(["step", "o", "--profile", tp.TRIAL] + common)
+        before = lists(t)
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "on top of t1 only" in txt and lists(t) == before, f"c on top of o stops: {txt.strip()}")
+        run(["undo", "o", "--profile", tp.TRIAL] + common)
+        run(["step", "t1", "--profile", tp.TRIAL] + common)
+        with_t1 = lists(t)
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        ml = (t / "modlist.txt").read_bytes().decode("utf-8").split("\r\n")
+        old = with_t1["modlist.txt"].decode("utf-8").split("\r\n")
+        new_lines = [ln for ln in ml if ln not in old]
+        check(rc == 0 and len(ml) == len(old) and sorted(new_lines) == sorted("-" + n for n in S["c"]["off"]),
+              f"c: its three lines off, in place: {new_lines}")
+        check((t / "plugins.txt").read_bytes() == with_t1["plugins.txt"]
+              and (t / "loadorder.txt").read_bytes() == with_t1["loadorder.txt"], "c: the plugin files unchanged")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,c"] + common)
+        check(rc == 0 and "check passed" in txt, f"check with t1,c passes: {txt.strip()[-80:]}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1"] + common)
+        check(rc == 1, "check with t1 alone fails while c is on")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "c"] + common)
+        check(rc == 2 and "on top of t1 only" in txt, f"check with c alone stops: {txt.strip()}")
+        before = lists(t)
+        rc, txt = run(["undo", "t1", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "undo c first" in txt and lists(t) == before, f"undo t1 while c is on stops: {txt.strip()}")
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "already" in txt and lists(t) == before, f"c twice stops: {txt.strip()}")
+        rc, _ = run(["undo", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 0 and lists(t) == with_t1, "c undone: t1's bytes back")
+        run(["undo", "t1", "--profile", tp.TRIAL] + common)
+        check(lists(t) == first, "t1 undone after c: the first bytes back")
+        rc, txt = run(["step", "c", "--profile", tp.NEEDS_ON] + common)
+        check(rc == 2 and "never for needs-on" in txt and lists(q) == qb, f"c on needs-on refused: {txt.strip()}")
+        # steps p and d (D23): MU Pad Tap off on top of t1, the DLL's mod off on top of p; never with c
+        before = lists(t)
+        rc, txt = run(["step", "p", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "on top of t1 only" in txt and lists(t) == before, f"p without t1 stops: {txt.strip()}")
+        run(["step", "t1", "--profile", tp.TRIAL] + common)
+        with_t1 = lists(t)
+        rc, txt = run(["step", "d", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "on top of p only" in txt and lists(t) == with_t1, f"d without p stops: {txt.strip()}")
+        rc, txt = run(["step", "p", "--profile", tp.TRIAL] + common)
+        ml = (t / "modlist.txt").read_bytes().decode("utf-8").split("\r\n")
+        old = with_t1["modlist.txt"].decode("utf-8").split("\r\n")
+        check(rc == 0 and len(ml) == len(old) and [ln for ln in ml if ln not in old] == ["-[NoDelete] MU Pad Tap"]
+              and ml.index("-[NoDelete] MU Pad Tap") == old.index("+[NoDelete] MU Pad Tap"),
+              f"p: MU Pad Tap off, in place: {txt.strip()}")
+        check((t / "plugins.txt").read_bytes() == with_t1["plugins.txt"]
+              and (t / "loadorder.txt").read_bytes() == with_t1["loadorder.txt"], "p: the plugin files unchanged")
+        with_p = lists(t)
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,p"] + common)
+        check(rc == 0 and "check passed" in txt, f"check with t1,p passes: {txt.strip()[-80:]}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "p"] + common)
+        check(rc == 2 and "on top of t1 only" in txt, f"check with p alone stops: {txt.strip()}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,p,c"] + common)
+        check(rc == 2 and "never on together" in txt, f"check with p and c stops: {txt.strip()}")
+        rc, txt = run(["step", "p", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and lists(t) == with_p, f"p twice stops: {txt.strip()}")
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "never on together" in txt and lists(t) == with_p, f"c while p is on stops: {txt.strip()}")
+        rc, txt = run(["undo", "t1", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "undo p first" in txt and lists(t) == with_p, f"undo t1 while p is on stops: {txt.strip()}")
+        rc, txt = run(["step", "d", "--profile", tp.TRIAL] + common)
+        ml = (t / "modlist.txt").read_bytes().decode("utf-8").split("\r\n")
+        old = with_p["modlist.txt"].decode("utf-8").split("\r\n")
+        check(rc == 0 and len(ml) == len(old)
+              and [ln for ln in ml if ln not in old] == ["-[O] [INI] Controller Support NVSE"]
+              and (t / "plugins.txt").read_bytes() == with_t1["plugins.txt"], f"d: the DLL's mod off: {txt.strip()}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,p,d"] + common)
+        check(rc == 0 and "check passed" in txt, f"check with t1,p,d passes: {txt.strip()[-80:]}")
+        rc, txt = run(["check", "--profile", tp.TRIAL, "--base", tp.NEEDS_ON, "--steps", "t1,p"] + common)
+        check(rc == 1, "check with t1,p fails while d is on")
+        with_d = lists(t)
+        rc, txt = run(["undo", "p", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "undo d first" in txt and lists(t) == with_d, f"undo p while d is on stops: {txt.strip()}")
+        rc, txt = run(["step", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "never on together" in txt and lists(t) == with_d, f"c while d is on stops: {txt.strip()}")
+        rc, _ = run(["undo", "d", "--profile", tp.TRIAL] + common)
+        check(rc == 0 and lists(t) == with_p, "d undone: p's bytes back")
+        rc, _ = run(["undo", "p", "--profile", tp.TRIAL] + common)
+        check(rc == 0 and lists(t) == with_t1, "p undone: t1's bytes back")
+        run(["step", "c", "--profile", tp.TRIAL] + common)
+        with_c = lists(t)
+        for n in ("p", "d"):
+            rc, txt = run(["step", n, "--profile", tp.TRIAL] + common)
+            check(rc == 2 and "never on together" in txt and lists(t) == with_c, f"{n} while c is on stops: {txt.strip()}")
+        rc, txt = run(["undo", "p", "--profile", tp.TRIAL] + common)
+        check(rc == 2 and "never on together" in txt and lists(t) == with_c, f"undo p while c is on stops: {txt.strip()}")
+        rc, _ = run(["undo", "c", "--profile", tp.TRIAL] + common)
+        check(rc == 0 and lists(t) == with_t1, "c undone with p's line inside it: t1's bytes back")
+        run(["undo", "t1", "--profile", tp.TRIAL] + common)
+        check(lists(t) == first, "t1 undone after p and d: the first bytes back")
+        rc, txt = run(["step", "p", "--profile", tp.NEEDS_ON] + common)
+        check(rc == 2 and "never for" not in txt and "on top of t1 only" in txt and lists(q) == qb,
+              f"p is not refused on needs-on by name (it stops there only for t1): {txt.strip()}")
         rc, txt = run(["step", "nope", "--profile", tp.TRIAL] + common)
         check(rc == 2 and "no step 'nope'" in txt, "an unknown step stops")
     finally:

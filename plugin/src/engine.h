@@ -644,13 +644,17 @@ const UInt32 kInputObjectPtr = 0x011F35CC;
 // and JIP LN's source, the image of 2026-11-25)
 // The game's form map (NiTPointerMap<UInt32, TESForm*>), its pointer at 0x11C54C0: bucket count at +4, the bucket array
 // at +8; an entry is { next +0, form ID +4, form +8 }, its bucket the ID modulo the count. xNVSE's and JIP's lookups walk
-// it themselves; the game's own walk at 0x4839C0 (cdecl, one argument) starts with these bytes. The plugin walks the
-// map and only compares the bytes.
+// it themselves; the walk at 0x4839C0 (cdecl, one argument) started with kLookupFormByIdBytes in the `lab` image. The
+// plugin walks the map and only logs which run stands there. Version 38 (docs/modern-into-needs-on.md, D29; fact 75 d):
+// the `lab` run is Stewie's Tweaks' inline under [Inlines] bMisc 1; the engine's own function starts with
+// kLookupFormByIdEngine (M2, bMisc 0). Neither is a condition any more.
 const UInt32 kFormMapPtr = 0x011C54C0;
 const UInt32 kFormMapBuckets = 0x4, kFormMapArray = 0x8;
 const UInt32 kLookupFormById = 0x004839C0;
 const UInt8 kLookupFormByIdBytes[16] = { 0x3E, 0x8B, 0x0D, 0xC0, 0x54, 0x1C, 0x01, 0x8B, 0x44, 0x24, 0x04, 0x33, 0xD2, 0xF7,
 	0x71, 0x04 };
+const UInt8 kLookupFormByIdEngine[16] = { 0x55, 0x8B, 0xEC, 0x51, 0xC7, 0x45, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x83, 0x3D, 0xC0,
+	0x54, 0x1C };
 const UInt32 kFormFlags = 0x08;                     // UInt32; 0x800 a reference is disabled (JIP)
 const UInt32 kFormFlagDisabled = 0x800;
 const UInt32 kPlayerRefId = 0x14;

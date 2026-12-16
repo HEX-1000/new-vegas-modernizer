@@ -1,0 +1,13 @@
+Begin Function {}
+
+	; MU Probe, the trace's read of JAM's sprint: JVS.iSprint (JustAssortedMods.esp, quest JVS, script JVSScript)
+	; into the aux variable "*_MUPR_TJv". Compiled on its own by gr_MUProbe.txt, so that a quest name the game
+	; cannot resolve leaves the trace whole; the trace then prints jvs -1. Design: docs/modern-into-needs-on.md,
+	; Part 1d.
+
+	int iMUPRV = 0
+
+	iMUPRV = JVS.iSprint
+	Player.AuxVarSetFlt "*_MUPR_TJv" iMUPRV
+
+End

@@ -11134,3 +11134,1734 @@ taken at 20:31, `list_files/`, `written/`, `saves_written/`, `snap/`).
   releases were not tried (key 2 never reached the game in A3). "Hand up" with both folders. The user's word: M.U.X.
   stays if it causes no trouble, it looks better.
 - Handoff: `.claude/handoffs/20261213-medium-to-heavy-a3-weapon-draw.md`.
+
+### 2026-12-13 late night (heavy lane, Fable 5.2): the draw lock of t1; reading names no cause; a split in legs decided (D18)
+
+Read with the game and MO2 closed, nothing under `C:\Modlists` changed: the handoff
+`.claude/handoffs/20261213-medium-to-heavy-a3-weapon-draw.md`, start A3's console text and logs, the script texts
+again (`tools/script_dump.py` over start A3's list files, into a scratch folder), NVCombat's turn step.
+- Square, R2, L2 and cross are the game's own on the pad: Dynamic Controller has `bX`, `bRT`, `bLT` and `bA` at 0.
+  No script of OX Toolkit or M.U.X. calls `SetWeaponOut` or plays an idle or a group; what taps keys or equips a
+  weapon there is Controller Tweaks, whose options are 0. So reading does not name the part
+  (`docs/modern-into-needs-on.md`, facts 25 to 29).
+- A correction to the entry of start A3: the six controls read as disabled for keys (5, 7, 8, 12, 15, 27) are not
+  Dynamic Controller's; no script of its plugin calls `DisableControl`. 5, 7 and 15 are E, R and T by the default
+  keys, which only JAM's loot list disables, and only while its list is up. Start R has no read to compare.
+- The three starts do not separate the pad from t2's file: start A (no lock) had neither, A2 and A3 (lock) had
+  both. The legs' R key press and leg K's `set` group settle it.
+- Decided (D18): a split in legs of one sitting of about four minutes each. Leg K keeps M.U.X.'s HUD, plugins and
+  new files and puts four groups back through `$X` (three replaced prefabs, the seven JDC textures, Vanilla UI
+  Extension's 30 menus, `$X`'s three settings). No lock there: an edge is the cause, the groups are halved, and a
+  named prefab or setting is kept back for good, with M.U.X. staying. A lock there: leg O, OX Toolkit alone on
+  needs-on's lists; then "Hand up" either way. The lead behind leg K's order: JAM's loot list and Realtime Weapon
+  Modding System act on square or on the equipped weapon and work on prefabs M.U.X. replaces.
+- D15: no sitting of its own. Every leg ends with two reloads and the `Division by zero` lines are counted per
+  load; leg K stands where start A3 stood. The kick is asked only where the pistol draws.
+- The middle lane's work first: Part 1c (`build.py` step `back`, `trial_profile.py` step `o`, the probe's release
+  8). Nothing was built or run in this session; `$X` is still the build of `t1,t2`.
+- Not decided here: the user's word after the Modern session (Modern's damage balance liked better; Dustin's 100 /
+  10 with picked perks felt as too strong against the list's levelling). It needs its own heavy session.
+- Handoff: `.claude/handoffs/20261213-heavy-to-medium-split-legs.md`.
+
+### 2026-12-13 late night (middle lane, Opus 5.5): Part 1c, the split's tools; leg K's build installed
+
+The game and MO2 closed throughout.
+- `fixes/modern-settings/build.py`: step `back` with `--back <groups or paths>`. Groups `prefabs` (3), `jdc` (7),
+  `vui` (30) hold needs-on's winning bytes, found with `tools/vfs_winners.py` over needs-on's lists: the prefabs of
+  Realtime Weapon Modding System, B42 Descriptions and JAM (`JLM.xml`), Clean JAM's seven JDC textures, Vanilla UI
+  Plus's 30 menus. Their paths, sizes and SHA-256 are in the tool's `BACK` table. `set` leaves `MU_MUX.ini`,
+  `ccc_prefs.ini` and `JustMods.ini` out (only with t1 or t2 built; one of them can be named alone, which is the
+  build option for a leg that names a setting). `probe,back` builds without t1. Stub test: all passed.
+  `menus\prefabs\JLM\MUI.xml` of M.U.X. has no needs-on winner and stays M.U.X.'s.
+- `tools/trial_profile.py`: step `o` (OX Toolkit on, The HUD Editor and Hardcore Needs Rearranged off, the `$X`
+  line, `TheHUDEditor.esm` replaced in place by `OX Toolkit.esm`). t1, x and o stop while another is on; `o` is
+  refused on needs-on's profile. Stub test: all passed. On the trial, applied once (after `undo t1`) and undone:
+  `check --steps o` passed, "239 active plugins", "no master fault"; with `o` the winner of
+  `menus\main\hud_main_menu.xml` is `[4k] [FOMOD] Clean Vanilla Hud` (The HUD Editor is off), so leg O shows
+  Clean Vanilla HUD's file, not needs-on's HUD Editor layout. After `undo o` and `step t1` the three list files
+  have their earlier bytes and `check --steps t1` passed.
+- The probe: release 8 is `PlayerRef.SetWeaponOut 1` (JIP LN; JAM's sprint makes this call); the ninth F8 press
+  prints `MUPR end`. Every release line now ends with `IsWeaponOut`: `MUPR release <n> <x> <y> <weapon out>`.
+  `check_probe.py`: all found.
+- Leg K's build is installed: `build.py --steps probe,back --back prefabs,jdc,vui` (49 files; `MUX.ini` and the
+  three settings are out of `$X`, so the list's own files win). `--status`: the build. `vfs_winners.py` for `$X`:
+  49 files, 0 LOSES; each of the 40 back paths won by `$X` with needs-on's winner's hash. `check --steps t1`
+  passed. `verify`: "frozen set unchanged".
+- Not done: the read of how OX Toolkit's loader treats `MUX.ini` (before leg O only, if leg K locks).
+
+### 2026-12-13 late night (middle lane, Opus 5.5): leg K of D18 driven; no lock, but the views do not agree; handed up
+
+Session about 23:29 to 23:34:44 in the trial (t1's lists, `$X` = `probe,back --back prefabs,jdc,vui`), the DS4 on
+from before MO2's start, the user's quit. Evidence in `reference/wildcard/modern-into-needs-on/split/K/` (`before.txt`,
+`consoleout_session.txt`, `f6_pad.csv` with 88 pictures, `pad_watch.txt`, `heap.csv`, `logs/`, `list_files/`,
+`written/`, `snap/`).
+- At load the HUD showed M.U.X.'s bars, compass and weapon block and, in the middle of the screen, "Vanilla UI
+  Extension Not Detected. Please Install Version 1.07 or later." (the user's picture,
+  `D:\Videos\Captures\Fallout_ New Vegas 13.12.2026 23_29_10.png`). Cause, read after the leg: the text is
+  `VUIE_Missing` in M.U.X.'s `menus\prefabs\MUX\Addon.xml`, shown `onlyifnot src="globals" trait="_VUIE"`. `_VUIE`
+  is defined in Vanilla UI Extension's `Menus\globals.xml`, which is one of the 30 menus of group `vui`, so leg K put
+  Vanilla UI Plus's `globals.xml` back and the trait went away. M.U.X. reads `_VUIE` in 43 of its menu files (78 times
+  in `hud_main_menu.xml`, 58 in `vats_menu.xml`, 20 in `JLM.xml`). So leg K was not "M.U.X. whole with its edges
+  back": group `vui` also switches M.U.X.'s own menus to their branch without Vanilla UI Extension. D18 did not
+  foresee this.
+- The user's words: the pistol came out, no lock, the player never froze; the gun kicked. But in first person the
+  weapon is never drawn (in third person it is); square draws but does not holster; with the weapon put away for
+  fists the player stands as if holding a gun in the right hand, and R2 plays a gun's fire in place of a punch (no
+  raised fists). The user's guess: a broken first-person animation mod.
+- The probe: one read (23:31:08, at rest, first person, `weaponout` 0, 9mm Pistol 000E3778): every value as start
+  A3's read at rest (`controls` 134255008, `buttons` 9996, movement flags 0, time 1.000, SpeedMult 100). No other
+  read and no release line; F8 was not needed.
+- `nvse.log`: one `DoLoadGameHook` (`FinalStart.fos`), no `Division by zero` line; the two reloads of item 5 are not
+  in the log. `NVCombat.log`: "exit message 1: 14497 camera frames, 0 faults"; four lines "aim signal without the aim
+  camera: camera not owned" (start A3's were "weapon not drawn"). Heap peak 365.9 MiB (45.7 %). No new crash file.
+- After: `ModOrganizer.ini` on needs-on; `mm_guard check` one change (`nvse_stewie_tweaks.ini`, the game's),
+  `restore --keep split\K\written`, "as before"; `check --steps t1` passed; `verify` "frozen set unchanged"; needs-on's
+  `archives.txt` empty, `saves` empty. `$X` is still leg K's build.
+- Verdict by D18's table, last row: the views do not agree (a draw in third person, none in first person) and the
+  leg's state was not the one D18 meant (`_VUIE` gone), so no halving leg is built. "Hand up" with `split\K\`.
+
+### 2026-12-14 (heavy lane, Fable 5.2): leg K judged; `vui` is no edge; the probe gets a trace; leg K2 decided (D19)
+
+Read with the game and MO2 closed, nothing under `C:\Modlists` changed: the handoff
+`.claude/handoffs/20261213-medium-to-heavy-leg-k.md`, leg K's console text, pad log, `NVCombat.log` and 40
+pictures beside start A's and start A3's, the file lists of t1's five mods, the conditions of the kNVSE override
+files, and the script texts again (`tools/script_dump.py` over leg K's list files, into a scratch folder).
+- Leg K had one load: one "a load starts" line in `NVCombat.log`, one `DoLoadGameHook`, and the pad log ends with
+  the pause menu and QUIT. The two reloads and the last Scroll Lock were not made, so D15's row for leg K does not
+  apply; leg K adds one first load without a `Division by zero` line.
+- 47 presses of square and no lock. Third person: the aim camera came on four times and two shots were fired. First
+  person: the pistol is in the hand in every picture from 4 s after the first press, in the pose start A's
+  pictures have with the weapon out, but the crosshair (shown for a weapon out, hidden for a holstered one) is
+  missing in pictures 02 and 12. Start A3's lock pictures have the same disagreement in third person: the pistol
+  in the hand, the arm down, `weaponout` 0. So leg K's faults read as the lock's cause in a weaker form
+  (`docs/modern-into-needs-on.md`, facts 30 and 31).
+- The user's guess, a broken first-person animation mod: t1 holds no KF, NIF, DLL or kNVSE folder, and none of the
+  554 conditions in 500 override files reads a HUD element, the pad or a plugin of t1. Every animation mod is
+  needs-on's own and was on in start R. Only a start without t1 can show such a fault (fact 32).
+- `_VUIE`: M.U.X. names Vanilla UI Extension as required in its own HUD, so group `vui` is no edge and leg K was
+  not M.U.X. whole (fact 33). Decided: the two stay or go together; the edges are `prefabs`, `jdc` and `set`.
+- Read and set aside: JAM's sprint disables forward and back for one frame and holds a special idle, but its
+  button is the left stick's click and its settings are needs-on's; Realtime Weapon Modding System starts on a
+  held key alone; M.U.X.'s controller script does nothing with `[Preset4]` at 0. The six controls disabled for
+  keys are activate, ready weapon, sneak, jump, wait and grab; no script text names all six (fact 34).
+- Decided (D19): leg K's verdict is the heavy lane's: the lock needs at least one of the four groups as t1 has it,
+  so `$X` can reach the cause and leg O is not next. The probe gets a trace that prints by itself on every change
+  of view, weapon-out flag, animation action, idle, weapon, square, triggers, movement and the two masks (Part
+  1d), and the legs are judged by it; the sitting loses its Scroll Lock reads and is about three minutes. Leg K2 is
+  leg K with Vanilla UI Extension's files live again (`probe,back --back prefabs,jdc`). Clean: leg K3 with only
+  the three prefabs back; clean again: the prefabs stay back for good. A lock in K2: leg O. No lock but a
+  first-person or unarmed fault: leg O as well (see the user's answer below).
+- Asked of the user: whether needs-on with the pad drew and holstered in first person and raised the fists before
+  2026-12-13. The answer (2026-12-14): everything worked before 2026-12-13. So leg R2 is in no row of D19's
+  table; a first-person or unarmed fault in leg K2 counts as t1's and leads to leg O. The unarmed item is in every
+  leg's sitting.
+- Nothing was built or run in this session. `$X` is still leg K's build; the staged changes are not committed.
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-leg-k2.md`.
+
+### 2026-12-14 (middle lane, Opus 5.5): Part 1d, the probe's trace; leg K2's build installed
+
+The game and MO2 closed throughout.
+- The trace (D19): `MUProbe\trace.txt` runs every frame of game mode as a JIP LN main loop callback
+  (`SetGameMainLoopCallback`, as MU Pad Tap registers its own), registered by `gr_MUProbe.txt` before the two keys.
+  `gl_MUProbe.txt` counts the loads and marks the next frame: one line `MUPT load <n> fp .. out .. act .. idle ..
+  wpn .. sq .. lt .. rt .. ls .. mv .. clip .. jvs .. ctl .. btn .. controller <GetController>`, then one line
+  `MUPT <s> fp ... btn ...` on each frame where a field differs from the last line printed. `<s>` is seconds since
+  the load line by JIP LN's `GetSessionTime` (real time). A cap of 3000 lines a load, then `MUPT cap`. The last
+  values are kept in temporary aux variables (`*_MUPR_TL...`); JIP LN clears only the saved ones at a load
+  (`internal/serialization.h`, `ProcessDataChangedFlags`).
+- Names confirmed in JIP LN's source (github jazzisparis/JIP-LN-NVSE) and found by `check_probe.py` in the DLLs:
+  `GetSessionTime` (seconds from the game's tick count), `GetLeftTrigger` and `GetRightTrigger` (0 to 1; "over
+  half" is > 0.5), `GetCurrentAmmoRounds` (the rounds loaded), `IsButtonPressed` (the pad mask; 16384 square, 64
+  the left stick's click). `IsIdlePlaying`, `IsMoving` and `IsPC1stPerson` are the game's. `GetTickCount` was not
+  used: both DLLs hold the name only as a kernel32 import. Nothing was left out.
+- `jvs` (JAM's `JVS.iSprint`) is read by `MUProbe\trace_jvs.txt`, compiled on its own, so that a quest name the
+  game does not resolve at runtime leaves the trace whole; then `jvs` is -1 and the console has `MUPR trace_jvs
+  did not compile`. `check_probe.py` knows `JVS` and `iSprint` as a quest variable (`JVSScript` declares it).
+- The console start lines are now `MUPR parts compiled <n> of 5`, `MUPR trace on` (or `MUPR trace did not
+  compile`) and `MUPR on: ...`. MU Pad Tap's debug line is `MUPT: tap` and its `bDebug` is 0, so the trace's
+  `MUPT` lines are the only ones.
+- Checks: `check_probe.py` all found; `test_build.py` all passed (PROBE_FILES has 11 files).
+- Leg K2's build installed: `build.py --steps probe,back --back prefabs,jdc` (21 files: the probe's 11, the 3
+  prefabs and 7 JDC textures back; group `vui` removed). `--status`: the build. `vfs_winners.py` for `$X` against
+  needs-on: 21 files, 0 LOSES; the 10 back paths hold needs-on's winners' bytes (SHA-256 equal); no `vui` path.
+  Vanilla UI Extension in the trial: 89 files, 0 LOSES, `Menus\globals.xml` its own. `trial_profile.py check
+  --steps t1`: passed. `verify`: "frozen set unchanged". Outputs in `split\K2\build\`.
+- Not known until the leg: whether the trace compiles and prints in the game (the console shows `MUPR trace on`
+  and a `MUPT load 1` line); the stub test and `check_probe.py` cannot compile anything.
+
+### 2026-12-14 night (middle lane, Opus 5.5): leg K2 driven; the lock as in start A3; D19's row gives leg O
+
+Two game sessions in the trial (t1's lists, `$X` = `probe,back --back prefabs,jdc`, Vanilla UI Extension's 30 files
+live), the DS4 on: the first from 01:05:24 (load 01:05:38, last trace line 01:06:17), the second from 01:06:58
+(main menu 01:08:02) to the user's quit at 01:12:55. No crash file in the three folders; `CrashLogger.log` empty.
+Evidence in `reference/wildcard/modern-into-needs-on/split/K2/` (`before.txt`, `build/`, `consoleout_session.txt`,
+`heap.csv`, `pad_watch.txt` and pictures, `logs/` of the second session, `list_files/`, `written/`, `snap/`).
+- The trace worked: every load has its `MUPT load` line and the fields changed as the pad did (`sq`, `lt`, `rt`,
+  `mv`, `fp`); `jvs` read 0 throughout, so `JVS` resolved at runtime. The counter starts at 1 in each game
+  session and counted 1, 2, 3 in the second, so the temporary aux variables held across loads. The start lines
+  `MUPR trace on` and `MUPR parts compiled` are not in `ConsoleOut.txt` (nor were the latter in legs A3 and K):
+  `gr_` runs before the console log takes lines.
+- The draw: `out` is 0 on every one of 284 trace lines. 47 presses of square: session 1, load 1 (FinalStart, first
+  person), 4 presses from 7.20 s, 2 in each view; session 2, load 1 (`Autosave - 3.fos`, by `nvse.log`; third
+  person; written in session 1, the trial's saves now hold new autosaves 5 and 6 of 01:12 and `.bak` copies of leg
+  K's), 38 presses from 5.29 s; loads 2 and 3 (`FinalStart`, 01:10:21 and 01:10:30), 5 presses from 57.14 s of
+  load 3. `act` -1, `idle` 0, `jvs` 0, `clip` 13 and `wpn` 000E3778 (9mm Pistol) on every line: no draw started,
+  no special idle, no sprint, no shot fired, and the weapon never changed (item 5, the empty square, did not
+  equip anything). By D19's tests the draw does not end in either view, before or after the reloads: the lock.
+- `ctl` 134255008 at rest, 134345120 on the load frame and on the frames of a view switch (the same values as
+  start A3 and leg K); `btn` 9996 at rest, 1036 at load, and 9984, 8960, 1024 and 0 after view switches.
+- The releases (load 3): F8 seven times, 01:11:42 to 01:12:39, `MUPR release 1` to `7`, each at x -69316.6, y
+  2218.8 (FinalStart's spot, as start A3's and leg K's reads at rest) with `out` 0. Release 8 (the draw by script)
+  and the ninth press were not made. The player did not move from the spot after load 3.
+- The user's words: the lock came at the first press of square and never lifted, through everything asked.
+- The user's answers (2026-12-14): the user quit the first session and started the game again (no crash); F8 was
+  pressed seven times, so releases 8 (the draw by script) and 9 were not made.
+- D15: three `MUPT load` lines in the second session, two of them `FinalStart` reloads; `nvse.log` (second session
+  only; the first session's was overwritten) has three `DoLoadGameHook` lines and no `Division by zero` line. No
+  shot was fired, so the kick could not be judged.
+- `NVCombat.log` (second session): "exit message 1: 10648 camera frames, 0 faults"; its aim lines are "aim signal
+  without the aim camera ... weapon not drawn" (start A3's kind). Heap watch (second session, from 01:10:40):
+  peak 259.4 MiB (32.4 %).
+- The pad watch (started at "hazır", during the second session): input after 46.1 s, 89.6 s played to the last
+  input, 1172 changes, 65 pictures (17 full-size), buttons A, D-pad down, LB, X; it stopped after 240 s without
+  input, so the releases at 01:11:42 and later and the quit are not in it.
+- After: `ModOrganizer.ini` on needs-on; `mm_guard check` one change (`nvse_stewie_tweaks.ini`, the game's, as in
+  leg K), `restore --keep split\K2\written`, "as before"; `check --steps t1` passed; `verify` "frozen set
+  unchanged"; needs-on's `archives.txt` empty with its old write time, `saves` empty. `$X` is still leg K2's build.
+- Verdict by D19's table: "K2: the lock as in start A3". Legs K and K2 differ only in Vanilla UI Extension's 30
+  files (K put Vanilla UI Plus's back and had no lock in 47 presses; K2 left them live and locked at the first
+  press). D19's row puts the cause in M.U.X. and Vanilla UI Extension whole or in the two plugins and names the
+  next step: the releases once (done to release 7), then leg O as D18 has it, after the read of OX Toolkit's
+  loader and `MUX.ini` (Part 1c item 2).
+
+### 2026-12-14 night (middle lane, Opus 5.5): a read of what Vanilla UI Extension's files change, after leg K2
+
+Asked by the user after leg K2 (why the cause is not found from the texts). Read with the game and MO2 closed,
+script texts from `tools/script_dump.py` over leg K's list files (scratch folder).
+- `Menus\globals.xml`: Vanilla UI Extension's differs from Vanilla UI Plus's in three places only: `_VUIE` 107
+  (the trait M.U.X. reads in 43 files), an include of `Menus\Prefabs\VUIE\settings.xml` (colours, alphas, outline
+  and shadow sizes; no button, no script value), and `_VUI+InsideButton` fixed at 35 where Vanilla UI Plus gives 15,
+  plus 10 when `_Has360Controller` is not set (button spacing).
+- JAM's own `JLM.xml` (back in both legs) reads `_VUI+` only, not `_VUIE`.
+- NVCombat (`plugin/src/main.cpp`) reads no HUD tile: its menu tests are the interface mode, the dialogue menu,
+  VATS and the Pip-Boy.
+- The scripts' UI reads under `HUDMainMenu` are mostly MAPMO, OX Toolkit, NSM and M.U.X.'s own status block
+  (`MUXStatusUpdate`, `MUXSetupScript`, `MUXVatsScript`: alpha, type and colour of status icons). No script found
+  so far reads a value that `_VUIE` switches and then acts on square or the draw.
+- Not found: the cause. Of the 30 files, 7 can load in game mode (`globals.xml` and the prefabs the HUD includes);
+  the rest load with their menus. A leg with `Menus\globals.xml` alone back (leg K2 otherwise) would split the
+  group in two at once: no lock there puts the cause in M.U.X.'s `_VUIE` branches (78 places in its HUD file),
+  the lock in the 29 other files. That leg is not in D19's table: handed up.
+
+### 2026-12-14 night (heavy lane, Fable 5.2): leg K2 judged; the split goes on inside Vanilla UI Extension's files; leg G1 in place of leg O (D20)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (D20, facts 35 to 37, fact 33 corrected, Part 1e, the split
+legs' sitting).
+- The decision: leg O is not run; the next leg is G1, leg K2's build with `Menus\globals.xml` alone back. Legs K
+  and K2 had the same lists, plugins, scripts and settings and differ in the 30 paths of group `vui` alone, so the
+  cause is reached through those paths. Leg O holds none of them and leg K ran the same `OX Toolkit.esm` without a
+  lock: its likely answer is known already. D19's row for a locked K2 was wrong (it took `vui` for a part that
+  cannot be split) and is replaced.
+- A count corrected: the flag `_VUIE` is read by one file of M.U.X. (`menus\prefabs\MUX\Addon.xml`), in two
+  warning texts. The "78 places in the HUD file" are reads of other names, the 29 values `_VUIE+...` of Vanilla UI
+  Extension's `Menus\Prefabs\VUIE\settings.xml` (font shadow and outline, colours, alpha caps), which its
+  `globals.xml` includes; M.U.X.'s 42 files read them 539 times. In leg K all 29 read 0. So a leg G1 without the
+  lock points at those values, and the leg after it (S1) sets the three outline and shadow values to 0, which the
+  file's own comment allows: a state that can stay.
+- Leg K2's trace read again: `mv` (`IsMoving`) follows the stick, not the player (28 s of `mv` 1 or 2 between
+  releases 1 and 7 at one position), so D19's test of the lock could not be met; the trace gets the position (Part
+  1e). Releases 1 to 7 lifted nothing; release 8, the draw by script, was not run and becomes F8's one action.
+- D20's table: G1 clean or part: leg S1, then the cure or leg S2. G1 locked: the files of the 29 that load before
+  the first press go back (leg G2). At most four legs, then the user is asked whether M.U.X. stays.
+- Next (middle lane): Part 1e items 1, 2, 4 and 5, then leg G1.
+
+### 2026-12-14 morning (middle lane, Opus 5.5): Part 1e items 1, 2, 4 and 5; leg G1's build installed
+
+The game and MO2 closed. Before the work Steam had auto-updated the Steam copy of the game (`appmanifest_22380.acf`
+written 09:30, 7232 bytes, no file of `D:\Programs\Steam\steamapps\common\Fallout New Vegas` written in the last two
+days); the played game is `[NoDelete] Stock New Vegas` (MO2's `gamePath`), whose `FalloutNV.exe` (26 Nov) the
+update does not touch.
+- Item 1, the trace (`MUProbe\trace.txt`): every `MUPT` line, the load line too, ends with `x <X> y <Y>` (whole
+  units, `Player.GetPos`); they are not in the test for a change. `kr <IsKeyPressed 19>` (the R key) follows `ls` in
+  the line and in the test. The load line now has 19 format values, the change line 18 (xNVSE's limit is 20); the
+  longest line of the file is 346 characters.
+- Item 2, F8 (`MUProbe\key_lift.txt`): every press runs `PlayerRef.SetWeaponOut 1` and prints `MUPR release 8 <x>
+  <y> <out>`. Releases 1 to 7, the counter `*_MUPR_Step` (also out of `gr_` and `gl_MUProbe.txt`) and `MUPR end` are
+  gone. The start line is now `MUPR on: Scroll Lock reads, F8 draws`.
+- Item 4: `check_probe.py` all found (`IsKeyPressed` in xNVSE, `GetPos` in the game); `test_build.py` all passed.
+- Item 5, leg G1's build: `build.py --steps probe,back --back prefabs,jdc,Menus\globals.xml` (22 files: the probe's
+  11, the 3 prefabs, the 7 JDC textures and `Menus\globals.xml`, the last with Vanilla UI Plus's bytes, SHA-256
+  A1AAD36C6CE3192A...). `--status`: the build. `vfs_winners.py` for `$X` against needs-on: 22 files, 0 LOSES; the 11
+  back paths hold needs-on's winners' bytes (SHA-256 equal, `back_hashes.txt`). Vanilla UI Extension in the trial:
+  89 files, 1 LOSES (`Menus\globals.xml`, to `$X`), so its 29 other `vui` paths are its own. `trial_profile.py
+  check --steps t1`: passed. `verify`: "frozen set unchanged". Outputs in `split\G1\build\`.
+- Item 3 (the made `settings.xml`) is not built: only leg S1 calls it.
+- Next: leg G1 by "The split legs". The red "Not Detected" line of M.U.X.'s HUD is expected in this leg.
+
+### 2026-12-14 morning (middle lane, Opus 5.5): leg G1 driven; locked; the list for leg G2
+
+One game session in the trial (t1's lists, `$X` = `probe,back --back prefabs,jdc,Menus\globals.xml`), the DS4 on
+(DS4Windows from 09:46): load 09:50:45, last trace line 09:52:48, `NVCombat.log` written 09:52:58 ("exit message 1:
+7763 camera frames, 0 faults"). The user did not say "hazır", so there is no heap watch and no pad watch; the trace
+does not need them. ollama was running at the Before check; the user was asked to stop it (not checked after).
+No crash file in the three folders; `CrashLogger.log` empty. Evidence in `split\G1\` (`before.txt`, `build\`,
+`consoleout_session.txt`, `logs\`, `list_files\`, `written\`, `snap\`, `g2_loaded_before_press.txt`).
+- The session was the leg's: the user saw the big red line of M.U.X.'s HUD ("Not Detected", expected), `NVCombat.log`
+  new, `nvse.log` has the nine probe functions precompiled, `ConsoleOut.txt` has `MUPT load 1`.
+- The trace: 73 lines, one load (`MUPT load 1`, `FinalStart.fos`, first person, x -69317 y 2219, `controller` 1).
+  Item 4's two reloads were not made (one `DoLoadGameHook` line). `out` 0 on every line; `act` -1, `idle` 0, `jvs`
+  0, `clip` 13 and `wpn` 000E3778 (9mm Pistol) on every line: no draw, no shot, no sprint, no weapon change.
+- Square (`sq` rising): 22.46 s first person; 47.28 (held to 48.24), 53.34, 70.85, 112.42 and 113.89 third person
+  (`fp` 0 from 38.01). None brought `out` 1. By D20's test the leg is locked.
+- Held (`mv` not 0 for 1 s or longer, the position within 50 units): first person, before any press the stick moved
+  the player (16.12 to 18.29: x -69317 to -69761); after the press at 22.46 `mv` 1 from 27.27 to 30.54 at one spot:
+  held. Third person: after the presses at 47.28 and 53.34 the player walked (x -69761 to -70724 by 55.47): not
+  held. The press at 70.85 came while walking; from it on the player stood: `mv` 1 at one spot 70.97 to 73.16, 88.78
+  to 90.14, 97.53 to 98.63, 100.76 to 103.58, 110.75 to 113.86, 114.17 to 115.97. So the hold came at the first
+  press in first person and at the third press in third person, and was gone at 47.65 (between them: the view
+  switch at 38.01, a shot with L2 and R2 at 44.90 to 46.02).
+- `kr` 1 at 85.33, 85.62, 100.03 and 100.36 (R pressed twice, twice): nothing changed after them.
+- F8 (09:52:31, about 105.9 s): `MUPR release 8 -70875 2357 0`, and the trace lines after it have `out` 0: the
+  draw by script did not draw either. By D20's reading: the game does not carry a draw out (not only square's
+  request). Then `mv` 1 at the same spot: still held.
+- The masks: `ctl` 134345120 and `btn` 1036 on the load frame, then `ctl` 134255008 and `btn` 9996 on every line (no
+  change at the view switch, unlike leg K2).
+- The user's words: the pistol never came out, F8 too; the big red UI error in the middle of the screen; the
+  character stops moving when the draw is asked.
+- After: `ModOrganizer.ini` on needs-on, MO2 closed; `mm_guard check` one change (`nvse_stewie_tweaks.ini`, as in
+  legs K and K2), `restore --keep split\G1\written`, "as before"; `check --steps t1` passed; `verify` "frozen set
+  unchanged". The trial's saves gained `Autosave - 4` (09:52:43) and `- 5` (09:52:58): `FinalStart` must be dated now
+  again before the next leg.
+- Verdict (D20's table): G1 locked. The cause is in the 29 other files of group `vui` and needs nothing of
+  `globals.xml`. In leg G1 Vanilla UI Plus's `globals.xml` still included `VUI+\settings.xml`, and that path is
+  Vanilla UI Extension's.
+- The list (`g2_loaded_before_press.txt`): the include lines from `globals.xml`, the HUD (M.U.X.'s
+  `hud_main_menu.xml`), the main and pause menu (`options\start_menu.xml`, Vanilla UI Plus's), the loading screen
+  (`loading_menu.xml`, the Load Wheel mod's) and the Continue box (`message_menu.xml`), followed to the end; includes
+  resolve under `menus\prefabs\`. Five of the 29 are reached: `Menus\message_menu.xml` (a root),
+  `Menus\Prefabs\text_box.xml` (the HUD), `Menus\Prefabs\VUI+\background.xml` (the message box),
+  `Menus\Prefabs\VUI+\settings.xml` (`globals.xml`) and `Menus\Prefabs\VUI+\fonts.xml` (that settings file). Vanilla
+  UI Extension's own `globals.xml` adds only `VUIE\settings.xml`, which is not a path of the group, so the five are
+  the same with it.
+- Leg G2's build installed: `build.py --steps probe,back --back prefabs,jdc,Menus\message_menu.xml,
+  Menus\Prefabs\text_box.xml,Menus\Prefabs\VUI+\background.xml,Menus\Prefabs\VUI+\fonts.xml,
+  Menus\Prefabs\VUI+\settings.xml` (26 files; `Menus\globals.xml` removed, so Vanilla UI Extension's own wins and
+  M.U.X. is whole). `--status`: the build. `vfs_winners.py` for `$X` against needs-on: 26 files, 0 LOSES; the 15
+  back paths hold needs-on's winners' bytes (the five with Vanilla UI Plus's). Vanilla UI Extension in the trial: 89
+  files, 5 LOSES, the five paths. `check --steps t1`: passed. `verify`: "frozen set unchanged". Outputs in
+  `split\G2\build\`; Before in `split\G2\before.txt` (ollama no longer running).
+
+### 2026-12-14 morning (middle lane, Opus 5.5): leg G2 driven; locked; "Hand up" by D20's table
+
+One game session in the trial (t1's lists, `$X` = leg G2's build: K2's with the five paths of group `vui` loaded
+before the first press back), the DS4 on, "hazır" said: load 10:08:32, last trace line 10:10:59, `NVCombat.log`
+"exit message 1: 6255 camera frames, 0 faults". Heap watch (from "hazır", 105 s): peak used 292.0 MiB (36.5 %),
+committed 451.3 MiB. No crash file; `CrashLogger.log` empty; one `DoLoadGameHook` line (`FinalStart.fos`), no
+`Division by zero` line. Evidence in `split\G2\` (`before.txt`, `build\`, `consoleout_session.txt`, `heap_summary.txt`,
+`logs\`, `list_files\`, `written\`, `snap\`; the pad watch writes into `pad\`).
+- The session was the leg's: the user's words, "the UI error text went" (no red "Not Detected": M.U.X. whole with
+  Vanilla UI Extension's `globals.xml`); the probe precompiled; `MUPT load 1`.
+- The trace: 104 lines, one load (item 4's reloads are not in it again). `out` 0, `act` -1, `idle` 0, `clip` 13 and
+  `wpn` 000E3778 on every line. Square: 53.68 and 69.59 first person; 87.36, 88.29 and 96.55 third person (`fp` 0
+  from 81.22); 138.35 first person again (136.65 to 140.47). None brought `out` 1: locked by D20's test.
+- F8 twice (10:10:35 and 10:10:41, third person): `MUPR release 8 -69060 2235 0` both times, `out` 0 after: the
+  draw by script does not draw, as in leg G1.
+- Held: first person, after the press at 53.68 `mv` 1 from 54.28 to 58.67 and 64.05 to 72.01 at x -69936: held.
+  Third person, after the presses at 87.36 and 88.29 the player walked (x -69936 to -71084 by 93.23, then to -70895);
+  after 96.55 still walking. R (`kr` 1 at 100.85) and then the player moved again (to -69319 by 107.61, -69060 by
+  109.12). At 109.12 R2 (`rt` 1, no weapon out) and from there `mv` 1 at x -69060 for 34 s: held, with no square
+  press since 96.55. R again (`kr` 1 at 143.19 and 143.72) and the player moved (-69063 at 143.80, -69828 at
+  146.87). So in this leg the hold also came after R2 with the weapon holstered, and lifted after R twice; in leg
+  G1 R did not lift it (85.33).
+- The masks as in leg G1: `ctl` 134345120 / `btn` 1036 on the load frame, then 134255008 / 9996 on every line.
+- The user's words: the UI error text is gone; the problem is the same, the character does not draw.
+- After: `ModOrganizer.ini` on needs-on, MO2 closed; `mm_guard check` one change (`nvse_stewie_tweaks.ini`),
+  `restore --keep split\G2\written`, "as before"; `check --steps t1` passed; `verify` "frozen set unchanged". The
+  trial's saves gained `Autosave - 3` (10:10:13) and `- 4` (10:11:01) during play.
+- Verdict (D20's table): G2 locked, so "Hand up": with the five files of the 29 that load before the first press
+  back, and `globals.xml` back in leg G1, the lock stays; the 24 files left load only with menus the sitting does not
+  open. Legs K (no lock with all 30 back), G1 and G2 do not fit together under D20's premise that a file that is
+  not loaded cannot act.
+- `$X` after the last leg: `build.py --steps t1,t2 --jdc 8 24 6` (4 files; `--status` the build; `vfs_winners.py`:
+  `$X` 0 LOSES, Vanilla UI Extension 89 files 0 LOSES; `check --steps t1` passed; `verify` "frozen set unchanged").
+- The two legs of this chat are spent (D20: at most four legs; G1 and G2 run).
+- The pad watch (leg G2, from "hazır"): input after 5.7 s, 119.0 s played to the last input, 2275 changes, 72
+  pictures; buttons A, LB, RB, Start, X (no D-pad, so item 5's weapon swap was not made; Start was pressed but the
+  trace has no second load); `split\G2\pad_watch.txt`, pictures in `split\G2\pad\`.
+- The user's words after leg G2: Modern Hardcore Performance was always played with keyboard and mouse; the pad does
+  not work there. In the trial the lock also comes with the keyboard: the draw key or fire stops the player the same
+  way, so the lock does not depend on the input device.
+- Read (`modlist.txt`): Modern Hardcore Performance has the four controller mods off (`-[NoDelete] MU Pad Tap`,
+  `-[O] [INI] Fallout 4 Controller Scheme`, `-[O] [INI] Controller Support NVSE`, `-[1k] [O] Dynamic Controller
+  Mod`); the trial (as needs-on) has all four on. Quick Select and its two parts are on in both. So no profile on
+  record has run M.U.X. with Vanilla UI Extension and these four mods on together without the lock being seen.
+
+### 2026-12-14 late morning (heavy lane, Fable 5.2): legs G1 and G2 judged; the split by paths ends; two short starts decided, leg M and leg C (D21)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (D21, facts 38 to 41, Part 1f, the short sitting in Part 2).
+- The verdict on G1 and G2: both locked. They do fit together, in two ways (a path among the 24 that is loaded in
+  a way the include lines do not show; or two carriers, one in `globals.xml` and one among the five, each enough),
+  and neither is followed. Leg K, with all 30 paths back, had faults of its own (the pistol in the hand in first
+  person without the weapon-out state, no holster on a held square, the pistol grip when unarmed), so no choice of
+  paths gives a clean state. The 30 paths make the fault stronger; its root is in what leg K still had of t1, with
+  the pad on. D20 read leg K as "no lock"; legs K2, G1 and G2 followed from that reading.
+- Read new: `bDisable360Controller` is 1 in all 19 profiles the list ships and in the Modern copy, and 0 in the
+  three MU profiles. So the user's Modern session of 2026-12-13 ran with the engine's controller off, and M.U.X.
+  with Vanilla UI Extension has run with a controller the game reads only in the trial. The trial has 49 mods on
+  that the Modern copy has off (the controller set is four of them, NVCombat and the handheld Pip-Boy set are
+  among the rest) and the Modern copy 19 the other way. `Controller Support.dll` passes buttons on as keys; its
+  strings name no menu, weapon or animation.
+- Decided (D21): one sitting of two starts, about 40 s at the game in each. Leg M: the Modern copy with
+  `bDisable360Controller=0` for that one start, the DS4 on, judged by the user's eyes. Leg C, only if M is clean:
+  the trial with Controller Support NVSE, Fallout 4 Controller Scheme and MU Pad Tap off and Dynamic Controller
+  idle through a settings file in `$X` (its plugin stays active, so no index moves), judged by the trace.
+- What follows. M locked or part: the fault is the Modern set's own once a controller is on; the user is asked
+  whether t1 stays, and the heavy lane's advice is that it goes out whole, Vanilla UI Extension with it. C clean:
+  the controller set holds the part, and a cure can be built here (the list's three optional mods and this
+  project's MU Pad Tap). C locked or part: one of the other 45 mods; the user is asked whether one more sitting
+  may halve them. No third leg in that chat.
+- Not run: the leg that would tell the two readings apart, leg O, and a leg with Vanilla UI Extension alone on
+  needs-on's lists. They wait for legs M and C.
+- The user's word about the length of the sittings is taken into the plan: the short sitting has five lines, no
+  reload, no heap watch, no pad watch and no "hazır".
+- Next (middle lane): Part 1f items 1 to 4, then the sitting (item 5, leg M, leg C).
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-legs-m-c.md`.
+
+### 2026-12-14 noon (middle lane, Opus 5.5): Part 1f items 1 to 5; leg M crashed before the main menu; "Hand up" by D21's table
+
+- Part 1f item 1: `tools/trial_profile.py` step `c` (Controller Support NVSE, Fallout 4 Controller Scheme and MU
+  Pad Tap off, no plugin line; only on top of t1; `undo t1` stops while it is on; refused on needs-on's profile).
+  `tools/test_trial_profile.py`: all passed.
+- Item 2: `fixes/modern-settings/build.py` step `c` (source `[NoDelete] MU Pad Tap\Config\Dynamic_Controller_Mod.ini`,
+  1349 bytes, SHA-256 5E8205CB...). The built file differs from the source in the 9 lines the plan names (`Hold_Active`,
+  `bLB`, `hLB`, `dLB`, `bRB`, `hRB`, `hLS`, `hRS`, `bB`), SHA-256 BE4B2B913573F327. `test_build.py`: all passed.
+  The read of Dynamic Controller's scripts (dump of the trial's lists): every `DCMx<button>` function returns on its
+  first line when its `b` value is 0, so the `h` and `d` values are never read; `DCMuUpdateButtons` builds the
+  disable mask from the `b` values only (0 here), and `DCMuMenuDown` disables nothing at mask 0 and no trigger with
+  `bLT`/`bRT` 0; `Hold_Active` 0 stops the D-pad hold quest `DCMH` at load; the INI is written by the mod only when
+  the file is missing. No button acts at 0.
+- Item 3: leg C's state was applied and every check held (`check --steps t1,c` passed; 239 plugins, no master fault;
+  `check_probe` all found; `$X` wins `Dynamic_Controller_Mod.ini`; the six files of the three mods without holder;
+  `EnhancedMovement.ini` (MU Settings) and `JustMods.ini` (`$X`) the same winner before and after;
+  `split\C\build\winners_before.txt`, `winners.txt`). Item 4: `verify` "frozen set unchanged".
+- Leg M (11:13): M10 5.8; `mm_copy check --d4` passed; snap `split\M\snap`; item 5's byte at offset 11032
+  (`split\M\before.txt`). The user: the Obsidian logo, then a crash before the main menu. `CrashLogger` 11:14:11,
+  playtime 00:00:18: `EXCEPTION_ACCESS_VIOLATION` in `nvse_1_4` `ParseNextLine` (`Hooks_Editor.cpp:699`) under
+  `ExpressionParser::ParseLambda`, called from `JIPScriptRunner::Init` in JIP LN's `DeferredInit` (the script runner
+  files compiled at the first main-loop frames); stack 00 a `Script` FF002170. A dump `FalloutNV.exe.14168.dmp`.
+  The session was the copy's (`DynamicReflections.dll` loaded, `NVCombat.log` untouched). `nvse.log` ends with
+  "Mismatched parentheses" and `falloutnv_error.log` stops at line 116 inside `gr_ChinesePistolRepla`; both lines
+  stand in start 2's logs of 2026-12-13 (which went on to 2947 lines), so they are not the crash's mark.
+  Not known: which script runner file was being compiled, and whether the byte caused the crash or the copy would
+  crash the same way with it at 1 (it reached the game on 2026-12-13 at 15:00 with it at 1).
+- After: the file put back with its write time, SHA-256 7C13DD08... as before; guard 1 change
+  (`overwrite\CellOffsets\mil-Shop.esp\WastelandNVmini.fco`) kept in `split\M\written`, "as before"; `mm_copy
+  check --d4` passed. Logs, the crash log, the dump and the copy's four list files in `split\M\`.
+- Verdict (D21's table, last row): leg M did not reach its sitting, so "Hand up" with the legs' folders; leg C was
+  not run. The trial is at t1 again (`undo c`), `$X` the build of `t1,t2 --jdc 8 24 6` (`--status` the build),
+  `check --steps t1` passed. After the user set MO2's box back to needs-on and closed MO2 (11:20): MO2
+  had filled the needs-on `archives.txt` (1323 bytes); put back empty with its old write time from
+  `C:\Modlists\_backup\20261213-needs-on-frozen`; `verify` "frozen set unchanged".
+
+### 2026-12-14 afternoon (heavy lane, Fable 5.2): leg M's crash judged; a read past a lambda's text in xNVSE; leg M2 decided (D22)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (D22, facts 42 and 43, the leg M2 lines in Part 2).
+- Read: leg M's crash log and dump (a small reader for the exception record, the registers and the stack; the dump
+  holds stacks and data segments, no heap), the instruction at the crash address in `nvse_1_4.dll` on disk, xNVSE's
+  source at 6.3.10 and at `master` (`Hooks_Editor.cpp`, `ScriptUtils.cpp`, from GitHub), `gr_EFOV.txt`, the list's
+  25 crash logs, leg M's list files against start 2's.
+- Found: the fault is a read at 0x47014000 by `movzx ecx, word ptr [esi]` with `esi` 0x47013FFF, in
+  `ParseNextLine` (`Hooks_Editor.cpp` 699), which reads two characters at every position. `ParseLambda` gives a
+  lambda's text a buffer of its length plus one byte, so the last position reads one byte past the buffer. Every
+  lambda compile of every start does this; it faults only when the buffer ends at a page's end and the next page is
+  not readable. The file being compiled was `gr_EFOV.txt` (Enhanced FOV - ESPless), named on the stack; the file is
+  not at fault. No other crash log of the list or of this repository has the two names. `master` has the same two
+  lines.
+- Not found: whether `bDisable360Controller=0` makes the copy's start hit that place again. Script compile reads no
+  controller setting; the byte can act only through which memory is taken before the first frames.
+- Decided (D22): leg M is started once more, unchanged, as leg M2 (folder `split\M2\`). It reaches the main menu:
+  the sitting goes on and D21's table holds. It crashes again with `ParseNextLine` and `ParseLambda` in the call
+  trace: no third start; leg C runs in the same sitting without M's verdict (C clean: the controller set, as D21; C
+  locked or part: "Hand up", the user is asked about t1). Any other end before the sitting: "Hand up".
+- No control start with the byte at 1, no change to `gr_EFOV.txt`, no update of xNVSE.
+- For later starts of any profile: a crash before the main menu with the two names in its call trace is this fault;
+  start again; two in a row are a hand-up.
+- Next (middle lane): the sitting of D22.
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-leg-m2.md`.
+
+### 2026-12-14 early afternoon (middle lane, Opus 5.5): leg M2 crashed the same way; leg C clean; "Hand up" by D22's row "C after such a crash: clean"
+
+- Leg M2 (11:35 to 11:40): M10 5.8; `verify` "frozen set unchanged"; `mm_copy check --d4` passed; snap `split\M2\snap`;
+  item 5's byte at offset 11032 set to 0 (`split\M2\before.txt`, SHA-256 of before 7C13DD08... as in `split\M\`).
+  The user: a crash before the main menu, "the same as last time". `CrashLogger.2026-12-14-11-40-47.log`, playtime
+  00:00:19: `EXCEPTION_ACCESS_VIOLATION` in `ParseNextLine` (`Hooks_Editor.cpp:699`) under
+  `ExpressionParser::ParseLambda` (`ScriptUtils.cpp:3041`), called from `JIPScriptRunner::Init` in JIP LN's
+  `DeferredInit`; dump `FalloutNV.exe.2032.dmp`. The session was the copy's (`DynamicReflections.dll`,
+  `NVCombat.log` untouched). D22's second row: leg M is not started a third time; leg C in the same sitting.
+- Also seen: `DS4Windows.exe.11464.dmp` at 11:40:23, four seconds before the game's start (11:40:27); DS4Windows was
+  not running after the crash, so leg M2 most likely started without the pad. One older DS4Windows dump exists
+  (2026-12-09 22:27). Not judged; the user started DS4Windows again before leg C.
+- After M2: the byte back with its write time, SHA-256 7C13DD08... as before; guard 1 change (`overwrite\CellOffsets\
+  mil-Shop.esp\WastelandNVmini.fco`, as at noon) into `split\M2\written`, "as before"; `mm_copy check --d4` passed;
+  logs, crash log, dump and the copy's four list files in `split\M2\`. The user set MO2 back to needs-on: `archives.txt`
+  not filled this time; `verify` "frozen set unchanged".
+- Leg C's state (Part 1f item 3 again): `check --steps t1` passed; `step c` (3 lines); `build.py --steps
+  t1,t2,probe,c --jdc 8 24 6`, `--status` the build; `check --steps t1,c` passed; 239 plugins, no master fault;
+  `check_probe` all found; `split\C\build\winners_c2.txt` equal byte for byte to noon's `winners.txt`. `verify`
+  unchanged; snap `split\C\snap`; `FinalStart` set to 11:52:05 (`split\C\before.txt`).
+- Leg C (12:53 to 13:03): the user played about ten minutes, past the short sitting, with three loads. No crash.
+  `nvse.log` does not name `Controller Support.dll`; `NVCombat.log` new, last line the rumble summary ("death: 2
+  sent"); `MUPT load` 1 to 3, `controller` 1; 0 `Division by zero` lines, 3 `DoLoadGameHook`.
+- The read (`split\C\ConsoleOut.leg.txt`, the trace from byte 66597157): the draw ends in both views (first person
+  30.07 s: `out` 0 to 1 in 0.3 s; third person 38.79 s and 47.68 s); the holster ends in first person with the
+  pistol (34.99 s, 43.14 s, 64.18 s); in third person with the fists (215.92 s, `wpn` 0). No third-person holster of
+  the pistol is in the trace. Square taps with the pistol out and no `out` change are the game's own (reload, `act` 4).
+  After loads 2 and 3 `out` went 0 to 1 and back again without a stuck row. No R or F8 press (`kr` 0 throughout).
+  The masks: `ctl` 134345120 / `btn` 1036 on the load frames and on most lines; leg G2's 134255008 / 9996 never
+  appears (LB, RB and circle no longer disabled; Dynamic Controller idle as planned); other values only in short runs.
+- The user: "it finally worked, played a good while, everything fine"; the one thing missing: RB (R1) brings VATS,
+  and the user wants Bullet Time on it in place of VATS.
+- Verdict: leg C clean. D22's row "C after such a crash: clean" (D21's "C: clean"): the fault needs the controller
+  set (`[O] [INI] Controller Support NVSE`, `[O] [INI] Fallout 4 Controller Scheme`, `[NoDelete] MU Pad Tap` and
+  Dynamic Controller's actions). "Hand up" with `split\C\` and `split\C\build\winners.txt`. Leg M's question stays open.
+- After C: `mm_guard check` 2 changes: `[NoDelete] MU Settings\...\Death Counter.ini` (Spike 57 to 59, the two
+  deaths of the session) and `nvse_stewie_tweaks.ini` (the game's). `restore` refused (a change in a `[NoDelete] MU`
+  folder, the guard's rule) and wrote nothing. Both files were put back by hand as `restore` does (session bytes into
+  `split\C\written`, the snap's bytes and write time back); `check` "as before". `check --steps t1,c` passed before;
+  then `undo c`, `build.py --steps t1,t2 --jdc 8 24 6`, `--status` the build, `check --steps t1` passed.
+- Nothing committed. Next: the heavy lane (D21: the legs that name the part of the set and the cure; the user's
+  Bullet Time wish beside it).
+- After the user set MO2 back to needs-on and closed MO2 (13:35): MO2 had filled the needs-on `archives.txt` (1323
+  bytes; the filled file kept as `split\C\needs-on.archives.filled.txt`); put back empty with its old write time from
+  `C:\Modlists\_backup\20261213-needs-on-frozen`; `verify` "frozen set unchanged".
+- The user (on the two deaths): test sessions' deaths and counters are normal play; once the profile is confirmed to
+  work, every save and character of all profiles made so far is cleaned out and play starts fresh.
+- Handoff: `.claude/handoffs/20261214-medium-to-heavy-leg-c-clean.md`.
+
+### 2026-12-14 14:00 (heavy lane, Fable 5.2): leg C judged; leg M struck; two legs name the part of the controller set, RB's bullet time on in each (D23)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (D23, facts 44 to 48, Part 1g, the legs' lines in Part 2).
+- Read: MU Pad Tap's eight files and `pad-tap/README.md`; F6 "R1 on the pad" in `docs/feature-plan.md`; the three
+  `Controller Support.ini` and two `Dynamic_Controller_Mod.ini` files; leg C's winners lists; the trial's
+  `modlist.txt`; from a script dump of leg G2's lists (scratch folder) Dynamic Controller's start, update, menu,
+  RB, LS, circle and square scripts and its D-pad hold script, and M.U.X.'s `ACTxScript` in full.
+- The user's wish (RB for bullet time in place of VATS) is needs-on's own state since 2026-11-30: Dynamic
+  Controller hides RB, a tap becomes key 100, MU Pad Tap passes it to JAM, a hold is B42 Bash. Leg C had the set
+  off, so RB was the game's VATS there. The wish is the part of the set that has to come back.
+- Found: Fallout 4 Controller Scheme holds no winning file and is no part. Of Dynamic Controller's nine values
+  seven act (`hLS` and `hRS` are never read). In every game-mode frame it hides LB, RB and circle from the game
+  (mask 8960, the bits the locked legs' `btn` has and leg C's lacks). At the lock no button of the set is down,
+  so what runs is that hide, the D-pad hold's poll, the DLL's poll and MU Pad Tap's two callbacks. For LB and
+  circle the game does the same by itself. M.U.X.'s pad code is off line by line; no path to the draw was found.
+- Found for the legs: MU Pad Tap stands above `$X` in `modlist.txt` (lines 8 and 15), so a made
+  `Dynamic_Controller_Mod.ini` in `$X` loses while MU Pad Tap is on. The legs switch MU Pad Tap's line off and
+  `$X` carries its six other files byte for byte.
+- Decided (D23): leg C clean; t1 stays and the user is not asked about it. Leg M struck: leg C answers its
+  question for what goes into needs-on. One sitting, two starts. Leg P1: LB and circle the game's own (`bLB`,
+  `hLB`, `dLB`, `bB` at 0), the rest as in the locked state. Clean: leg P2, `bB` 0 alone. Locked: leg P3, leg P1
+  with `Hold_Active` 0 and the DLL's mod off.
+- What follows. P2 clean: the circle pair is the part and `bB` 0 is the cure at no cost. P2 locked: LB's values;
+  leg P1's state stays for now (L1 changes the view also in a combination) and the heavy lane sets LB. P3 clean:
+  the DLL (or the D-pad hold); that state stays, the nine keys and the D-pad hold are gone until the user asks
+  for them. P3 locked: RB's own pair; back to leg C's state, and the heavy lane sets another route for RB.
+- D15: legs K2 and C gave four in-session loads with t1 and no `Division by zero` line; row 1 of D15's table.
+- Not decided: reporting the read of fact 42 to xNVSE's authors (the user's choice; advice: yes, once the profile
+  works).
+- Next (middle lane): Part 1g items 1 to 5, then the sitting (Part 2, "Legs P1, and P2 or P3").
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-legs-p.md`.
+
+### 2026-12-14 afternoon (middle lane, Opus 5.5): Part 1g items 1 to 5; leg P1's state applied
+
+- Item 1: `tools/trial_profile.py` steps `p` (MU Pad Tap off, on top of t1 only) and `d` (Controller Support NVSE
+  off, on top of `p` only); no plugin line; a step's `never_with` keeps `p` and `d` apart from `c` both ways (a step
+  whose lines lie inside the other, as `p` inside `c`, is not asked on undo or when the step is on already);
+  `undo t1` stops while `p` is on, `undo p` while `d` is on; not refused on needs-on's profile.
+  `tools/test_trial_profile.py`: all passed.
+- Item 2: `fixes/modern-settings/build.py` step `pad` with `--pad rb|b|rbh`: the made `Dynamic_Controller_Mod.ini`
+  (step `c`'s source) and `PAD_COPIES`, MU Pad Tap's six other files with size and SHA-256 (read today). The build
+  stops when `bRB` 2, `bRBk` 100, `hRB` 2, `hRBk` 45 or `Button_Timer` 13 is not in the made file. On the real
+  source: `rb` changes lines 26, 29, 32, 110 (`bLB`, `hLB`, `dLB`, `bB`), SHA-256 2BD75F57A5F3AD84; `b` line 110,
+  4E9789AF26171ECC; `rbh` those and line 4 (`Hold_Active`), 5278AED5ADAF352E. `test_build.py`: all passed.
+- Item 3: `step p` (line 8); `build.py --steps t1,t2,probe,pad --pad rb --jdc 8 24 6`, `--status` the build;
+  `check --steps t1,p` passed; 239 plugins, no master fault; `check_probe` all found. `split\P1\build\winners.txt`:
+  `$X` wins the seven pad paths, Controller Support NVSE the DLL, Fallout 4 Controller Scheme's four files lose
+  (three to `$X`, `EnhancedMovement.ini` to MU Settings as in leg C); 24 files, 1 LOSES (that one).
+- Item 4, made ready and not applied: P2 `build.py --steps t1,t2,probe,pad --pad b --jdc 8 24 6`; P3 `step d`, then
+  `--pad rbh`. Both ran with `--check` (nothing written, no stop).
+- Item 5: `verify` "frozen set unchanged". `FinalStart.fos` begins 22C0D8FC6A383E8A.
+
+### 2026-12-14 afternoon (middle lane, Opus 5.5): legs P1 and P3 both locked; "Hand up" by D23's row "P3: locked"
+
+- Leg P1 (game 14:23 to 14:38; the save loaded 14:37:43): the session was the leg's (`nvse.log` names `Controller
+  Support.dll`; `NVCombat.log` new; `MUPT load 1` with `controller` 1; `btn` 1548 from 0.34 s on). Square at 9.40,
+  15.24, 23.11, 24.25 and 33.29 s, all in first person: `out` stays 0 on every line, `act` -1, `wpn` 000E3778,
+  `clip` 13. `fp` is 1 on every line: the view never changed (L1 at `bLB` 0 gave no third person). The player
+  walked (x -69317 to -69894 and back). R at 53.82 s (`kr` 1), F8 at 14:38:42 (`MUPR release 8 ... 0`): `out` 0.
+  Masks: load frame `ctl` 134345120 / `btn` 1036 (leg C's), from 0.34 s on 134279584 / 1548 to the end.
+  0 `Division by zero`. The user: "it freezes on square again; R1 bullet time worked". Verdict: locked.
+- Also seen: `DS4Windows.exe.1448.dmp` at 14:21:40, before P1's start (the third such dump; one before leg M2).
+  The pad answered in both legs (`controller` 1, `sq` presses read). Not judged.
+- After P1: logs and list files in `split\P1\`, the trace `ConsoleOut.leg.txt` from byte 67217800; guard 1 change
+  (`nvse_stewie_tweaks.ini`, the game's) restored into `split\P1\written`, "as before"; `check --steps t1,p`
+  passed; `verify` unchanged (needs-on `archives.txt` not filled).
+- Leg P3's state (Part 1g item 4): `step d` (line 176); `--pad rbh` built, `--status` the build; `check --steps
+  t1,p,d` passed; 239 plugins, no master fault; `check_probe` all found; `split\P3\build\winners.txt`: the DLL has
+  no holder, `$X` wins the seven pad paths. Snap `split\P3\snap`; `FinalStart` 14:41:54 (`split\P3\before.txt`).
+- Leg P3 (the save loaded 14:55:31): the session was the leg's (`nvse.log` does not name the DLL; `NVCombat.log`
+  new; `controller` 1; `btn` 1548 from 0.32 s on). Square once at 4.37 s in first person: `out` 0. R at 13.51 s,
+  F8 at 14:55:50: `out` 0. `fp` 1 throughout. Masks as in P1: 134345120 / 1036 on the load frame, then
+  134279584 / 1548. The user: "it freezes again"; R1 not tried.
+- Read beside leg C: leg C's lines held `ctl` 134345120 / `btn` 1036 on most lines. In P1 and P3 both masks change
+  0.3 s after the load: `btn` gains 512 (RB hidden, `bRB` 2) and `ctl` loses 65536. Leg C had no such change.
+- Verdict (D23's table): P1 locked, so P3; P3 locked: the lock needs RB's pair or MU Pad Tap's scripts and
+  nothing else of the set. The trial goes back to leg C's state; "Hand up": the heavy lane sets another route
+  for RB. Two starts reached their sitting: the cap; no third start.
+- After P3 (MO2 closed on needs-on): logs and list files in `split\P3\`, the trace from byte 67226159; guard 1
+  change (`nvse_stewie_tweaks.ini`) restored into `split\P3\written`, "as before"; `check --steps t1,p,d` passed;
+  0 `Division by zero`; `verify` unchanged.
+- The trial in leg C's state (D23's row): `undo d`, `undo p`, `step c`; `build.py --steps t1,t2,c --jdc 8 24 6`
+  (no probe), `--status` the build; `check --steps t1,c` passed; 239 plugins, no master fault; `verify` "frozen
+  set unchanged". In that state RB is the game's VATS again.
+- Not asked yet (the user's answers came short): whether L1 changed the view in P1 (the trace says no).
+- Nothing committed. Next: the heavy lane (another route for RB's bullet time; D23's last open line).
+- Handoff: `.claude/handoffs/20261214-medium-to-heavy-legs-p-locked.md`.
+
+### 2026-12-14 late afternoon (heavy lane, Fable 5.2): legs P1 and P3 judged; a route for RB without a hide; leg H decided (D24)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (facts 49 to 52, D24, Parts 1h and 1i, the legs' lines in
+Part 2).
+- Read: the traces of legs C, P1 and P3; the probe's `trace.txt` and `part_input.txt`; MU Pad Tap's four
+  scripts; Dynamic Controller's start, frame, menu and RB scripts (dumped again from the plugin); from the dump
+  of leg G2's lists `B42BashS` in full, the OX Toolkit and Unofficial Patch scripts that disable controls, and
+  the input lines of Bullet Time Improved's scripts; the list's Stewie settings for VATS (first 40 lines that
+  name it: no switch that turns VATS off); through a subagent, xNVSE's `master` (`Commands_Input.cpp`, the
+  DirectInput hook) and JIP LN's `main` (`ln_fn_gamepad.h`, `xinput.cpp`).
+- The verdict: P1 and P3 locked, D23's row "P3: locked".
+- Found: with RB up JIP's hide changes nothing in the pad state the game reads, so the hide acts through
+  something that reads it (fact 49). The trace's `ctl` is xNVSE's flag for each control; the nine flagged
+  controls are the nine on a pad button; flags 13, 14 and 16 are down exactly where LB, circle and RB are
+  hidden; no script found that writes them (fact 50). Scripts use the short names `dc`, `ec`, `tc`; the earlier
+  searches used long names only, so facts 21, 27, 29 and 34 are searched again (fact 51). JAM unbinds the VATS
+  control for the keyboard (`SetControl 16 -1`, `JBTKey` 47) and has no such thing for the pad; xNVSE's `master`
+  can bind and unbind pad controls (fact 52).
+- By reading: MU Pad Tap's callbacks at rest do what the probe's trace does in the clean leg C; Dynamic
+  Controller's RB handler did not run before leg P3's lock. What is left is `DisableButton 512` in every frame.
+- Decided (D24): RB gets a route without a hide. The pad's VATS control is unbound and MU Pad Tap counts RB
+  itself (tap: bullet time; hold: key 45 in every frame). Leg H tests it in one start from leg C's state, with
+  two probe keys: load 1 the unbind (R1 must not open VATS, the pistol must draw), load 2 the hide by the probe
+  alone (does it lock, does the lock end with the hide). Leg P4 (the pair without MU Pad Tap's scripts) only if
+  the probe's hide does not lock.
+- What follows a clean unbind: Part 1i (the own RB, built into `$X` only; the installed MU Pad Tap is not
+  edited), then legs V1 (with the DLL and the D-pad hold) and V2 (without). LB and circle stay the game's own.
+- Not decided: what replaces the route if the unbind locks or does not reach the game; LB's and circle's hides;
+  who writes the control flags (Part 1h item 1 looks offline).
+- Next (middle lane): Part 1h items 1 to 6, then the sitting (Part 2, "Leg H, and leg P4 only on its row").
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-leg-h.md`.
+
+### 2026-12-14 evening (middle lane, Opus 5.5): Part 1h items 1 to 6; leg H's state applied; no unbind on xNVSE 6.3.10
+
+The game and MO2 closed throughout. Plan: `docs/modern-into-needs-on.md` (facts 53 to 56, Part 1h "Done", the
+five lines of leg H's sitting in Part 2, a note at Part 1i).
+- Item 1, through a web agent: xNVSE at tag `6.3.10` (commit 9c44421) has `GetControl` with one argument and
+  `SetControl` with two, keyboard only; the pad type (3) comes in 6.4.6, and even there no value unbinds a pad
+  control (`DX2BS` stores 30). So D24's row "d not run": leg H runs with load 2 alone, "Hand up" after the
+  sitting (fact 53).
+- JIP LN (`main`) replaces `DisableControl`, `EnableControl`, `TapControl`, `IsControlDisabled` and
+  `IsControlPressed`; with a pad connected they act on and read the pad mask, and `IsControlDisabled` reads it
+  upside down. The traces agree bit for bit (leg C: the nine pad controls read 1; P1, P3: bit 16 at 0; G2: 13, 14,
+  16 at 0). Fact 50's writer does not exist; facts 29 and 34 read this answer (fact 54).
+- Fact 51's search again with the short names read from the DLLs (`dc`, `ec`, `tc`, `dk`, `ek`, `tk`, `hk`, `rk`,
+  `DPCAlt`, `DPCEx`, `EPCAlt`, `EPCEx`): 331 lines in the dump of leg G2's lists; every write of a pad control
+  is a mod's own short action; OX Toolkit enables all 28 controls when its menu closes (fact 55).
+- Found on the way: the trial's `falloutprefs.ini` holds the pad's binds (`Vats=0000FF0E`, 14 = RB; `FF` where a
+  control has no pad button) (fact 56). Not touched.
+- Item 2: probe key 3, F7 (65), the hide of RB (`key_hide.txt`, applied by the trace in every game-mode frame);
+  F7 and F10 searched free (the dump; the INI, JSON, TOML and CFG files of the 1,077 enabled mods; the profile's
+  `[Controls]`). Trace fields `hid`, `vm`; `ubd` and `p16` left out (no command in the installed DLLs). The load
+  line stays at 19 values and gets a second line `MUPT load <n> hid <h> vm <v>`. `check_probe.py`: all found.
+- Item 3: `build.py --pad-scripts on|off` (`PAD_SCRIPTS`, `parse_pad_scripts`); `test_build.py`: all passed.
+- Item 4: `$X` = `build.py --steps t1,t2,probe,c --jdc 8 24 6` (12 probe files written), `--status` the build;
+  `trial_profile.py check --steps t1,c` passed; 239 active plugins, no master fault;
+  `$R\split\H\build\winners.txt`: leg C's 24 rows and `key_hide.txt`, 8 LOSES as in leg C.
+- Item 5: leg P4's build with `--check` (three pad files). Item 6: "frozen set unchanged".
+- Not run: a compile of the changed probe in the game (only the start shows it: `MUPR on: Scroll Lock reads, F8
+  draws, F7 hides RB` and `MUPR trace on`).
+- Next: leg H's sitting (Part 2, the five lines), then "Hand up" by D24's row "d not run".
+
+### 2026-12-14 evening (middle lane, Opus 5.5): leg H, first start: phase a clean, F7 not pressed (phase b not run)
+
+- Before: `split\H\before.txt` (`FinalStart` 16:19:47, hash 22C0D8FC6A383E8A; snap `split\H\snap`; `verify`
+  unchanged). Game 16:31 to 16:36; the save loaded 16:34:03 and once more at 16:35:24 by the user (the user took
+  it as one of the phases). The session was the leg's: `NVCombat.log` new, `nvse.log` does not name `Controller
+  Support.dll`, `MUPT load 1` with `controller` 1 and `btn` 1036, then `MUPT load 1 hid 0 vm 0`. All 12 probe
+  files "successfully precompiled" in `nvse.log`. 0 `Division by zero`.
+- Square, load 1: drew at 7.84 s (`out` 1 at 8.14) and held at 13.06 (`out` 0 at 13.88), first person; third
+  person from 17.84: drew at 19.30, holstered at 23.44, drew at 27.29; later presses with the weapon out
+  (`act` 4) left it out. Load 2: drew at 1.85, holstered at 3.24, drew at 5.76, holstered at 7.14, drew at 9.56.
+  Phase a clean in both loads; no lock.
+- F7 was not pressed (the user: "hiç basmadım", the draw worked so the key seemed not needed; my instructions
+  did not say why it mattered). No `MUPR hide` line, `hid` 0 throughout: phase b and c not run. F8 not pressed.
+- `vm` 0 throughout. The user: R1 opened neither VATS nor bullet time and took a little AP at each press
+  (`JBTButton` 0 in `$X`'s `JustMods.ini`, so R1 is the game's VATS control here). Masks 134345120 / 1036 but
+  for 40.17 to 41.17 s (`btn` 33804, `ctl` bit 12 down: Y hidden for one second, `act` 12).
+- After: logs, lists and `ConsoleOut.leg.txt` (from byte 67231088) in `split\H\`; guard 1 change
+  (`nvse_stewie_tweaks.ini`) restored into `split\H\written`, "as before"; `check --steps t1,c` passed; `verify`
+  unchanged; needs-on `archives.txt` empty.
+- Decided (middle lane): leg H is started once more in the same state for phases b and c alone (folder
+  `split\H2\`). It is the second start of D24's cap of two; if its phase b calls leg P4 ("b: clean or part"), P4
+  would be a third start and goes to the heavy lane with the verdict instead of being run.
+
+### 2026-12-14 evening (middle lane, Opus 5.5): leg H, second start: locked at the first square, no hide; "Hand up"
+
+- Before: `split\H2\before.txt` (`FinalStart` 16:48:32, hash 22C0D8FC6A383E8A, snap `split\H2\snap`, `$X`
+  `--status` the build, the state of the first start). Game to 16:56; one load (16:55:09). The session was the
+  leg's: `NVCombat.log` new, `nvse.log` does not name `Controller Support.dll`, 10 probe files precompiled (the
+  log names them), `MUPT load 1` with `controller` 1, `btn` 1036. 0 `Division by zero`.
+- Square at 10.45 s, first person, the first press of the session, the stick not touched before it: `out` stays
+  0, `act` stays -1 (in the first start `act` went 0 within 0.02 s of the press). From 11.65 s `mv` 1 to 4 with x
+  and y unchanged to 47 s: stuck. F8 at 16:55:42 (33 s): `MUPR release 8 -69317 2219 0`. Square held at 47.38:
+  the player moves from 48.78 s (x -69317 to -70553), as the user says: a long press walks backward out of the
+  lock. Square at 55.03: `out` 0.
+- F7 at 61.64 s (`MUPR hide on`): `hid` 1, `ctl` 134279584 and `btn` 1548 in the same line (bit 16 down, as fact
+  54 says). Square at 66.74, 70.55, 75.15: `out` 0. The second F7 was not pressed; the hide stayed on to the quit.
+- The user: "direkt kareye basınca karakter dondu"; F8 and F7 with three squares did not free it; a long square
+  walks backward out of it; the pistol never came out.
+- Verdict, D24's first table: "phase a of load 1 not clean". The table reads that as "not leg C's state", but the
+  state was checked as leg C's before both starts (`--status` the build, `check --steps t1,c` passed, the same
+  save, the same hash), and the first start in it was clean in two loads 20 minutes earlier. So: the same state
+  gave one clean start and one locked start; the lock came with no button hidden (`btn` 1036). Phases b and c are
+  not judged. "Hand up" with `split\H\` and `split\H2\`.
+- After: guard 1 change (`nvse_stewie_tweaks.ini`) restored into `split\H2\written`, "as before"; the session
+  wrote no file that holds the pad's binds (the profile's `falloutprefs.ini` last written 2026-12-12 22:52);
+  `$X` back to `build.py --steps t1,t2,c --jdc 8 24 6` (no probe), `--status` the build; `check --steps t1,c`
+  passed; needs-on `archives.txt` empty; `verify` "frozen set unchanged". Nothing committed.
+- Next: the heavy lane. Handoff: `.claude/handoffs/20261214-medium-to-heavy-leg-h-intermittent.md`.
+
+### 2026-12-14 evening (heavy lane, Fable 5.2): leg H judged; one state gave both results; the single starts name no part; a script makes the starts from now on (D25)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (facts 57 to 62, D25, Part 1j, "The series by script" in Part
+2, the rule for what the user is told in "Around every trial start").
+- Read: the plan from fact 20 to D24 and Parts 1h, 1i and 2; the three entries before this one; `split\H\` and
+  `split\H2\` side by side (the lists, `nvse.log`, the four other plugin logs, `NVCombat.log`, the error log,
+  the console text); the traces of K2, G1, G2, C, P1 and P3 for the time of the first press; DS4Windows's logs
+  of 2026-12-13 and 2026-12-14; `fixes/another-millenia-balance` (the runner and the function's commands);
+  `plugin/src/engine.h` and the frame log's columns in `plugin/src/main.cpp`; the headers of `fnv_drive.py`,
+  `wc_final.py`, `fnv_mem.py`, `pad_watch.py`.
+- The verdict: leg H's two starts were one state by every record (fact 57). D24's row "phase a of load 1 not
+  clean" was wrong; phases b and c are not judged.
+- Found: with t1 and the pad, eight sessions locked and three did not; all loads of a session agree; the counts
+  do not show a part for the controller set (p = 0.15) (fact 58). The first press of each session set against
+  the session's first seconds: with the set off the two clean sessions (C, H1) drew before this project's balance
+  script printed at 8.8 s, and the locked one (H2) 1.65 s after it; with the set on every session locked wherever
+  the press fell (fact 59). The balance script touches no player and no 9mm Pistol and is a time mark only
+  (fact 60). DS4Windows ran unbroken through P1, P3, H1 and H2, and both links (Bluetooth, USB) have locked and
+  clean sessions. The main menu time and the load time follow no result.
+- Found for the next step: the engine's wish and weapon-out bytes can be read from outside the game with the
+  addresses in `engine.h`; NVCombat's frame log cannot be switched on from `$X` (MU NVCombat stands above it)
+  (fact 61). `fnv_drive.py start` launches through MO2; ViGEmBus runs; `vgamepad` is not installed (fact 62).
+- Decided (D25): "the 30 files" (D20), "the controller set" (D21, D22), "RB's pair or MU Pad Tap's scripts"
+  (D23) and "the hide of RB" (D24) are withdrawn as findings; none is shown false. Two readings stay: chance at a
+  game start, or the moment of the session's first draw. Part 1i, fact 56's file, leg P4 and legs V1 and V2 are
+  not carried out. A script with its own pad makes the starts: 27 starts with no hand, nine each in leg C's
+  state, in t1 with the set on, and in needs-on's own state without t1; in each the press comes at 3.5, 7.0 or
+  12.0 s after the load line. The script also reads the wish, the weapon-out byte and the anim action 100 times
+  a second and takes raw snapshots of the player, its process and its AnimData at seven times.
+- Decided for the user: before every start or series the user is told in plain Turkish sentences what they do,
+  what each step asks and what each answer would mean, with no letter or code names.
+- The middle lane runs all three series whatever they show and hands the table up; D25's table is the heavy
+  lane's reading.
+- Not decided: the cure; RB's route (it waits for the series); reporting fact 42's read to xNVSE's authors (the
+  user's choice, as D23 has it).
+- Next (middle lane): Part 1j items 1 to 7, then the series (Part 2, "The series by script").
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-series-by-script.md`.
+
+### 2026-12-14 evening (middle lane, Opus 5.5): Part 1j and the series by script; 27 starts with no hand; needs-on itself locked once (D25)
+
+Part 1j items 1 to 7 done and the three series run, 17:56 to 19:40, the user's hands off, the DS4 off, DS4Windows
+closed. Everything the script wrote is in `$R\auto\` (`starts.csv`, one folder per start, `timers.txt`, the diffs).
+Nothing committed.
+- Item 1 (a subagent on a lighter model, from a dump of leg G2's lists): `auto\timers.txt`, 37 entries. Marked as
+  firing by themselves in a session's first 12 s, beside the two lines of fact 59: Dynamic Controller's
+  `DCMuStartGame` (CallAfterSeconds 0.01 `DCMuUpdateButtons`, at every load: it builds the pad button mask its
+  per-frame callback disables), B42 Core, B42 Fire Mode, Hip Control, IS Control (a CallWhile of 2 to 15 frames that
+  can call `ReloadModels` on the weapon), fNearDistance, `gl_fixamtrenchgun` (`ec 4` only with three AM guns), two
+  M.U.X. quest-script timers (HUD messages at 1 s and 4 s), and HUD-only ones; armed by an equip or a menu: Hip
+  Control, IS Control, fNearDistance, B42 Fire Mode, `gr_autoequipweap`, OX Toolkit's and M.U.X.'s menu handlers.
+- Item 2: `vgamepad` 0.2.0 installed; `pad_robot.py serve` made one Xbox 360 pad (XInput slot 0, the only one);
+  `pad_watch.py rest` at rest all 0 (the first read gave small stick values until the pad's first report, 0 after);
+  X held by the script read as `buttons 16384`.
+- Items 3 and 4: `tools/pad_robot.py` and `tools/test_pad_robot.py` (the reader gives H1 clean between, H2 locked
+  after both, C clean between, P3 locked before both, P1 locked after both as fact 59 has them; made traces; diff
+  with made bytes: all passed). The load moment is the `MUPT load 1` line's own stamp (the line reached the file
+  0.003 to 0.015 s after its stamp in every start), so no other source was needed. `btn` is read at the first press
+  (P3: 1036 in its load line, 1548 from 0.3 s on).
+- Item 5: the three builds and checks as Part 1j has them; `--check-masters` 239, no fault, in every state.
+- Item 6: two rehearsal starts in S-c, both ran from MO2's start to the row with no hand (A twice passes CONTINUE
+  and the "content no longer present" box; the press landed 0.00 to 0.03 s from the time asked in all 27). They
+  count as S-c 01 and 02. Item 7: `verify` "frozen set unchanged" after the rehearsal, after each state and at the end.
+- Found and handled on the way (no part of what is measured):
+  - MO2 started with `moshortcut` waits for the game, so Root Builder's autobuild `clear` runs at the game's exit
+    (`plugins\rootbuilder`, `onFinishedRun`): it moves the game folder's own files (ConsoleOut.txt, Crash Logs,
+    the logs) into `overwrite\Root`, where the restore takes them into `written`. In the rehearsal the script read
+    the console text after that move and got only the load lines; the trace was whole in the moved file. The
+    script now reads the console while the game runs, takes the logs from either place, and after the restore
+    puts every file the game folder held before the start back from the kept bytes (or, for a file Root Builder
+    deploys from `overwrite\Root` and only deletes, from there). The game folder ends each start as before, with
+    the session's lines; nothing was lost.
+  - MO2 does not close on WM_CLOSE (60 s); it is ended by force after the game. Its `loadorder.txt` of the trial
+    is then missing (MO2 writes it at its close): put back after every start from the state's copy (S-c: leg H2's
+    lists, S-full: leg G2's, S-0: the profile's own after the state's commands, equal to start R's), the other
+    three list files compared byte for byte with that copy after every start: equal in all 27.
+  - MO2 wrote `selected_profile` = the trial into `ModOrganizer.ini` (it was needs-on before the series).
+  - S-full 01's row was written afterwards from its folder (`pad_robot.py rerow`), S-full 07's run stopped after
+    its row at the game-folder check (yUI.log), then 08 and 09 ran. No technical stop of Part 2 was met: no void
+    start, no crash, no second pad, every session the state's (`NVCombat.log` new, `controller` 1, `Controller
+    Support.dll` only in S-full and S-0, `btn` 1036 in S-c, 9996 in S-full and S-0), the window in front at every
+    pad action.
+- The 27 starts (the press made, seconds after the load line; where it fell against the 5.7 s and 8.8 s lines by
+  the console's stamps; the word):
+
+  | press asked | S-c | S-full | S-0 |
+  |---|---|---|---|
+  | 3.5 (before both) | 01 clean, 04 clean, 07 locked | 01 clean, 04 locked, 07 clean | 01, 04, 07 clean |
+  | 7.0 (between) | 02 locked, 05 clean, 08 locked | 02 locked, 05 clean, 08 locked | 02 clean, 05 clean, 08 locked |
+  | 12.0 (after both) | 03 locked, 06 clean, 09 clean | 03 clean, 06 locked, 09 locked | 03, 06, 09 clean |
+  | counts | 5 clean, 4 locked | 4 clean, 5 locked | 8 clean, 1 locked |
+
+  Presses made 3.52 to 3.53, 7.02 to 7.03, 12.02 to 12.03. By press time over all states: 3.5 s 7 clean 2 locked,
+  7.0 s 3 clean 6 locked, 12.0 s 6 clean 3 locked. No `part`. In every clean start `out` 1 came 0.29 to 0.31 s after
+  the press, the first push moved 389 to 394 units, the held X brought `out` 0, the second push moved 405 to 407,
+  the last X drew again. In every locked start the first push moved 0, the held X freed the player (the second push
+  moved 405 to 407), and the last X did not draw (`out` 0).
+- The poll in the 3 s after the press: in all 13 locked starts the wish byte (process + 0x134) is 1 within 0.02 s
+  and stays 1, the weapon-out byte stays 0 and the anim action stays -1 (it never reaches 0, the equip). In the
+  clean starts the same wish byte goes to 1, the action to 0, and the weapon-out byte to 1 at 0.29 s, 0.01 to 0.02 s
+  before the trace's `out`.
+- The snapshots (`auto\diff_S-c_sets.txt`, `diff_S-full_sets.txt`, `diff_S-0_sets.txt`, `diff_one_start.txt`):
+  - Locked against clean, at every snapshot time from 2.5 s on (before any press): in S-c one byte, process +
+    0x252, locked 0x23, clean 0x24; in S-full the same byte and player + 0x9E2 (locked 0x4D, clean 0x4E); in S-0
+    process + 0x220..0x222 and + 0x252 (locked 0x1E, clean 0x21), player one byte, AnimData five or six. The dword
+    at process + 0x250 is a pointer:
+
+    | state | locked | clean |
+    |---|---|---|
+    | S-c | 2C239EA0, 2C23B9C0, 2C23EB60, 2C23EC30 | 2C240340, 2C240820, 2C240B60, 2C241820, 2C241C30 |
+    | S-full | 2C23C1A0, 2C23C270, 2C23E680, 2C23F9C0, 2C23FDD0 | 2C240410, 2C240820, 2C241820, 2C242680 |
+    | S-0 | 2C1EDB60 | 2C215D00 (seven), 2C2158F0 |
+
+    In each state every locked start's pointer is below every clean start's; in S-c and S-full the line is
+    0x2C240000, in S-0 the clean ones stand below that line, so no single address holds for all three. What the
+    field is was not read. At 15.0 s the clean starts differ by the drawn weapon (process + 0x135 and the
+    AnimData's action fields), as expected.
+  - One start across a mark (S-c 02 locked, S-c 01 clean, `diff --start` at 5.7 and 8.8): at 5.7 nothing in
+    either; at 8.8 only player floats near + 0x958 and + 0x9E8, in both.
+- `Division by zero`: 0 lines in all 27 console texts. The last line of every `NVCombat.log` is its 10 s sight
+  count line (`sight: <n> formula calls in 10.0 s`), the game running at the end.
+- D25's table, the rows the counts meet: "S-0 has a locked start" (S-0 08); "S-c: locked and clean starts inside one
+  press time" (all three press times); S-full beside S-c: 4 of 9 clean against 5 of 9. Reading them is the heavy
+  lane's.
+- After: `undo x`, `step t1`, `step c`; `build.py --steps t1,t2,c --jdc 8 24 6` (no probe), `--status` the build;
+  `check --steps t1,c` passed; `--check-masters` 239, no fault; `verify` "frozen set unchanged"; needs-on
+  `archives.txt` empty (0 bytes, 2026-12-12) and `modlist.txt` of 16:56, untouched; the pad server ended.
+- Next: the heavy lane. Handoff: `.claude/handoffs/20261214-medium-to-heavy-series-by-script.md`.
+
+### 2026-12-14 night (heavy lane, Fable 5.2): the series by script judged; the lock is decided at the first load; the controller set has no part; the player's body is built before the third-person animation files in every locked start (D26)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (facts 65 to 68, D26, Part 1k, "The series of D26" in Part 2).
+- Read: the handoff, the entry before this one, `auto\starts.csv`, the four diff files, and of all 27 starts the
+  snapshots, `poll.csv` and `falloutnv_error.log`; JIP LN's `nvse/GameProcess.h` and `nvse/GameObjects.h` (`main`,
+  by a subagent).
+- A slip in the entry before this one: 10 starts locked, not 13 (17 clean); its table is right. The poll holds
+  for all 10 (wish 1 within 0.02 s, weapon-out 0, anim action -1 to the end).
+- The verdict by D25's table: "S-0 has a locked start" met; "locked and clean starts inside one press time" met
+  at every press time, so the moment of the first draw decides nothing; "S-full follows S-c's pattern" met (5 of
+  9 against 4 of 9, p = 1.0), so the controller set has no part and comes back as needs-on has it, RB's bullet
+  time with it. With t1 9 of 18 locked, without it 1 of 9 (p = 0.057 one-sided).
+- Found (fact 66): the pointer at process + 0x250 is one of six that are lower in every locked start: process
+  + 0x220 (a shader property), + 0x248 and + 0x24C (the face nodes), + 0x250 (a tri shape), player + 0xD3C, and
+  the AnimData's idle sequence. All are made when the player's 3D is built; each lies in a region of blocks of
+  one size, so a lower address means fewer objects made before. In S-0 the eight clean starts are equal or nearly
+  so and the locked one lies about 790 blocks lower.
+- Found (fact 67): the error log (its first 36864 bytes; the rest is lost when the game is ended by its process
+  ID) has, after the first-person animation files, either notes on files of `Characters\_Male\` (S-0's eight
+  clean starts) or the three lines of the player's body (S-0 08 and all 18 starts with t1). The third-person
+  animation files before the body: 8 starts, 0 locked. The body first: 19 starts, 10 locked.
+- Found (fact 68): in every start the AnimData's `loadingAnims` list is empty and its sequence map is set; the
+  maps' contents are not in the snapshots. The installed JIP LN has `RefreshAnimData`, kNVSE 37 has `kNVSEReset`.
+- Decided (D26): the reading (Claude, not proven): a race at the session's first load between the reading of the
+  player's third-person animation files and the build of its 3D; when the build is too early the animation data
+  lacks what a draw needs, for the whole session. t1 is not the cause; with t1 the bad order is the usual one.
+  Steps `p` and `d`, the `pad` build and the legs of D23 and D24 are struck. No INI key is changed, no mod of t1
+  is split again.
+- Decided: Part 1k (a read of `RefreshAnimData`, `kNVSEReset` and the map's layout; the memory read lists the
+  groups of both sequence maps; the probe gets a timed refresh and a second load), then two series by script in
+  t1's state with the set on: K1 (nine starts, the refresh 12.0 s after the load, a second press at 15.0 s: is a
+  locked start cured?) and K2 (nine starts, the refresh 1.0 s after every load: does any start lock?). D26's two
+  tables are the heavy lane's.
+- For the user: needs-on as it is can lock at a game start (1 of 9 under the script); a reload does not lift it,
+  quitting to the desktop and starting again does.
+- Not decided: the cure's final form (after K2); reporting the fault upstream (after Part 1k item 1 shows whose
+  it is); reporting fact 42's read to xNVSE's authors (the user's choice, as D23 has it). The user's MO2 profile
+  box is still on the trial unless they set it back.
+- Next (middle lane): Part 1k items 1 to 7, then K1 and K2.
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-draw-race.md`.
+
+### 2026-12-14 night (middle lane, Opus 5.5): Part 1k; K1 and K1 with the second candidate; not cured; the locked starts' third-person map lacks the equip groups; "Hand up" by D26's second row
+
+Part 1k items 1 to 7 done, then K1 (nine starts, candidate 1) and, by D26's second row, K1 once more with candidate 2
+(folder `auto\K1b\`), 20:22 to 21:30, the user's hands off, the DS4 off, DS4Windows closed. K2 not run. Nothing
+committed.
+- Item 1 (read by this lane, no subagent): fact 69 in the plan. `RefreshAnimData` rebinds the controller's sequences
+  on both AnimData and leaves the sequence map alone; kNVSE keeps only sequences it loaded and `kNVSEReset` touches
+  no actor (not a candidate); candidate 2 is JIP LN's `UpdatePlayer3D`. xNVSE 6.3.10 has `con_LoadGame`, no
+  `con_Load` (item 3's text changed). Sources: JIP LN `main` 5a30ac4 (57.30), kNVSE 5630d5b (37; the DLL of
+  2024-11-13), xNVSE tag 6.3.10, the image copy (0x499240).
+- Item 2: `pad_robot.py` walks both maps at each snapshot time into `maps.csv`; `diff --maps` (sets and one start).
+  Snapshots also hold 0x200 bytes at the first-person AnimData (`snap_<t>_anim1.bin`).
+- Item 3: `build.py --refresh/--reload/--candidate`; two files of `fixes/modern-settings/probe_refresh/`
+  (`gr_MUProbeRefresh.txt` carries the values, `MUProbe/refresh.txt` the calls); without `--refresh` the probe's
+  files are as before. `check_probe.py` reads both folders: all found. `test_build.py`: all passed.
+- Item 4: states K1, K1b (K1 with candidate 2, its own folder) and K2; rows into `auto\<state>\starts.csv`; before
+  each start the installed refresh must be the start's or the series stops. `test_pad_robot.py`: all passed.
+- Item 5: `undo c` (3 lines); K1's lists equal S-full's byte for byte; `check --steps t1` passed; 239, no master
+  fault; `check_probe.py` all found; K2's two builds by `--check`.
+- Item 6: K1 01 was the rehearsal and ran whole: the refresh line at 12.01 s, both maps whole (327 and 449 keys,
+  0x0000 among them), the press at 15.0 made at 15.001. Item 7: `verify` "frozen set unchanged" after each series.
+- K1 (candidate 1, `PlayerRef.RefreshAnimData` at 12.0 s): 8 locked, 1 clean (03). Every locked start "not cured"
+  (no `out` after the press at 15.0, the push at 18.0 moved 0); the clean one "still clean" (out 0.30 s, moved 393).
+- K1b (candidate 2, `UpdatePlayer3D` at 12.0 s): 3 locked (02, 03, 04), 6 clean. Every locked start "not cured",
+  every clean one "still clean". The call did build the player again: both AnimData and both maps have new
+  addresses at 13.5 s; the new maps hold the same keys as the old ones in every start.
+- Refresh lines 12.00 to 12.06 s after the load line in all 18; every session the state's (S-full's marks, one load,
+  one refresh line); no void start, no crash, no technical stop; `Division by zero` 0 lines; the last line of every
+  `NVCombat.log` its 10 s sight count line.
+- The maps (`auto\K1\diff_maps_sets.txt`, `auto\K1b\diff_maps_sets.txt`): the first-person map holds 449 keys in all
+  18 starts at every time, the same keys locked and clean. The third-person map's key count at 2.5 s:
+
+  | | locked | clean |
+  |---|---|---|
+  | K1 | 01 327, 02 102, 04 639, 05 317, 06 536, 07 275, 08 327, 09 161 | 03 792 |
+  | K1b | 02 646, 03 448, 04 585 | 01 969, 05 778, 06 946, 07 1081, 08 873, 09 970 |
+
+  Every locked map is smaller than every clean one (646 against 778). No map changes from 2.5 s to the end of the
+  session (`diff --maps --start`), the refresh of either candidate included. Keys every clean start holds and no
+  locked start holds: in K1 153 keys, in K1b 132; 0x0411 and 0x0412 (the groups the press brings into slots
+  4 to 6 in a clean start, fact 68) are among them in both; 0x0413 stands in some locked maps. No key is held by
+  every locked start and by no clean one.
+- D26's first table: K1 met "locked starts not cured, and their maps lack groups the clean ones hold", so K1 ran once
+  more with candidate 2; not cured again: "Hand up". K2 not run.
+- After: `build.py --steps t1,t2 --jdc 8 24 6` (no probe, step `c` off), `--status` the build, "installed refresh:
+  none"; `check --steps t1` passed; 239, no master fault; `verify` "frozen set unchanged"; the pad server ended.
+  needs-on's `archives.txt` 0 bytes (2026-12-12) and `modlist.txt` of 16:56, untouched. `selected_profile` in
+  `ModOrganizer.ini` is still the trial (the user sets MO2's box back to needs-on).
+- The user asked (21:30) whether JAM's crosshair module, which hides the crosshair while the weapon is holstered
+  (`JDCModeHolstered=0`), could cause the lock. Told: unlikely (it draws the HUD and loads no animation; the map
+  lacks its keys at 2.5 s, before any press; needs-on has the same setting); not tested; left to the heavy lane.
+- Next: the heavy lane. Handoff: `.claude/handoffs/20261214-medium-to-heavy-k1-maps.md`.
+
+### 2026-12-14 late night (heavy lane, Fable 5.2): K1 and K1b judged; the maps are nested; the list of animation files is made once at the game's start and comes out short; the cure is the engine's own call at the main menu, by a small plugin; series L1 (D27)
+
+Read with the game and MO2 closed; nothing under `C:\Modlists` changed, nothing built, nothing committed. The plan
+is changed in place: `docs/modern-into-needs-on.md` (facts 70 and 71, D27, Part 1l, "The series of D27" in Part 2).
+- Read: the handoff, the entry before this one, K1's and K1b's `starts.csv`, `diff_maps_sets.txt` and all 18
+  `maps.csv`; `falloutnv_error.log` of all 45 starts by script; the group table of xNVSE's `NiNodes.h`; the
+  trial's INI keys of loading; counts of the `_male` KF files in the game's mesh archives and in the enabled mods;
+  the image copy of the exe along the chain from `0x490500` up (a subagent on Opus 5.5, about 30 reads).
+- Found (fact 70): the 18 third-person key sets are nested (0 of 153 pairs break it), so every map is the first
+  part of one fixed order, cut at another place in each start. K1b 07 (1081 keys) is the union and the only start
+  of the 18 with the error-log order of needs-on's clean starts. The names: 0x0411 and 0x0412 are the pistol's Aim
+  and AimUp, its Equip is 0x0418; all three come between the 646th and the 778th key, and the seven maps that hold
+  them are the seven clean starts. The pistol's Unequip was missing in three clean starts and the holster still
+  worked. Six clean starts were not whole: they lack the rifle's Equip, Unequip and Holster and the aim groups of
+  the automatic, the handle type and the launcher.
+- Found (fact 71): `0x48FFD0` fills an AnimData's map from a list of paths that `0x447330` copies out of a store
+  at `0x11CB6A0`, keyed by the skeleton's folder, 12 lists for each entry, made once in a game run (for the player
+  by `0x95EE80` from `0x86A850`) and kept to the game's end. So a rebuild and a second load read the same lists.
+  The engine's `0x6003C0` makes every entry's lists again in place; its one caller sits in a menu's code. Where
+  the first making stops is not shown; the loose walk alone cannot be it (the archive's 991 files would all be
+  there). The order of fact 67 and the addresses of fact 66 follow from the short list; by fact 67's three notes
+  35 of 36 lists were short with t1 and 1 of 9 without it (p < 0.000001).
+- Decided (D27): D26's reading of a race at the first load falls. K2 and both candidates are struck. The cure is
+  a small NVSE plugin of this project, `MUAnimList.dll` (no hook, no write to the game's code): once at the main
+  menu it writes the lists as found into its log, calls `0x6003C0` until two passes agree, and writes the totals;
+  after each load it writes them again. Not taken: adding files to the player's AnimData alone, a hook on the
+  first making, a script, an INI key. `NVCombat.dll` stays untouched.
+- Decided: Part 1l (a read for the plugin's moment, the call's arguments and the patches around the store, a
+  table of every `_male` KF by source; the plugin; the step `cure` of `$X`'s build; the state L1 of
+  `pad_robot.py`), then L1: nine starts by script in S-full's lists, a start "whole" when its map holds the 1081
+  reference keys. D27's table is the heavy lane's but for its first row, which lets start A3's rest follow.
+- The user's question about JAM's crosshair module (`JDCModeHolstered=0`): not the cause. The list is short
+  before any press, needs-on has the same setting, and a HUD setting has no way to the store. No test.
+- For the user: a run in which the pistol comes out can still lack a rifle's or a heavy weapon's draw; the sign
+  and the way out are D26's.
+- Not decided: reporting the fault (after L1's logs show where the list stops; the user's choice); the lists of
+  other skeleton folders made later in play. The user's MO2 profile box is still on the trial unless they set it
+  back.
+- Next (middle lane): Part 1l items 1 to 7, then L1.
+- Handoff: `.claude/handoffs/20261214-heavy-to-medium-anim-list-cure.md`.
+
+### 2026-12-14 late night (middle lane, Opus 5.5): Part 1l done, series L1 run: the cure mends every list as found, and its own passes are cut at times too; D27's third and last rows met, "Hand up"
+
+Plan: `docs/modern-into-needs-on.md` (D27, fact 72 new, Part 1l, "The series of D27"). Nothing committed.
+- Part 1l item 1 (fact 72; a, b by the middle lane, c to e by a subagent on Sonnet): `0x86A850` is WinMain; the
+  entries are made at 0x86B1CA on the main thread before the main loop. `0x6003C0` is `__thiscall(store)`, no other
+  argument; it empties every entry's 12 lists and walks the files again; it makes no entry twice. `0x600700` is
+  `__thiscall(store, path, slot)`. The guard's bytes: `55 8B EC 83 EC 28 89 4D` and `55 8B EC 81 EC 98 00 00`. The
+  walks: loose files first, then the archives; no count, buffer or lock exit found. No DLL patches the chain;
+  `kNVSE.dll` calls `0xAFE420` and `0xAF6BA0`, `jip_nvse.dll` calls `0xAFE420` (callers, not patches). The 10
+  no-operation bytes at 0x7D6AA3 are no plugin's. `auto\kf_sources.csv` (1479 rows); with every walk whole the
+  player's list holds 1245 + 72 paths.
+- Item 2: `plugin\src\animlist.cpp`, `plugin\src\animlist_rule.h`, `plugin\test\test_animlist.cpp`,
+  `plugin\build_animlist.cmd` (its own target; `NVCombat.dll` untouched). Host test of the pass rule: 16 cases
+  passed; the DLL builds clean at /W4. The moment: the first `MainGameLoop` with the start menu visible
+  (`[0x11F308F + 1013]`) and the store's busy byte 0.
+- Item 3: `build.py` step `cure` and `--mode`; `test_build.py` all passed (the build without cure byte for byte
+  as before).
+- Item 4: `pad_robot.py` state L1 (X 3.5, the stick 6.5, X held 9.0, the end 13.0; maps at 2.5 and 11.5;
+  `MUAnimList.log` kept; the cure must be installed in L1 and in no other state), command `refkeys`
+  (`auto\ref_keys_3rd.txt` 1081, `ref_keys_1st.txt` 449, from K1b 07). `test_pad_robot.py` all passed. New:
+  `tools/l1_lists.py` (the `path` lines laid against `kf_sources.csv`).
+- Item 5: the trial's four list files equal S-full's (copied to `auto\L1\lists`); `build.py --steps
+  t1,t2,probe,cure --jdc 8 24 6`, `--status` the build, mode 2; `check --steps t1` passed; `check_probe.py` all
+  found; 239, no master fault. `verify` first showed needs-on's `archives.txt` filled by MO2 (1323 bytes, 21:32,
+  when the user set the box back): kept as `auto\L1\needs-on_archives_written_by_mo2.txt`, put back empty with its
+  old time from `_backup\20261213-needs-on-frozen`; then "frozen set unchanged".
+- Item 6, the rehearsal = L1 01: `nvse.log` "MUAnimList.dll ... loaded correctly", no box; the log holds `guard
+  ok`, `found` for both folders, two passes, `final` and the load lines; first-person map 449. Item 7: `verify`
+  unchanged.
+- L1, nine starts by script (22:53 to 23:24; `auto\L1\starts.csv`, folders `01` to `09`), every session the
+  state's, no void start, no crash:
+
+  | n | word | keys3 | keys1 | found3 | passes3 | final3 | found1 | passes1 | final1 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 01 | clean | 1081 | 449 | 378 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 02 | clean | 1081 | 449 | 439 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 03 | clean | 1081 | **223** | 968 | 1317 **1292** 1317 1317 | 1317 w | 512 | 512 512 512 **258** | **258** not w |
+  | 04 | clean | 1081 | 449 | 632 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 05 | clean | 1081 | 449 | 264 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 06 | clean | 1081 | 449 | 1055 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 07 | clean | 1081 | 449 | 1044 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 08 | clean | 1081 | 449 | 972 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+  | 09 | clean | 1081 | 449 | 538 | 1317 1317 | 1317 w | 512 | 512 512 | 512 w |
+
+  (w: two passes in a row agreed on the highest total.) The player's list was short as found in 9 of 9 (264 to
+  1055 of 1317); the first-person list was 512 as found in all nine. After the call the third-person map held
+  every reference key in all nine and the pistol came out in all nine. In 03 the call itself came out short twice:
+  pass 2 of the player's folder (1292) and pass 4 of the first-person folder (258); pass 4 was the last allowed, so
+  the session kept a first-person list of 258 and a first-person map of 223 keys (`diff_maps_vs_ref.txt`). Each
+  call took 148 to 161 ms. `Division by zero`: 0 lines in all nine; the last line of every `NVCombat.log` its 10 s
+  sight count line.
+- Where the list as found stops (`auto\L1\lists_as_found.txt`): in all nine the player's folder as found holds no
+  loose file (0 of 198), and `Locomotion` is whole (72: 39 archive, 33 loose). Of every archive the list holds a
+  run that ends at the archive's last record and has no gap: `Fallout - Meshes.bsa` its last 192 to 560 records
+  in five starts and all 852 in four; `Update.bsa` none, but 10 of 11 (its last ten) in 06; DLC-only names only
+  in the starts where `Meshes.bsa` is whole. Read together (Claude): the list as found is the tail of one walk in
+  time (loose files, then `Update.bsa`, then the DLC archives, then `Fallout - Meshes.bsa`, by these runs), cut at
+  another moment in each start; what was added before the cut is gone. A walk that stops early would keep the
+  head instead. The archive order is inferred from the runs, not read.
+- The `load` lines come twice per session: the first with `map3 -1` (no AnimData yet), the second with `map3 1081`
+  (xNVSE's `PostLoadGame` twice, or the plugin's own count; not read). The row's `map3` is the first line's.
+- D27's table: the first row is not met (03's last first-person total 258 is below the highest, 512). Met: the
+  third row ("a start whose last total is below the highest total of the nine": the second making stops too) and
+  the last row ("the first-person map not at 449 keys": the call does harm). Both are "Hand up"; `iMode` 0 by the
+  last row, done by taking the step out.
+- After: `build.py --steps t1,t2 --jdc 8 24 6` (no probe, no cure), `--status` the build, "installed cure: none";
+  `check --steps t1` passed; 239, no master fault; `verify` "frozen set unchanged"; the pad server ended. needs-on's
+  `archives.txt` 0 bytes (2026-12-12). `selected_profile` was the trial again; the user set MO2's box back to needs-on (23:33), MO2 filled needs-on's `archives.txt` (1323 bytes, kept as `auto\L1\needs-on_archives_written_by_mo2_2333.txt`), put back empty with its old time; `verify` "frozen set unchanged".
+- Next: the heavy lane. Handoff: `.claude/handoffs/20261214-medium-to-heavy-l1-cure.md`.
+
+### 2026-12-15 night (heavy lane, Fable 5.2): L1 judged; no walk stops, a finished list loses its older part; the player's own list is made at the data load; the cure waits for the kind of fault; the plugin's second form, series M1 and L2 (D28)
+
+Plan: `docs/modern-into-needs-on.md` (D28, fact 73 new, facts 71 and 72 corrected, Part 1m, "The series of D28").
+No game started, nothing under `C:\Modlists` touched, nothing committed.
+- Read: the handoff, L1's entry, `auto\L1\lists_as_found.txt`, the nine `MUAnimList.log`, `animlist.cpp`, and the
+  image copy (profile `lab`) by the heavy lane itself, about 20 reads along the making of a list.
+- The verdict by D27's table: its third and last rows were met in L1 03, so "Hand up" and the cure out of `$X` were
+  right. L1 stands for this: the list short as found in 9 of 9, a whole list brings the pistol out, one call makes
+  a whole list in 38 of the 40 makings it counted.
+- Fact 73. A list grows at its head (`0x5AE3D0`), and `0x5FF950` sorts it into the slots from the head. So the list
+  as found is the part taken first, and the taking ended at a head that read as two zeros. The walk found every
+  file: in L1 06 and 07 all 852 unshadowed records of `Fallout - Meshes.bsa` are in the list and none of the 86
+  that a loose file shadows, so the 198 loose files were in the list when the archives were walked. A short pass
+  took as long as a whole one (147.9 and 150.6 ms against 152.4 and 148.6). No count, time limit or early exit
+  stands in the walk, in `0x447330`'s Locomotion and Hurt steps, in `0x600170` or in `0x5FF950`; the list is one
+  thread's local the whole time.
+- Corrected: `0x95EE80` makes the first-person folder's entry and the Locomotion entries of both skeletons, not the
+  player's own folder's. That entry is made by `0x6004F0`, called from `0x5FEDB0` when the first idle record of the
+  folder is set up (Claude: while the data loads; the thread was not read). Every folder with idle records gets
+  its entry this way, so the call at the main menu makes creatures' lists again too, and the plugin counted two.
+- Seven small functions of the path are overwritten in place in the image (`0x63F7B0`, `0x8256D0`, `0x6815C0`,
+  `0x470440`, `0x401000`, `0x401030`, `0x6B7F20`); each does what its place needs; whose they are was not read.
+- The reading (Claude, by exclusion; nothing seen): a block of the list is changed from outside this code. Three
+  kinds: the heap gives a block of 8 bytes out twice (a block freed twice; the sorting frees the node it ended at,
+  which would keep the fault alive), another thread writes into blocks it does not own, or a patch of the trial
+  that the `lab` image does not hold. The first two would not be a fault of the animation lists alone, so the
+  kind is asked before the cure goes back.
+- Decided (D28): the cure stays out. The plugin's second form reads every entry and ends at the first whole pass
+  whose totals were each read twice (L1 03's pass 3 was whole and the first rule called it away). A probe mode
+  watches the entries from the plugin's load, walks the two folders 150 times, calls 30 times, and tests the heap
+  for a block given out twice and for a changed block. M1: six starts with t1 and six in needs-on's state, no
+  load. L2: nine starts as L1 with the second form, only if M1 shows no `dup` and no `canary` line. Every row of
+  M1's table ends at the heavy lane. Reporting and a series on a copy of the stock profile: after M1.
+- Next: the middle lane, Part 1m. Handoff: `.claude/handoffs/20261215-heavy-to-medium-m1-probe.md`.
+
+### 2026-12-15 afternoon (middle lane, Opus 5.5): Part 1m done, M1 and L2 run; D28's fourth row, then L2's first row; an extra series M2 shows the cause: Stewie's Tweaks' `bMisc` inline of `0x8256D0`
+
+Plan: `docs/modern-into-needs-on.md` (D28, Part 1m, "The series of D28"; fact 74 new, with e from M2). Nothing
+committed. The user was away and allowed extra starts without asking.
+- Part 1m item 1: fact 74 a to d. The trial's image against `lab`'s differs in one run: `0x8256D0`, the empty
+  test of a list, is `xorps xmm0,xmm0; comisd xmm0,[ecx]; sete al; ret` in the trial (item and next read as one
+  double; a NaN also reads as empty, so a head whose next pointer lies in 0x7FF00000..0x7FFFFFFF ends the
+  sorting). `lab` has `8B 41 04 0B 01 0F 94 C0 C3`. Item 2: the image in `reference\fnv\probe\mem-trial`
+  (`pad_robot.py image`; `fnv_mem.py --image`, new command `cmp`).
+- Items 3 to 5: `MUAnimList` version 2 (`iMode` 0..3, `iMaxPasses` 12, `bWatch`; the rule of D28 in
+  `animlist_rule.h`, 22 host cases passed; /W4 clean); `build.py` modes 0..3 and `probe,cure` without t1
+  (`test_build.py` all passed); `pad_robot.py` states M1-full, M1-0, L2, M1-img, and M2 below
+  (`test_pad_robot.py` all passed). Beyond the plan, read only: the lines `walkempty`, `walkwindow`, `heapblocks`
+  and `nodes` (added after M1-full 01, which ran without them).
+- M1 (by script, no load, no pad input; the virtual pad was present): every start `done`, `guard ok`, 87 entries,
+  `finalall 1`; 150 walks and 30 calls per start; `dup` 0, `canary` 0, `walkshort` 0, `walkempty` 0,
+  `walkwindow` 0, `heapblocks` window 0 in all twelve.
+
+  | state | n | birth 3rd (s / total) | found 3rd | 1st | passshort | done s |
+  |---|---|---|---|---|---|---|
+  | M1-full | 01 | 8.248 / 364 | 364 | 512 | 0 | 11.5 |
+  | M1-full | 02 | 7.135 / 297 | 297 | 512 | 0 | 11.5 |
+  | M1-full | 03 | 7.474 / 1151 | 1151 | 512 | 0 | 11.0 |
+  | M1-full | 04 | 7.097 / 740 | 740 | 512 | 0 | 9.0 |
+  | M1-full | 05 | 12.179 / 643 | 643 | 512 | 9 | 11.5 |
+  | M1-full | 06 | 17.133 / 1052 | 1052 | 512 | 0 | 11.0 |
+  | M1-0 | 01 | 18.663 / 1317 | 1317 | 512 | 0 | 11.5 |
+  | M1-0 | 02 | 17.187 / 1317 | 1317 | 512 | 0 | 8.5 |
+  | M1-0 | 03 | 17.187 / 1317 | 1317 | 512 | 12 | 11.0 |
+  | M1-0 | 04 | 17.140 / 1317 | 1317 | 512 | 0 | 11.0 |
+  | M1-0 | 05 | 17.130 / 1317 | 1317 | 512 | 0 | 8.5 |
+  | M1-0 | 06 | 17.056 / 1317 | 1317 | 512 | 0 | 8.5 |
+
+  The player's list as found equals its `birth` total in all twelve: with t1 short from its first moment in 6 of
+  6, in needs-on's own state whole in 6 of 6. The calls cut: M1-full 05 pass 1 (BrainTank 0 of 2, Ghoul Hurt 3 of
+  8, StreetTrog 3 of 18) and pass 8 (Roboscorpion Hurt 3/7, QueenAnt 12/23, EdeClone 6/18, Eyebot 10/18,
+  MiniSentryTurret 0/5, GiantAnt 10/25); M1-0 03 pass 5, twelve entries, the player's among them (887 of 1317;
+  BrainBot 24/28, SporeCarrier 10/19, LibertyPrime 10/17, Radscorpion 14/30, Robobrain 3/20, Mirelurk 14/29, Ghoul
+  26/43, SMBehemoth 41/50, SentryTurret 1/9, Alien 45/62, NVGecko 26/31). Each cut entry was whole again at the
+  next pass. `nodes`: after M1-full 05's pass 8 two first-person nodes had their next pointer in the window
+  (`lo 7FFF0BA8`, `nan 2`). The 8-byte blocks at the main menu lie from 0x80D4xxxx to 0x85Axxxxx.
+- D28's first table, read from the top: no `dup`, no `canary`, no `walkshort`, and `passshort` lines: the fourth
+  row ("the loss falls after the folder's walk"). L2 followed.
+- L2 (nine starts as L1, `iMode` 2, the second form): every start "clean", map 1081 and first-person map 449 at
+  2.5 and 11.5 s, every entry whole at the end (`finalall 1`), none at the cap. Found 3rd: 659, 508, 627, 460,
+  638, 686, 838, 1317, 391. Passes: two in eight starts; 08 took nine (pass 1 1307 of 1317, first-person pass 5
+  510 of 512, both whole again after). `diff --maps` against K1b 07: no key differs
+  (`auto\L2\diff_maps_vs_ref.txt`). D28's second table: the first row.
+- `Division by zero`: 0 lines in all 33 starts of the day. The last line of `NVCombat.log`: M1 the rival's
+  "ready" line, L2 the 10 s sight count line, M2 below.
+- M2 (extra, beyond D28's plan; M1-full's lists, `iMode` 3, a copy of the list's `nvse_stewie_tweaks.ini` in
+  `$X`, removed after; folders `auto\M2-inline0`, `auto\M2`):
+  - `bInlineVanillaFunctions = 0` alone: `guard ok` (the inline still stands), the player's list born short in
+    6 of 6 (1076, 647, 759, 773, 1106, 898). The DLL (9.70, Nexus 66347) writes `0x8256D0` with four more
+    functions in one routine (0x10038A60) when `[Inlines] bMisc` is not 0 (fact 74 e).
+  - `[Inlines] bMisc = 0` alone: the engine's own bytes at `0x8256D0`, `0x6B7F20`, `0x401000`, `0x401030`,
+    `0x63F7B0`; the player's list born whole in 6 of 6 (1317 at 17.7 to 18.9 s), first-person 512.
+  - With `bMisc = 0` NVCombat's rival turns itself off: "rival: OFF (the game's form lookup (0x4839C0) does not
+    start as read)". NVCombat's check expects Stewie's inline bytes at `0x4839C0`; with `bMisc` 0 the engine's
+    own function stands there. `bMisc = 0` is therefore no fix as it is.
+  - Stewie writes `_iAutoSaveIndex` into the winning INI during play; the copy's first form had `=2`, Stewie wrote
+    `= 2`, and `mm_guard restore` blocked M2 01 (a changed file in a `[NoDelete] MU` folder). Done by hand: the
+    snap's bytes back, restore, the files of the game folder put back from 01's kept copies, the copy made in
+    Stewie's form, a new snap (the old one kept as `snap-before-01`); starts 02 to 06 by script.
+- Claude: the cause of the short list is Stewie's Tweaks 9.70's inline of `0x8256D0` (kind c of D28). The
+  mechanism is fact 74 d; M2 turns it off and the list is whole at birth in every start. The heap moves through
+  0x7FFxxxxx during the data load, and a list whose nodes are taken there is cut. Why needs-on has the fault in
+  fewer starts (1 of 9 short without t1 in D27's count, 0 of 6 at birth in M1-0) is not read; a likely reason is that with less data
+  the heap passes the window before or after the player's list is made. Not proven: which of the five `bMisc`
+  inlines it is (d names the only one that can end a taking).
+- After: `build.py --steps t1,t2,cure --mode 2 --jdc 8 24 6` (L2's first row), `--status` the build, mode 2, no
+  Stewie INI in `$X`; `check --steps t1` passed; 239, no master fault; `verify` "frozen set unchanged"; no new
+  crash log or dump; the four old crash logs back in the game folder; needs-on's `archives.txt` 0 bytes
+  (2026-12-12) and `modlist.txt` unchanged; the pad server ended. `selected_profile` is still the trial.
+- Next: the heavy lane. Open: the fix (a patched `0x8256D0` by our plugin, an INI change, or both NVCombat and
+  `bMisc`), a report to lStewieAl, kNVSE's unlocked thread, and whether start A3's rest by hand goes on with the
+  cure meanwhile. Handoff: `.claude/handoffs/20261215-medium-to-heavy-m1-stewie-inline.md`.
+
+### 2026-12-15 late afternoon (heavy lane, Fable 5.2): M1, L2 and M2 judged; the remedy is the right test at `0x8256D0`, written by the plugin; the cure goes out after two series (N1, L3); NVCombat's rival check changes in version 38; the order of what is published (D29)
+
+Plan: `docs/modern-into-needs-on.md` (D29, fact 75, Part 1n, "The series of D29"); `docs/publish-order.md` (new).
+No game started, nothing under `C:\Modlists` touched, nothing committed.
+- Read: the handoff, the entry above, facts 73 and 74, M2's two `starts.csv`, M2 02's `NVCombat.log`, NVCombat's
+  rival check, the `[Inlines]` section of the instance's ten Stewie INI files, the head of Nexus page 66347 in
+  the browser, `docs/video-plan.md`, `docs/handoff-publish.md`.
+- The verdict: D28's rows were rightly followed. The cause stands for the group of `bMisc` (born short in 12
+  of 12 starts with the inline, whole in 6 of 6 without); kinds a and b of D28 are out. Not shown yet: the one
+  function alone. M2 with `bMisc = 0` made no walk and no call (its guard did not pass on the engine's own
+  bytes), so it shows the `birth` totals only.
+- Fact 75. Stewie's Tweaks on Nexus is at 10.05 (2026-10-19), the version `lab` had, and the `lab` image holds
+  the integer test at `0x8256D0`, which is right for every pointer. So the fault is most likely gone in the
+  current version and lives in the list's 9.70 (May 2025). Not proven: no 10.05 DLL is on disk. `bMisc = 1` in
+  all ten INI files of the instance. The test at `0x8256D0` is the list type's own, so other lists of the game
+  can be cut the same way; not measured.
+- Found on the way: NVCombat 0.37.0's rival part is off in every game without Stewie's inline at `0x4839C0`.
+  The plugin compares 16 bytes there that are Stewie's code and never calls the function; in M2 its own walk of
+  the form map passed ("form 0x14 is the player") while the rival was off for the bytes alone.
+- Decided (D29):
+  - The fix: `MUAnimList` version 3 writes the right 11 bytes at `0x8256D0`, only over 9.70's run, before the
+    data loads. Not the cure (it mends the animation lists only, and its own calls are cut by the fault). Not
+    `bMisc = 0` as the first choice (more inlines off than the faulty one, an INI of ours that Stewie rewrites,
+    a value of the list changed, the rival off); it is the fallback. Not an update of Stewie's in the instance.
+  - N1: six starts as M1-full with the fix. L3: nine as L2 with the fix and no cure. Both by script, one
+    sitting. After the first row of L3's table the middle lane goes on to start A3's rest without the heavy
+    lane.
+  - NVCombat 38: the rival's readiness asks for the walk's own test and not for the bytes. Built after L3 and
+    before Part 3.
+  - The report: after N1 and after Stewie's 10.05 is read as bytes; to the list's makers if 10.05 is right, to
+    lStewieAl too if it is not. It does not wait for the freeze. Release 0.38.0, the repository, the Nexus page
+    and the episode come after Part 4, in the order of `docs/publish-order.md`.
+- Not done: the changelog of Stewie's Tweaks was not read (the site refused the fetch; a scripted read in the
+  browser was blocked by the session's permission rule; the page's text tools gave the frame only).
+- Next: the middle lane, Part 1n. Handoff: `.claude/handoffs/20261215-heavy-to-medium-d29-fix.md`.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): Part 1n items 2 to 5 done; item 1 meets its stop: the plugin has no moment after Stewie's write and before the data load; no game started
+
+Plan: `docs/modern-into-needs-on.md` (D29, Part 1n; fact 76 new). Nothing committed.
+- Item 2: `MUAnimList` version 3. `bFixEmptyTest` read apart from `iMode` (mode 0 now listens for the fix only);
+  `fix <when> <seconds> <state> <11 bytes>` at the load, PostLoad, PostPostLoad, DeferredInit and the main menu
+  (`preload` when a load comes first); `fix written|again|failed`; `fix end written|not needed|off|other`. The
+  choice (`ClassifyFix`, `ChooseFix`, `FixEndWord`) in `animlist_rule.h`, 13 new host cases, 35 in all passed;
+  /W4 clean. The guard takes 9.70's run or the right run at `0x8256D0`.
+- Item 3: `build.py --fix 0|1` (`bFixEmptyTest`, 0 without the flag; `say` and `--status` name it);
+  `test_build.py` all passed.
+- Item 4: `pad_robot.py` states N1 (M1-full's start, `N1_FIELDS`, `auto\N1\starts.csv`) and L3 (L2's start, iMode
+  1, `L3_FIELDS` with `load3`, `load1`); each cure state's `bFixEmptyTest` checked before a start (N1 and L3: 1,
+  the others 0); a start whose `fix end` is not `written` stops the series. `test_pad_robot.py` all passed (the fix
+  in time with whole lists, a list born short, the write after a birth line, `fix end other`, L3 rows).
+- Item 5: N1's build installed and checked (`--status`: mode 3, fix 1; `check --steps t1` passed; `check_probe.py`
+  all found; 239, no master fault); the trial's four lists are M1-full's byte for byte, copied to
+  `auto\N1\lists` and `auto\L3\lists`. `verify`: "frozen set unchanged".
+- Item 1 (fact 76): Stewie writes `0x8256D0` in its PostPostLoad handler. xNVSE sends PostPostLoad last, before
+  the WinMain body, to listeners in load order, and `MUAnimList.dll` loads before `nvse_stewie_tweaks.dll`. So
+  the plugin reads `engine` at its PostPostLoad, Stewie writes after it, and the plugin's next moment is
+  DeferredInit, after the data load. The item's stop: "Hand up", the heavy lane names the moment. Items 6 and 7
+  and the series N1 and L3 not run.
+- After: the trial back to `build.py --steps t1,t2,cure --mode 2 --jdc 8 24 6` (`--status`: the build, fix 0). The
+  installed DLL is now version 3: in mode 2 with the key at 0 it does what version 2 did and adds the `fix` lines,
+  which only read. `selected_profile` is still the trial.
+- Next: the heavy lane. Handoff: `.claude/handoffs/20261215-medium-to-heavy-d29-moment.md`.
+
+### 2026-12-15 evening (heavy lane, Fable 5.2): the moment of the fix judged: the plugin's own PostPostLoad listener, after Stewie's by the DLL's file name `zMUAnimList.dll`; one order start with the key at 0 before N1 (D30)
+
+Plan: `docs/modern-into-needs-on.md` (D30, fact 77, Part 1n items 5a and 5b, "The series of D29");
+`docs/publish-order.md` (A 3, one clause). No game started, nothing under `C:\Modlists` touched, no code changed,
+nothing committed.
+- Read: the handoff, the entry above, fact 76 with `part1n-item1\result.md`, M1-full 01's `nvse.log`, the DLL
+  names in the instance's `mods\*\NVSE\Plugins` folders, the fix's moments and the load in
+  `plugin\src\animlist.cpp`, `plugin\build_animlist.cmd`, the plugin's file names in `build.py` and
+  `pad_robot.py`.
+- The verdict: item 1's stop was rightly followed. The plugin lacks no moment of its own: it reads and writes at
+  PostPostLoad already, and that is the message Stewie writes in. It lacks the place after Stewie's listener.
+- Fact 77. The 55 DLLs of M1-full 01 load in the ordinal order of their lower-cased file names (not NTFS's
+  upper-case order: `improved_console.dll` before `ImprovedLightingShaders.dll`). The game's own
+  `Data\NVSE\Plugins` does not exist on disk; the names stand in 58 mod folders, so the order is the one MO2's
+  file system gives the merged folder. Not read: MO2's source.
+- Decided (D30):
+  - The DLL is built and installed as `zMUAnimList.dll`: it loads last, so its PostPostLoad listener runs after
+    Stewie's and after every other plugin's. The code, the NVSE name, `MUAnimList.ini`, `MUAnimList.log` and
+    version 3 stay.
+  - "In time" is the line `fix written postpostload`, with `stewie` read at that moment. D29's rows of N1 and
+    L3, the rehearsal, Part 3 and the pass rule name it.
+  - Not a hook at the data load, not `bMisc = 0` (it stays the fallback for N1's second row), not a write from
+    a thread. A change of Stewie's own copy of the run in its loaded image at PostLoad needs no order; it is not
+    chosen, and it is the first candidate if the name fails.
+  - The order start: one start (at most three) in N1's state with `--fix 0`, before the rehearsal. It shows
+    the order with no write to the game's memory, and whether the list is still born short under the new
+    name, because N1's build now differs from its control M1-full in the key and in the load order.
+- For the middle lane's tools (fact 77 e): `pad_robot.py` makes `CURE_INI` from the DLL's path, so the INI must
+  be named by itself; a `MUAnimList.dll` left in `$X` would load beside the new file.
+- Next: the middle lane, Part 1n items 5a, 5b, 6 and 7, then the series. Handoff:
+  `.claude/handoffs/20261215-heavy-to-medium-d30-name.md`.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): Part 1n item 5a, the DLL's name `zMUAnimList.dll` in the build and the tools
+
+Plan: `docs/modern-into-needs-on.md` (D30, Part 1n item 5a). No game started; the trial's `$X` built again.
+Nothing committed.
+- `plugin\build_animlist.cmd`: links and stages `zMUAnimList.dll` and deletes a staged `MUAnimList.dll`, with
+  one comment line on D30's reason. `plugin\src\animlist.cpp`: only a header comment on the file name. Run: the
+  host test passes (35 lines ok), the build is clean at /W4, `dumpbin` names `NVSEPlugin_Load` and
+  `NVSEPlugin_Query`; the run deleted the staged old file.
+- `fixes/modern-settings/build.py`: step `cure` installs `NVSE\Plugins\zMUAnimList.dll` beside
+  `MUAnimList.ini`. A `MUAnimList.dll` in `$X` is not of any build: `--status` names it on its own line and
+  gives 1, an install deletes it. The INI's comment names the new file. `test_build.py`: all passed, with the
+  old-name case (status 1 with the name, gone after an install, status 0 again).
+- `tools/pad_robot.py`: `CURE_DLL` is `zMUAnimList.dll`, `CURE_INI` is named by itself (`MUAnimList.ini`).
+  The check before a start is now the function `check_cure`; it stops on a `MUAnimList.dll` in `$X` in every
+  state, not only in states with the plugin (there the old file would be a plugin where none belongs). The
+  state `N1-order`: N1's with `bFixEmptyTest` 0, folders and `starts.csv` under `auto\N1\order`, N1's row, and
+  `fix end off` as the word that lets a series go on. The rows of N1, N1-order and L3 hold `nvse_order` (1 when
+  the start's `nvse.log` loads `zMUAnimList.dll` after `nvse_stewie_tweaks.dll` and names no `MUAnimList.dll`).
+  The session check of M1's states names the plugin by the new file. `test_pad_robot.py`: all passed, with
+  `check_cure` cases, `nvse_order` 1 and 0 from made logs, and N1-order's row. On M1-full 01's real `nvse.log`
+  the reader gives 55 plugins, the old name 35th, Stewie's 40th, sorted, `nvse_order` 0 (fact 77 a).
+- The trial's build again (`build.py --steps t1,t2,cure --mode 2 --jdc 8 24 6`): the install deleted
+  `NVSE\Plugins\MUAnimList.dll` and wrote `zMUAnimList.dll` (SHA-256 FAFCE47A00E13526) and the INI (only its
+  comment changed); `--status`: "the installed mod is the build", no other file. No file named like the plugin
+  under `$M\mods` or `$M\overwrite` but the two of `$X`.
+- Next: Part 1n item 5b, the order start (the game runs, by script). Before it: N1-order's lists and snap under
+  `auto\N1\order` as "The series of D28" has them, and the user told in plain Turkish what the start asks.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): Part 1n item 5b, the order start; D30's first row
+
+Plan: `docs/modern-into-needs-on.md` (D30, Part 1n item 5b). Nothing committed. The user was told in plain
+Turkish what the start asks and agreed.
+- Before: the trial's four lists equal N1's byte for byte, copied to `auto\N1\order\lists`; `build.py --steps
+  t1,t2,probe,cure --mode 3 --fix 0 --jdc 8 24 6`; `--status`: `zMUAnimList.dll` FAFCE47A00E13526, mode 3, fix 0,
+  "the installed mod is the build"; `check --steps t1` passed; `check_probe.py` all found; 239, no master fault;
+  `verify` "frozen set unchanged"; `mm_guard snap` into `auto\N1\order\snap` (1047 mods, 81,057 files). The newest
+  crash files: `overwrite\Root\Crash Logs` 2026-12-11 18:51, the game folder's 2026-12-14 11:40, `CrashDumps`
+  2026-12-14 14:21. No game, MO2 or DS4Windows running; `padcheck` passed (the script's pad alone, slot 0).
+- The start (`pad_robot.py series --state N1-order --to 1`, folder `auto\N1\order\01`): `done` 11.5 s after the
+  main menu, `guard ok`, 87 entries, `finalall 1`, 150 walks, 31 passes; `dup`, `canary`, `walkshort`,
+  `passshort`, `walkempty`, `walkwindow` 0; heap high 0x85B10558, none in the window; `nodes` in the window 0.
+  MO2 did not close in 60 s and was ended by force; `loadorder.txt` was missing after it and came back from the
+  state's copy; the restore "as before"; no new crash file.
+- The `fix` lines in full:
+  ```
+  fix load 0.001 engine 55 8B EC 83 EC 08 89 4D FC 8B 45
+  fix postload 0.007 engine 55 8B EC 83 EC 08 89 4D FC 8B 45
+  fix postpostload 0.008 stewie 0F 57 C0 66 0F 2F 01 0F 94 C0 C3
+  fix deferredinit 62.115 stewie 0F 57 C0 66 0F 2F 01 0F 94 C0 C3
+  fix menu 88.628 stewie 0F 57 C0 66 0F 2F 01 0F 94 C0 C3
+  fix end off
+  ```
+- The `birth` lines: `Characters\_Male\IdleAnims 17.949 512` (found 512), `Characters\_1stPerson\IdleAnims
+  18.891 512` (found 512). The player's list was born short (512 of 1317).
+- `nvse.log`, the two load lines (Stewie's before ours; `nvse_order` 1; no `MUAnimList.dll` named):
+  ```
+  plugin C:\Modlists\FNV Wild Card\[NoDelete] Stock New Vegas\Data\NVSE\Plugins\nvse_stewie_tweaks.dll (lStewieAl's Tweaks; version 970; infoVersion 1) loaded correctly
+  plugin C:\Modlists\FNV Wild Card\[NoDelete] Stock New Vegas\Data\NVSE\Plugins\zMUAnimList.dll (MUAnimList; version 3; infoVersion 1) loaded correctly
+  ```
+- D30's table, from the top: the first row (the order holds under MO2, and the name leaves the fault as it was;
+  M1-full stays N1's control). `Division by zero`: 0 lines. The last line of `NVCombat.log`: the rival's "ready"
+  line at 62.0 s.
+- After: `build.py --steps t1,t2,probe,cure --mode 3 --fix 1 --jdc 8 24 6`; `--status`: fix 1, "the installed mod
+  is the build"; `check --steps t1` passed; `check_probe.py` all found; 239, no master fault; `verify` "frozen set
+  unchanged"; the lists still N1's; `mm_guard snap` into `auto\N1\snap` (1047 mods, 81,057 files). The pad server
+  runs on.
+- Next: Part 1n item 6, the rehearsal in N1's state (a whole start counts as N1 01), then N1 and L3 ("The series
+  of D29"), after the user is told what they ask.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): Part 1n items 6 and 7, the series of D29: N1's first row, L3's first row; the fix is the remedy
+
+Plan: `docs/modern-into-needs-on.md` (D29, D30, Part 1n items 6 and 7, "The series of D29"). Nothing committed.
+The user was told in plain Turkish what N1 and L3 ask and asked for all the starts while away; no hand on the
+machine. Before: the entry above (N1's build, checks and snap). Every start: no new crash file, `Division by zero`
+0 lines, MO2 ended by force after 60 s and `loadorder.txt` put back from the state's copy (as in every start of
+M1 and L2), the restore "as before", the session the state's.
+- Item 6, the rehearsal (N1 01): `nvse.log` names `zMUAnimList.dll` after Stewie's; the five `fix` lines, `fix
+  postpostload` with `stewie` and `fix written postpostload 0.008` before the first `birth` line, `fix end
+  written`, `guard ok`, both `birth` lines, 150 `walk` lines, 62 `pass` lines (31 passes, two folders, as in
+  M1-full 02), `finalall 87 1`, `done`. Whole; it counts as N1 01. The `fix` lines of N1 01:
+  ```
+  fix load 0.001 engine 55 8B EC 83 EC 08 89 4D FC 8B 45
+  fix postload 0.007 engine 55 8B EC 83 EC 08 89 4D FC 8B 45
+  fix postpostload 0.008 stewie 0F 57 C0 66 0F 2F 01 0F 94 C0 C3
+  fix written postpostload 0.008
+  fix deferredinit 62.101 right 8B 41 04 0B 01 0F 94 C0 C3 CC CC
+  fix menu 88.438 right 8B 41 04 0B 01 0F 94 C0 C3 CC CC
+  fix end written
+  ```
+- N1 (six starts, `iMode` 3, `bFixEmptyTest` 1; `auto\N1\01..06`). In all six: `done`, `guard ok`, 87 entries,
+  `finalall 1`, 150 walks, 31 passes; `dup`, `canary`, `walkshort`, `passshort`, `walkempty`, `walkwindow` 0;
+  heap high below 0x85B; `fix again` 0; `nvse_order` 1.
+
+  | n | fix written s | birth 3rd (s / total) | found 3rd | birth 1st (s / total) | done s | nodes lines in the window |
+  |---|---|---|---|---|---|---|
+  | 01 | 0.008 | 18.016 / 1317 | 1317 | 18.467 / 512 | 12.0 | 33 |
+  | 02 | 0.008 | 17.272 / 1317 | 1317 | 17.634 / 512 | 9.0 | 33 |
+  | 03 | 0.008 | 17.290 / 1317 | 1317 | 17.650 / 512 | 11.5 | 4 |
+  | 04 | 0.008 | 17.188 / 1317 | 1317 | 17.526 / 512 | 9.0 | 33 |
+  | 05 | 0.012 | 17.209 / 1317 | 1317 | 17.570 / 512 | 11.5 | 33 |
+  | 06 | 0.008 | 17.005 / 1317 | 1317 | 17.356 / 512 | 9.0 | 33 |
+
+  The `nodes` lines that name a node in the window are all of one kind in all six starts: `nodes <init|menu|pass
+  k> Characters\_Male\IdleAnims 1317 lo 7FFF0B88 ... nan 4`, the player's list whole with four nodes whose next
+  pointer reads as a NaN. In 03 they stand at `init`, `menu`, passes 1 and 2; from pass 3 the list's lowest node
+  is 0x80496650 (`nan 0`). In the others at `init`, `menu` and every pass. The first-person list never has a node
+  there. So the fault's place was reached in every start and passed without harm: with the engine's test at
+  `0x8256D0` such a node does not end the sorting.
+- D29's first table: the first row (the one function is the cause and the fix holds). L3 followed.
+- After N1: `check --steps t1` passed; `verify` "frozen set unchanged". L3's build `build.py --steps
+  t1,t2,probe,cure --mode 1 --fix 1 --jdc 8 24 6`; `--status`: mode 1, fix 1, the build; `check_probe.py` all
+  found; 239, no master fault; the lists L3's; `mm_guard snap` into `auto\L3\snap`.
+- L3 (nine starts as L2, `iMode` 1, `bFixEmptyTest` 1; `auto\L3\01..09`). In all nine: the word "clean" (press at
+  3.52 to 3.53 s, `out` 1 at 0.30 to 0.31 s, the stick moved, `out` 0 after the hold), `fix written postpostload`
+  at 0.007 to 0.009 s, `fix end written`, `fix again` 0, `guard ok`, found 1317 and 512 at the main menu, 1317 and
+  512 after the load, the third-person map 1081 keys at 2.5 and 11.5 s (`whole` 1), the first-person map 449,
+  `btn` 9996, `nvse_order` 1, no call that makes a list (`pass_count` 0). `diff --maps` against K1b 07: no key
+  differs (`auto\L3\diff_maps_vs_ref.txt`).
+- D29's second table: the first row. The fix is the remedy; the build stays `--steps t1,t2,cure --mode 1 --fix 1
+  --jdc 8 24 6`. No word of the heavy lane is needed.
+- The last line of `NVCombat.log`: N1 the rival's "ready" line at 60.3 to 62.0 s; L3 the 10 s sight count line
+  (4832 to 4912 calls, 649 to 831 scaled).
+- After the sitting (item 7 and "The series of D29"): `check --steps t1` passed; `verify` "frozen set unchanged";
+  `build.py --steps t1,t2,cure --mode 1 --fix 1 --jdc 8 24 6` (the probe's files deleted); `--status`: mode 1,
+  fix 1, "the installed mod is the build"; 239, no master fault; `verify` again "frozen set unchanged";
+  `$X\NVSE\Plugins` holds `zMUAnimList.dll`, `MUAnimList.ini` and `Tweaks`. `selected_profile` is still the trial.
+  Needs-on's `archives.txt` 0 bytes (2026-12-12) and `modlist.txt` (2026-12-14 23:33) unchanged. The pad server
+  ended; no game or MO2 running; DS4Windows may be started again.
+- Next: start A3's rest by hand, with the plugin's log read after each start, then T1's verdict. NVCombat
+  version 38 is built after L3 and before Part 3 (D29). Part 3 takes the plugin in this form.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): start A3's rest by hand; the pistol draws on the pad; T1 passes
+
+Session about 18:20 to 18:33:17 in the trial, `$X` = `t1,t2,cure --mode 1 --fix 1 --jdc 8 24 6` (no probe), the
+DS4 on through DS4Windows, the user's hand. Evidence in `reference/wildcard/modern-into-needs-on/a3rest/`
+(`snap/`, `logs/` with `MUAnimList.log`, `list_files/`, `written/`, `heap.csv`, `consoleout_session.txt`, 18
+pictures `f6_play_*.png` every 10 s from 18:30:23, `crash_before.txt`).
+- Before: no ollama; RTSS and Steam on; `FinalStart` hash 22C0D8FC..., dated now; `verify` "frozen set
+  unchanged"; `check --steps t1` passed; `--status` "the installed mod is the build"; `mm_guard snap`.
+- The session was the trial's: `IsModLoaded` 1 for `OX Toolkit.esm` and the M.U.X. plugin, `GetController` 1.
+- A tool slip: `wc_final.py`'s leg `start` belongs to the final pass and waits for the pad to be switched off
+  (decision 11 of `docs/final-pass.md`); it read the spot (FinalStart's, heading 276.5), waited four minutes
+  and failed on "the pad still reads as connected". It had also run `tgm`; `tgm` was given again (God Mode
+  off) before the user played. For a start with the pad, the spot is read by hand or the leg gets a pad flag.
+- The pad dropped out of XInput once before play (`pad_watch` "no XInput pad in slot 0"); the user woke it,
+  `GetController` 1 again. The second `pad_watch` was stopped by the lane after the quit; its `f6_pad.csv` was
+  not written, the pictures were.
+- The user's word after the quit: "hiç bir sorun yok, bullet time da çalışıyor". The pistol in the hand in third
+  person with the weapon block 12/24 (`f6_play_02`); the LOAD list with `#0002 FinalStart` and the "content no
+  longer present" dialog (`f6_play_05`, `_07`). The loot list and the kick are the user's word only; no picture
+  of the three looked at shows them (15 not looked at).
+- `MUAnimList.log`: the five `fix` lines as in N1 (`fix written postpostload 0.008`, `fix end written`), `guard ok`
+  twice, found 1317 and 512, `done`, eight `load` lines with both lists whole and the third-person map at 1081
+  keys from load 2 on (load 1 `map3 -1`, as before the map is built).
+- `nvse.log`: four `FinalStart` loads, no `Division by zero` line (D15's first row holds; the register line of
+  start A stays the only one). `NVCombat.log`: "exit message 1: 15783 camera frames, 0 faults", no "weapon not
+  drawn" line. Heap peak 308.9 MiB (38.6 %). No new crash file.
+- After: `selected_profile` needs-on; `mm_guard check` one change, `nvse_stewie_tweaks.ini` (the game's write),
+  `restore --keep a3rest\written` "as before"; `check --steps t1` passed; `verify` "frozen set unchanged";
+  needs-on's `archives.txt` 0 bytes. Trial autosaves 3 to 6 written today (throwaway).
+- T1's verdict: passes. The pistol draws on the pad with the build that stays, the loot list shows by the
+  user's word, D15's table says so. The crosshair at 8 / 24 / 6 stays (no other size named).
+- Next: Part 2 goes on with start B (T3, the sights; its "Before" first teaches `wc_final.py` the load list,
+  and the loot list is not item 0 there). NVCombat 38 (`docs/publish-order.md`, B) before Part 3.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): start B's Before; T3 on in the trial
+
+The user asked whether everything was done and the profile could be frozen; told what is left (starts B, C, D,
+NVCombat 38, Part 3), the user chose the plan as written: B, C, then Part 3.
+- `wc_final.py` learns the load list. Needs-on's list and the trial's are the same "Characters" list (one row per
+  save, newest first, rows at y 86 + 58.5 k as the original's); start A's leg failed because its two rows gave
+  511 orange pixels, under the rows' line of 1000. `menu_kind` (the old `menu_seen` without the picture) now also
+  takes the title `LIST_HEAD` (400, 5, 520, 28) over 150 orange pixels: 280 in the trial's pictures, 171 to 184 in
+  needs-on's, 110 or fewer in every other picture of `reference/` (barter 110). `--pad`: leg start keeps a
+  connected pad on (the tool gap of start A3's rest). `test_wc_final.py`: menu_kind on ten real pictures, the
+  rows' place against the label bands of both lists (2 and 7 rows), `--pad` with and without; all passed.
+  Not changed: the Pip-Boy's pictures read as "list" by the old rows' line, as before (no load path looks there).
+- Before, done: `verify` "frozen set unchanged"; `step t3` (9 lines: the four sight mods on, the three PSRO mods,
+  the Bozar overlay and Christine's Sniper off); `build.py --steps t1,t2,t3,cure --mode 1 --fix 1 --jdc 8 24 6`
+  (wrote `Config\Scope Aim Tweaks.ini`), `--status` the build; `check --steps t1,t3` passed; 239, no master fault;
+  `vfs_winners.py` for the four mods: 367 files, 0 LOSES (`$R\t3\winners_t3.txt`).
+- The weapons (form IDs by the trial's `plugins.txt`, `mil.esp` 0x51, `mil_Add-On.esp` 0x52): Anti-Materiel Rifle
+  `0008F21C`; Gun Add-on `LolWeapSVU` "Bullpup Mercenary Rifle" `52017118` (B42 file from the Gun Add-on mod);
+  `mil.esp` `arcWeapScout` "Scout Rifle" `51044D29` (scoped, no B42 file); 9mm Pistol `000E3778`; Varmint Rifle
+  `0007EA24`. Item 6, one per group of fact 14 (none of them scoped): new file `arcWeap1911` "Sporting Pistol"
+  `5105E38E` (187 in the group); over Another Millenia's file `arcWeapCShotgun` "Combat Shotgun" `510060F2` (24);
+  over `Wild Card Base INI Tweaks`' file `arcWeapDuplet` "Pipe Shotgun" `51032289` (4).
+- An obstacle in item 4: the frame log's switch is `[Debug] bLog` in `NVCombat.ini`, which is not to be touched,
+  and `$X` cannot win it (fact 61). The same values are read another way: `fov_out` from the world scene graph's
+  camera FOV (`*0x011DEB7C + 0xBC`, engine.h) by the new `tools/fov_watch.py` (reads only; stub test passed), and
+  `wpn_sight_fov` by xNVSE's `GetWeaponSightFOV <weapon>` in the console. If the pistol's aim does not reach 50.2
+  in the graph, the read is wrong and item 4 is "Hand up", not failed.
+
+### 2026-12-15 evening (middle lane, Opus 5.5): start B driven by hand, items 1 to 7
+
+Session 19:00 to about 19:33 in the trial, `$X` = `t1,t2,t3,cure --mode 1 --fix 1 --jdc 8 24 6`, mouse and keys
+(pad off, `GetController` 0), the user's hand. Evidence in `reference/wildcard/modern-into-needs-on/t3/` (`snap/`,
+`start*.png`, `b1_*` to `b6_*` pictures, `rtss_*.csv`, `b4_*_fov.csv`, `frame_pass1/2`, `reload_*.png`,
+`sb-console.txt`). The timelines were scratch scripts (cues by `MessageEx`, pictures by `wf.shot`); not kept.
+- Leg start: ok (spot -69316.6 / 2218.8, `GetController` 0, heap 267 MiB). `IsModLoaded` 1 for OX Toolkit and
+  the M.U.X. plugin.
+- Item 1: holds. The crosshair is the 8 / 24 / 6 one (`b1_crosshair_center.png` as `t1/hud_drawn_center.png`).
+- Item 2: holds. Anti-Materiel Rifle and `LolWeapSVU`: the scene in the lens, the reticle in the middle, no
+  overlay, no black lens; after release the first-person view as before (the heading moved: the user turned the
+  mouse while aiming, by the user's word). RTSS medians aiming / not: AMR 16.68 / 16.68 (largest 18.4), SVU with
+  scope 16.68 / 16.68 (aiming three long frames 83, 56, 31 ms at 6.6 to 9.1 s, not at the picture). The SVU's
+  scope is a weapon mod (`MWD1` `SVUSC`, `WMI1` = `ModNVHuntingRifleScope` 0010C860): without it B42 leaves the
+  gun alone and it aims by iron sights (`b2_svu_aim`), as fact 12 says; the mod was given and the user attached
+  it in the Pip-Boy (Z). The user: "cillop gibi olmuş, aşırı beğendim".
+- Item 3: holds. Third person, both rifles: aim goes to the lens, release back to NVCombat's rest camera
+  (`b3_*_sheet.png`); after five quick aims one picture caught the lens black for a moment (AMR), the user saw no
+  fault: "works like a charm"; F, Tab, walk and run work by the user's word.
+- Item 4: holds. `fov_watch.py` least graph FOV in third person: pistol 50.21, Varmint 40.42 (the plan's 50.2 and
+  40.4), so the graph read is right. `GetWeaponSightFOV`: 9mm Pistol 60 (the plan wrote 65), Varmint 45. Open: why
+  60 against the frame log's 65 of before (the record, or what the frame log's column holds); `fov_out` equal says
+  the aim camera is as before.
+- Item 5: the Scout Rifle (no B42 file): the game's full-screen overlay, centred and whole (`b5_scout_aim`).
+  RTSS 16.68 / 16.68. The user's comparison with PSRO's look was not given.
+- Item 6: holds. First person, the front sight on the screen's middle for the Sporting Pistol, the Combat
+  Shotgun and the Pipe Shotgun (`b6_sheet.png`; the first try of the two first was in third person, taken again).
+- Item 7: leg frame ok. Pass 1 16.68 / p99 16.92 / largest 41.1 (two over 33.4); the reload from the list by the
+  tool for the first time: `FinalStart` row 0 at (1024, 86), the dialog's Yes at 962 694, in the world 20.3 s
+  after the click; pass 2 16.68 / 16.91 / 38.5 (three over 33.4). The walk (RTSS 180 s from the cue): median
+  16.68, p99 16.86, one frame over 25 ms: **10.6 s at 152.7 s**. The user did not watch it; the player stood
+  outside the saloon at the end. Only one long frame where the plan expects two door loads: open.
+- Not done: leg end; the After of "Around every trial start" (the game still ran when the session ended; the
+  user quits it and sets MO2's box back to needs-on).
+
+### 2026-12-15 night (middle lane, Opus 5.5): start B's After; T3 passes
+
+The user quit the game at 19:40:33 (`NVCombat.log`'s exit line) and set the box back.
+- After: `selected_profile` needs-on. No new file in the three crash folders (newest 2026-12-11, 12-14, 12-14).
+  Logs (`nvse.log`, `NVCombat.log`, `falloutnv_error.log`, `MUAnimList.log`, `kNVSE.log` and the usual six) in
+  `$R\t3\logs`, the trial's four list files in `$R\t3\list_files`. `mm_guard check`: one change,
+  `nvse_stewie_tweaks.ini` (the game's write at exit, as in every session); `restore --keep $R\t3\written`, then
+  "as before". `trial_profile.py check --steps t1,t3` passed; `verify` "frozen set unchanged". Needs-on's
+  `archives.txt`, `plugins.txt`, `loadorder.txt` equal to `C:\Modlists\_backup\20261213-needs-on-frozen`;
+  `modlist.txt` differs by the four known lines (`-` MU Modern Settings, Modern Repair, Modern Output, `+` MU
+  Millenia Shop Fix), which the freeze already holds.
+- Logs: `NVCombat.log` ends "96201 camera frames, 0 faults". `nvse.log`: two `DoLoadGameHook` (the start and the
+  frame leg's reload), no `Division by zero`; its only error text is MAPMO's `MAPMOCallbackMenuModeSCRIPT` (three
+  times), which `final-needs-on/RESULT.md`'s rule 4 allows. Heap: 267.4 MiB at leg start, 282.7 at leg frame (no
+  watch during the walk); far under N7's lines.
+- `rtss_frames.py sum` over the twelve recordings: every aim and rest file median 16.68, p99 at most 16.96; only
+  the SVU's aim with three long frames (83 ms largest, known). Reload 2215 frames, largest 912 ms, 22 over 33.4 ms.
+  Frame passes 16.68 / 16.92 / 41.1 and 16.68 / 16.91 / 38.5. Walk 16.68 / p99 16.86.
+- The walk's 10.6 s frame: RTSS frames stop from 142.1 s to 152.7 s of the walk (one period of 2 frames in 10.6 s),
+  and `NVCombat.log`'s sight counter has 270 calls in 11.4 s (about 3500 per 10 s around it) at session second
+  2131.7 to 2142.4, the same wall time (19:31:26). The game loop stood still and went on alone. The user's word:
+  "bir kere de arada alt tab yaptım işi bitirdin mi diye"; the game runs full screen, so it stops in the
+  background. Not a freeze. The user also saw the walk stuck on a rock (it could not run) and the player outside
+  the saloon at the end, and no Sunny Smiles dialogue, which starts at the first entry: the walk passed no door, so
+  it holds no door load. Its p99 still serves as start C's line (two door loads are a few frames in ten thousand).
+- Verdict: items 1 to 7 hold, T3 passes. Leg end was not run (the user quit by hand). Left small and open, neither
+  a fail: `GetWeaponSightFOV` 9mm = 60 against the plan's 65 (the camera's `fov_out` 50.21 is as before), and the
+  user's look at item 5's overlay against PSRO's (the picture shows it centred and whole, the written line).
+- Next: start C (T4); its walk has to reach the saloon through the door (start C item 3), not the rock.
+
+### 2026-12-15 night (middle lane, Opus 5.5): start C (T4) driven, items 1 to 3 hold; its After not yet run
+
+Before (game and MO2 closed): no ollama, RTSS and Steam on; `verify` "frozen set unchanged"; `step t4` (2 lines:
+`+Real Time Reflections - NVSE` line 43, `+[O] Feminine Sound Variants` line 523); `check --steps t1,t3,t4` passed;
+239, no master fault; `build.py --steps t1,t2,t3,cure --mode 1 --fix 1 --jdc 8 24 6 --status` "the installed mod
+is the build" (t4 adds no `$X` file); `mm_guard snap` into `$R\t4\snap`; `$R\t4\crash_before.txt` (newest
+2026-12-11, 12-14, 12-14); `FinalStart` hash 22C0D8FC..., dated 19:55:39.
+Session about 20:17 to 20:45 in the trial, mouse and keys (`GetController` 0), heap watch `$R\t4\heap.csv`.
+Evidence in `$R\t4\` (`start*.png`, `c3_*` pictures, `c3_sheet.png`, `frame_pass1/2`, `rtss_reload.csv`,
+`rtss_walk.csv` with `rtss_walk_out.txt`, `legs.csv`, `*-console.txt`). Scratch driver for pictures, keys and cues
+not kept.
+- Leg start ok: spot -69316.6 / 2218.8, heap 267.4 MiB. `IsModLoaded` 1 for OX Toolkit and the M.U.X. plugin.
+  The player is male (`GetIsSex Female` 0): Feminine Sound Variants changes nothing for this character and was not
+  heard; the plan keeps it on either way.
+- Item 1: holds. `nvse.log`: "DynamicReflections.dll (Dynamic Reflections; version 138; infoVersion 1) loaded
+  correctly". The user: no message box at the start or at the load.
+- Item 2: holds. Leg frame ok (pass 1 and 2 by `wc_run.py`, exit 0; the reload from the list, in the world 20.5 s
+  after the click; reload RTSS 2227 frames, median 16.68, largest 887 ms). The walk by the user's hand, RTSS 180 s
+  from the cue at 20:26:59: 9581 frames, median 16.68, p95 16.77, **p99 16.94** (start B 16.86, the line 19.86),
+  largest 150.3 ms, 63 over 33.4 ms. The user went into the saloon and out, no Alt-Tab (the user's word).
+- Item 3: holds. Pictures outdoors at noon and inside the saloon, in the save's Vault suit and in Dragbody's NCR
+  Trooper Armor (`000EE692`, `DragbodyMerge.esp` model), third person and first person with the 9mm Pistol
+  (`c3_sheet.png`, eight pictures). The lane saw no black, white or mirror-bright surface; the user: none in the
+  sheet nor in play. Equipping the armor opens a mod's "Faction Outfit" disguise prompt; "No" was clicked (a cursor
+  move turned the camera once outdoors, put back by `setangle`).
+- Leg end: heap 318.7 MiB, probe 13 actors, 0 NOT forms; the user was away, so the leg's wait ran out; the user
+  quit and closed MO2 before 21:02.
+- Verdict pending the After: items 1 to 3 hold. Not done: the After of "Around every trial start" (logs, list
+  files, `mm_guard check` and `restore --keep $R\t4\written`, `check --steps t1,t3,t4`, `verify`, needs-on's list
+  files, crash folders, `rtss_frames.py sum` over pass files, the heap peak, `NVCombat.log` and `nvse.log` reads).
+
+### 2026-12-15 night (light lane, Sonnet 5.5): start C's After; T4 passes
+
+The user quit the game (`NVCombat.log`'s exit line at session second 2523.9) and closed MO2 before 21:02.
+- After: `selected_profile` needs-on. No new file in the three crash folders (newest 2026-12-11, 12-14, 12-14, as in
+  `$R\t4\crash_before.txt`). Logs (`nvse.log`, `NVCombat.log`, `falloutnv_error.log`, `MUAnimList.log`, `kNVSE.log`
+  and the usual six) in `$R\t4\logs`, the trial's four list files in `$R\t4\list_files`. `mm_guard check`: one
+  change, `nvse_stewie_tweaks.ini` (the game's write at exit, 20:57:29); `restore --keep $R\t4\written`, then "as
+  before". `trial_profile.py check --steps t1,t3,t4` passed; `verify` "frozen set unchanged". Needs-on's
+  `archives.txt`, `plugins.txt`, `loadorder.txt` equal to `C:\Modlists\_backup\20261213-needs-on-frozen`;
+  `modlist.txt` differs by the same four known lines as in start B's After.
+- Logs: `NVCombat.log` ends "38852 camera frames, 0 faults". `nvse.log`: two `DoLoadGameHook`, no `Division by
+  zero`; error text is MAPMO's `MAPMOCallbackMenuModeSCRIPT` (three times) and one `Error on line 1, Mismatched
+  parentheses` at `Hook_DirectInput8Create_Execute`, which is also in start B's `nvse.log` and in
+  `final-needs-on\sitting1` and `start1\crash` (not new; start B's entry did not name it). Heap: peak used 419.8
+  MiB, peak committed 488.6 MiB (at 520 s, 20:27:20, in the walk); N7's line is 800 MiB.
+- `rtss_frames.py sum`: frame pass 1 8002 frames, median 16.68, p99 16.94, largest 109.8; pass 2 median 16.68, p99
+  16.91, largest 41.8; reload 2227 frames, p99 40.32, largest 886.7 ms, 23 over 33.4 ms; walk 9581 frames, p99
+  16.94, largest 150.3, 63 over 33.4 ms. The line is 19.86; the walk's p99 is under it.
+- Verdict: items 1 to 3 hold and the After is as expected. T4 passes (Real Time Reflections and Feminine Sound
+  Variants stay in). Left small and open, neither a fail: Feminine Sound Variants not heard (the character is male);
+  `GetWeaponSightFOV` 9mm 60 against 65.
+- Next (middle lane): Part 3 with steps t1, t3, t4 passed; T5 only if the user wants the scope switch (ask).
+  NVCombat 38 before Part 3 (`docs/publish-order.md`, B).
+
+### 2026-12-15 night (middle lane, Opus 5.5): NVCombat 38 built; the rivals no longer ask for the bytes at 0x4839C0
+
+`docs/publish-order.md`, B (D29, fact 75 d). No game started; MO2 closed.
+- Code: `plugin/src/rival_math.h` (`ReadyIn` without `lookupBytes`, `ReadyWhy` seven causes, new `LookupKind`),
+  `plugin/src/engine.h` (`kLookupFormByIdEngine`, the engine's own run; checked against 12 "code" lines of M2's logs,
+  all `55 8B EC 51 C7 45 FC 00 00 00 00 83 3D C0 54 1C`), `plugin/src/main.cpp` (`RivalSetup` logs "rival: the form
+  lookup's bytes are <as read in lab / the engine's own / other> (not called, not a condition)"; version 38), the host
+  and stub tests (the stub's image now holds the engine's own run and still reaches "rival: ready"), `plugin/README.md`
+  "Version 38".
+- Build: 2,353 checks (1,149 host, 1,204 stub), 0 failures, no compiler warning (`plugin/build/build38.log`). The first
+  run failed two stub checks that name the version ("NVCombat 37,"); set to 38, the second run passed. DLL 454,144
+  bytes, SHA-256 AFC898D8B2ED8451..., staged in `plugin/dist/NVCombat`; version 37 kept as
+  `plugin/build/prev/NVCombat.v37.dll`.
+- Not installed: `[NoDelete] MU NVCombat` still holds 37 (6A05D62293321923); Part 3 item 2 puts 38 in. The start by
+  script in M2's state is left out: in the trial's `modlist.txt` `[NoDelete] MU Modern Settings` is line 15 and
+  `[NoDelete] MU NVCombat` line 13, so an `NVCombat.dll` in `$X` would lose. The game check left for 38 is "rival:
+  ready" in Part 3's short start.
+- Next (middle lane): Part 3 with steps t1, t3, t4 and NVCombat 38; T5 only if the user wants the scope switch (ask).
+
+### 2026-12-15 night (middle lane, Opus 5.5): Part 3 items 1 to 5; steps t1, t3, t4 and NVCombat 38 in needs-on
+
+`docs/modern-into-needs-on.md`, Part 3. Opened on Opus by the user's own choice, before the Sonnet window of
+2026-12-16 22:00 ended. Game and MO2 closed but for the user's xEdit session. Outputs in
+`reference/wildcard/modern-into-needs-on/` (`$R`).
+- Before: `verify` against `reference/wildcard/final-needs-on/freeze` "frozen set unchanged"; `check --profile $T
+  --base $N --steps t1,t3,t4` passed; `build.py --steps t1,t2,t3,cure --mode 1 --fix 1 --jdc 8 24 6 --status` "the
+  installed mod is the build" (no probe in `$X`).
+- Item 1: `C:\Modlists\_backup\20261215-needs-on-before-modern\profile` (16 files, robocopy exit 1); needs-on's
+  `saves` empty.
+- Item 2: `trial_profile.py step t1`, `t3`, `t4` on needs-on (16, 9 and 2 lines; t1 moved MO2's
+  `-[NoDelete] MU Modern Settings` from line 2 to `+` on line 15). `check --base <the backup> --steps t1,t3,t4`
+  passed; needs-on's `modlist.txt` (1421), `plugins.txt` (240) and `loadorder.txt` (253) hold the trial's lines in
+  the trial's order. NVCombat 38 into `[NoDelete] MU NVCombat\NVSE\Plugins\NVCombat.dll` (was 37, 6A05D62293321923;
+  now AFC898D8B2ED8451...), the DLL only; B's acceptance met (the start in M2's state left out, as B allows).
+  `--status` again: the build.
+- Item 3: `tools/final_freeze.py` takes steps t1, t3, t4 from `trial_profile.STEPS`: the 21 mod lines the other way
+  round and `+[NoDelete] MU Modern Settings` (no line in the copy) join the 15; `plugins.txt` and `loadorder.txt`
+  must hold `OX Toolkit.esm` and `M.U.X. Series - Interface Overhaul.esp` on the indices of `TheHUDEditor.esm` and
+  `Vanilla UI Plus - Max Carry Weight Patch.esp` in the copy; `$X`'s folder is in the manifest. Stub test with the
+  new cases (the steps' lines pass; without the MU Modern Settings line, a step's line as in the copy, the copy's
+  plugin left in t1's place, a t1 plugin on another index: each named; the copy's disabled MU Modern Settings line
+  not counted): ALL PASSED.
+- Item 4 (N-B on needs-on): step 1 "239 active plugins", "no master fault". Step 2: 44, 12, 7, 339 lines (as on
+  2026-12-13); `OX Toolkit.esm` and `M.U.X. Series - Interface Overhaul.esp` 0 each; `$R\offline\overlap_*.txt`.
+  Step 3: 9461 files, 131 LOSES (the same 131), 52 DIFFERS; read in `$R\offline\winners.md`: the new rows are fact
+  14's (`[M] Iron Sights Aligned - Mod Support` wins 40 ISControl files of Wild Card Base INI Tweaks, and 24 of the
+  Another Millenia guns plus `gr_hitAMattackanimmult.txt` as in Modern Mode) and `$X`'s seven files; no hand-up.
+  Step 4: `nifs 24678 trees 5356 packed 5329 over 2 problems 0 errors 0` (2026-12-13: 24684 nifs), the two rows the
+  `World7.bsa` lamps. Step 5: the glove 79/1/1 same, 2 of 2 scripts; pad-tap 7, AM balance 4 and fast travel 1 file
+  equal to the winning files; `needs_off_menu.py --check` names `[M] [O] Vanilla UI Extension` above Vanilla UI Plus
+  for `stats_menu.xml` (exit 1), expected by the plan. Step 6: the first run "STUB TEST FAILED" on one check, "swap:
+  the side setting is the left shoulder's" (-38.000 against -38.000 +- 0), run while the MOPP check loaded the
+  machine; the same check passed in `build38.log`; the second run, alone: `ALL TESTS PASSED`, `STUB TEST PASSED`,
+  exit 0, installed `NVCombat.dll` AFC898D8B2ED8451.... Step 9: `make` into `$R\freeze`: counts 39, 10, 5, 5; 37
+  modlist lines and the plugins as item 3 expects; "not as expected" decision 13's line only (exit 1); no
+  `needs-on differs:` line. `verify`: "frozen set unchanged".
+- Item 5: hashes before `fallout.ini` 7CA82259..., `plugins.txt` 91516760..., `loadorder.txt` 8438CEEF.... The
+  user's xEdit session (FNVEdit 4.1.5f, 22:07, the six plugins): "Processed Records: 1509, Errors found: 0";
+  `$R\offline\xedit.txt`. After: the three hashes the same; `verify` "frozen set unchanged" (notes: MO2 rewrote the
+  list files, `archives.txt` stays 0 bytes).
+- Item 6, the short start in needs-on (22:14 to 22:24, mouse and keys, the pad off): Before: no ollama, RTSS and
+  Steam on; crash folders written down (`$R\part3\crash_before.txt`); `FinalStart.fos`/`.nvse` from
+  `20261207-original-before-final` into needs-on's `saves`, dated now, 22C0D8FC6A383E8A. `IsModLoaded` 1 for
+  `mil.esp`, `OX Toolkit.esm` and the M.U.X. plugin; `nvse.log` "NVCombat; version 38"; `NVCombat.log` "NVCombat
+  38", "set3d guard: installed", "rival: the form lookup's bytes are as read in lab (Stewie's Tweaks' inline) (not
+  called, not a condition)" and **"rival: ready"**. Leg start ok (spot -69316.6 / 2218.8, `GetController` 0, heap
+  264.5 MiB); the four AuxVars 1.00; "MU AM balance: 40 guns cut, 6 shop entries removed". Pictures by a scratch
+  driver (R, F, the right mouse button): the weapon drawn in first person, then third person with M.U.X.'s HP and
+  AP bars, compass strip and weapon block (`hud_third.png`); one aim with the 9mm Pistol: the aim camera forward
+  with the crosshair, back to the rest camera on release (`aim_*.png`). `MUAnimList.log`: "fix written
+  postpostload", "fix end written", no `fix again`, `guard ok`; the player's list 1317 and the first-person list
+  512 at the main menu and after the load (map3 1081). Leg end ok; the user quit 23 s after the cue.
+- After: no new file in the three crash folders; the exe 518C87F5; `selected_profile` needs-on. Logs in
+  `$R\part3\logs`. `NVCombat.log` "5970 camera frames, 0 faults"; `nvse.log` one `DoLoadGameHook`, no `Division by
+  zero`, error text MAPMO's (3) and `Error on line 1` at `Hook_DirectInput8Create_Execute` (1), both known. Heap
+  peak used 302.4 MiB, committed 461.1 MiB. The four files in `saves` (FinalStart and the exit autosave) removed;
+  `verify` "frozen set unchanged" (write times only, and `_iAutoSaveIndex` 2 -> 3); `make` into `$R\freeze`
+  again, decision 13's line only; `verify` "frozen set unchanged".
+- Verdict: Part 3's pass rule met in all four rows (`$R\RESULT.md`). Item 7: the trial profile and
+  `20261215-needs-on-before-modern` stay on disk until the first sitting is read.
+- Next: Part 4, the first sitting (the user; then one light session). The freeze to verify against is
+  `reference/wildcard/modern-into-needs-on/freeze`. Nothing committed.
+
+### 2026-12-17 (middle lane, Opus 5.5): the finding's note; Stewie's Tweaks 10.05 read as bytes; Part 4's first sitting read
+
+`docs/publish-order.md` A 2 and A 3; `docs/modern-into-needs-on.md` Part 4 (as Part N-D of
+`docs/final-pass-needs-on.md`). No game started. Nothing committed (the user: the commit comes with the GitHub and
+Nexus step, in the light lane).
+- A 3: `docs/findings/list-empty-test.md` written for a reader outside the project (versions, the two runs, the
+  NaN window, the series as one table, the check at `0x8256D0`, three remedies, what is not known).
+- A 2: the user downloaded the main file of Nexus 66347 and unpacked it into
+  `D:\Projects\New Vegas Mods\downloads\stewie-10.05\` (never installed). Byte search (Python, mmap):
+  `nvse_stewie_tweaks.dll` 10.05 (1,081,344 bytes, 2026-10-19) holds the right run `8B 41 04 0B 01 0F 94 C0 C3`
+  once (file offset 0xCEFF8) and 9.70's run `0F 57 C0 66 0F 2F 01 0F 94 C0 C3` nowhere; the list's 9.70 DLL
+  (1,017,856 bytes) holds 9.70's run once (0xC0EE4) and the right run nowhere. The dword 0x008256D0 stands once in
+  each DLL. The archive's `Stewie Tweaks Readme.txt` has no changelog by version; the Nexus changelog was not read.
+  Publish-order A 2's first row: fixed in the current version; the report goes to the makers of FNV Wild Card, not
+  to lStewieAl. The note says so.
+- Part 4, the sitting. The user played a new game in needs-on to Novac (`Save 14 Arca Novac 08 10 57`) and
+  found the HUD, the handheld Pip-Boy, NVCombat and bullet time working ("muazzam oldu"). Two sessions: the new
+  game at 2026-12-16 00:48 (`0xC0_Init_Save`) and 19:52 to 20:38. The logs hold the second session only; no heap
+  watch ran (the user played without a session open), so N-D item 5 has no data. Logs in `$R\sitting1\logs`.
+- The light session's reads, done here:
+  1. `saves`: 33 files (the init save, ten autosave slots with `.bak` copies, one hand save at Novac). The
+     stock profile's and the copy's `saves` are empty. `nvse.log` names NVCombat version 38 (37 in N-D's text;
+     38 is Part 3's) and `zMUAnimList.dll` version 3.
+  2. No crash file newer than 2026-12-14 in the three folders; `CrashLogger.log` 0 bytes.
+  3. `NVCombat.log`: "set3d guard: installed", "rival: ready", exit "104326 camera frames, 0 faults"; the rivals
+     ran in play (Gage returned and died; Coral got away; "7 lines sent, 0 FAILED").
+  4. `nvse.log`: one `DoLoadGameHook` (`Autosave - 5`), no `Division by zero`; error text MAPMO's
+     `MAPMOCallbackMenuModeSCRIPT` (3) and `Mismatched parentheses` (1), both known.
+  5. `MUAnimList.log`: `fix written postpostload 0.008`, `fix end written`, `guard ok`, found 1317 and 512 at the
+     main menu, `load 1` 1317 and 512 with map3 1081.
+  6. `verify` against `$R\freeze`: one difference, needs-on's `archives.txt` filled by MO2 at 19:52:12 (1323
+     bytes, the list's standard BSA list), the case Part 2's text names. Kept as
+     `$R\sitting1\archives.txt.mo2-filled-20261216` and put back empty with its old write time from
+     `C:\Modlists\_backup\20261213-needs-on-frozen`. Then `verify`: "frozen set unchanged" (notes only: write
+     times; `nvse_stewie_tweaks.ini` `_iAutoSaveIndex` 3 -> 8, the game's write).
+- Verdict: Part 4 clean, with the two gaps above (first session's logs, heap). The profile is confirmed. Item 7
+  of Part 3: the trial profile and `20261215-needs-on-before-modern` may now go; not removed (the user's word).
+- A 4: the list's `modlists.json` (read 2026-12-17) still gives 5.8, `dateUpdated` 2025-05-30, support on its
+  Discord. The report's text (1530 characters, with the note's GitHub link) in `docs/findings/wildcard-report.md`;
+  the user posts it after the note is pushed.
+- The user's word (2026-12-17): the trial and its backups go, and every save but the new character Arca's
+  (saved also as a preset). The header of every save was read first: needs-on's 22 are Arca's; the others were
+  the test characters Test, Spike and Courier. Removed: the profile `[NoDelete] MU Needs On Trial` (34 files),
+  `_backup\20261215-needs-on-before-modern` (16), `_backup\20261213-trial` (15); emptied: the Modern copy's
+  `saves` (33) and the `saves` of `_backup\20261126-original`, `20261204-original-before-lodpop`,
+  `-lodpop2` and `20261207-original-before-final` (14 each). The last held `Save 2 Spike Goodsprings 00 17
+  07`, the source of the test tools' `FinalStart` (hash 22C0D8FC...); a later scripted start needs a save of Arca's instead. needs-on's `saves`: 34
+  files, all Arca's.
+- Next: the push of the note (the user's yes), the user's post, then C. C 4 starts with a heavy-lane chat on the
+  episode, which also decides whether the Novac character and its saves are the video's.
+
+### 2026-12-17 (middle lane, Opus 5.5): the texts of publish-order C 1 to C 3 for NVCombat 0.38.0
+
+`docs/publish-order.md` C 1 to C 3, by the steps of `docs/release-plan.md`. No game started; nothing committed,
+pushed or uploaded.
+- Read first: the copy's `NVCombat.ini` is the file of 0.37.0 (last written 2026-12-09 21:06);
+  `release_ini_check.py` on it "passed (0 problems)". `git diff v0.37.0` on the release INI, both tables, the
+  fragment, `plugin/THIRD_PARTY.md` and `LICENSE`: empty. The DLL in `plugin/build`, in `plugin/dist/NVCombat` and
+  in `[NoDelete] MU NVCombat` is version 38, sha256 afc898d8b2ed8451.... So 0.38.0 is 0.37.0's files with the DLL
+  of version 38 and a new `NVCombat_README.md`.
+- C 1: `tools/make_release.py` VERSION 0.38.0 and the DLL's sha256 of version 38. `plugin/release/NVCombat_README.md`:
+  the title, "Changes in 0.38.0" (first line as C 1 fixes it), "Players of FNV Wild Card 5.8" with the note's link,
+  the Stewie's Tweaks line, and "Uninstall" split into rivals and Calixo69's report (cause not known; keep a save
+  from before the install), since the old text "the game is then as without it" is contradicted by that report.
+  New `plugin/release/release-notes-0.38.0.md`, the GitHub release's text (`gh release create --notes-file`).
+  `plugin/release/README.md`: the 0.38.0 check and five source rows. A trial run of `make_release.py --copy-ini
+  <the copy's INI>`: tables read, INI check passed, `plugin/dist/NVCombat-0.38.0.zip` 284,890 bytes, sha256
+  c3b9c1ecefafe992... (made again by the light lane if a text changes after the user's review).
+- C 2: `README.md`: link to 0.38.0, the played profile in one paragraph, a section "A fault found in the list" with
+  the note's link, `zMUAnimList.dll` in the `plugin/` row, the `fixes/` row with `millenia-shop-vendor`,
+  `modern-settings` and `ranger-eye-light` (not in the played profile). `plugin/README.md`: a state paragraph at the
+  top, the Install text without the gone `lab` instance (and why `install_mo2.py` is not run on the frozen
+  profile), "Version 38" with its install in Part 3 and its play in Part 4, and a last section on
+  `zMUAnimList.dll` (not offered as a download: C 2 waits for the list's answer).
+- C 3: `docs/nexus-page.md`: "Update to 0.38.0" (the form's six steps), the changelog, the rival bullet's
+  requirement text, the Stewie's Tweaks line, the section for players of the list, the uninstall report.
+- Checked: the seven changed files are ASCII with their own line ends.
+- Not done here: the handoff's open item "deleting the trial profile and 20261215-needs-on-before-modern" was done
+  earlier the same day (the entry above).
+- Next (light lane, after the user's yes on the texts): one commit of everything pending since 2026-12-14, push,
+  `make_release.py --copy-ini ...` again, the byte check of release-plan step 4, tag `v0.38.0`, `gh release create
+  v0.38.0 plugin/dist/NVCombat-0.38.0.zip --title "NVCombat 0.38.0" --notes-file
+  plugin/release/release-notes-0.38.0.md`, then the Nexus form by `docs/nexus-page.md`; then the user posts
+  `docs/findings/wildcard-report.md`.

@@ -1,57 +1,19 @@
 Begin Function {int iMUPRKey}
 
-	; MU Probe, key 2 (F8). One release for each press, then the player's position:
-	; "MUPR release <n> <x> <y>". 1 nothing (the position alone); 2 the global time multiplier to 1; 3 the
-	; player's SpeedMult restored and the speed applied; 4 the game's player controls enabled; 5 the 28 controls
-	; and the keys W, S, A, D enabled; 6 every pad button, both triggers and both sticks enabled; 7 the player not
-	; restrained. The eighth press prints "MUPR end" and the next press is release 1 again.
-	; A release of a lock that is not set changes nothing. Flags another mod set through xNVSE's Alt functions are
-	; kept per mod and cannot be lifted from here; key 1 reads them (part_ctl.txt).
-	; Design: docs/modern-into-needs-on.md, Part 1b.
+	; MU Probe, key 2 (F8): a draw by script at every press (PlayerRef.SetWeaponOut 1, the call JAM's sprint makes;
+	; D18, D20), then the player's position and whether the weapon is out: "MUPR release 8 <x> <y> <weapon out>".
+	; Releases 1 to 7 of Part 1b, their counter and "MUPR end" are gone (fact 36: they did not lift the lock).
+	; Design: docs/modern-into-needs-on.md, Part 1e, item 2.
 
-	int iMUPRStep = 0
-	int iMUPRCtl = 0
 	float fMUPRX = 0
 	float fMUPRY = 0
+	int iMUPROut = 0
 
-	iMUPRStep = Player.AuxVarGetFlt "*_MUPR_Step"
-	iMUPRStep = iMUPRStep + 1
-	if iMUPRStep > 7
-		Player.AuxVarSetFlt "*_MUPR_Step" 0
-		PrintC "MUPR end"
-		return
-	endif
-	Player.AuxVarSetFlt "*_MUPR_Step" iMUPRStep
-
-	if iMUPRStep == 2
-		SetGlobalTimeMultiplier 1
-	elseif iMUPRStep == 3
-		Player.RestoreAV SpeedMult 999
-		Player.SetSpeedMult
-	elseif iMUPRStep == 4
-		EnablePlayerControls
-	elseif iMUPRStep == 5
-		iMUPRCtl = 0
-		while iMUPRCtl <= 27
-			EnableControl iMUPRCtl
-			iMUPRCtl = iMUPRCtl + 1
-		loop
-		EnableKey 17
-		EnableKey 31
-		EnableKey 30
-		EnableKey 32
-	elseif iMUPRStep == 6
-		EnableButton 65535
-		EnableTrigger 0
-		EnableTrigger 1
-		SetStickDisabled 1 0
-		SetStickDisabled 0 0
-	elseif iMUPRStep == 7
-		Player.SetRestrained 0
-	endif
+	PlayerRef.SetWeaponOut 1
 
 	fMUPRX = Player.GetPos X
 	fMUPRY = Player.GetPos Y
-	PrintC "MUPR release %.0f %.1f %.1f" iMUPRStep fMUPRX fMUPRY
+	iMUPROut = Player.IsWeaponOut
+	PrintC "MUPR release 8 %.0f %.0f %.0f" fMUPRX fMUPRY iMUPROut
 
 End

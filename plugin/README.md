@@ -7,6 +7,12 @@ the start and the stop; from version 11 step M3, the turn toward the direction o
 designs, the numbers and the engine facts
 are in those files; this file says how to build, install, switch stages and read the logs.
 
+State (2026-12-17): version 38 is the DLL in the frozen needs-on profile (`[NoDelete] MU Hardcore Performance Needs
+On` of the FNV Wild Card copy) and the DLL of release 0.38.0. The packaged files and their texts are in `release/`.
+The sections from "Version 7" on record each version as it was built; the newest is at the end.
+
+This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animlist.cpp`); see the last section.
+
 ## Files
 
 - `src/engine.h`: every game address and offset the plugin uses, each with its source.
@@ -76,8 +82,12 @@ Needs Visual Studio Build Tools 2019 (x86 compiler, Windows SDK). It runs the ho
     python plugin/install_mo2.py --ini    also resets the INI in MO2 to plugin/NVCombat.ini (stage 0)
     python plugin/install_mo2.py --status
 
-The mod is `D:\Modding\FNV\MO2\mods\NVCombat`, enabled in profile `lab`, highest priority. The INI
-the game reads, and the one to tune, is `MO2\mods\NVCombat\NVSE\Plugins\NVCombat.ini`. The game and
+Versions 1 to 7 ran in profile `lab` of `D:\Modding\FNV\MO2` (mod `NVCombat`), which no longer exists; the
+commands now need `--mo2 <instance dir> --profile <profile>` (see `--help`). In the FNV Wild Card copy the mod is
+`[NoDelete] MU NVCombat`. The script puts the mod's line at the top of `modlist.txt`, so it is not used on the
+frozen needs-on profile: there a new DLL is copied over the mod's `NVSE\Plugins\NVCombat.dll` with MO2 closed and
+`tools/final_freeze.py verify` is run after it (as Part 3 of `docs/modern-into-needs-on.md` did). The INI
+the game reads, and the one to tune, is the one in the mod's `NVSE\Plugins` folder. The game and
 MO2 must be closed to install. Stewie's Tweaks rewrites the tweaks fragment in its own layout at
 game start, so `--status` shows that file as "differs" after a run; its three settings are the
 same.
@@ -2042,3 +2052,61 @@ trial.
   the DLL and both tables "same". The copy's INI got the `[Fix]` block appended (`bSet3DGuard = 1`,
   `iSet3DGuardLog = 32`); the INI before is `C:\Modlists\_backup\NVCombat.ini.20261207-v36`. First run in the game in
   sitting 6 (2026-12-07; the paragraph above).
+
+## Version 38 (2026-12-15): the rivals no longer ask for another mod's bytes
+
+Ordered in `docs/modern-into-needs-on.md`, D29 (fact 75 d), and `docs/publish-order.md`, B.
+
+Why: up to version 37 the rival part was off unless the first 16 bytes at 0x4839C0 were `3E 8B 0D C0 54 1C 01 8B 44
+24 04 33 D2 F7 71 04`, the run read in the `lab` image. That run is Stewie's Tweaks' inline, written there under
+`[Inlines] bMisc = 1`; the engine's own function starts `55 8B EC 51 C7 45 FC 00 00 00 00 83 3D C0 54 1C` (series M2,
+`bMisc = 0`, 12 starts). The plugin never calls that function: it walks the form map itself, and in M2 the walk found
+the player for form 0x14 while the part was off for the bytes alone. So version 37's rivals were off in every game
+without Stewie's inline, and the README of release 0.37.0 names Stewie's Tweaks for the mouse wheel only.
+
+- `src/rival_math.h`: `ReadyIn` loses `lookupBytes`; `ReadyWhy` has seven causes. `LookupKind` names the 16 bytes "as
+  read in lab (Stewie's Tweaks' inline)", "the engine's own" or "other".
+- `src/engine.h`: `kLookupFormByIdEngine`, the engine's own run, beside `kLookupFormByIdBytes`.
+- `src/main.cpp` (`RivalSetup`): the bytes are still logged by the "code" line; the rival line reads "rival: the form
+  lookup's bytes are <kind> (not called, not a condition); form 0x14 is the player; ...". Form 0x14 giving the player
+  stays the condition. Nothing else of NVCombat changed.
+- Tests: host, `ReadyWhy` with seven causes and `LookupKind` on lab's run, the engine's run, a jump over the first byte
+  and lab's run with its 16th byte changed. Stub: the fake image now holds the engine's own run at 0x4839C0; the code
+  line with those bytes, the rival line naming them "the engine's own", and "rival: ready"; "NVCombat 38".
+- 2,353 checks (1,149 host, 1,204 stub), 0 failures, no compiler warning (`build/build38.log`).
+- The DLL: 454,144 bytes, SHA-256 starts AFC898D8B2ED8451, staged in `dist/NVCombat`; imports kernel32 and user32.
+  Version 37 kept as `build/prev/NVCombat.v37.dll` (454,144 bytes, 6A05D62293321923).
+- In the trial profile `[NoDelete] MU Modern Settings` (line 15 of `modlist.txt`) has a lower priority than
+  `[NoDelete] MU NVCombat` (line 13), so a copy of the DLL there would not win; the start by script in M2's state that
+  `docs/publish-order.md` B asks for in that case is left out.
+- Installed on 2026-12-15 night in Part 3 of `docs/modern-into-needs-on.md`: the DLL alone copied over
+  `[NoDelete] MU NVCombat\NVSE\Plugins\NVCombat.dll` with MO2 closed (not `install_mo2.py`, which would move the mod's
+  line in the frozen profile). Part 3's short start in needs-on: "rival: the form lookup's bytes are as read in lab
+  (Stewie's Tweaks' inline) (not called, not a condition)" and "rival: ready". Part 4's sitting (the user's new game to
+  Novac, 2026-12-16): "rival: ready", rivals in play (Gage returned and died, Coral got away), "104326 camera frames,
+  0 faults" (`MODLOG.md`, 2026-12-17).
+- Released as NVCombat 0.38.0 (`docs/publish-order.md`, C 1): the 0.37.0 files with this DLL.
+
+## The second plugin: `zMUAnimList.dll` (not part of NVCombat)
+
+A separate xNVSE plugin of this project, in the frozen needs-on profile since 2026-12-15. It writes the right "is
+this list empty" test at the game's address `0x8256D0` over the faulty one that Stewie's Tweaks 9.70 writes there
+under `[Inlines] bMisc = 1`. The fault cut the game's lists of animation files while the data loaded, and then the
+player could not draw a weapon in some starts. The note for readers outside the project is
+`docs/findings/list-empty-test.md`; the decisions are D27 to D30 of `docs/modern-into-needs-on.md`.
+
+- Files: `src/animlist.cpp` (the plugin; its head comment lists every log line), `src/animlist_rule.h` (the rule for
+  the passes and the fix's choice), `test/test_animlist.cpp` (host test of the rule), `build_animlist.cmd` (runs the
+  host test, builds `build\animlist\zMUAnimList.dll`, stages it in `dist\MUAnimList\NVSE\Plugins`). NVCombat's build
+  and DLL are not touched by it, nor it by them.
+- The name starts with `z` (D30): xNVSE sends PostPostLoad to its listeners in load order, which here is the order
+  of the DLL file names, so the plugin's listener runs after Stewie's write. The plugin's own name, `MUAnimList.ini`
+  and `MUAnimList.log` (game folder) keep the old name.
+- It writes the 11 bytes only when they are exactly 9.70's run, reads them back, and writes nothing else of the
+  game's code. It installs no hook.
+- `MUAnimList.ini`, `[Main]`: `bFixEmptyTest` (1: the fix), `iMode` (0 off, 1 the log only, 2 the cure of D28, 3
+  the probe and then the cure), `iMaxPasses`, `bWatch`. The profile has `iMode=1`, `bFixEmptyTest=1`.
+- Installed by `fixes/modern-settings/build.py`, step `cure`, into `[NoDelete] MU Modern Settings` (`--mode 1 --fix
+  1`); the profile's DLL is version 3, 162,304 bytes, SHA-256 starts FAFCE47A00E13526.
+- Not offered as a download: by `docs/publish-order.md` C 2 that waits for the answer of FNV Wild Card's makers to
+  the report (`docs/findings/wildcard-report.md`). Stewie's Tweaks 10.05 holds the right test itself.

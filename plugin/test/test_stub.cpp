@@ -1191,9 +1191,12 @@ static void TestRivalStub(const std::string& f10Values) {
 			g_rvHandles[2] == 7 && Count(log, "rival: opcode base 0x7F00 set (only the co-save's tag; no command); the console "
 				"interface available (version 3), the script interface available, the serialization interface available, "
 				"callbacks set") == 1);
-		Check("rival, after all plugins loaded: the form lookup starts as read, form 0x14 is the player, both functions compile",
-			Count(log, "rival: the form lookup starts as read; form 0x14 is the player; the spawn function compiled, the count "
-				"function compiled") == 1 && Count(g_rvCompiled[0], "set rNew to player.PlaceAtMe rBase 1") == 1 &&
+		Check("rival, after all plugins loaded: the form lookup holds the engine's own bytes (version 38: no condition), "
+			"form 0x14 is the player, both functions compile",
+			Count(log, "rival: the form lookup's bytes are the engine's own (not called, not a condition); form 0x14 is the "
+				"player; the spawn function compiled, the count function compiled") == 1 &&
+				Count(log, "code the game's form lookup (0x4839C0) at 0x004839C0: 55 8B EC 51 C7 45 FC 00 00 00 00 83 3D C0 54 "
+				"1C") == 1 && Count(g_rvCompiled[0], "set rNew to player.PlaceAtMe rBase 1") == 1 &&
 			Count(g_rvCompiled[1], "set rA to GetFirstRef 200 1") == 1);
 		Check("rival, at the first load: the table is read and the part is ready",
 			Count(log, "rival (after a load): the table ") == 1 && Count(log, "NVCombat_Rivals.txt (") == 1 &&
@@ -2545,7 +2548,8 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		At<UInt32>(g_rvMap, kFormMapBuckets) = kRvBuckets;
 		At<RvMapEntry**>(g_rvMap, kFormMapArray) = g_rvBucket;
 		At<char*>(kFormMapPtr) = g_rvMap;
-		memcpy(reinterpret_cast<void*>(kLookupFormById), kLookupFormByIdBytes, sizeof(kLookupFormByIdBytes));
+		// version 38: the engine's own bytes, as in a game without Stewie's inline (M2); the part is ready all the same
+		memcpy(reinterpret_cast<void*>(kLookupFormById), kLookupFormByIdEngine, sizeof(kLookupFormByIdEngine));
 		At<UInt32>(g_rvDays, kFormRefId) = kGameDaysPassedId;
 		At<float>(g_rvDays, kGlobalValue) = 10.f;
 		At<UInt8>(g_rvBase2, kFormType) = kFormTypeNpc;
@@ -5128,7 +5132,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		log.find("weight: first call after a break at frame") != std::string::npos &&
 		log.find("weight: seated at frame") != std::string::npos);
 	// version 11
-	Check("log: version 37", log.find("NVCombat 37, built") != std::string::npos);
+	Check("log: version 38", log.find("NVCombat 38, built") != std::string::npos);
 	// version 28: the five code places are logged, both sight hooks are in, and the setting's name was read
 	Check("log: the sight formula's call installed, its frame read, the radius patched",
 		log.find("sight: the formula's call installed; the looker and the target are read from its caller's frame") !=
@@ -6083,7 +6087,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "squad: Advance's go-on test for group") == 1 &&
 					Count(log, "the group has 3 now (2 with a gun, the highest detection level 80)") == 1);
 				Check("NVCombat.log: version 23's lines at load and after all plugins loaded",
-					Count(log, "NVCombat 37,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
+					Count(log, "NVCombat 38,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
 					Count(log, "after all plugins loaded: Advance's go-on test still points at NVCombat") == 1 &&
 					Count(log, "Advance's start test is not the plugin's") == 0);
 			}
@@ -6280,7 +6284,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "clock: t ") >= 1 && Count(log, " = unix ms ") == Count(log, "clock: t ") &&
 					Count(log, " local (read within ") == Count(log, "clock: t "));
 				Check("NVCombat.log: version 25 at load: the gate's code as read, the call installed, the settings line",
-					Count(log, "NVCombat 37,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
+					Count(log, "NVCombat 38,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
 					Count(log, "settings: weigh on sight 1, men who fled stay weighed 0") >= 1 &&
 					Count(log, "settings: weigh on sight 0, men who fled stay weighed 1 (for 2.0 s") >= 1);
 			}

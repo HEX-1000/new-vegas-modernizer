@@ -15,7 +15,9 @@ gangers, no dialog); --from fight1; a process that dies in leg 2 (crashed, the r
 saloon, T, 30 Rights, Tab, three pictures, the needs read twice; a need over 0 gives exit 1); a start spot that is
 not the save's (exit 3). --profile (the needs-on pass, docs/final-pass-needs-on.md N-A item 2): the load list is
 that profile's saves folder (the copy's is empty there), the reload takes FinalStart with the dialog's Yes, the stop
-at a wrong spot names the profile; --original with --profile is refused.
+at a wrong spot names the profile; --original with --profile is refused. --pad keeps a connected pad on.
+menu_kind on real pictures of reference/wildcard: the trial's two-row "Characters" list (start A, t1), needs-on's
+list, the pause menu and the world; the rows' place (y 86 + 58.5 k) against the label bands drawn in both lists.
 """
 import argparse
 import io
@@ -267,6 +269,30 @@ def patch(sim_box: dict, calls: dict):
     fd.use_instance = lambda mo2: None
 
 
+def row_bands(small: Path) -> list[tuple[int, int]]:
+    """(top, bottom) on the 960x540 picture of each run of rows with bright label text in x 412..462, y 30..500."""
+    from PIL import Image
+    im = Image.open(small).convert("RGB").resize((960, 540))
+    # labels: orange about (190..228, 138..186, 56..89), white about 196; the list's ground and the row box under 140
+    lit = [any(px[0] > 160 for px in (im.getpixel((x, y)) for x in range(412, 462)))   # type: ignore[index]
+           for y in range(30, 500)]
+    bands, top = [], None
+    for i, on in enumerate(lit + [False]):
+        if on and top is None:
+            top = i
+        elif not on and top is not None:
+            bands.append((top + 30, i - 1 + 30))
+            top = None
+    return bands
+
+
+def fits_rows(bands: list[tuple[int, int]], n: int) -> bool:
+    """n bands, and row k's y (full size) halved falls inside band k."""
+    if len(bands) != n:
+        return False
+    return all(t <= round(wf.ROW0_Y + k * wf.ROW_DY) / 2 <= b for k, (t, b) in enumerate(bands))
+
+
 def legs_csv(out: Path) -> list[dict]:
     import csv
     with open(out / "legs.csv", encoding="utf-8") as f:
@@ -295,6 +321,23 @@ def main():
         got = wf.pick_rows(["A", "B", "C"], 2, 3)
         check(got == [(0, "A"), (1, "B"), (0, "A")], f"pick_rows without autosaves {got}")
         check(wf.pick_rows(rows, 4, 1, 1)[0] == (3, "Autosave - 1"), "pick_rows takes the k-th in turn")
+
+        # menu_kind on real pictures (start B's Before): the trial's two-row "Characters" list, needs-on's list,
+        # the pause menu and the world; then the rows' place against the rows drawn in those pictures
+        ref = HERE.parent / "reference" / "wildcard"
+        t1, ns = ref / "modern-into-needs-on" / "t1", ref / "final-needs-on" / "start1"
+        kinds = {t1 / "load_enter_small.png": "list", t1 / "load_final_small.png": "list",
+                 ns / "reload_row_small.png": "list", ns / "menu_reload_by_hand_small.png": "list",
+                 t1 / "menu_frame_small.png": "pause", t1 / "menu_pause_small.png": "pause",
+                 t1 / "start_small.png": "world", t1 / "after_reload_small.png": "world",
+                 t1 / "menu_pause_close_small.png": "world"}
+        got = {p.name: wf.menu_kind(str(p)) for p in kinds}
+        check(got == {p.name: k for p, k in kinds.items()}, f"menu_kind on start A's and needs-on's pictures {got}")
+        # the rows' labels (AUTO, #0002) in x 412..462 of the small picture: bands of bright rows
+        check(fits_rows(row_bands(t1 / "load_enter_small.png"), 2)
+              and fits_rows(row_bands(ns / "reload_row_small.png"), 7),
+              f"row k at y 86 + 58.5 k hits the k-th label band: trial {row_bands(t1 / 'load_enter_small.png')}, "
+              f"needs-on {row_bands(ns / 'reload_row_small.png')}")
 
         # --short in the copy
         mo2, sim = setup(root / "copy", False, box)
@@ -435,6 +478,19 @@ def main():
         sim.need = 120.0
         rc = wf.main(["--mo2", str(mo2), "--out", str(root / "wait2" / "out"), "wait-check"])
         check(rc == 1, f"wait-check: a need over 0 gives exit 1 ({rc})")
+
+        # --pad: a connected pad is kept on, no cue; without it the leg asks for it to go off
+        mo2, sim = setup(root / "pad", False, box, profile=q)
+        sim.pad = 1
+        rc = wf.main(["--mo2", str(mo2), "--out", str(root / "pad" / "out"), "--profile", q, "--pad", "start"])
+        legs = legs_csv(root / "pad" / "out")
+        check(rc == 0 and legs[-1]["result"] == "ok" and not any(c.startswith("MessageBoxEx") for c in sim.typed),
+              f"--pad: a connected pad kept on, start ok, no cue (exit {rc}, {legs[-1]['result']})")
+        mo2, sim = setup(root / "pad2", False, box, profile=q)
+        sim.pad = 1
+        wf.main(["--mo2", str(mo2), "--out", str(root / "pad2" / "out"), "--profile", q, "start"])
+        check(any(c.startswith('MessageBoxEx "Switch the pad off') for c in sim.typed),
+              "without --pad a connected pad gets the cue")
 
         # the start spot
         mo2, sim = setup(root / "spot", False, box)

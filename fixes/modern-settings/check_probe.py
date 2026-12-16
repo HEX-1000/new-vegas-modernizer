@@ -15,6 +15,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROBE = HERE / "probe"
+# the refresh of D26 (Part 1k item 3): built only with build.py --refresh, checked here as well
+PROBE_REFRESH = HERE / "probe_refresh"
 SOURCES = {"game": r"[NoDelete] Stock New Vegas\FalloutNV.exe",
            "xNVSE": r"mods\[INI] New Vegas Script Extender (xNVSE)\Root\nvse_1_4.dll",
            "JIP LN": r"mods\JIP LN NVSE Plugin\nvse\plugins\jip_nvse.dll"}
@@ -23,6 +25,12 @@ KEYWORDS = {"begin", "end", "function", "if", "elseif", "else", "endif", "while"
 # references by editor ID: PlayerRef is the game's; Goo1 is a persistent reference of FalloutNV.esm that B42 Recoil,
 # B42 Inject and Quick Select keep their aux variables on (their script texts use it by this name)
 REFS = {"playerref", "goo1"}
+# quest variables by quest editor ID: JVS is JAM's sprint quest (JustAssortedMods.esp, script JVSScript, which
+# declares iSprint); read only by trace_jvs.txt, which is compiled on its own (Part 1d)
+QUEST_VARS = {"jvs", "isprint"}
+# console commands xNVSE 6.3.10 makes script commands under "con_" at run time (CommandTable.cpp,
+# ImportConsoleCommand), so the name is in no file; fact 69
+CON_IMPORTS = {"con_loadgame"}
 PREFIX = re.compile(r"^[ifr]MUPR[A-Z]")
 
 
@@ -39,14 +47,14 @@ def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:\Modlists\FNV Wild Card")
     known = names(root)
     bad = 0
-    for path in sorted(PROBE.rglob("*.txt")):
+    for path in sorted(PROBE.rglob("*.txt")) + sorted(PROBE_REFRESH.rglob("*.txt")):
         text = path.read_text(encoding="ascii")
         code = "\n".join(line.split(";")[0] for line in text.splitlines())
         code = re.sub(r'"[^"]*"', '""', code)
         declared = [m.group(2) for m in re.finditer(r"^\s*(int|float|ref)\s+(\w+)", code, re.M)]
         declared += re.findall(r"\{\s*(?:int|float|ref)\s+(\w+)\s*\}", code)
         low = {d.lower() for d in declared}
-        print(path.relative_to(PROBE))
+        print(path.relative_to(HERE))
         for d in declared:
             if not PREFIX.match(d):
                 print(f"  variable without the MUPR prefix: {d}")
@@ -60,7 +68,8 @@ def main() -> int:
             lw = w.lower()
             if lw in KEYWORDS or lw in low:
                 continue
-            src = "reference" if lw in REFS else known.get(lw)
+            src = "reference" if lw in REFS else "quest variable" if lw in QUEST_VARS else \
+                "xNVSE con_ import" if lw in CON_IMPORTS else known.get(lw)
             if lw.startswith(("imupr", "fmupr", "rmupr")) and lw not in low:
                 src = None
             print(f"  {w:34s} {src or 'NOT FOUND'}")

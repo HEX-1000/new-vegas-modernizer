@@ -17,8 +17,16 @@ mod line "+name" or "-name" is switched in place. Step t1 also puts the line "+[
 above "+[NoDelete] MU Settings" (a disabled line of that mod MO2 wrote elsewhere is moved there and switched; undo
 removes the line), and replaces two plugin lines in place in plugins.txt and loadorder.txt (D10). Step x (start R,
 Part 1b) puts only that line above "+[NoDelete] MU Settings" the same way; x and t1 are never on together: x stops
-while a mod t1 switches on is on, and check stops when both are named. Line ends and the
-encoding are kept and no other line moves. Every changed line is printed with its number. Nothing is written when a
+while a mod t1 switches on is on, and check stops when both are named. Step o (leg O of D18, Part 1c item 2):
+OX Toolkit on, The HUD Editor and Hardcore Needs Rearranged off, the same new line, and "TheHUDEditor.esm" replaced in
+place by "OX Toolkit.esm" in plugins.txt and loadorder.txt; it is never applied to needs-on's profile. t1, x and o
+are never on together: each stops while another is on, and check stops when two are named. Step c (leg C of D21,
+Part 1f item 1): Controller Support NVSE, Fallout 4 Controller Scheme and MU Pad Tap off, no plugin line; it goes on
+top of t1 only (it stops when t1 is not fully on), undo t1 stops while c is on, and it is never applied to
+needs-on's profile. Steps p and d (legs P1 to P3 of D23, Part 1g item 1): p switches MU Pad Tap off and goes on
+top of t1 only; d switches Controller Support NVSE off and goes on top of p only (undo t1 stops while p is on, undo
+p while d is on); neither goes with c and c goes with neither; both may be applied to needs-on's profile (Part 3).
+No plugin line. Line ends and the encoding are kept and no other line moves. Every changed line is printed with its number. Nothing is written when a
 line the step expects is missing, stands more than once or is already in the other state, when a mod it switches on
 has no folder under mods\, or when MO2 or the game is running.
 
@@ -58,7 +66,8 @@ PROCESSES = ("ModOrganizer.exe", "FalloutNV.exe", "nvse_loader.exe")
 
 # The steps of Part 1 item 1 (D1, D2, D6, D7, D10). "on" lines go from '-' to '+', "off" lines from '+' to '-'.
 STEPS: dict[str, dict] = {
-    "t1": {"on": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit",
+    "t1": {"needs_off": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit"],
+           "on": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit",
                   "[FOMOD] [1k-] [O] [M] [INI] M.U.X. Series - Interface Overhaul",
                   "[1k-] [O] [M] [FOMOD] M.U.X. Series - Weapon Icons",
                   "[M] [O] Vanilla UI Extension",
@@ -86,7 +95,30 @@ STEPS: dict[str, dict] = {
           "needs_off": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit",
                         "[FOMOD] [1k-] [O] [M] [INI] M.U.X. Series - Interface Overhaul"]},
     "t5": {"on": ["Enhanced FOV - ESPless"]},
+    # leg O of D18 (Part 1c item 2): OX Toolkit alone on needs-on's lists, with the probe's mod
+    "o": {"on": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit"],
+          "off": ["[MI] The HUD Editor (v2.7.2)",
+                  "[H] [MI] Hardcore Needs Rearranged"],
+          "new_above": (MODERN_SETTINGS, MU_SETTINGS),
+          "needs_off": ["[DM] [MI] [1k-] [O] [M] [FOMOD] M.U.X. Series - OX Toolkit"],
+          "plugins": [("TheHUDEditor.esm", "OX Toolkit.esm")]},
+    # leg C of D21 (Part 1f item 1): the controller set off on top of t1; Dynamic Controller.esp stays (D10, fact 18)
+    "c": {"off": ["[O] [INI] Controller Support NVSE",
+                  "[O] [INI] Fallout 4 Controller Scheme",
+                  "[NoDelete] MU Pad Tap"],
+          "on_top_of": "t1", "never_with": ["p", "d"]},
+    # legs P1 to P3 of D23 (Part 1g item 1): MU Pad Tap off on top of t1 (its files come from "[NoDelete] MU Modern
+    # Settings", build step pad), then the DLL's mod off on top of p; not refused on needs-on (Part 3 applies them
+    # when D23's table made a cure)
+    "p": {"off": ["[NoDelete] MU Pad Tap"],
+          "on_top_of": "t1", "never_with": ["c"]},
+    "d": {"off": ["[O] [INI] Controller Support NVSE"],
+          "on_top_of": "p", "never_with": ["c"]},
 }
+# no two of these are on together; each one adds the line of MODERN_SETTINGS
+EXCLUSIVE = ("t1", "x", "o")
+# steps for the trial's legs only, refused on needs-on's profile
+TRIAL_ONLY = ("o", "c")
 
 
 class Stop(Exception):
@@ -162,16 +194,53 @@ def pkey(b: str) -> str:
 
 # ---- the edits (in memory)
 
+def not_on(lines: list[str], st: dict) -> str | None:
+    """None when every mod line of the step stands once in its applied state; else the first one that does not."""
+    na = [st["new_above"][0]] if st.get("new_above") else []
+    for name in st.get("on", []) + na:
+        if [body(lines[i])[0] for i in mod_hits(lines, name)] != ["+"]:
+            return f"{name!r} is not on once"
+    for name in st.get("off", []):
+        if [body(lines[i])[0] for i in mod_hits(lines, name)] != ["-"]:
+            return f"{name!r} is not off once"
+    return None
+
+
+def mod_names(st: dict) -> set[str]:
+    return set(st.get("on", [])) | set(st.get("off", []))
+
+
 def edit_modlist(lines: list[str], step: dict, undo: bool, mods_dir: Path | None) -> tuple[list[str], list[str]]:
     """(new lines, printed changes, with their line numbers in the new file). Raises Stop on any line not as the step
     expects. With mods_dir, a mod switched on must have its folder there."""
     out = list(lines)
     said = []                                    # (name, old line, new line)
+    me = next(n for n, st in STEPS.items() if st is step)
+    for o in step.get("never_with", []):
+        # a step whose lines are all this step's own reads as on whenever this one is: not asked on undo, nor when
+        # this step is on already (the switch below then says "already")
+        if mod_names(STEPS[o]) <= mod_names(step) and (undo or not_on(out, step) is None):
+            continue
+        if not_on(out, STEPS[o]) is None:
+            raise Stop(f"step {o} is on: {me} and {o} are never on together")
+    base = step.get("on_top_of")
+    b = base
+    while b and not undo:                       # the whole chain under this step: d on p on t1
+        why = not_on(out, STEPS[b])
+        if why:
+            raise Stop(f"modlist.txt: {why}: this step goes on top of {base} only")
+        b = STEPS[b].get("on_top_of")
+    if undo:
+        for n, st in STEPS.items():
+            if st.get("on_top_of") and st is not step and step is STEPS.get(st["on_top_of"]):
+                if not_on(out, st) is None:
+                    raise Stop(f"step {n} is on, and it stands on top of this step: undo {n} first")
     if not undo:
         for name in step.get("needs_off", []):
             on = [i for i in mod_hits(out, name) if body(out[i])[0] == "+"]
             if on:
-                raise Stop(f"modlist.txt line {on[0] + 1}: {name!r} is on; this step and t1 are never on together")
+                raise Stop(f"modlist.txt line {on[0] + 1}: {name!r} is on: t1, x or o is on already, and they are "
+                           f"never on together")
     switch = [(n, "-", "+") for n in step.get("on", [])] + [(n, "+", "-") for n in step.get("off", [])]
     if undo:
         switch = [(n, b, a) for n, a, b in switch]
@@ -193,6 +262,9 @@ def edit_modlist(lines: list[str], step: dict, undo: bool, mods_dir: Path | None
         hits = mod_hits(out, new)
         states = [body(out[i])[0] for i in hits]
         if not undo:
+            if states == ["+"]:
+                raise Stop(f"modlist.txt line {hits[0] + 1}: '+{new}' stands already: t1, x or o is on, and they "
+                           f"are never on together")
             if len(hits) > 1 or states not in ([], ["-"]):
                 raise Stop(f"modlist.txt: {new!r} stands as {[body(out[i]) for i in hits]}, expected no line or "
                            f"one '-' line")
@@ -242,8 +314,13 @@ def apply_all(files: dict[str, tuple[list[str], str]], names: list[str], undo: b
     """The three files' lines after the named steps (or their undo, in reverse order), and what changed."""
     cur = {f: list(files[f][0]) for f in LISTS}
     said = []
-    if "t1" in names and "x" in names:
-        raise Stop("t1 and x are never on together")
+    both = [n for n in EXCLUSIVE if n in names]
+    if len(both) > 1:
+        raise Stop(f"{' and '.join(both)}: t1, x and o are never on together")
+    for n in names:
+        for o in STEPS.get(n, {}).get("never_with", []):
+            if o in names:
+                raise Stop(f"{n} and {o}: they are never on together")
     for n in (reversed(names) if undo else names):
         if n not in STEPS:
             raise Stop(f"no step {n!r}; the steps are {', '.join(STEPS)}")
@@ -288,6 +365,9 @@ def make(mo2: Path) -> int:
 def step(mo2: Path, prof: str, name: str, undo: bool) -> int:
     guard_closed()
     pd = profile_dir(mo2, prof)
+    if name in TRIAL_ONLY and (pd.name.lower() == NEEDS_ON.lower()
+                               or pd.resolve() == (mo2 / "profiles" / NEEDS_ON).resolve()):
+        raise Stop(f"step {name} is for the trial's legs, never for needs-on's profile ({pd})")
     files = {}
     for f in LISTS:
         if not (pd / f).is_file():

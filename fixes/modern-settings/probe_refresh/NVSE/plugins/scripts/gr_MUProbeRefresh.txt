@@ -1,0 +1,29 @@
+; MU Probe, the refresh (D26; docs/modern-into-needs-on.md, Part 1k item 3 and fact 69): run once at every game
+; start by JIP LN's script runner. Built into "[NoDelete] MU Modern Settings" only with build.py --refresh; the three
+; numbers below are set by build.py (--refresh, --reload, --candidate) and are not edited in the mod folder.
+; "*_MUPR_RfAt": seconds after every load line at which MUProbe/refresh.txt calls the candidate on the player.
+; "*_MUPR_RlAt": seconds after the first load line at which it loads the save FinalStart again, once in a session
+; (0: no second load). "*_MUPR_RfCand": 1 PlayerRef.RefreshAnimData, 2 UpdatePlayer3D (fact 69).
+; The seconds are the trace's: JIP LN's GetSessionTime since the trace's load line (MUProbe/trace.txt).
+
+ref rMUPRFn
+float fMUPRAt = 0
+float fMUPRRl = 0
+float fMUPRCand = 0
+
+Player.AuxVarSetFlt "*_MUPR_RfAt" 12.0
+Player.AuxVarSetFlt "*_MUPR_RlAt" 0
+Player.AuxVarSetFlt "*_MUPR_RfCand" 1
+Player.AuxVarSetFlt "*_MUPR_RfLoad" 0
+Player.AuxVarSetFlt "*_MUPR_RlDone" 0
+
+fMUPRAt = Player.AuxVarGetFlt "*_MUPR_RfAt"
+fMUPRRl = Player.AuxVarGetFlt "*_MUPR_RlAt"
+fMUPRCand = Player.AuxVarGetFlt "*_MUPR_RfCand"
+rMUPRFn = CompileScript "MUProbe/refresh.txt"
+if IsFormValid rMUPRFn
+	SetGameMainLoopCallback rMUPRFn 1 1 1
+	PrintC "MUPR refresh on: at %.2f s after every load line, candidate %.0f, second load at %.2f s" fMUPRAt fMUPRCand fMUPRRl
+else
+	PrintC "MUPR refresh did not compile"
+endif

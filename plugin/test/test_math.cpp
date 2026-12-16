@@ -1469,11 +1469,12 @@ static void TestRival() {
 	FreeTable(t);
 
 	// what turns the part off (item 10): each cause alone, the first in the design's order when several hold
+	// (version 38: seven causes; the form lookup's bytes are none of them)
 	{
-		ReadyIn all = { true, 3u, true, true, true, true, true, true };
+		ReadyIn all = { true, 3u, true, true, true, true, true };
 		const char* none = ReadyWhy(all);
 		int named = 0;
-		for (int k = 0; k < 8; k++) {
+		for (int k = 0; k < 7; k++) {
 			ReadyIn r = all;
 			switch (k) {
 			case 0: r.console = false; break;
@@ -1482,16 +1483,33 @@ static void TestRival() {
 			case 3: r.serialization = false; break;
 			case 4: r.spawnCompiled = false; break;
 			case 5: r.table = false; break;
-			case 6: r.lookupBytes = false; break;
-			case 7: r.lookupPlayer = false; break;
+			case 6: r.lookupPlayer = false; break;
 			}
 			named += ReadyWhy(r) != nullptr ? 1 : 0;
 		}
 		ReadyIn two = all;
 		two.script = false;
 		two.table = false;
-		True("rival OFF: every part there gives none; each of the eight causes alone is named; of two the first",
-			!none && named == 8 && !strcmp(ReadyWhy(two), "the script interface is missing"));
+		True("rival OFF: every part there gives none; each of the seven causes alone is named; of two the first",
+			!none && named == 7 && !strcmp(ReadyWhy(two), "the script interface is missing"));
+	}
+	// version 38: the form lookup's first 16 bytes named for the log: lab's run, the engine's own, anything else other
+	{
+		const unsigned char lab[16] = { 0x3E, 0x8B, 0x0D, 0xC0, 0x54, 0x1C, 0x01, 0x8B, 0x44, 0x24, 0x04, 0x33, 0xD2, 0xF7,
+			0x71, 0x04 };
+		const unsigned char engine[16] = { 0x55, 0x8B, 0xEC, 0x51, 0xC7, 0x45, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x83, 0x3D,
+			0xC0, 0x54, 0x1C };
+		unsigned char hooked[16];
+		memcpy(hooked, engine, 16);
+		hooked[0] = 0xE9;                // a jump written over the first byte
+		unsigned char lastOff[16];
+		memcpy(lastOff, lab, 16);
+		lastOff[15] = 0x00;              // the 16th byte counts
+		True("rival: the form lookup's bytes: lab's run, the engine's own, a jump over the first byte and lab's run with "
+			"the 16th byte changed are named lab, engine's own, other, other",
+			!strcmp(LookupKind(lab, lab, engine), "as read in lab (Stewie's Tweaks' inline)") &&
+			!strcmp(LookupKind(engine, lab, engine), "the engine's own") && !strcmp(LookupKind(hooked, lab, engine), "other") &&
+			!strcmp(LookupKind(lastOff, lab, engine), "other"));
 	}
 
 	// the keys (item 13)

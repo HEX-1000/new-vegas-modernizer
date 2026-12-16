@@ -1,21 +1,26 @@
 ; MU Probe: run once at every game start by JIP LN's script runner (the gr_ prefix).
-; Two keys for reading a lock of the player where it happens, without opening a menu.
+; Two keys for reading a lock of the player where it happens, without opening a menu, and a trace without a key.
 ; Key 1, Scroll Lock (70): one console line "MUPR <name> <number>" for each value; nothing is changed.
-; Key 2, F8 (66): lifts one kind of lock at each press and prints "MUPR release <n> <x> <y>"; the eighth press
-; prints "MUPR end" and starts again at 1.
-; No control and no mod of the list uses the two keys (searched 2026-12-13). Key 2 was Pause (197) in start A3:
-; it never reached the game there (no release line in eight presses), so start R and later use F8.
-; Design: docs/modern-into-needs-on.md, D17 and Part 1b. Built into "[NoDelete] MU Modern Settings" by
-; fixes/modern-settings/build.py (step probe); not edited in the mod folder.
+; Key 2, F8 (66): a draw by script at every press (PlayerRef.SetWeaponOut 1), then "MUPR release 8 <x> <y> <weapon
+; out>". Releases 1 to 7 of Part 1b are gone (Part 1e, item 2; fact 36).
+; Key 3, F7 (65): the hide of RB (D24, leg H; MUProbe/key_hide.txt, applied by the trace). "*_MUPR_Hid" 1 on.
+; No control and no mod of the list uses the three keys (searched 2026-12-13, F7 2026-12-14). Key 2 was Pause (197)
+; in start A3: it never reached the game there (no release line in eight presses), so start R and later use F8.
+; Leg H's unbind key of Part 1h is not here: xNVSE 6.3.10 cannot read or write a pad bind (fact 53).
+; Design: docs/modern-into-needs-on.md, D17 and Part 1b; the trace D19 and Part 1d; x, y, kr and F8 Part 1e. Built into "[NoDelete] MU
+; Modern Settings" by fixes/modern-settings/build.py (step probe); not edited in the mod folder.
 ;
 ; The reads are five functions, each compiled on its own, so that one which does not compile leaves the others.
-; "*_MUPR_On" after this file ran: 1 both keys registered; -1 a key function did not compile.
+; "*_MUPR_On" after this file ran: 1 the three keys registered; -1 a key function did not compile.
+; The trace (D19, Part 1d) needs no key: MUProbe/trace.txt runs every frame of game mode as a main loop callback and
+; prints a "MUPT" line at each load and on each change of its fields; JAM's sprint value comes from
+; MUProbe/trace_jvs.txt, compiled on its own. "*_MUPR_TOn": 1 registered; -1 trace.txt did not compile.
+; It is registered before the keys, so that a key function which does not compile leaves the trace.
 
 int iMUPROk = 0
 ref rMUPRFn
 
 Player.AuxVarSetFlt "*_MUPR_On" -1
-Player.AuxVarSetFlt "*_MUPR_Step" 0
 Player.AuxVarSetFlt "*_MUPR_Reads" 0
 
 Player.AuxVarErase "*_MUPR_Ctl"
@@ -55,6 +60,27 @@ endif
 
 PrintC "MUPR parts compiled %.0f of 5" iMUPROk
 
+Player.AuxVarSetFlt "*_MUPR_TOn" -1
+Player.AuxVarSetFlt "*_MUPR_TLoads" 0
+Player.AuxVarSetFlt "*_MUPR_TPend" 0
+Player.AuxVarSetFlt "*_MUPR_TN" 0
+Player.AuxVarSetFlt "*_MUPR_Hid" 0
+Player.AuxVarErase "*_MUPR_TJvsFn"
+rMUPRFn = CompileScript "MUProbe/trace_jvs.txt"
+if IsFormValid rMUPRFn
+	Player.AuxVarSetRef "*_MUPR_TJvsFn" rMUPRFn
+else
+	PrintC "MUPR trace_jvs did not compile"
+endif
+rMUPRFn = CompileScript "MUProbe/trace.txt"
+if IsFormValid rMUPRFn
+	SetGameMainLoopCallback rMUPRFn 1 1 1
+	Player.AuxVarSetFlt "*_MUPR_TOn" 1
+	PrintC "MUPR trace on"
+else
+	PrintC "MUPR trace did not compile"
+endif
+
 rMUPRFn = CompileScript "MUProbe/key_read.txt"
 if (IsFormValid rMUPRFn) == 0
 	PrintC "MUPR key_read did not compile"
@@ -71,5 +97,13 @@ endif
 Player.AuxVarSetRef "*_MUPR_Lift" rMUPRFn
 SetOnKeyDownEventHandler rMUPRFn 1 66
 
+rMUPRFn = CompileScript "MUProbe/key_hide.txt"
+if (IsFormValid rMUPRFn) == 0
+	PrintC "MUPR key_hide did not compile"
+	return
+endif
+Player.AuxVarSetRef "*_MUPR_Hide" rMUPRFn
+SetOnKeyDownEventHandler rMUPRFn 1 65
+
 Player.AuxVarSetFlt "*_MUPR_On" 1
-PrintC "MUPR on: Scroll Lock reads, F8 lifts"
+PrintC "MUPR on: Scroll Lock reads, F8 draws, F7 hides RB"
