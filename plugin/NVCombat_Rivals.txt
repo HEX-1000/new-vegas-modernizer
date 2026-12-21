@@ -870,6 +870,7 @@ T	return_again	{name} is back again.
 T	return_again_party	{name} is back again, with more guns.
 T	again	{name} got away again.
 T	dead	{name} is dead.
+T	gone	The {kind} who got away from you is dead.
 Q	1	any	You should have finished it when you had the chance.
 Q	1	any	Remember me? I remember you.
 Q	1	any	Told myself I'd find you. Here I am.

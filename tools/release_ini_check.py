@@ -33,6 +33,8 @@ START_VALUES = {
     ("turn", "fturntaurun"): "0.29", ("turn", "fturntaustand"): "0.14", ("turn", "faimturntime"): "0.1",
     ("turn", "fpivotangle"): "135", ("turn", "fattackhold"): "1.0", ("turn", "istates"): "1", ("turn", "bstick"): "1",
     ("squad", "fnoticecooldown"): "20", ("squad", "snoticetext"): "They are moving to flank you.",
+    # version 41 (plugin/src/f10_math.h, EscapeCfg): the copy has no line; 0.41.0's play check ran with these
+    ("f10", "iescapestay"): "1", ("f10", "fcornernear"): "1000",
 }
 # Decision 3: switches on in the copy that the release turns off, as (section, key): release value. Empty on
 # 2026-12-10: every switch on in the copy has its record (plugin/release/README.md).

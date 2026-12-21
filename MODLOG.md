@@ -12889,3 +12889,278 @@ says the cause is not known).
   `docs/findings/list-empty-test.md` (href right; the GitHub page answers 200). Not checked logged out.
 - Not done: the user posts `docs/findings/wildcard-report.md` (publish-order A 4). The GitHub "About" line of the
   repository is unchanged. Next: the episode (C 4, heavy lane).
+
+### 2026-12-17 (heavy lane, Fable 5.2): the episode's plan replaced; the footage is Arca from Novac; the finding joins the AI part
+
+`docs/publish-order.md` C 4. No game started; nothing built, committed or uploaded. Read: the handoff
+`.claude/handoffs/20261217-light-to-heavy-episode-plan.md` (by it the note and the report to the list are posted,
+the user's word), the plan of 2026-12-10, `docs/publish-order.md`, the note and the report, the entries of
+2026-12-17 and 2026-12-12 here, sitting 1's `NVCombat.log`, the usage of `tools/wc_f3.py` and `tools/nvc_ini.py`,
+the skill `hex1000-episode-package`.
+- Found: `../showcase` holds no capture, so every existing capture the old plan named is gone. The lab fight's
+  save `F3Lab` is gone and `wc_f3.py` names the copy profile. Sitting 1's log has the rival Coral due on game day
+  15.03 (11.52 at her escape) and a flank notice shown in ordinary play. The 11 `starts.csv` files under
+  `$R\auto` hold 103 rows. `.claude/handoffs` holds 297 files. The game's full screen is OneTweak's borderless
+  window, which the recorder's desktop duplication records; an Alt-Tab stops the game. `plugin/src/main.cpp` at
+  version 38: `CheckSettings` 1184, `WriteRest` 1810, `FovHookA` 2251, `Chain` 5167, the FOV install line 5917,
+  `NVSEPlugin_Query` 7100.
+- Decided (`docs/video-plan.md`, "Decided 2026-12-17"; the user confirmed the first two the same day):
+  1. The footage is the character Arca, continued from `Save 14   Arca  Novac  08 10 57` in the frozen profile;
+     no new game.
+  2. The finding joins the episode in the AI part, as the loop's hard case, not in the third step.
+  3. The design S01 holds; the shot list changes: every shot is new, G05 and G15 out, G20 and G21 in, the squad
+     fights are a natural group from a hand save (the placed fight is the fallback), the take order is written
+     before the first recording, and moments are read from `NVCombat.log`, not typed into chat.
+- Changed: `docs/video-plan.md` replaced; `docs/publish-order.md` C 4. Not committed (the commit comes with the
+  next publish step).
+- Next: the plan's step 1, `docs/video-take-order.md` (middle lane, the game closed).
+
+### 2026-12-17 (middle lane, Opus 5.5): the episode's take order written; a new freeze folder
+
+`docs/video-plan.md`, step 1. The game and MO2 closed; nothing recorded, committed or uploaded.
+- `verify` against `reference/wildcard/modern-into-needs-on/freeze` named 14 files, all "original profile
+  saves/...: gone": the saves of `_backup\20261126-original` removed earlier the same day on the user's word.
+  `make` into `freeze-20261217` (exit 1, decision 13's line only, no `needs-on differs:`); `verify` against it:
+  "frozen set unchanged". The old folder is kept; the take order verifies against the new one.
+- Read: `vfs_winners.py` for the two INI files (each won by its own mod, 0 LOSES); sha256 of `NVCombat.ini`
+  (edd62346...), `MUAnimList.ini` (73e6df21...), the profile's `falloutprefs.ini` (df7b1395...). The game's
+  Radio and Music sliders live in `falloutprefs.ini` (both 1.0), a file of the frozen set: the order copies it
+  and puts it back byte for byte, like the two INI files. Save 14 was written after Coral's escape. `[Camera]
+  bEnable = 0` alone leaves the plugin's last values in the engine; with `[Debug] iProbeWrite = 9` the engine's
+  own come back.
+- New: `tools/s01_cue.py` (block A: the player's load is the signal, beeps are the cues, the INI keys set from
+  outside) and `tools/test_s01_cue.py` (stub: a fake plugin and player; ALL PASSED in three runs).
+- `docs/video-take-order.md`: five sittings (block A, B, C, D, the Mafia take), the checks before and after each,
+  the Turkish texts for Arca, and the changes from the plan with their reasons. The order's commands were tried on
+  copies in a scratch folder (the hashes, the key change of block D, the log searches, the free play loop's
+  syntax).
+- Next: step 2, the recording (light lane, with Arca), sitting 1 first.
+
+### 2026-12-17 (light lane, Sonnet 5.5): episode footage, free play, sitting 1 (changed from the order)
+
+- Prepared per the order (B1 to B7): game closed, 235 GB free, saves backed up (34 = 34), frozen set unchanged,
+  the three sha256 as expected, `[Squad] bLog` and `[Rival] bLog` set to 1.
+- Arca's words: item 2 of the order dropped (Arca sets Radio and Music to 0 and back to max by hand); item 7
+  accepted (any rival's return serves G14); no fixed saves or block A: natural play in 15-minute takes, Arca
+  talks to the light lane between takes.
+- Recorded: `../showcase/play-20261217/take01` to `take06` (five of 900 s, one of 61 s, 1920x1080, 60/1), free
+  play loop, start 1. `takes.md` lists them. Logs in `logs/sit1-start1`: 0 camera faults, no new crash file.
+  The full `check` was killed for low memory; only ffprobe was run. Not yet judged: overlays, G14, G12, G13.
+- Put back: `NVCombat.ini` and `MUAnimList.ini` (sha256 as before). `falloutprefs.ini` NOT put back: the game
+  rewrote it at exit (Radio/Music 0.0, and also `bDrawShadows` 1 to 0, `bFull Screen` 1 to 0, actor shadow
+  counts 6 to 0, decals, LOD distances); `verify` names it, nothing else. Original kept in `ini/sit1`.
+- Not done from the order: blocks A to D, the Mafia take (sittings 1 to 5 as written).
+
+### 2026-12-17 (middle lane, Opus 5.5): the controlled sitting written into the take order
+
+Handoff `.claude/handoffs/20261217-light-to-middle-controlled-sitting.md`. The game closed; nothing recorded,
+committed or uploaded.
+- Checked: the profile's `falloutprefs.ini` is the original again (sha256 `df7b1395...`, as in `ini/sit1`), so the
+  entry above's "NOT put back" was undone later the same day.
+- Read in sitting 1's log: 3 rivals live at the end; Coral due on day 15.03, Belle (got away at 5600.718 s) on
+  17.20, Lowell returned at 4574.586 s (melee, no escort) and died 7 s later; one flank notice at 5423.904 s;
+  the rival summary says "3 lines sent, 1 FAILED" (for step 3).
+- `tools/capture_clip.py check` now reads the video in blocks of 600 frames (the whole take in memory was killed
+  for low memory). Output identical to the old code on take06.
+- `docs/video-take-order.md`: items 11 to 18; sitting 1 recorded as free play; sitting 2 is now the controlled
+  sitting: block A from a new `S01cam`, the walk to the gang recorded (G18 travel, a possible return of Coral),
+  G08 and G10, then G09 and the free camera on Arca's word. `S01base` dropped: sitting 3 (only if step 3 needs
+  G14) starts from Arca's latest save, sitting 4 loads `S01cam`. Take numbers go on from `takes.md` (take07).
+- Next: sitting 2 (light lane, with Arca).
+### 2026-12-18: sitting 2, free play only (light lane)
+
+- Arca played free play and did not follow the order's items 2.2 to 2.10 (no `S01cam`, no block A, B or walk take). take07 to take14 recorded by the free play loop (`../showcase/play-20261217/takes.md`); take12 (27 s) deleted on Arca's word; take06 deleted on Arca's word.
+- `check` (full): take02 to take05 and take07 to take11. All 1920x1080 60/1. Over the 5 % line: take04 (7.8 %) and take11 (7.1 %); take05 at 5.0 %. take13 and take14 not checked yet. Frame of take01 at 120 s: no overlay.
+- Logs in `logs/sit2-start1`: 0 faults, no crash file. Coral returned at log 7700.914 s (about 01:41, take13), melee with 1 escort, dead 22 s later: candidate for G14 (step 3 judges). Rival summary: 2 returns, 2 deaths, 13 lines sent, 0 FAILED. No flank notice.
+- The three files put back (sha256 as in `ini/sit2`), `archives.txt` 0 bytes, frozen set unchanged, saves 34.
+- Next: `check` of take13 and take14, then the middle lane's step 3; sitting 2's controlled parts (block A, G08, G10) still undone.
+### 2026-12-19: a second freeze in a load into an exterior (light lane, Sonnet 5.5)
+
+- Sitting 2, start 2 (free play, take17 to take28). On 2026-12-18 at 23:55:08 (log 41284.9 s) the game stopped in a loading screen: the player went from the Mojave exterior (cell 000E1B72, worldspace 000DA726) to Freeside (worldspace 0010BEEA, cell 0010BEED). Windows showed "not responding", working set 160 MB, no crash file, no dump (crashDumps 0). Arca ended FalloutNV.exe in Task Manager at about 00:49, 54 min later; MO2 was left open.
+- The log has no fault and no exit line; last line "camera handed back at frame 757169: view switch". The last autosave in `nvse.log` was at 23:54:41. Same pattern as 2026-12-11 (a load into an exterior, no dump) and 2026-12-01. The memory dump from Task Manager was not made this time.
+- Logs in `../showcase/play-20261217/logs/sit2-start2`. `falloutprefs.ini` put back after the kill (the game's version kept as `ini/sit2b/falloutprefs.ini.after-start2`). NVCombat.ini and MUAnimList.ini stay until the sitting ends.
+- Rivals in this start (log): Lefty returned at 33522.6 s and died 21 s later; flank notices at 33732.1 and 34234.5 s; Hex (Fiend) got away at 34089.1 s.
+
+### 2026-12-19: B42 Optics lens for the scoped guns without one, prepared (middle lane, Opus 5.5)
+
+- `tools/b42_lens_list.py` (new): 127 winning scoped weapon records in needs-on, 42 with a B42 Optics gun file, 85 without; the earlier 98 counted overrides again. 45 to tune (44 models), list and order in `docs/b42-lens-plan.md`, data in `reference/wildcard/b42-lens/`.
+- B42 Optics' own editor writes the gun file (JIP SetINIString, lands in MO2's overwrite folder). It needs Right Ctrl, which is Wild Card's console key. Arca's choice: for the tuning time the console moves to the key left of 1 through `overwrite\NVSE\Plugins\nvse_stewie_tweaks.ini` (the list's file, line 871 `iConsoleKey = 41`); deleted at the end.
+- `final_freeze.py verify` against `freeze-20261217` before and after that file: Death Counter.ini only (accepted).
+- Order (Arca): mod by mod, sniper rifles first; sitting 1 is the Scout and the Police Sniper Rifle, then verify and the two files are read.
+
+### 2026-12-19: B42 Optics lens tuning done (middle lane, Opus 5.5)
+
+- Sittings 1 to 8 by Arca with B42 Optics' editor: 32 new guns, plus the vanilla Anti-Materiel Rifle and Sniper Rifle retuned; 35 files in `overwrite\Config\B42Optics\Guns\` (copy in `reference/wildcard/b42-lens/final/`). Details per sitting: `docs/b42-lens-plan.md` facts 6 to 14.
+- The editor writes an existing gun file where it is: the two vanilla files were written into `B42 Optics NV Patches` and verify named them. Their bytes and write times were put back (same bytes as two other files of that mod, hashes from the t4 snapshot), Arca's values moved to overwrite.
+- Guns with Has Scope and Scope from Mod aim through iron sights until a scope mod is attached; a pass by scope mod (`scope_mods.csv`) tuned 11 of them. Reflex sights (Red Dot, Bitter Memory, Bullpup Marine Rifle) do not open the editor. Cyberdog Gun, FIDO and Binoculars left out on Arca's word (no file was written for them).
+- The end: the temporary Stewie copy deleted (console Right Ctrl again), 47 unchanged copies deleted. verify: Death Counter.ini only.
+
+### 2026-12-19: log events mapped to the takes (middle lane, Opus 5.5)
+
+- `tools/s01_log_to_takes.py` (new) places log events in the takes by the clock lines and clock.json; checked on the frames to about 1 s. Result and shot list: `docs/s01-footage-map.md`.
+- On film: 4 rival returns (Lowell take04, Ember take07, Coral take13, Lefty take26), 3 flank notices (take05, take26, take27), 3 "got away" messages (take05, take07, take27). Belle's return (start 2, 38364 s) came after the last take. Frame rates around every event 47 to 60.
+- G14: the name is on screen in all four, the rival seen only in take26 (Lefty, shot by the player). In the other three the player did not fire and the rival died 37 to 88 m away; the log does not name the killer.
+- Sitting 1's FAILED line: the escort's base (and Belle's in start 2) takes its traits from a leveled list, and `RivalSpawn`'s base check rejects the placed NPC, which stays in the world untracked. 26 of 344 E bases read have such a template. Fix or not: heavy lane (it changes the frozen NVCombat).
+- Still missing for the episode: block A (G01 to G04, G06, G07), G08, G10; heavy lane step 3 decides.
+
+### 2026-12-19: the episode's footage decided (heavy lane, Fable 5.2)
+
+- Handoff `.claude/handoffs/20261219-middle-to-heavy-footage-map.md`. The game closed; nothing recorded, built, committed or uploaded.
+- `docs/video-plan.md` changed: "Decided 2026-12-19" (items 4 to 11), the shot list, steps 1 to 3. Free play is closed with 25 takes. One controlled sitting is left, and Arca said yes to both of its parts the same day: a camera take of about 5 minutes (two parts in place of block A's eight: the live tune with the game's own camera as its first change, then five aim cycles with a pistol) and the squad fights G08 and G10. Out: G01 and G02 as walked pairs, G06, G07, block C.
+- The third step also has a proof from ordinary play: take27 03:04, the log line with the engine's value -2147483648 beside the real 74, the notice and the fight's tracks. It carries the step if the pair shows no difference.
+- G14 is take26, 06:20 to 06:40 (alternate take13). G19 and G21 are not scheduled; both keep their fallback.
+- The escort spawn fault is not fixed before the last take. It and the rivals' quick deaths (each of the five dead 7 to 39 s after he appeared, no rival's line in the logs) are written under `docs/feature-plan.md`, F7, "Open after 0.38.0", for version 39.
+- Next: middle lane, the take order's change and the short block of `tools/s01_cue.py` (plan, step 1); a second middle lane chat for the footage prep (plan, step 3, items 1 to 4).
+
+### 2026-12-19: the controlled sitting's order and the camera block (middle lane, Opus 5.5)
+
+- `tools/s01_cue.py` has the block `cam` (block A kept, not run): cam1 the game's own camera 5 s, the mod's 3 s, side 0, 110, 55 and FOV 65, 90, 81 3 s apart; cam2 `fov_watch.py` 40 s. `tools/test_s01_cue.py` covers both blocks, the hold times and the fov_watch start; ALL PASSED three runs.
+- Two parts, not three: `main.cpp` shows that `bEnable = 0` with `bProbeFov = 0` passes the engine's FOV from the next frame and stops the writes, and `iProbeWrite = 9` writes the original values back without a load.
+- `docs/video-take-order.md`: the controlled sitting is sitting 3 (sitting 2 was free play; `<k>` 3 keeps its files apart), first take take29; block C out; sittings 4 and 5 only on Arca's word; `verify` expects the one `Death Counter.ini` line (read today); a load that does not end gets a Task Manager dump before the game is ended; 3.6 names two flank places (the clinic's door near Freeside's North Gate; west of Fields' Shack), read from the cells in `FalloutNV.esm`; the shot list is the plan's.
+- The game was closed; nothing recorded, built or committed. Next: the light lane runs sitting 3 with Arca.
+
+### 2026-12-19: sitting 3, the camera take and G08 recorded (light lane, Sonnet 5.5)
+
+- Folder `../showcase/play-20261217` (`takes.md`, "Sitting 3"). One game start, logs in `logs/sit3-start1` (exit message: 303874 camera frames, 0 faults). B1 to B7 and S1 to S5 as written: `verify` named only `Death Counter.ini` (before and after), the three files are back with the sha256 of `ini/sit3/sha256.txt`, no new crash file, `crashDumps` empty, saves 18 before (backup `C:\Modlists\_backup\20261219-saves-before-s01-sitting3`) and 43 after.
+- Friend of the Night: not in the perks (Arca, settled). Game 08 NOV 2281 12:32; pistol "Range Maria"; the target a rock about 10 m away. Test take `test01` passes (4.8 % repeats), no overlay.
+- Camera take (G03, G04): take29 in combat armor (the check fails the 5 % line, 9.5 %, the slow seconds are the three loads; Arca found the pistol unclear in the armor), take30 in the suit from `S01cam2` (4.6 %, passes). Both with a complete `cues.txt` (take29's in `take29-cam1/`), `fov_watch` ended with 0, `PROBE write 9` 6 values changed.
+- Walk: none (Arca went by fast travel to the New Vegas Medical Clinic door; the first recorder start timed out, nothing recorded). `S01gang` saved there (Fiends and a friendly named super mutant).
+- G08 (`Squad.bEnable=0`, `bFlank=1`): take31 was a trial and is not used; take32 to take37 are one long fight, the recorder's 600 s end and the loop's restarts leave gaps of 26 s and 1 min 50 s. The 60 s standing rule was not used. The log shows three loads of `S01gang`. Summary in `fights/take32/`. Two Fiends got away (Buzz, Tweak), no rival returned.
+- G10 and the optional takes were not taken. Arca asked for a change of NVCombat (no fleeing or terrified idle in general combat; the mod's rival escape stays; tactical cover, flank and fall-back wanted): written in `docs/nvcombat-no-flee-request.md`, for the heavy lane. Nothing built.
+- `check` of take32 to take37 (done later the same evening): all 1920x1080 60/1 with `.json` and `.audio.raw`; repeats 3.4, 3.9, 3.3, 4.9 and 3.2 % pass, take37 7.1 % fails the 5 % line (cause not looked into). `takes.md` has no word from Arca on keeping them. Nothing committed.
+
+### 2026-12-19: no flight in general combat, decided (heavy lane, Fable 5.2)
+
+- From the light lane's handoff after sitting 3 and `docs/nvcombat-no-flee-request.md`. The game closed; nothing built, installed, recorded, committed or uploaded.
+- Read in `../showcase/play-20261217/fights/take32/NVCombat_squad.csv` from 8538.0 s (version 38, the release's `[F10]` values): 76 of 215 actors got F10's verdict "give way", 75 of them before any hit, a median of 1.0 s after their first row; the goal Flee has 6,468 of 20,772 rows (31 %), more than KillTarget. Their odds against Arca's character are 0.00 to 0.14 against thresholds of 0.10 to 0.15. The cause is F10's verdict by the odds with `iKnownValue` 1, held by `bFledHolds`; the crouch is the engine's hide at the flight place. A smaller source that is the engine's own: the goal HideFromTarget in 12 % of the rows with the verdict "fight", mostly actors without a gun; not read, not touched.
+- Decided, `docs/feature-plan.md`, F11: plugin version 39 with `[F10] bNoGiveWay` (a full-mode man is judged as reposition: never gives way, hurt he moves to cover or an ally and fights on); flight stays for confidence 0, for the kinds of `sGiveWayKinds` (civilian, brahmin, critter) and for one rival's escape per fight (hurt, outmatched, a slot free, a draw, at most 60 s); any people kind can be a rival (table work, after the take); the return in 0.25 to 3 game days; the rival who picks his moment is version 40's, after version 39 logs who kills a returned rival. F7's "The design", item 3, is replaced while the key is 1.
+- The episode, `docs/video-plan.md`, Decided 12 to 15: G10 is not filmed with version 38 and take32 to take37 are not G08; take27 carries the third step; the pair only with version 39 on Arca's word; the game takes with version 38 are complete, so the plugin's code is free; G12 out; the script does not say that outmatched enemies flee.
+- 0.38.0 stays published. Version 39 is tested in needs-on from `S01gang`; the version 38 files of `[NoDelete] MU NVCombat` are copied first; a new freeze after Arca's yes.
+- Arca's answers the same day, written into F11 ("Decided", items 2, 4 and 6) and the plan's Decided 12 and 13: the video files of take32 to take37 stay until the episode's footage is called complete; the pair G08 and G10 is taken with version 39 after its play verdict; civilians, brahmin and critters keep their flight; men of factions with a reputation can be rivals only when they attack the player on sight, and the loss of standing is accepted; a returned party has 3 to 4 members for gangers and raiders and 5 to 6 for the others, in place of 2 to 4. The last two are version 40 (F11, "Version 40, to build: the wider rivals"): an on-sight test whose game function is read first, a party of six, the co-save record's version 2.
+- Next: middle lane, F11, "Version 39, to build". Handoff `.claude/handoffs/20261219-heavy-to-middle-no-flee.md`.
+
+### 2026-12-19: NVCombat version 39 built and installed in needs-on (middle lane, Opus 5.5)
+
+- F11, "Version 39, to build", steps 1 to 8 and 10 to 12 done; details in `plugin/README.md`, "Version 39". `[F10] bNoGiveWay` (0 as built), `sGiveWayKinds`, a rival's escape (six `fEscape` keys); F7 item 1 step 3 (a rejected spawn is disabled and marked for delete) and item 2 step 1 (the rival's first target, his killer as the engine recorded it at actor +0xC0, the player's health and quiet at a return). No hook site added; the co-save record and the table unchanged.
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,395 checks (1,171 host, 1,224 stub), no compiler warning (`plugin/build/build39.log`). DLL 463,360 bytes, SHA-256 starts AC626D53B02C11E3; version 38 kept as `plugin/build/prev/NVCombat.v38.dll`.
+- `tools/f10_flee_count.py` (new) gives take32's numbers from 8538.0: 20,772 rows, 215 actors, 76 with a give-way row, 75 not hit, Flee 6,468 (31.1 %, 36 of them under "fight"), HideFromTarget under "fight" 1,281 rows of 42 actors, 1,184 without a gun. Of the 76, three are of the kinds that keep their flight (2 civilian, 1 brahmin).
+- Installed with MO2 and the game closed: the five files of `[NoDelete] MU NVCombat` first copied with sha256 to `C:\Modlists\_backup\20261219-nvcombat-v38-needs-on`; `install_mo2.py` for needs-on (modlist untouched, the line was already enabled; the INI kept), `--status` "same" for the DLL. needs-on's INI got the eight keys (`bNoGiveWay = 0`) and `fReturnDaysMin` 0.25, `fReturnDaysMax` 3, `fGapDays` 0.5 by hand. `final_freeze.py verify` now names the five NVCombat files besides `Death Counter.ini` (expected; a new freeze after Arca's yes).
+- The take's commands, log texts and Turkish texts: `docs/feature-plan.md`, F11, "Version 39's take", "The take's commands" (T1 to T9). Nothing played, recorded or committed.
+- Next: light lane, the take with Arca.
+
+## 2026-12-20: NVCombat 39's take with Arca (light lane)
+
+- One game start, `S01gang`, about 50 min, needs-on. All T4 and T5 pass lines passed; no escape started; Flee rows 0.1 % (baseline 31.1 %). Arca: different, more exciting, no crouching, fought to the end, cover and flank seen, nothing senseless.
+- Results, answers and the verdict: `docs/v39-take-results.md`. Logs: `../showcase/play-20261217/logs/sitv39-start1/`.
+- Saves went from 43 to 37 (S01cam, Save 24, Autosave 4 and 5 missing); deleted by Arca on purpose, not restored.
+- `bNoGiveWay` stays 1. Next: middle lane for the freeze and 0.39.0; heavy lane for Arca's weak-man escape idea.
+
+## 2026-12-20: the weak man's escape, decided (heavy lane, Fable 5.2)
+
+- From the light lane's handoff after version 39's take. The game closed; nothing built, installed, recorded, committed or uploaded.
+- Read in the take's log and squad CSV: its 64 actors hold no gang man (nightkin, centaurs, super mutants, insects), so no man could become a rival and version 39's escape never ran. Read in take32 (version 38): a gang man under half health has a median of 2.8 s left; of 19 gang men who gave way within 3000 units of the player one got beyond 3500 units in 60 s; the engine's flight places lie within 3000 units of the man.
+- Decided, `docs/feature-plan.md`, F11, "The weak man's escape, decided": the man who escapes is the weakest man of his group by the engine's strength at full health; his group must have had 3 men or more, have lost a third of them and still hold 2; one decision per group and fight, chance 0.5, 600 s between escapes; he runs to a point 3000 units away from the player (a door when there is one) and is away 3500 units off and out of view; a man who got away and stays in the world keeps out of that fight. `fEscapeHealth`, `fEscapeNerve` and `fEscapeMinPlace` go.
+- This is plugin version 40. The wider rivals are version 41 from today. The release's number waits for Arca's word (0.40.0 by the plugin's version, or 0.39.0 as named before).
+- Next: middle lane, F11, "Version 40, to build: the weak man's escape" (with a first run in the copy before needs-on). Handoff `.claude/handoffs/20261220-heavy-to-middle-weak-man-escape.md`.
+
+## 2026-12-20: NVCombat version 40 built, first run passed, installed in needs-on (middle lane, Opus 5.5)
+
+- F11, "Version 40, to build: the weak man's escape", steps 1 to 11 done; details in `plugin/README.md`, "Version 40". Group records, the weakest man, one decision per group, the place (a door, his home, or the away point 3000 units beyond him, turned 0/+40/-40 degrees), turns every 2 s, call-off at 6 s, the fourth way to get away, `iDebugMake` 3. No hook site added; the co-save record and the tables unchanged.
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,432 checks (1,192 host, 1,240 stub), no compiler warning (`plugin/build/build40.log`). DLL 473,088 bytes, SHA-256 starts 61F3D4D6D90F620D; version 39 kept as `plugin/build/prev/NVCombat.v39.dll`. `tools/f10_flee_count.py` prints each escape's distance; `tools/v40_first_run.py` (new) reads each escape and the pass lines.
+- The copy and needs-on share the NVCombat folder and the copy had no saves, so (Arca's choice) the version 39 folder was backed up first (`C:\Modlists\_backup\20261220-nvcombat-v39-needs-on`, with `.sha256.txt`), version 40 installed, and two lab saves copied into the copy as `V40a` and `V40b`.
+- The first run (step 9), the lab's character at the Powder Gangers' camp, six escapes forced: passed at the first try (5 of 6 good, none nearer, one got away; two on slopes of 13 and 15 % passed). Four ended at `fEscapeTime` with the man still in view at the away point. Exit 0 faults, no crash. About ten "<name> has died" message boxes stopped the game in one load until Arca pressed OK; source not known. Logs: `reference/wildcard/f11/v40-first-run/`.
+- needs-on's INI: three keys out, five in, `fEscapeChance` 0.5, `fEscapeGap` 600, `bNoGiveWay` 1, logs 0; nothing else. `--status` "same" for the DLL. MO2 added two lines (off) to the copy's `modlist.txt` when the copy was opened; `verify` now lists it.
+- The take's commands and Turkish texts: `docs/feature-plan.md`, F11, "Version 40's take", "The take's commands" (T1 to T9). Nothing committed.
+- The release number: 0.40.0, no 0.39.0 (Arca left it to Claude's advice; `docs/feature-plan.md`, F11, item 7 of the decided escape).
+- Next: light lane, version 40's take with Arca.
+
+### 2026-12-20, version 40's take (light lane)
+
+- Sitting with Arca in needs-on, one game start, 47 minutes, exit 0 faults, no new crash file. Logs and INI copies in `../showcase/play-20261217/logs/sitv40-start1/` and `.../ini/sitv40/`; report `docs/v40-take-report.md`.
+- Pass lines passed: 19 group decisions, 3 escapes (2 got away, 1 dead), all with end lines, no overlap, 0 yes lines against the rules, 0 odds give-ways outside civilians/animals.
+- Arca saw no escape (two got-away notices only) and saw one crouching, waiting enemy at the start: question 6 yes, so the report goes to the heavy lane (T9). HideFromTarget under "fight": 1925 rows of 47 actors (version 39: 1,069 of 17).
+- New request from Arca: show a shooting enemy on the compass from the moment he fires; for the heavy lane.
+- INI keys put back (logs 0, 0.5, 600); `archives.txt` restored to 0 bytes; `verify` 7 expected differences. Nothing committed.
+
+### 2026-12-20, after version 40's take, decided (heavy lane, Fable 5.2)
+
+- Written in `docs/feature-plan.md`, F11, "After version 40's take, decided", "Version 41, to build: the man who got away keeps away" and "Version 41's play check"; F12 for the compass. Nothing built, the game not started, nothing under `C:\Modlists` changed.
+- The crouching enemy is the engine's own Hide, not the give-way crouch and not the escape: the share of the fight rows is 10.8 % (version 39's take 12.9 %, version 38's 11.6 %), and NCR trooper 1B0242F2 stands in it at `S01gang`'s load in version 38's take32 too (38 s there, 33 s here, about 2,950 units from the player). No change for the release; why KillTarget finds no plan is a read after it.
+- Both men who got away had an enable parent, stayed in the world and were found dead 74 s and 190 s after the message; one had come back into the battle after 53 s as an ordinary Fiend. No rival is out; the report's "one man stayed out" is corrected.
+- Version 40 stays in needs-on. Plugin version 41 before the release: a staying original keeps the escape's verdict against the player in every fight while his record is away, he is not ranked in his group, and his death before the return is told (`T gone`). Defaults `fEscapeChance` 1.0 and `fEscapeGap` 300 (the take's own rate). Its first run forces one return.
+- The wider rivals are version 42 from now. The release is 0.41.0 by the plugin's version (Claude; Arca's word overrules).
+- Compass: no mod hides the marks in needs-on (our files of 2026-12-08 win). The gap is `[Sight]` widening the NPCs' look and not the player's (`bPlayerLooks = 0`). First a measurement of `bPlayerLooks = 1` in the copy, no new code.
+
+### 2026-12-20, version 41 built (middle lane, Opus 5.5)
+
+- F11, "Version 41, to build", steps 1 to 5 done; details in `plugin/README.md`, "Version 41". The original of a record that is away keeps away in every fight with the player or a teammate, is not ranked, is no candidate; his death before the return gives the message "The {kind} who got away from you is dead."; defaults `fEscapeChance` 1 and `fEscapeGap` 300. No hook site added; the co-save record unchanged.
+- Kept away by a flag of its own (`escKept`, set at every verdict) beside version 40's `escStaysOut`, so another target or the return ends it at once, also within one fight.
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,442 checks (1,194 host, 1,248 stub), no compiler warning (`plugin/build/build41.log`). DLL 474,112 bytes, SHA-256 starts 15AEC01E5578D4D8; version 40 kept as `plugin/build/prev/NVCombat.v40.dll`.
+- `tools/f7_table.py` could not run in full: the roster CSVs are not in the repository or on disk. The `gone` line was added to `plugin/NVCombat_Rivals.txt` by hand in the tool's form, checked with the tool's source reader.
+- Not done yet: step 6 (the first run in the copy, with Arca), step 7 (the install in needs-on), step 8 (the play check's texts). Nothing under `C:\Modlists` changed; nothing committed.
+- 2026-12-21, Arca's answers: the crouching man was a Fiend or a Viper, not the NCR trooper the heavy lane named (for the heavy lane); 0.41.0 yes; the message text yes; the rate judged in play (1 and 300 stay); an original found dead before it was put away gets the message too. Built: 2,444 checks (1,250 stub), 0 failures, DLL SHA-256 starts E811C3C9223E2C40.
+
+### 2026-12-21, version 41's first run, stopped (middle lane, Opus 5.5)
+
+- With Arca's yes: the version 40 folder backed up to `C:\Modlists\_backup\20261221-nvcombat-v40-needs-on` (with `.sha256.txt`), version 41 installed in the shared NVCombat folder (`--status` "same" for the DLL and both tables), INI `fEscapeChance` 1, `fEscapeGap` 300; the three logs on for the run and 0 after it. needs-on holds version 41 from now, before step 6 passed.
+- The run in the copy (`V40a`, two console loads, `tgm`, no move; 000F104C killed by the console in the second load): four escapes forced, two got away; 0010A72F (Dobbs, enable parent) got away and stayed in the world.
+- Keeps away failed twice: the first verdict of a new combat state with the player was "fight" (839.8 and 989.0) and the escape's verdict came 1 s later; one more "fight" verdict with no target at 996.1. He never came nearer (about 6,900 to 7,300 units). Told passed: "found dead before his return" and "The Powder Ganger who got away from you is dead.". The return not run. Exit 0 faults, 0 FAILED, no crash file.
+- Written: `docs/feature-plan.md`, F11, "Version 41's play check", "The first run, stopped"; logs in `reference/wildcard/f11/v41-first-run/`. To the heavy lane. Nothing committed.
+
+### 2026-12-21, after version 41's stopped first run, decided (heavy lane, Fable 5.2)
+
+- Read: the run's log and squad CSV. At a new combat state's first verdict the controller has no target yet ("his level -1", "the group's value -1"), so the keep-away test failed for one verdict (1.0 s); in that second of the 839.8 state he had the goal KillTarget and came 67 units nearer. The 996.1 verdict is the fight's tail: the group had dropped its only target, he stood still without a goal, and the fight's rows end 8 s later.
+- Decided: version 41 is built a second time. The original of a record that is away also keeps away when his controller has no target and the player or a teammate is among his group's targets. With no such target in the group (or none at all) he is judged as before. A teammate for this test is an NPC or a creature. A new log line names what the test saw.
+- The pass line "keeps away" is restated (a line with "0 of 0 targets known" does not count; a line after a "judged as his gang" line naming another target does not count).
+- Version 41's first build stays in needs-on until the second build; nothing goes back to version 40; the backup stays.
+- The return's part: 0010A72F again in a second load of `V40a`, no second man and no other lab place. A return that waits on a gate of the lab counts as not run.
+- Written: `docs/feature-plan.md`, F11, "After the stopped first run, decided" and "Version 41, the second build". To the middle lane. Nothing built, nothing under `C:\Modlists` changed, nothing committed.
+
+### 2026-12-21, version 41's second build (middle lane, Opus 5.5)
+
+- Steps 1 to 4 of "Version 41, the second build" done; details in `plugin/README.md`, "Version 41, the second build". `f10::KeepsAway` holds the rule; `F10Judge` reads the player's side (the player, or an NPC or creature with the teammate flag) in the controller's target and in the group's targets. New log line "f10 escape judged as his gang"; the "keeps away" line names his target and the group's targets.
+- With no controller's target the ratio test's hook still gives the engine's answer (version 30's rule, not changed); the escape's verdict is in place when the controller gets its target, so the planner is told 1 at once. The stub checks it that way.
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,456 checks (1,198 host, 1,258 stub), no compiler warning (`plugin/build/build41-second.log`). DLL 475,136 bytes, SHA-256 starts ADA257F929FB408A; the first build kept as `plugin/build/prev/NVCombat.v41-first-build.dll`.
+- Not done yet: step 5 (the install, Arca's yes), step 6 (the first run, with Arca), step 7 (the play check's texts). Nothing under `C:\Modlists` changed; nothing committed.
+- Step 5 with Arca's yes: the second build installed in the shared NVCombat folder (`--status` "same"); needs-on holds it now. Logs and debug keys 0 again after the run.
+- Step 6, stopped: the verdict part passed (each new fight's first verdict "none -> give way (a rival's escape)", the new line "his target none; 1 targets of his group, the player's side among them: yes"), but the distance part failed twice (389.5: 1,095 units nearer in 12 s; 487.7: 690). In both the group never detected the player (about 10,000 units, fights made by `StartCombat`) and the engine's Search goal walked him toward the player. Also 8 s of KillTarget with AttackRanged under the escape's verdict in a fight that kept its combat state (302.3), no nearer. Exit 0 faults, 0 FAILED, no crash file. Walk-up, told and the return not run. Written: `docs/feature-plan.md`, "The first run of the second build, stopped"; logs in `reference/wildcard/f11/v41-first-run-2/`. To the heavy lane. Nothing committed.
+
+### 2026-12-21, after version 41's second stopped run, decided (heavy lane, Fable 5.2)
+
+- Read: both stopped runs' logs and squad CSVs, version 40's first run's log, `FleeAfter`, `FleePlaceAt`, `RatioTestAt` and `F10Judge`. The verdicts and the hook's answers were right in the failed fights. The planner asked for a flight place about once a second and got the straight away point each time; the Flee goal held after 2 of 34 such answers. Without a Flee plan the planner took FindTarget (target not detected: he walked to the player's last known place) or KillTarget (target detected: 8 s of AttackRanged at 302.3).
+- Not the cause: the script's fight and the missing detection. In the stopped first run a fight made the same way, with the group's value -58, held Flee at once, because his place there was his home.
+- Two faults of the rule as built for the man who stays out: the away point's turn rule and call-off run only while an escape runs, and every new fight sends him 3,000 units farther, however far out he is.
+- Decided: the two failed fights count and the distance part stands. Version 41 is built a third time: the man who stays out always gets a place that can hold. A door, his home, then: at least `fAwayFar` out he gets the point where he stands; nearer he gets the away point straight, +40, -40 (one try per planner pass), then where he stands; indoors without a door where he stands. No hook site added. A lab key `[F10] iEscapeStay` (0 as the second build, 1 the rule, 2 his home in place of "where he stands") so that the sitting can try the second way without a fourth build.
+- The distance part gets a goal line: no FindTarget, FlushTarget or KillTarget row under `f10` 3 later than 2 s into a fight (far) or 5 s (near).
+- The scripted lab run is closed. After the third build: one short sitting in the copy with Arca at the keys (the stage by the console, then Arca walks to the man and shoots him), then the play check in needs-on. The return is looked for in Arca's play.
+- needs-on keeps the second build until the third; nothing goes back to version 40.
+- Written: `docs/feature-plan.md`, F11, "After the second stopped run, decided" and "Version 41, the third build"; the play check's item 3 names the new line. To the middle lane. Nothing built, nothing under `C:\Modlists` changed, nothing committed.
+
+### 2026-12-21, version 41's third build, steps 1 to 5 (middle lane, Opus 5.5)
+
+- Built: the man who stays out gets his place from `f10::EscapePlace` (door, far home, where he stands when at least `fAwayFar` out, the away point at his try straight/+40/-40, then where he stands; indoors without a door or without the player in his space, where he stands). `[F10] iEscapeStay` 0 to 2, default 1. The CSV's `fplace` 10, the new log lines. The man whose escape runs is unchanged.
+- 2,479 checks (1,213 host, 1,266 stub), 0 failures, no compiler warning. DLL 477,184 bytes, SHA-256 starts EC9ACAEB308B340D; the second build kept in `plugin/build/prev/NVCombat.v41-second-build.dll`.
+- Two readings of Claude's, written in the plan: the try moves on only after an away point was the last place given; no answer from the engine's function stays refused.
+- Not installed: needs-on still holds the second build; the install waits for Arca's yes. Nothing committed.
+
+### 2026-12-21, version 41's play check: the commands and texts (middle lane, Opus 5.5)
+
+- The fourth build's sitting passed (`docs/feature-plan.md`, F11, "The sitting of the fourth build, done"); needs-on holds it (DLL 95a3ee5a6c6904f9, INI b72d65c44aa1d4f7 with `fEscapeChance` 1 and `fEscapeGap` 300, the logs 0).
+- Written: "The play check's commands" (T1 to T9) under "Version 41's play check", with Arca's Turkish texts and questions; `verify` on 2026-12-21 gave the expected differences plus an `archives.txt` that MO2 filled (S3 first).
+- New: `tools/v41_play_check.py` reads the new pass lines (the staying original's verdicts, the distance and goal parts, (c1) to (c3)); `tools/test_v41_play_check.py` passes (21 made-up cases; the third build's log fails (c1), the fourth build's passes). One reading of Claude's: with a player who moves, the distance part fails only on the man's own move toward the player.
+- Next: the play check, light lane. Nothing committed.
+
+### 2026-12-21, version 41's play check done (light lane, Sonnet 5.5)
+
+- Arca played about 20 minutes in needs-on with the fourth build (DLL 95a3ee5a6c6904f9): 2 escapes, both got away, one killed later; all pass lines passed (`version 41's new lines: PASS`, 0 faults, no crash file, 0 FAILED). Arca saw no problem; rate stays; the version stays. Report: `docs/v41-play-check-report.md`.
+- The INI is back to the release's (logs 0); `archives.txt` reset to 0 bytes; `verify` 7 expected differences. Nothing committed.
+- Next (middle lane): the new freeze and release 0.41.0 (`docs/publish-order.md`, `docs/release-plan.md`). Separate, heavy lane: Arca's new behaviour package idea.
+
+### 2026-12-21, the new freeze and release 0.41.0 prepared (middle lane, Opus 5.5)
+
+- Game and MO2 closed. `verify` against `freeze-20261217`: the 7 expected differences of the play check (the four NVCombat files, `Death Counter.ini`, the copy's `modlist.txt`, `needs_on_vs_copy`).
+- `make` named two new lines: MO2 wrote `-[NoDelete] MU Millenia Shop Fix` into the copy's `modlist.txt` on 2026-12-20. `tools/final_freeze.py` now takes that disabled line out and names it, as the Modern lines (`MO2_ADDED_OFF`); `tools/test_final_freeze.py` has the case; ALL PASSED. `make` into `reference/wildcard/modern-into-needs-on/freeze-20261221` (exit 1, the old shared-plugin order line only, as on 12-17); `verify`: "frozen set unchanged". NVCombat in it: DLL 95a3ee5a, INI b72d65c4, F10 table 89087eb7, rivals table 80def718.
+- Release 0.41.0 by `docs/release-plan.md` steps 1 to 4: `plugin/release/NVCombat.ini` gets the ten `[F10]` keys of versions 39 and 40 with the copy's values, `iEscapeStay` 1 and `fCornerNear` 1000 (code start values; added to `START_VALUES` in `tools/release_ini_check.py`), `[Rival]` 0.25, 3, 0.5, and the comments; `release_ini_check` passed (230 keys, 31 start values). `tools/make_release.py` 0.41.0 with the DLL's sha256 95a3ee5a6c6904f9.... New texts: `NVCombat_README.md` ("Changes in 0.41.0", the `[F10]`, `[Squad]` and `[Rival]` bullets), `release-notes-0.41.0.md`, `plugin/release/README.md` (the 0.41.0 check, two feature rows, ten source rows), `docs/nexus-page.md` ("Update to 0.41.0", changelog, description), `README.md` link, `plugin/README.md` state. `docs/publish-order.md` D.
+- Trial zip `plugin/dist/NVCombat-0.41.0.zip`, 298,661 bytes, sha256 2097120db9b3421b...; tables read with 0 lines not understood. Byte check against `[NoDelete] MU NVCombat`: DLL and both tables equal; the INI differs only as the check allows; the Tweaks fragment only in line ends and blank lines (as at 0.38.0).
+- Not done: nothing committed, tagged, pushed or uploaded. Next: Arca's yes on the texts (publish-order D 3), then the light lane (D 4).
+- Arca's yes on the texts and the zip, for GitHub and Nexus, the same evening. Next: the light lane, publish-order D 4 (handoff `.claude/handoffs/20261221-middle-to-light-publish-041.md`).

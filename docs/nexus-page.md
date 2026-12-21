@@ -3,26 +3,36 @@
 Draft of 2026-12-10 for step 3 of `docs/release-plan.md`; the page went live from it the same day
 (https://www.nexusmods.com/newvegas/mods/100983) and the description below matches the live one as changed by hand
 on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for release 0.38.0 (`docs/publish-order.md`,
-C 3): the section "Update to 0.38.0" says what to do on the form, and the description below is the new text.
-Nothing of 0.38.0 is uploaded yet; the form is filled after the GitHub release and the user's yes.
+C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0: the section "Update to
+0.41.0" says what to do on the form, and the description below is the new text. Nothing of 0.41.0 is uploaded yet;
+the form is filled after the GitHub release and the user's yes.
 
-## Update to 0.38.0 (on the live page's edit form)
+## Update to 0.41.0 (on the live page's edit form)
 
-1. Files tab, add a file: the zip `NVCombat-0.38.0.zip` downloaded from the GitHub release `v0.38.0` (its sha256 the
-   one `tools/make_release.py` printed). Name "NVCombat 0.38.0", version 0.38.0, category Main Files, description
-   "The DLL (version 38), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas
-   Script Extender (xNVSE), minimum 6.3.10b, as on 0.37.0's file. If the form offers to replace or update the old
-   file, choose "NVCombat 0.37.0".
-2. The old file "NVCombat 0.37.0": category Old Versions (not deleted).
-3. The mod's version: 0.38.0.
-4. Changelog, version 0.38.0, the two lines of "Changelog" below.
-5. Description: the text of "Description" below, pasted whole. What changed against the live text: the rival
-   bullet, the Stewie's Tweaks line under Requirements, the new section "Players of FNV Wild Card 5.8", and a
-   second paragraph under Uninstall.
-6. Check on the public page (not logged in): version 0.38.0, the new file "Safe to use" after the virus scan, the
-   requirement card, the changelog tab, the description's link to the note opens.
+As 0.38.0's update was done (`MODLOG.md`, 2026-12-17, "NVCombat 0.38.0 published on GitHub and Nexus").
+
+1. Files tab: the zip `NVCombat-0.41.0.zip` downloaded from the GitHub release `v0.41.0` (its sha256 the one
+   `tools/make_release.py` printed) as an update of "NVCombat 0.38.0" with "Archive existing file" (the old file goes
+   to the file archive, not deleted). Name "NVCombat 0.41.0", version 0.41.0, category Main Files, description "The
+   DLL (version 41), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas Script
+   Extender (xNVSE), minimum 6.3.10b, as on 0.38.0's file.
+2. The mod's version: 0.41.0 ("Update mod version" ticked).
+3. Changelog, version 0.41.0, the lines of "Changelog" below under 0.41.0.
+4. Description: the text of "Description" below, pasted whole through the editor's BBCode source. What changed
+   against the live text: the summary's "flight decision" words, the second and fourth bullets under NPCs, and
+   the line "What changed in 0.41.0".
+5. Check on the public page (not logged in): version 0.41.0, the new file "Safe to use" after the virus scan, the
+   requirement card, the changelog tab.
 
 ## Changelog
+
+0.41.0:
+- Fighters no longer flee because the odds are against them; badly hurt they move to cover or an ally and fight on. Civilians, brahmin, critters and Cowardly men still run.
+- The weak man's escape: when a gang has lost a third of its men, its weakest man may break off; if he gets away he comes back later as a rival.
+- A man who got away but stays in the world keeps away from you until his return; cornered within 1000 units he fights. If he dies first, a message says so.
+- Rivals return after a quarter of a game day to three game days (two to four before).
+- Fixed: a returning rival's escort whose placement failed stayed in the world; it is now removed.
+- Saves made with 0.38.0 load as before (the rival record is unchanged).
 
 0.38.0:
 - Fixed: the rival part was off in a game without Stewie's Tweaks' inline at 0x4839C0 ([Inlines] bMisc = 1); NVCombat.log said "rival: OFF". NVCombat never calls that function, so 0.38.0 only logs which code it finds there. The rivals need no other mod now.
@@ -36,10 +46,10 @@ Nothing of 0.38.0 is uploaded yet; the form is filled after the GitHub release a
 |---|---|
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
-| Version | 0.38.0 (0.37.0 until the update) |
+| Version | 0.41.0 (0.38.0 until the update) |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
-| Main file | `NVCombat-0.38.0.zip` from the GitHub release `v0.38.0`, name "NVCombat 0.38.0" ("Update to 0.38.0", step 1). Until then `NVCombat-0.37.0.zip` from `v0.37.0`, name "NVCombat 0.37.0", description "The DLL, the INI, the two tables and the Stewie's Tweaks fragment." |
+| Main file | `NVCombat-0.41.0.zip` from the GitHub release `v0.41.0`, name "NVCombat 0.41.0" ("Update to 0.41.0", step 1). Until then `NVCombat-0.38.0.zip` from `v0.38.0`, name "NVCombat 0.38.0". |
 | Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
 | AI content tag | AI-Generated Content (AI wrote most of the code); AI Media (AI wrote the page text and the README) |
 | AI training / tool use permission | Allowed (decision 9) |
@@ -54,7 +64,8 @@ stay off this page.
 ## Summary (one line)
 
 An xNVSE plugin: an over-the-shoulder camera with an aim camera, movement with weight and turning, NPC group
-tactics and a flight decision, sight by light, rivals who come back. Played only inside the FNV Wild Card modlist.
+tactics, enemies who fight to the end, sight by light, rivals who come back. Played only inside the FNV Wild Card
+modlist.
 
 ## Description
 
@@ -83,14 +94,17 @@ patched; please attach it to a bug report.
 **NPCs**
 - The game has group tactics (fall back, advance, flank) that it never runs; NVCombat lets them run. Groups
   flank before they advance, and a perceptive character gets a message when a flank starts.
-- The flight decision: each NPC weighs his side against the enemies he knows, with an error set by his
-  Perception, Intelligence and level, and a nerve set by his kind and confidence. Outnumbered men flee home,
-  remember a lost fight, and take it up again from where they fled. Robots and turrets always fight.
+- Fighters fight to the end: they do not flee because the odds are against them; badly hurt, they move to cover
+  or to an ally and fight on. Civilians, brahmin, critters and Cowardly men still weigh the odds and flee home.
+  Robots and turrets always fight.
 - NPCs outdoors who have you in their line of sight see you from further away, more by day than at night.
-- Rivals: a nameless gang man who gave way to you and got away comes back days later along your trail, with a
-  name, a better weapon and his men. Since 0.38.0 the rivals need no other mod (in 0.37.0 they stayed off in a
-  game without Stewie's Tweaks' `[Inlines] bMisc` inline); JIP LN NVSE gives them their names and their walk
-  toward you.
+- Rivals: when a gang has lost a third of its men, its weakest man may break off and run. If he gets away, he
+  comes back hours or days later along your trail, with a name, a better weapon and his men. A man who got away
+  but stays in the world keeps away from you until then, and if he dies first, a message tells you. JIP LN NVSE
+  gives rivals their names and their walk toward you; nothing else is needed.
+
+**What changed in 0.41.0.** In 0.38.0 many enemies fled before they had been hit. Now fighters fight on, and the
+weak man's escape is the one way a gang man breaks off. See the changelog.
 
 **Other**
 - Pad rumble by kind (stronger hits, no rumble on every shot, a rumble at your death).

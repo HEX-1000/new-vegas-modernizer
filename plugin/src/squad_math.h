@@ -97,12 +97,15 @@ enum FleeBranch {
 	kFleeHome = 5,        // bFleeHome: home where the engine found nothing
 	kFleeHomeFirst = 6,   // fHelpless: home before the ally, the door and cover
 	kFleeUnread = 7,
-	kFleeFightsOn = 8     // bNoPlaceFight: nothing, and FindCombatLocation is told the place failed
+	kFleeFightsOn = 8,    // bNoPlaceFight: nothing, and FindCombatLocation is told the place failed
+	kFleeAway = 9,        // version 40: a rival's escape, the away point (F11, "The weak man's escape, decided", item 5c)
+	kFleeStands = 10      // version 41, third build: the man who stays out, where he stands (F11, "After the second stopped
+	                      // run, decided", item 2)
 };
 inline const char* FleeBranchName(int b) {
 	static const char* const names[] = { "nothing", "ally", "door", "cover", "destination", "home", "home first", "unread",
-		"no place, he fights on" };
-	return b >= 0 && b <= 8 ? names[b] : "none";
+		"no place, he fights on", "the away point", "where he stands" };
+	return b >= 0 && b <= 10 ? names[b] : "none";
 }
 
 // The place as the plugin reads it (engine.h, "The place").

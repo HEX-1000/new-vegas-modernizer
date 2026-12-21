@@ -16,6 +16,10 @@
 
 namespace cfg {
 
+// Version 39: [F10] sGiveWayKinds holds up to 16 kind names of NVCombat_F10.txt (each under 32 characters), comma-separated.
+const int kGiveWayKindsMax = 16;
+const size_t kGiveWayText = 192;
+
 struct Settings {
 	// [Camera]: rest camera and third-person FOV (stage 1). Since version 8 the values of the FOV 90 camera
 	// (docs/camera-design.md, "Rest camera"; picked by the user in port step S2b). Before: 65, 38, -15, 215.
@@ -171,6 +175,14 @@ struct Settings {
 		float fireHoldTime = 6.f;    // fFireHoldTime: the hold's seconds, times 0.5 + J
 		float fireHoldNear = 700.f;  // fFireHoldNear: units; an enemy this near starts no hold and ends one
 		float fireHoldCost = 2.f;    // fFireHoldCost: added to a plain ranged attack's cost during the hold
+		// version 39 (docs/feature-plan.md, F11, "Decided", items 2 and 3); 0 and the defaults below are version 38
+		bool noGiveWay = false;      // bNoGiveWay: a full-mode man of confidence 1 to 3 never gives way on the odds
+		char giveWayKinds[kGiveWayText] = "civilian,brahmin,critter";   // sGiveWayKinds: kinds that still give way
+		// version 40 (F11, "The weak man's escape, decided", item 6): fEscapeChance, fEscapeGap, fEscapeTime, iEscapeGroup,
+		// fEscapeLosses, fEscapeAway, fEscapeRun, fEscapeTry; version 39's fEscapeHealth, fEscapeNerve and fEscapeMinPlace
+		// are no longer read. Version 41 (F11, "After version 40's take, decided", item 5): fEscapeChance 1 and fEscapeGap
+		// 300 by default (EscapeCfg)
+		f10::EscapeCfg esc;
 		f10::Cfg c;                  // the verdict's values (f10_math.h)
 	} f10;
 	// [Rumble] (version 31; docs/feature-plan.md, F6, "Rumble, read and designed"): the pad's rumble by kind
@@ -265,7 +277,7 @@ public:
 			Entry& e = entries_[count_];
 			Copy(e.section, section);
 			Copy(e.key, Trim(s));
-			Copy(e.value, Trim(eq + 1));
+			strncpy_s(e.value, kValue, Trim(eq + 1), _TRUNCATE);
 			if (e.key[0] && e.value[0]) count_++;
 		}
 		return anySection;
@@ -298,7 +310,7 @@ public:
 		return int(Float(section, key, float(def), float(lo), float(hi)));
 	}
 	// Version 24: a text value. A pair of double quotes around it is taken off. Leaves `out` as it is when the key
-	// is missing. A value is kept to 47 characters, and ';' or '#' ends it (they start a comment).
+	// is missing. A value is kept to 191 characters (47 until version 38), and ';' or '#' ends it (they start a comment).
 	bool Text(const char* section, const char* key, char* out, size_t size) const {
 		for (int i = 0; i < count_; i++) {
 			if (_stricmp(entries_[i].section, section) || _stricmp(entries_[i].key, key)) continue;
@@ -315,8 +327,10 @@ public:
 	}
 
 private:
-	enum { kMax = 256, kName = 48 };   // 96 until version 16; 192 until version 29; version 30's file has 155 keys
-	struct Entry { char section[kName]; char key[kName]; char value[kName]; };
+	// kMax: 96 until version 16; 192 until version 29; version 30's file has 155 keys, version 39's 223. kValue: 48 until
+	// version 38; version 39's sGiveWayKinds holds up to 16 names (an Ini is 73 KB since: every Ini of the tests is static).
+	enum { kMax = 256, kName = 48, kValue = 192 };
+	struct Entry { char section[kName]; char key[kName]; char value[kValue]; };
 	Entry entries_[kMax];
 	int count_ = 0;
 
@@ -509,6 +523,23 @@ inline Settings Load(const Ini& ini) {
 	f.fireHoldTime = ini.Float("F10", "fFireHoldTime", f.fireHoldTime, 0.f, 60.f);
 	f.fireHoldNear = ini.Float("F10", "fFireHoldNear", f.fireHoldNear, 0.f, 10000.f);
 	f.fireHoldCost = ini.Float("F10", "fFireHoldCost", f.fireHoldCost, 0.f, 100.f);
+	// version 39
+	f.noGiveWay = ini.Bool("F10", "bNoGiveWay", f.noGiveWay);
+	ini.Text("F10", "sGiveWayKinds", f.giveWayKinds, sizeof(f.giveWayKinds));
+	f10::EscapeCfg& e = f.esc;
+	e.chance = ini.Float("F10", "fEscapeChance", e.chance, 0.f, 1.f);
+	e.gap = ini.Float("F10", "fEscapeGap", e.gap, 0.f, 3600.f);
+	e.time = ini.Float("F10", "fEscapeTime", e.time, 5.f, 600.f);
+	// version 40
+	e.group = ini.Int("F10", "iEscapeGroup", e.group, 2, 32);
+	e.losses = ini.Float("F10", "fEscapeLosses", e.losses, 0.f, 1.f);
+	e.away = ini.Float("F10", "fEscapeAway", e.away, 500.f, 10000.f);
+	e.run = ini.Float("F10", "fEscapeRun", e.run, 500.f, 8000.f);
+	e.tryTime = ini.Float("F10", "fEscapeTry", e.tryTime, 2.f, 30.f);
+	// version 41, third build
+	e.stay = ini.Int("F10", "iEscapeStay", e.stay, 0, 2);
+	// version 41, fourth build
+	e.cornerNear = ini.Float("F10", "fCornerNear", e.cornerNear, 0.f, 3000.f);
 	// version 31: a key below 0 reads as 0 (the call is dropped); above 10 as 10
 	rumble::Cfg& r = s.rumble;
 	r.on = ini.Bool("Rumble", "bOn", r.on);
@@ -549,7 +580,7 @@ inline Settings Load(const Ini& ini) {
 	v7.noteEscape = ini.Bool("Rival", "bNoteEscape", v7.noteEscape);
 	v7.messageSeconds = ini.Float("Rival", "fMessageSeconds", v7.messageSeconds, 0.5f, 60.f);
 	v7.debugReturnSeconds = ini.Float("Rival", "fDebugReturnSeconds", v7.debugReturnSeconds, 0.f, 36000.f);
-	v7.debugMake = ini.Int("Rival", "iDebugMake", v7.debugMake, 0, 2);
+	v7.debugMake = ini.Int("Rival", "iDebugMake", v7.debugMake, 0, 3);   // version 40: 3 (F11, "Version 40, to build", step 6)
 	v7.parented = ini.Bool("Rival", "bParented", v7.parented);   // version 35
 	// version 36
 	s.probe.loadWatch = ini.Bool("Probe", "bLoadWatch", s.probe.loadWatch);

@@ -62,8 +62,19 @@ D29: the rival's readiness no longer asks for the bytes at `0x4839C0`.
    the list moves to a Stewie's version with the right test, it is not published.
 3. The Nexus page: `docs/nexus-page.md` first, then the form: the new file, the changelog, the requirement
    text for the rivals, a line for players of the list on the finding.
-4. The episode. First one heavy-lane chat that replaces `docs/video-plan.md`: the plan's character and saves
-   are gone, the footage is recorded in the frozen profile, and it decides whether the finding joins the
-   episode (Claude: it fits the plan's third step or its AI part, a fault found by about a hundred starts by
-   script and one compare instruction; not decided here). Then the plan's own steps.
+4. The episode, by `docs/video-plan.md` as replaced on 2026-12-17 (heavy lane): the footage is the character
+   Arca in the frozen profile, continued from the Novac save, and the finding joins the episode in its AI
+   part. Next is that plan's step 1, the take order (middle lane).
 5. The Nexus Videos link and the sharing texts.
+
+## D. Release 0.41.0 (plugin version 41; versions 39 and 40 not released alone)
+
+Ordered by `docs/feature-plan.md`, F11, "Version 41's play check", item 6 and T9; the play check passed on
+2026-12-21 (`docs/v41-play-check-report.md`).
+
+1. The new freeze: `reference/wildcard/modern-into-needs-on/freeze-20261221` (done 2026-12-21, middle lane).
+2. The texts and the trial zip by `docs/release-plan.md` steps 1 to 4 (done 2026-12-21, middle lane; `MODLOG.md`).
+3. The user's yes on the zip's file list, `plugin/release/NVCombat_README.md`, `release-notes-0.41.0.md` and
+   `docs/nexus-page.md` ("Update to 0.41.0"). Given 2026-12-21 ("onaylıyorum"), for GitHub and Nexus.
+4. After the yes (light lane): one commit of everything pending since `1c92d4a`, push, `make_release.py --copy-ini`
+   again, the byte check, tag `v0.41.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`.

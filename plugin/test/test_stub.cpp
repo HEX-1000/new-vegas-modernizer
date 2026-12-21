@@ -398,6 +398,7 @@ static char g_world26[0x10], g_cellExt[0xC8], g_cellExt2[0xC8], g_cellIn[0xC8], 
 static char g_path26[8];
 static int g_fleeBranchStub = 0, g_fleeCalls = 0, g_fleeTypeSeen = -1;
 static void* g_fleePathSeen = nullptr;
+static char* g_fleeDoorSpace = nullptr;   // version 40: the cell a door leads to (null: g_cellIn)
 static bool __fastcall StubFleePlace(char*, void*, void* path, char* place, int type) {
 	g_fleeCalls++;
 	g_fleePathSeen = path;
@@ -415,7 +416,7 @@ static bool __fastcall StubFleePlace(char*, void*, void* path, char* place, int 
 	case 2:                                       // a door's far side and its cell (0x989010)
 		At<float>(place, 0) = 512.f;
 		At<float>(place, 4) = -256.f;
-		At<char*>(place, kPlaceSpace) = g_cellIn;
+		At<char*>(place, kPlaceSpace) = g_fleeDoorSpace ? g_fleeDoorSpace : g_cellIn;
 		break;
 	case 3:                                       // cover near him (its space comes after the call, 0x99B520)
 		At<float>(place, 0) = 1700.f;
@@ -512,7 +513,9 @@ static int OwnerMember(const void* owner) {
 	for (int i = 0; i < 3; i++) if (owner == g_squadActor[i] + kActorAvOwner) return i;
 	return -1;
 }
+static float g_f10PlayerStrength = -5.f;      // version 41, second build: the player's (below 0: left out of the targets)
 static float __fastcall StubStrengthOf(char* actor, void*, float scale) {
+	if (actor == g_player && scale == -1.f) return g_f10PlayerStrength;
 	return actor == g_f10Enemy && scale == -1.f ? g_f10Strength : -5.f;
 }
 static bool __fastcall StubStrengthRejects(char* actor, void*, int arg) { return actor == g_f10Enemy && arg == 0 && g_f10Rejected; }
@@ -777,11 +780,14 @@ static void MapPut(UInt32 id, char* form) {
 }
 // the references the spawn function made: an NPC of the base at the player's place plus the offsets, in the player's cell,
 // in high process with a weapon slot; StartCombat gives one a controller, EquipItem of the test's weapon puts it in his hand
-const int kRvActors = 6;
+// version 40: three extra men, three more groups and their member lists (block (11))
+static char g_escX[3][0x1A0], g_escGroups[4][0xD0], g_escMembers[5][6 * 0x14];   // version 41: a fourth group
+const int kRvActors = 9;   // 6 until version 38; version 39's escape block spawns three more
 static char g_rvActor[kRvActors][0x1A0], g_rvProc[kRvActors][0x120], g_rvInfo[kRvActors][0x10], g_rvCtl[kRvActors][0x100];
 static int g_rvSpawned = 0, g_rvCalls = 0, g_rvBadCalls = 0, g_rvCountAnswer = 0, g_rvCountRadius = -1;
 static bool g_rvSpawnFail = false;
 static bool g_rvRefuseDisable = false;   // version 35: the model engine ignores every Disable
+static int g_rvSpawnWrong = -1;          // version 39: the spawn with this index gives a reference of another base
 static std::vector<UInt32> g_rvSpawnBases;
 static std::vector<std::string> g_rvLines;           // "%08X: text", the calling reference's ID first
 static std::string g_rvCompiled[2];
@@ -854,6 +860,7 @@ static bool RvCall(void* script, void*, void*, RvElement* result, UInt8 n, ...) 
 			At<UInt32>(g_rvProc[k], kProcLevel) = 0;
 			At<char*>(g_rvProc[k], kProcWeaponInfo) = g_rvInfo[k];
 			MapPut(0xFF000C01 + k, r);
+			if (k == g_rvSpawnWrong) At<char*>(r, kRefBaseForm) = g_f10Base[2];   // version 39: not the base asked for
 			result->form = r;
 			result->type = 2;
 			ok = true;
@@ -911,7 +918,7 @@ static bool RvResolve(UInt32 id, UInt32* out) { *out = id; return true; }   // t
 static RvSer g_rvSer = { 4, RvSetSave, RvSetLoad, RvSetNew, RvWrite, nullptr, nullptr, RvNextInfo, RvRead, RvResolve };
 static void RvSetOpcodeBase(UInt32 base) { g_rvOpcodeBase = base; }
 // The table's file: one band with two bases, a name of each sex, a gun with its list and a melee weapon of rank 1, the
-// seven texts, a line for any man and one for a hurt man.
+// eight texts (version 41: "gone"), a line for any man and one for a hurt man.
 static const char g_rvTableText[] =
 	"; the stub test's rivals table\n"
 	"V\t1\n"
@@ -929,6 +936,7 @@ static const char g_rvTableText[] =
 	"T\treturn_again_party\t{name} is back again, with more guns.\n"
 	"T\tagain\t{name} got away again.\n"
 	"T\tdead\t{name} is dead.\n"
+	"T\tgone\tThe {kind} who got away from you is dead.\n"
 	"Q\t1\tany\tRemember me? I remember you.\n"
 	"Q\t1\thurt\tYou left me bleeding.\n";
 
@@ -1200,7 +1208,7 @@ static void TestRivalStub(const std::string& f10Values) {
 			Count(g_rvCompiled[1], "set rA to GetFirstRef 200 1") == 1);
 		Check("rival, at the first load: the table is read and the part is ready",
 			Count(log, "rival (after a load): the table ") == 1 && Count(log, "NVCombat_Rivals.txt (") == 1 &&
-			Count(log, " is read: version 1, 1 bands, 2 bases, 2 names, 2 weapons, 7 texts, 2 lines of speech; 17 lines, 0 not "
+			Count(log, " is read: version 1, 1 bands, 2 bases, 2 names, 2 weapons, 8 texts, 2 lines of speech; 18 lines, 0 not "
 				"understood, 0 of plugins that are not loaded") == 1 &&
 			Count(log, "rival: ready: the console, script and serialization interfaces, both functions, the table, the form "
 				"map") == 1 && Count(log, "rival: OFF") == 0);
@@ -1457,19 +1465,29 @@ static void TestRivalStub(const std::string& f10Values) {
 		sent("0011AA02: Disable") == disables && lines("rival FAILED") == failed &&
 		(At<UInt32>(man1, kFormFlags) & kFormFlagDisabled) == 0 && lines("rival: Cur's original 0011AA02 is put away") == 1);
 
-	// (10b) the staying original gives way again: no new record, no message
+	// (10b) version 41: the staying original, his target the player, keeps away: the escape's verdict, no candidate. As
+	// iDebugMake 1's candidate he gets away again: no new record, no message (version 35's rule)
 	put(man1, 800.f, 0.f, 0.f);
 	g_f10Strength = 100.f;
 	update();
 	g_f10Strength = 600.f;
 	update();
-	Check("(10b) the staying original gives way again and is a candidate again", lines("rival: candidate 0011AA02 (") == 4);
+	Check("(10b) version 41: the staying original keeps away (the escape's verdict, its line once) and is no candidate",
+		lines("rival: candidate 0011AA02 (") == 3 && lines("f10 escape keeps away: 0011AA02 (jackal) at frame ") == 1 &&
+		lines(": he is Cur's original, whose record is away; 800 units from the player") == 1 &&
+		RatioAt(0, At<char*>(g_squadCtl[1], kControllerState)));
+	const int debugCands = lines("rival debug: candidate 0011AA02, 800 units away");
+	ini(rivalOn + "\r\niDebugMake = 1");
+	update();
+	tick();
+	Check("(10b) iDebugMake 1 makes him a candidate", lines("rival debug: candidate 0011AA02, 800 units away") == debugCands + 1);
 	hud = g_hudCalls;
 	put(man1, 2500.f, 0.f, 0.f);
 	tick();
 	Check("(10b) he gets away, but he is that rival already: one line, no slot, no message",
 		lines("rival: 0011AA02 got away (out of view, beyond fAwayNear, the fight quiet), but he is Cur's original, which "
 			"stays in the world; no new record") == 1 && lines(": slot 1, ") == 0 && g_hudCalls == hud);
+	ini(rivalOn);
 
 	// (10c) save, a load, save again: the same record, put 3, counted by the load's line
 	save();
@@ -1490,9 +1508,10 @@ static void TestRivalStub(const std::string& f10Values) {
 	At<UInt32>(man1, kActorLifeState) = 1;
 	hud = g_hudCalls;
 	tick();
-	Check("(10d) life state 1 before his return: the record ends, no message",
+	Check("(10d) life state 1 before his return: the record ends; version 41: the message \"gone\" with the band's word",
 		lines("rival: Cur's original 0011AA02, which stayed in the world, was found dead before his return (life state 1); "
-			"the record ends") == 1 && g_hudCalls == hud);
+			"the record ends") == 1 && g_hudCalls == hud + 1 && !strcmp(g_hudText, "The Jackal who got away from you is dead.") &&
+		lines("rival message: \"The Jackal who got away from you is dead.\"") == 1);
 	At<UInt32>(man1, kActorLifeState) = 0;
 	g_rvCountAnswer = 0;
 	walk();
@@ -1508,7 +1527,7 @@ static void TestRivalStub(const std::string& f10Values) {
 	put(man1, 800.f, 0.f, 0.f);
 	update();
 	Check("(10e) bParented 0: the man with an enable parent is not noted as a candidate",
-		lines("rival: candidate 0011AA02 (") == 4);
+		lines("rival: candidate 0011AA02 (") == 3);
 	ini(rivalOn + "\r\nbParented = 0\r\niDebugMake = 1");
 	update();
 	tick();
@@ -1570,15 +1589,776 @@ static void TestRivalStub(const std::string& f10Values) {
 		lines("rival FAILED: Cur's original 0011AA02 could not be put away (its disabled bit is not set 3 ticks after "
 			"Disable)") == 1 && lines("rival FAILED") == failed + 1);
 	At<UInt32>(man1, kActorLifeState) = 2;
+	hud = g_hudCalls;
 	tick();
-	Check("(10h) the refused original stays: found dead (life state 2) before the return, the record ends; Disable sent once",
+	Check("(10h) the refused original stays: found dead (life state 2) before the return, the record ends; Disable sent once; "
+		"version 41: the message \"gone\"",
 		lines("rival: Cur's original 0011AA02, which stayed in the world, was found dead before his return (life state 2); "
-			"the record ends") == 1 && sent("0011AA02: Disable") == disables + 1);
+			"the record ends") == 1 && sent("0011AA02: Disable") == disables + 1 && g_hudCalls == hud + 1 &&
+		lines("rival message: \"The Jackal who got away from you is dead.\"") == 2);
 	g_rvRefuseDisable = false;
+	At<UInt32>(man1, kActorLifeState) = life1;
+
+	// (10i) version 41, on Arca's word (2026-12-21): without a parent he gets away while the dialogue menu is open (no
+	// Disable is sent then) and is found dead before he is put away: the record ends with the message "gone" too
+	ini(rivalOn);
+	g_rvRecords.clear();
+	load();
+	put(man1, 800.f, 0.f, 0.f);
+	update();
+	const int aways10 = lines("rival: 0011AA02 got away (out of view, beyond fAwayNear, the fight quiet): slot 0, Cur (");
+	At<UInt8>(kMenuVisible + kMenuDialog) = 1;
+	put(man1, 2500.f, 0.f, 0.f);
+	tick();
+	Check("(10i) during a talk he gets away and is not sent Disable",
+		lines("rival: 0011AA02 got away (out of view, beyond fAwayNear, the fight quiet): slot 0, Cur (") == aways10 + 1 &&
+		sent("0011AA02: Disable") == disables + 1);
+	At<UInt32>(man1, kActorLifeState) = 2;
+	At<UInt8>(kMenuVisible + kMenuDialog) = 0;
+	hud = g_hudCalls;
+	tick();
+	Check("(10i) found dead before he was put away: the record ends; the message \"gone\"",
+		lines("rival: Cur's original 0011AA02 was found dead before it was put away; the record ends") == 1 &&
+		g_hudCalls == hud + 1 && !strcmp(g_hudText, "The Jackal who got away from you is dead.") &&
+		lines("rival message: \"The Jackal who got away from you is dead.\"") == 3 && sent("0011AA02: Disable") == disables + 1);
 	At<UInt32>(man1, kActorLifeState) = life1;
 	g_rvCountAnswer = 0;
 	Check("version 35 wrote no squad fault", lines("SQUAD FAULT ") == 0 && lines("rival save: FAULT") == 0 &&
 		lines("rival load: FAULT") == 0);
+
+	// ---- (11) version 40 (docs/feature-plan.md, F11, "Version 40, to build: the weak man's escape", steps 3 to 7): [F10]
+	// bNoGiveWay and the weak man's escape. Group A is the scene's group with its members set per case; B, C and D are
+	// copies of it with their own members. Three extra men (NPC records without a combat controller: counted, never judged,
+	// no strength value) let a group grow to four and lose two. The Jackal's strength is 50, the robot's 80: the Jackal is
+	// the weakest man wherever he stands.
+	{
+		const std::string squadPath = g_dir + "NVCombat_squad.csv";
+		auto lastRow = [&](const char* ref) {
+			std::vector<std::string> found, all = Split(ReadAll(squadPath), '\n');
+			for (std::string& line : all) {
+				if (!line.empty() && line.back() == '\r') line.pop_back();
+				std::vector<std::string> c = Split(line, ',');
+				if (c.size() == 56 && c[8] == ref) found = c;
+			}
+			if (found.empty()) found.assign(56, "?");
+			return found;
+		};
+		auto ini40 = [&](const std::string& f10Extra, const std::string& rivalExtra) {
+			const std::string f = f10on + "\r\nbNoGiveWay = 1" + f10Extra;
+			const std::string r = rivalOn + rivalExtra;
+			WriteIni(off, aimOff, "bLog = 1", none, none, none, none, none, none, squad, none, f.c_str(), none, r.c_str());
+			Frames(45);
+			scene();
+		};
+		auto members = [&](char* group, char* list, std::initializer_list<char*> men) {
+			memset(list, 0, 6 * kMemberSize);
+			int n = 0;
+			for (char* a : men) At<char*>(list, (n++) * kMemberSize + kMemberActor) = a;
+			At<char*>(group, kGroupMembers + kArrayData) = list;
+			At<UInt32>(group, kGroupMembers + kArrayCount) = UInt32(n);
+		};
+		auto life = [](char* a, UInt32 s) { At<UInt32>(a, kActorLifeState) = s; };
+		auto updateOf = [&](char* group) {
+			Sleep(130);
+			g_siteGroupUpdate(group, nullptr);
+		};
+		char* man0 = g_squadActor[0];
+		char* man2 = g_squadActor[2];
+		char* x0 = g_escX[0];
+		char* x1 = g_escX[1];
+		char* x2 = g_escX[2];
+		for (int i = 0; i < 3; i++) {
+			memcpy(g_escX[i], man2, sizeof(g_escX[i]));
+			At<UInt32>(g_escX[i], kFormRefId) = 0xFF000D01 + UInt32(i);
+			At<char*>(g_escX[i], kStubActorController) = nullptr;
+			life(g_escX[i], 0);
+		}
+		char* groupB = g_escGroups[0];
+		char* groupC = g_escGroups[1];
+		char* groupD = g_escGroups[2];
+		char* groupE = g_escGroups[3];   // version 41
+		for (int i = 0; i < 4; i++) memcpy(g_escGroups[i], g_group, sizeof(g_escGroups[i]));
+		char* st1 = At<char*>(g_squadCtl[1], kControllerState);
+		char* st2 = At<char*>(g_squadCtl[2], kControllerState);
+		char* proc1 = At<char*>(man1, kActorProcess);
+		const float clock = At<float>(kGameClock);
+		const float stamp1 = At<float>(st1, kStateHitStamp), strength1 = At<float>(st1, kStateStrength);
+		const float strength2 = st2 ? At<float>(st2, kStateStrength) : 0.f;
+		At<float>(st1, kStateStrength) = 50.f;
+		if (st2) At<float>(st2, kStateStrength) = 80.f;
+		At<char*>(man1, kActorProcess) = g_f10Proc0;
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		put(man1, 800.f, 0.f, 0.f);
+		g_f10Health[1] = 100.f;
+		Check("with bNoGiveWay 0 in every block before, nothing of the escape ran but version 41's keeping away in (10b)",
+			lines("f10 escape") == 1 && lines("f10 escape keeps away: ") == 1);
+		g_rvRecords.clear();
+		load();
+		const int cands = lines("rival: candidate 0011AA02 (");
+		const int aways = lines("rival: 0011AA02 got away (");
+		const char* decision = "f10 escape decision: ";
+
+		// (11a) bNoGiveWay 1: the Jackal, who gave way on the odds in every block before, fights; a group of two that loses
+		// one, and a group of three that loses two, give no decision
+		ini40("\r\nfEscapeChance = 0", "");
+		Check("NVCombat.log: version 40's settings line",
+			lines("settings: F10 no flight (version 40): bNoGiveWay 1 (a full-mode man of confidence 1 to 3 never gives way on "
+				"the odds; only a rival's escape), sGiveWayKinds \"civilian,brahmin,critter\"; the weak man's escape: iEscapeGroup 3, "
+				"fEscapeLosses 0.33, fEscapeChance 0.00, fEscapeGap 300 s, fEscapeTime 60 s, fEscapeAway 3500 units, fEscapeRun "
+				"3000 units, fEscapeTry 6 s") == 1 &&
+			lines("settings: F10 no flight (version 40): bNoGiveWay 0 (a full-mode man of confidence 1 to 3 gives way on the "
+				"odds, as in version 38)") >= 1);
+		Check("NVCombat.log: sGiveWayKinds names kinds the test's table does not have",
+			lines("f10 (the settings were read): sGiveWayKinds: 0 kinds still give way on the odds (none); not kinds of the table: "
+				"civilian, brahmin, critter") >= 1);
+		update();
+		Check("bNoGiveWay 1: the Jackal (confidence 3) fights; the verdict line names version 38's mode",
+			!RatioAt(1, st1) && lines("f10: 0011AA02 (jackal, reposition via picked entry (version 38: full); confidence 3 (4 read "
+				"as 3), his value 4, his form's 4) at frame ") >= 1 && lines("rival: candidate 0011AA02 (") == cands);
+		ini40("\r\nfEscapeChance = 1", "");
+		tick();
+		members(g_group, g_escMembers[0], { man1, x0 });
+		update();
+		life(x0, 2);
+		update();
+		update();
+		Check("a group of two that loses a man: no decision", lines(decision) == 0);
+		load();
+		tick();
+		life(x0, 0);
+		members(g_group, g_escMembers[0], { man1, x0, x1 });
+		update();
+		life(x0, 2);
+		life(x1, 2);
+		update();
+		update();
+		Check("a group of three with one man left: no decision", lines(decision) == 0 && lines("f10 escape: 0011AA02 (") == 0);
+
+		// group A of four men (the Ranger is no NPC record here): the Jackal, the robot and two extra men; the two die
+		auto readyA = [&]() {
+			load();
+			tick();
+			life(x0, 0);
+			life(x1, 0);
+			members(g_group, g_escMembers[0], { man0, man1, man2, x0, x1 });
+			update();
+			life(x0, 2);
+			life(x1, 2);
+			update();
+			update();
+		};
+		// (11b) the weakest man of confidence 4 (his form's 3, so his 4 is not read as 3): his own no spends the decision. Version
+		// 38 gives a full-mode kind of confidence 4 the mode reposition (ModeFor), so the first of his own reasons is the mode.
+		g_f10FormConf[4] = 3;
+		readyA();
+		update();
+		Check("a group of four that lost two, its weakest man of confidence 4: one decision, no, and it is spent",
+			lines(decision) == 1 && lines("(peak 4, 2 men now) at frame ") == 1 && lines(": its weakest man 0011AA02 (jackal, "
+				"value 50; the others 80 to 80) -> no (not a full-mode kind); the group's draw ") == 1 &&
+			lines("f10 escape: 0011AA02 (") == 0);
+		g_f10FormConf[4] = 4;
+
+		// (11c) iMax 0: no free slot
+		ini40("\r\nfEscapeChance = 1", "\r\niMax = 0");
+		readyA();
+		Check("no free rival slot: no start; the decision is spent", lines(decision) == 2 &&
+			lines(" -> no (no rival slot); the group's draw ") == 1 && lines("f10 escape: 0011AA02 (") == 0);
+
+		// (11d) the draw over fEscapeChance: no start, and no second decision for the group
+		ini40("\r\nfEscapeChance = 0.00001", "");
+		readyA();
+		update();
+		update();
+		Check("the group's draw over fEscapeChance: no start, one decision only", lines(decision) == 3 &&
+			lines(" -> no (the draw); the group's draw ") == 1 && lines("f10 escape: 0011AA02 (") == 0);
+
+		// (11e) the start: the weakest man of a ready group, a free slot, the draw under fEscapeChance 1
+		ini40("\r\nfEscapeChance = 1", "");
+		readyA();
+		const int ends0 = lines("f10 escape: 0011AA02's escape ends at frame ");
+		Check("the escape starts: the decision, the start line, the verdict \"give way (a rival's escape)\", the candidate; the "
+			"planner's call answers 1", lines(decision) == 4 && lines(" -> yes (it starts); the group's draw ") == 1 &&
+			lines("f10 escape: 0011AA02 (jackal; the weakest man of his group; 3 free rival slots) starts at frame ") == 1 &&
+			lines(", 800 units from the player: he gives way and is a candidate") == 1 &&
+			lines(" -> give way (a rival's escape): R ") == 2 &&   // version 41: one more, (10b)'s keeping away
+			lines("rival: candidate 0011AA02 (") == cands + 1 &&
+			RatioAt(0, st1));
+		Check("the squad log's f10 is 3 while the escape runs", lastRow("0011AA02")[43] == "3");
+
+		// (11f) while it runs, group B's weakest man (the Ranger keyed to the Jackal's base, an NPC record, his target the
+		// player) gets none: another escape runs, and B's decision is spent
+		char* base0 = At<char*>(man0, kRefBaseForm);
+		char* target0 = At<char*>(g_squadCtl[0], kControllerTarget);
+		const UInt32 vtbl0 = At<UInt32>(man0, 0);
+		At<char*>(man0, kRefBaseForm) = g_f10Base[1];
+		At<UInt32>(man0, 0) = kVtblCharacter;
+		At<char*>(g_squadCtl[0], kControllerTarget) = g_player;
+		life(x0, 0);
+		life(x1, 0);
+		life(x2, 0);
+		members(groupB, g_escMembers[1], { man0, x0, x1, x2 });
+		updateOf(groupB);
+		life(x0, 2);
+		life(x1, 2);
+		updateOf(groupB);
+		updateOf(groupB);
+		Check("group B while the Jackal's escape runs: its weakest man FF000A01 gets none (another escape runs); one decision",
+			lines(decision) == 5 && lines(": its weakest man FF000A01 (jackal, value ") == 1 &&
+			lines(" -> no (another escape runs); the group's draw ") == 1 && lines("f10 escape: FF000A01 (") == 0);
+
+		// the Jackal has no Flee goal (his plan's goal is not in the table): his away point turns at 2 s and 4 s, and at
+		// fEscapeTry (6 s) the escape is called off
+		for (int i = 0; i < 80 && lines("f10 escape: 0011AA02's escape ends at frame ") == ends0; i++) update();
+		Check("no Flee goal: the turns to 1 and 2, then the call-off at fEscapeTry; its end line with the distances",
+			lines("f10 escape: 0011AA02's away point turns to turn 1 (+40 degrees) at frame ") == 1 &&
+			lines("f10 escape: 0011AA02's away point turns to turn 2 (-40 degrees) at frame ") == 1 &&
+			lines("s: called off; no Flee goal within fEscapeTry (6 s) at the turns 0 to 2; he fights on; from the player 800 units "
+				"at the start, 800 at the nearest, 800 at the end") == 1 && !RatioAt(0, st1));
+
+		// (11g) group C ready after the escape: fEscapeGap (600 s) is not over
+		life(x0, 0);
+		life(x1, 0);
+		members(groupC, g_escMembers[2], { man0, x0, x1, x2 });
+		updateOf(groupC);
+		life(x0, 2);
+		life(x1, 2);
+		updateOf(groupC);
+		updateOf(groupC);
+		Check("group C after the escape: no start within fEscapeGap", lines(decision) == 6 &&
+			lines(" -> no (fEscapeGap); the group's draw ") == 1 && lines("f10 escape: FF000A01 (") == 0);
+		At<char*>(man0, kRefBaseForm) = base0;
+		At<UInt32>(man0, 0) = vtbl0;
+		At<char*>(g_squadCtl[0], kControllerTarget) = target0;
+		update();
+
+		// (11h) [Rival] iDebugMake 3 in a new fight of the Jackal, whose reference has an enable parent (so he stays in the
+		// world when he gets away): his escape is forced whatever his group and the gap
+		static char state1c[0x230];
+		memset(state1c, 0, sizeof(state1c));
+		At<char*>(state1c, kStateController) = g_squadCtl[1];
+		At<float>(state1c, kStateHitStamp) = clock - 1.f;
+		At<float>(state1c, kStateStrength) = 50.f;
+		At<char*>(g_squadCtl[1], kControllerState) = state1c;
+		g_rvParentOf = man1;
+		members(g_group, g_escMembers[0], { man0, man1, man2 });
+		update();
+		update();
+		ini40("\r\nfEscapeChance = 1\r\nfEscapeGap = 0", "\r\niDebugMake = 3\r\nfAwayNear = 5000\r\nfAwayFar = 9000");
+		update();
+		tick();
+		Check("iDebugMake 3: the nearest man judged in the last 5 s who may leave is named",
+			lines("rival debug: iDebugMake 3: 0011AA02, 800 units away, may leave: his escape starts at his next verdict") == 1);
+		update();
+		Check("iDebugMake 3: his escape starts at his next verdict, without a group's decision",
+			lines("f10 escape: 0011AA02 (jackal; forced by iDebugMake 3; 3 free rival slots) starts at frame ") == 1 &&
+			lines(decision) == 6 && RatioAt(0, state1c) && lines("rival: candidate 0011AA02 (") == cands + 2);
+
+		// his places at FindCombatLocation's call; one line per second and man, so a second lies between two calls
+		char place[kPlaceSize];
+		char* world = At<char*>(g_cellExt, kCellWorld);
+		auto home = [&](float x, float y) {
+			At<float>(man1, kActorStartPos) = x;
+			At<float>(man1, kActorStartPos + 4) = y;
+			At<float>(man1, kActorStartPos + 8) = 0.f;
+			At<char*>(man1, kActorStartSpace) = world ? world : g_cellExt;
+		};
+		auto within1 = [](float a, float b) { return fabsf(a - b) < 1.f; };
+		g_fleeBranchStub = 3;                                 // cover near him: the engine's answer is not a door
+		home(3000.f, 1000.f);                                 // 3162 units from the player: under fEscapeAway
+		NewPlace(place);
+		bool taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("a near home is passed over: the away point at turn 0, 3000 units beyond him on the line from the player",
+			taken && within1(At<float>(place, 0), 3800.f) && within1(At<float>(place, 4), 0.f) && within1(At<float>(place, 8), 0.f) &&
+			lines("f10 escape place: 0011AA02 at frame ") == 1 && lines(": the away point at turn 0 (straight) at (3800, 0, 0), "
+				"3800 units from the player, 3000 from him; his home is nearer to the player than fEscapeAway; he is 800 units "
+				"from the player") == 1 && lines("the place he gets: the away point, turn 0 (a rival's escape)") == 1);
+		Sleep(2000);
+		update();
+		Check("no Flee goal 2 s after the start: turn 1",
+			lines("f10 escape: 0011AA02's away point turns to turn 1 (+40 degrees) at frame ") == 2);
+		NewPlace(place);
+		taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("the away point at turn 1: turned +40 degrees about him", taken && within1(At<float>(place, 0), 3098.1f) &&
+			within1(At<float>(place, 4), 1928.4f) && lines(": the away point at turn 1 (+40 degrees) at (3098, 1928, 0), 3649 units "
+				"from the player, 3000 from him;") == 1);
+		At<char*>(g_squadCtl[1], kControllerPlan) = g_planFlee;
+		update();
+		Check("his first Flee goal: its line; the turn's rule ends",
+			lines("f10 escape: 0011AA02's first Flee goal at frame ") == 1 && lines(" s after the start, 800 units from the "
+				"player") == 1);
+		Sleep(1010);
+		home(4000.f, 0.f);                                    // 4000 units from the player
+		NewPlace(place);
+		taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("a far home is taken", taken && within1(At<float>(place, 0), 4000.f) && within1(At<float>(place, 4), 0.f) &&
+			lines(": his home, 4000 units from the player (fEscapeAway 3500); he is 800 units from the player") == 1);
+		Sleep(1010);
+		g_fleeBranchStub = 2;                                 // a door's far side
+		NewPlace(place);
+		At<float>(state1c, kStateDoorStamp) = 0.f;
+		taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("a door outdoors is taken; the door is not shut for him", taken && At<float>(state1c, kStateDoorStamp) == 0.f &&
+			lines(": a door (the engine's); he is 800 units from the player") == 1);
+		Sleep(1010);
+		At<char*>(man1, kRefParentCell) = g_cellIn;           // indoors
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		g_fleeDoorSpace = g_cellExt2;
+		NewPlace(place);
+		taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("a door indoors is taken", taken && At<char*>(place, kPlaceSpace) == g_cellExt2 &&
+			lines(": a door (the engine's); he is ") == 2);
+		g_fleeDoorSpace = nullptr;
+		Sleep(1010);
+		g_fleeBranchStub = 3;
+		NewPlace(place);
+		taken = FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		update();
+		Check("indoors without a door: refused for this pass, FindCombatLocation is told it failed; the escape still runs (no end "
+			"line; the squad log's f10 3)", !taken &&
+			lines(": refused, indoors without a door: no place in this pass, he fights on") == 1 &&
+			lines("the place he gets: none, FindCombatLocation is told it failed: he fights on until the next pass (a rival's "
+				"escape: indoors without a door)") == 1 && lastRow("0011AA02")[43] == "3" &&
+			lines("f10 escape: 0011AA02's escape ends at frame ") == ends0 + 1);
+		At<char*>(man1, kRefParentCell) = g_cellExt;
+		home(4000.f, 0.f);
+
+		// the fourth way: in view beyond fEscapeAway he stays (and F7's three ways keep him: fAwayNear 5000); out of view he
+		// gets away
+		put(man1, 0.f, 4000.f, 0.f);
+		tick();
+		Check("in view 4000 units away: he stays", lines("rival: 0011AA02 got away (") == aways &&
+			lines("f10 escape: 0011AA02's escape ends at frame ") == ends0 + 1);
+		put(man1, 4000.f, 0.f, 0.f);
+		tick();
+		Check("out of view beyond fEscapeAway: he gets away by the fourth way; the end line with his distances",
+			lines("rival: 0011AA02 got away (out of view, beyond fEscapeAway (a rival's escape)): slot 0, Cur (") == 1 &&
+			lines("rival: 0011AA02 got away (") == aways + 1 &&
+			lines("s: he got away; out of view, beyond fEscapeAway (a rival's escape); from the player 800 units at the start, "
+				"800 at the nearest, 4000 at the end") == 1 &&
+			lines("rival: Cur's original 0011AA02 has the enable parent 16020914; it is not put away and stays in the world") >= 3);
+		update();
+		update();
+		Check("he stays in the world: his next verdicts keep the escape's (the squad log's f10 3; the planner's call answers 1)",
+			lastRow("0011AA02")[43] == "3" && RatioAt(0, state1c));
+		Sleep(1010);
+		NewPlace(place);
+		FleeAt(kSiteFleePlaceFind, state1c, g_path26, place, 12);
+		Check("his place line says he got away and stays in the world",
+			lines(" (he got away and stays in the world): ") == 1);
+		At<char*>(g_squadCtl[1], kControllerPlan) = g_plan[1];
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		put(man1, 800.f, 0.f, 0.f);
+		g_fleeBranchStub = 0;
+
+		// (11h2) version 41 (F11, "Version 41, to build", step 2): Cur's record is away and his original stays in the world. A
+		// new fight with the player as his target: he keeps away; with another target he is judged as before; no candidate,
+		// no message. A ready group with him in it picks its weakest man among the others.
+		tick();                                               // the copy of the staying originals is written at the tick
+		const char* keptLine = "f10 escape keeps away: 0011AA02 (jackal) at frame ";
+		const int kept0 = lines(keptLine), keptVerdicts0 = lines(": none -> give way (a rival's escape): R ");
+		const int cands41 = lines("rival: candidate 0011AA02 ("), hud41 = g_hudCalls;
+		static char state1d[0x230], state1e[0x230];
+		auto fight = [&](char* s) {
+			memset(s, 0, 0x230);
+			At<char*>(s, kStateController) = g_squadCtl[1];
+			At<float>(s, kStateHitStamp) = clock - 1.f;
+			At<float>(s, kStateStrength) = 50.f;
+			At<char*>(g_squadCtl[1], kControllerState) = s;
+		};
+		fight(state1d);
+		update();
+		update();
+		Check("(11h2) a new fight, his target the player: he keeps away (its line once; the verdict \"give way (a rival's "
+			"escape)\"; the squad log's f10 3; the planner's call answers 1)", lines(keptLine) == kept0 + 1 &&
+			lines(": he is Cur's original, whose record is away; 800 units from the player") >= 2 &&
+			lines(": none -> give way (a rival's escape): R ") == keptVerdicts0 + 1 && lastRow("0011AA02")[43] == "3" &&
+			RatioAt(0, state1d));
+		g_fleeBranchStub = 3;                                 // cover near him: the engine's answer is not a door
+		NewPlace(place);
+		taken = FleeAt(kSiteFleePlaceFind, state1d, g_path26, place, 12);
+		g_fleeBranchStub = 0;
+		Check("(11h2) his place: the escape's away point, and the line says he stays in the world", taken &&
+			lines(" (he got away and stays in the world): the away point at turn 0 (straight) at (3800, 0, 0)") == 1);
+		fight(state1e);
+		At<char*>(g_squadCtl[1], kControllerTarget) = x2;
+		update();
+		update();
+		Check("(11h2) a new fight with another target: he is judged as before (no escape's verdict, no line)",
+			lines(keptLine) == kept0 + 1 && lastRow("0011AA02")[43] != "3" && !RatioAt(0, state1e));
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		update();
+		Check("(11h2) the player his target again in the same fight: he keeps away, and its line comes at this first such verdict "
+			"of the fight", lines(keptLine) == kept0 + 2 && RatioAt(0, state1e));
+		Check("(11h2) he is no candidate and gets no message", lines("rival: candidate 0011AA02 (") == cands41 &&
+			g_hudCalls == hud41);
+		// group E of four men: he (value 50, the lowest), the robot (80) and two extra men; the two die. He is not ranked:
+		// the robot is the group's weakest man and decides (he cannot become a rival)
+		const int decisions41 = lines(decision);
+		life(x0, 0);
+		life(x1, 0);
+		members(groupE, g_escMembers[4], { man1, man2, x0, x1 });
+		updateOf(groupE);
+		life(x0, 2);
+		life(x1, 2);
+		updateOf(groupE);
+		updateOf(groupE);
+		Check("(11h2) a group of four with him that lost two: he is not ranked; its weakest man is the robot",
+			lines(decision) == decisions41 + 1 && lines(": its weakest man FF000A03 (robot, value 80; no other man ranked) -> no (he "
+				"cannot become a rival)") == 1 && lines("f10 escape: 0011AA02 (jackal; ") == 2);
+		life(x0, 0);
+		life(x1, 0);
+
+		// (11h3) version 41, second build (F11, "After the stopped first run, decided", item 2): his controller has no target at
+		// a new fight's first verdict. The player among his group's targets: he keeps away from that verdict on; the group's
+		// only target another actor, or no target: he is judged as his gang, and the line says so once. His target a creature
+		// with the teammate flag: he keeps away.
+		const char* judgedLine = "f10 escape judged as his gang: 0011AA02 (jackal) at frame ";
+		static char state1f[0x230], state1g[0x230], state1h[0x230], state1i[0x230];
+		char* const targets0 = At<char*>(g_targets, kTargetActor);
+		const UInt32 targetCount0 = At<UInt32>(g_group, kGroupTargets + kArrayCount);
+		g_f10PlayerStrength = 300.f;
+		At<char*>(g_targets, kTargetActor) = g_player;        // the group's targets: the player and the enemy
+		fight(state1f);
+		At<char*>(g_squadCtl[1], kControllerTarget) = nullptr;
+		const int keptA = lines(keptLine), judgedA = lines(judgedLine), noneEsc = lines(": none -> give way (a rival's escape): R ");
+		update();
+		Check("(11h3a) no target, the player among his group's targets: the first verdict line is \"none -> give way (a rival's "
+			"escape)\"; the \"keeps away\" line names no target and the player's side among the group's targets",
+			lines(": none -> give way (a rival's escape): R ") == noneEsc + 1 && lines(keptLine) == keptA + 1 &&
+			lines(": he is Cur's original, whose record is away; 800 units from the player; his target none; 2 targets of his group, "
+				"the player's side among them: yes") == 1 && lines(judgedLine) == judgedA);
+		const bool rowA = lastRow("0011AA02")[43] == "3";
+		// the engine gives his controller its target a moment later: the planner's call answers 1 at once, from this verdict
+		// (with no target the hook gives the engine's answer, as since version 30)
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		const bool ratioA = RatioAt(0, state1f);
+		Check("(11h3a) the squad log's f10 3; when his controller gets the player as its target, the planner's call answers 1 "
+			"from that first verdict", rowA && ratioA);
+		update();
+		update();
+		Check("(11h3a) the next verdicts: the line once", lines(keptLine) == keptA + 1 && lines(judgedLine) == judgedA &&
+			lastRow("0011AA02")[43] == "3" && RatioAt(0, state1f));
+		At<char*>(g_squadCtl[1], kControllerTarget) = nullptr;
+		update();
+		update();
+		Check("(11h3a) no target again in the same fight, the player still among the group's targets: he keeps away, no line",
+			lines(keptLine) == keptA + 1 && lines(judgedLine) == judgedA && lastRow("0011AA02")[43] == "3");
+		At<char*>(g_targets, kTargetActor) = nullptr;         // the group drops the player: judged as his gang, its line once
+		update();
+		update();
+		Check("(11h3a) the group drops the player in the same fight: judged as his gang, its line once with no target and the "
+			"player's side not among the group's targets", lines(judgedLine) == judgedA + 1 &&
+			lines(": he is Cur's original, whose record is away; his target none; 1 targets of his group, the player's side among "
+				"them: no") == 1 && lastRow("0011AA02")[43] != "3");
+		fight(state1g);                                       // (b) the group's only target the enemy
+		update();
+		update();
+		Check("(11h3b) no target, the group's only target another actor: judged as before, the line once",
+			lines(judgedLine) == judgedA + 2 && lines(keptLine) == keptA + 1 &&
+			lines(": he is Cur's original, whose record is away; his target none; 1 targets of his group, the player's side among "
+				"them: no") == 2 && lastRow("0011AA02")[43] != "3");
+		fight(state1h);                                       // (c) no target in the group
+		At<UInt32>(g_group, kGroupTargets + kArrayCount) = 0;
+		update();
+		update();
+		Check("(11h3c) no target and none in the group: judged as before, the line once", lines(judgedLine) == judgedA + 3 &&
+			lines(keptLine) == keptA + 1 && lines(": he is Cur's original, whose record is away; his target none; 0 targets of his "
+				"group, the player's side among them: no") == 1 && lastRow("0011AA02")[43] != "3");
+		At<UInt32>(g_group, kGroupTargets + kArrayCount) = targetCount0;
+		const UInt32 vtblX2 = At<UInt32>(x2, 0);              // (d) his target a creature with the teammate flag
+		const UInt8 mateX2 = At<UInt8>(x2, kActorTeammate);
+		At<UInt32>(x2, 0) = kVtblCreature;
+		At<UInt8>(x2, kActorTeammate) = 1;
+		fight(state1i);
+		At<char*>(g_squadCtl[1], kControllerTarget) = x2;
+		update();
+		update();
+		Check("(11h3d) his target a creature with the teammate flag: he keeps away; the line names it",
+			lines(keptLine) == keptA + 2 && lines(judgedLine) == judgedA + 3 && lines(": he is Cur's original, whose record is away; "
+				"800 units from the player; his target FF000D03; 1 targets of his group, the player's side among them: no") == 1 &&
+			lastRow("0011AA02")[43] == "3" && RatioAt(0, state1i));
+		At<UInt32>(x2, 0) = vtblX2;
+		At<UInt8>(x2, kActorTeammate) = mateX2;
+		At<char*>(g_targets, kTargetActor) = targets0;
+		g_f10PlayerStrength = -5.f;
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+
+		// (11h4) version 41, third build (F11, "After the second stopped run, decided", item 2; "Version 41, the third build",
+		// step 2): the staying original's place at FindCombatLocation's call, each case in a new fight with the player as his
+		// target. fAwayFar 6000 for these cases (9000 before and after); the engine's answer is cover near him. The man whose
+		// escape runs (f) is (11h)'s cases above, which this build leaves as they were.
+		auto ini41c = [&](int stay, int awayFar, int corner = -1) {   // version 41, fourth build: fCornerNear when 0 or more
+			char f[128], r[96], c[32] = "";
+			if (corner >= 0) _snprintf_s(c, sizeof(c), _TRUNCATE, "\r\nfCornerNear = %d", corner);
+			_snprintf_s(f, sizeof(f), _TRUNCATE, "\r\nfEscapeChance = 1\r\nfEscapeGap = 0\r\niEscapeStay = %d%s", stay, c);
+			_snprintf_s(r, sizeof(r), _TRUNCATE, "\r\niDebugMake = 3\r\nfAwayNear = 5000\r\nfAwayFar = %d", awayFar);
+			ini40(f, r);
+		};
+		auto ask = [&](char* s) {            // a second after the last ask: the place line is written at most once a second
+			Sleep(1010);
+			NewPlace(place);
+			return FleeAt(kSiteFleePlaceFind, s, g_path26, place, 12);
+		};
+		char* const outside = world ? world : g_cellExt;
+		auto placeAt = [&](float x, float y, char* space) {
+			return within1(At<float>(place, 0), x) && within1(At<float>(place, 4), y) && within1(At<float>(place, 8), 0.f) &&
+				At<char*>(place, kPlaceSpace) == space;
+		};
+		auto newFight = [&](char* s) {
+			fight(s);
+			update();
+			update();
+		};
+		const char* stayLine = "f10 escape place: 0011AA02 at frame ";
+		const char* tryGone = " gave no Flee goal; the next is ";
+		static char state1j[0x230], state1k[0x230], state1l[0x230], state1m[0x230], state1n[0x230], state1o[0x230],
+			state1p[0x230];
+		ini41c(1, 6000);
+		Check("(11h4) the settings line names iEscapeStay", lines("fEscapeTry 6 s; iEscapeStay 1 (the man who stays out: where "
+			"he stands when far or after three away points)") >= 1);
+		g_fleeBranchStub = 3;
+		const int kept4 = lines(keptLine), tries0 = lines(tryGone);
+		// (a) outdoors, 7000 units out, no home: where he stands at each call
+		put(man1, 7000.f, 0.f, 0.f);
+		newFight(state1j);
+		bool a1 = ask(state1j) && placeAt(7000.f, 0.f, outside);
+		bool a2 = ask(state1j) && placeAt(7000.f, 0.f, outside);
+		update();
+		Check("(11h4a) 7000 units out, his home refused: his own position at the first call and the next, fplace 10; the place "
+			"line and the flight line say \"where he stands\"", lines(keptLine) == kept4 + 1 && a1 && a2 &&
+			lastRow("0011AA02")[40] == "10" && lines(" (he got away and stays in the world): where he stands (7000 units from the "
+				"player, fAwayFar 6000); he is 7000 units from the player") == 2 &&
+			lines("the place he gets: where he stands (a rival's escape; he stays out)") >= 1 && lines(tryGone) == tries0);
+		// (b) 2000 units out, no Flee goal: straight, +40, -40, then his own position, which stays
+		put(man1, 2000.f, 0.f, 0.f);
+		newFight(state1k);
+		bool b0 = ask(state1k) && placeAt(5000.f, 0.f, outside);
+		bool b1 = ask(state1k) && placeAt(4298.1f, 1928.4f, outside);
+		bool b2 = ask(state1k) && placeAt(4298.1f, -1928.4f, outside);
+		bool b3 = ask(state1k) && placeAt(2000.f, 0.f, outside);
+		bool b4 = ask(state1k) && placeAt(2000.f, 0.f, outside);
+		Check("(11h4b) 2000 units out without a Flee goal: the away point straight, at +40, at -40, then where he stands, which "
+			"stays; a line for each try given up", b0 && b1 && b2 && b3 && b4 &&
+			lines(": the away point at turn 0 (straight) at (5000, 0, 0), 5000 units from the player, 3000 from him") >= 1 &&
+			lines(": the away point at turn 1 (+40 degrees) at (4298, 1928, 0)") == 1 &&
+			lines(": the away point at turn 2 (-40 degrees) at (4298, -1928, 0)") == 1 &&
+			lines(": the away point at turn 0 gave no Flee goal; the next is the away point at turn 1") == 1 &&
+			lines(": the away point at turn 1 gave no Flee goal; the next is the away point at turn 2") == 1 &&
+			lines(": the away point at turn 2 gave no Flee goal; the next is where he stands") == 1 &&
+			lines(tryGone) == tries0 + 3 && lines(": where he stands (three away points gave no Flee goal); he is 2000 units from "
+				"the player") == 2);
+		// (c) a new fight: straight again; asked with a Flee goal the try is kept; without one, the next
+		newFight(state1l);
+		bool c0 = ask(state1l) && placeAt(5000.f, 0.f, outside);
+		At<char*>(g_squadCtl[1], kControllerPlan) = g_planFlee;
+		bool c1 = ask(state1l) && placeAt(5000.f, 0.f, outside);
+		At<char*>(g_squadCtl[1], kControllerPlan) = g_plan[1];
+		bool c2 = ask(state1l) && placeAt(4298.1f, 1928.4f, outside);
+		Check("(11h4c) a new fight starts straight again; asked again with a Flee goal the try is kept, without one the next",
+			c0 && c1 && c2 && lines(tryGone) == tries0 + 4);
+		// (d) indoors without a door: his own position, and the call answers that a place was found
+		newFight(state1p);
+		At<char*>(man1, kRefParentCell) = g_cellIn;
+		bool d0 = ask(state1p) && placeAt(2000.f, 0.f, g_cellIn);
+		At<char*>(man1, kRefParentCell) = g_cellExt;
+		Check("(11h4d) indoors without a door: his own position in his cell; the call answers that a place was found",
+			d0 && lines(": where he stands (indoors without a door); he is -1 units from the player") == 1);
+		// (e) his home passing the check, 4000 from the player: his home, as before
+		home(4000.f, 0.f);
+		newFight(state1m);
+		bool e0 = ask(state1m) && placeAt(4000.f, 0.f, outside);
+		Check("(11h4e) his home passing the home check, 4000 from the player: his home, as before", e0 &&
+			lines(" (he got away and stays in the world): his home, 4000 units from the player (fEscapeAway 3500); he is 2000 "
+				"units from the player") == 1);
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		// (g) iEscapeStay 0: the second build's answers in (a), (b) and (d)
+		ini41c(0, 6000);
+		put(man1, 7000.f, 0.f, 0.f);
+		newFight(state1n);
+		bool g0 = ask(state1n) && placeAt(10000.f, 0.f, outside);
+		put(man1, 2000.f, 0.f, 0.f);
+		bool g1 = ask(state1n) && placeAt(5000.f, 0.f, outside);
+		bool g2 = ask(state1n) && placeAt(5000.f, 0.f, outside);
+		At<char*>(man1, kRefParentCell) = g_cellIn;
+		bool g3 = !ask(state1n);
+		At<char*>(man1, kRefParentCell) = g_cellExt;
+		Check("(11h4g) iEscapeStay 0: 7000 out the away point 3000 beyond him; 2000 out straight at every call, no try given up; "
+			"indoors without a door refused", g0 && g1 && g2 && g3 && lines(tryGone) == tries0 + 4 &&
+			lines(" (he got away and stays in the world): refused, indoors without a door: no place in this pass, he fights on") == 1);
+		// (h) iEscapeStay 2, 7000 units out: his home 7000 from the player when its refusal is "not farther"; his own position
+		// when the refusal is another (his start in another cell)
+		ini41c(2, 6000);
+		put(man1, 7000.f, 0.f, 0.f);
+		home(0.f, 7000.f);
+		newFight(state1o);
+		bool h0 = ask(state1o) && placeAt(0.f, 7000.f, outside);
+		At<char*>(man1, kActorStartSpace) = g_cellIn;
+		bool h1 = ask(state1o) && placeAt(7000.f, 0.f, outside);
+		Check("(11h4h) iEscapeStay 2: his home in the place of where he stands when its refusal is \"not farther\" and it lies "
+			"7000 from the player; his own position when the refusal is another", h0 && h1 &&
+			lines(": his home, 7000 units from the player (iEscapeStay 2, in the place of where he stands: 7000 units from the "
+				"player, fAwayFar 6000; fEscapeAway 3500)") == 1);
+
+		// (11h5) version 41, fourth build (F11, "After the stopped sitting, decided", item 2; "Version 41, the fourth build",
+		// step 2): the cornered man, fCornerNear 1000 (the default). Each case in a new fight with the player as his target.
+		static char state1q[0x230], state1r[0x230], state1s[0x230], state1t[0x230], state1u[0x230];
+		const char* cornLine = "f10 escape cornered: 0011AA02 at frame ";
+		const char* cornVerdict = "fight -> fight (a rival's escape: cornered): R ";
+		const char* cornPlace = " (he got away and stays in the world): refused, cornered: no place in this pass, he fights on; "
+			"he is ";
+		ini41c(1, 6000);
+		Check("(11h5) the settings line names fCornerNear", lines("; iEscapeStay 1 (the man who stays out: where he stands when "
+			"far or after three away points); fCornerNear 1000 units (where he would stand nearer to the player, he is cornered "
+			"and fights)") >= 1);
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		const int starts5 = lines(") starts at frame "), msgs5 = lines("rival message:"), cands5 = lines("rival: candidate 0011AA02"),
+			judged5 = lines(judgedLine);
+		// (a) 2000 units out: straight, +40, -40, his own position; then the player 400 units from him and the place asked again
+		put(man1, 2000.f, 0.f, 0.f);
+		newFight(state1q);
+		bool qa = ask(state1q) && ask(state1q) && ask(state1q) && ask(state1q) && placeAt(2000.f, 0.f, outside);
+		put(man1, 400.f, 0.f, 0.f);
+		const bool qCall = ask(state1q);
+		update();
+		update();
+		Check("(11h5a) 2000 out: the three away points and where he stands; then 400 units from the player the call answers 0, "
+			"the cornered line once with 400 units, the place line says \"refused, cornered\", the verdict \"fight (a rival's "
+			"escape: cornered)\", fplace 8, f10 0, the planner's call answers 0", qa && !qCall && lines(cornLine) == 1 &&
+			lines(": where he would stand the player is 400 units from him (fCornerNear 1000); he fights for the rest of this "
+				"fight") == 1 && lines(cornPlace) == 1 && lines(cornVerdict) == 1 && lastRow("0011AA02")[40] == "8" &&
+			lastRow("0011AA02")[43] == "0" && !RatioAt(0, state1q));
+		NewPlace(place);
+		FleeAt(kSiteFleePlaceFind, state1q, g_path26, place, 12);
+		update();
+		Check("(11h5a) asked again in the same fight: no second cornered line, no place line, the verdict stays",
+			lines(cornLine) == 1 && lines(cornPlace) == 1 && lines(cornVerdict) == 1 && lastRow("0011AA02")[43] == "0" &&
+			!RatioAt(0, state1q));
+		// (b) a new fight after (a): he keeps away again, the straight point first
+		const int keptB = lines(keptLine);
+		newFight(state1r);
+		bool rb = ask(state1r) && placeAt(3400.f, 0.f, outside);
+		Check("(11h5b) a new fight: \"give way (a rival's escape)\" again and the straight point", rb &&
+			lines(keptLine) == keptB + 1 && lastRow("0011AA02")[43] == "3" && RatioAt(0, state1r) && lines(cornLine) == 1);
+		// (d) a fight that starts 300 units from the player: three away points, cornered at the fourth ask
+		put(man1, 300.f, 0.f, 0.f);
+		newFight(state1s);
+		bool sd = ask(state1s) && ask(state1s) && ask(state1s);
+		const bool sCall = ask(state1s);
+		update();
+		Check("(11h5d) 300 units out: three away points, cornered at the fourth ask", sd && !sCall && lines(cornLine) == 2 &&
+			lines(": where he would stand the player is 300 units from him (fCornerNear 1000)") == 1 &&
+			lines(cornVerdict) == 2 && lastRow("0011AA02")[43] == "0");
+		// (c) none of this started an escape, noted a candidate, wrote a rival message or a "judged as his gang" line
+		Check("(11h5c) the cornered man starts no escape, is no candidate, gets no message and no \"judged as his gang\" line",
+			lines(") starts at frame ") == starts5 && lines("rival message:") == msgs5 &&
+			lines("rival: candidate 0011AA02") == cands5 && lines(judgedLine) == judged5);
+		// (e) fCornerNear 0: the third build's answers in (a) and (d)
+		ini41c(1, 6000, 0);
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		Check("(11h5e) the settings line says fCornerNear 0 is off", lines("fCornerNear 0 units (off)") >= 1);
+		put(man1, 2000.f, 0.f, 0.f);
+		newFight(state1t);
+		bool ta = ask(state1t) && ask(state1t) && ask(state1t) && ask(state1t);
+		put(man1, 400.f, 0.f, 0.f);
+		bool tb = ask(state1t) && placeAt(400.f, 0.f, outside);
+		put(man1, 300.f, 0.f, 0.f);
+		newFight(state1u);
+		bool ua = ask(state1u) && ask(state1u) && ask(state1u) && ask(state1u) && placeAt(300.f, 0.f, outside);
+		update();
+		Check("(11h5e) fCornerNear 0: where he stands at 400 and 300 units, no cornered line", ta && tb && ua &&
+			lines(cornLine) == 2 && lastRow("0011AA02")[43] == "3");
+		// back to (11h3)'s state for (11i)
+		ini41c(1, 9000);
+		At<char*>(man1, kActorStartSpace) = nullptr;
+		put(man1, 800.f, 0.f, 0.f);
+		g_fleeBranchStub = 0;
+		At<char*>(g_squadCtl[1], kControllerState) = state1i;
+		const int kept11i = lines(keptLine);
+
+		// (11i) his return: the escort's spawn gives a reference of another base, which is removed in the same tick
+		const int failedNow = lines("rival FAILED");
+		g_rvSpawnWrong = g_rvSpawned + 1;
+		walk();
+		for (int i = 0; i < 6 && lines("rival: Cur returns (") < 4; i++) tick();
+		g_rvSpawnWrong = -1;
+		const UInt32 rivalId = 0xFF000C01 + UInt32(g_rvSpawned - 2), escortId = rivalId + 1;
+		char want[160];
+		_snprintf_s(want, sizeof(want), _TRUNCATE, "rival FAILED: the spawn of an escort (base 001689D0): the function gave a "
+			"reference that is not an NPC of that base; %08X (its base ", escortId);
+		char disable[32], mark[32];
+		_snprintf_s(disable, sizeof(disable), _TRUNCATE, "%08X: Disable", escortId);
+		_snprintf_s(mark, sizeof(mark), _TRUNCATE, "%08X: MarkForDelete", escortId);
+		Check("a rejected spawn: Disable and MarkForDelete in the same tick, and the FAILED line says so",
+			lines(want) == 1 && lines(") is disabled and marked for delete") == 1 && sent(disable) == 1 && sent(mark) == 1 &&
+			lines("rival FAILED") == failedNow + 1);
+		Check("the return line: no escort, the player's health and whether his fight was quiet",
+			lines("; escorts 0 of 1: none; weapon 000E3778 (rank 1, with its list); the player's health ") == 1 &&
+			lines(", his fight quiet") >= 1);
+		// version 41: from the return on his original is an ordinary man
+		fight(state1d);
+		update();
+		update();
+		Check("(11i) version 41: after the return his original, in a new fight with the player, is judged as before",
+			lines(keptLine) == kept11i && lastRow("0011AA02")[43] != "3" && !RatioAt(0, state1d));
+
+		// (11j) his combat target at the first tick with a controller
+		char* rv = g_rvActor[g_rvSpawned - 2];
+		At<char*>(g_rvCtl[g_rvSpawned - 2], kControllerTarget) = g_player;
+		tick();                                               // the checks a tick after the spawn
+		put(rv, 0.f, -1000.f, 0.f);
+		tick();                                               // within fEngage: StartCombat gives him a controller
+		tick();
+		// (the earlier returns logged their target "none" and their killer "none": no controller target, no killer set)
+		const int targets = lines("rival: Cur's combat target at his first tick with a combat controller (");
+		Check("the rival's combat target at his first tick with a combat controller: the player (the test's player has ID 0 "
+			"and no base), once", lines("rival: Cur's combat target at his first tick with a combat controller (1000 units from "
+				"the player): 00000000 (base 00000000, \"\"), the player") == 1 && lines(": none") >= 1);
+
+		// (11k) a returned rival's party: the Jackal's actor stands in for the returned rival (his reference ID is the rival's,
+		// a returned rival under iRankMax); group D is he and one escort, the escort dies: he starts, as his group's last man
+		At<UInt32>(man1, kFormRefId) = rivalId;
+		life(x0, 0);
+		members(groupD, g_escMembers[3], { man1, x0 });
+		updateOf(groupD);
+		life(x0, 2);
+		updateOf(groupD);
+		updateOf(groupD);
+		char rivalWeakest[96], rivalStart[128];
+		_snprintf_s(rivalWeakest, sizeof(rivalWeakest), _TRUNCATE, ": its weakest man %08X (jackal, value 50, a returned rival "
+			"under iRankMax; no other man ranked) -> yes (it starts)", rivalId);
+		_snprintf_s(rivalStart, sizeof(rivalStart), _TRUNCATE, "f10 escape: %08X (jackal; the weakest man of his group; his own "
+			"slot, a returned rival under iRankMax) starts at frame ", rivalId);
+		Check("a returned rival's party of two that lost its escort: he is the weakest and starts in his own slot",
+			lines(decision) == 8 && lines("(peak 2, 1 men now) at frame ") == 1 && lines(rivalWeakest) == 1 &&
+			lines(rivalStart) == 1);
+		At<UInt32>(man1, kFormRefId) = 0x0011AA02;
+		Sleep(10200);                                         // the "f10 test:" line comes every 10 s
+		update();
+		Check("NVCombat.log: the \"f10 test:\" line counts the starts and the decisions without a start by reason",
+			lines("; rivals' escapes started 3; groups' decisions 8, without a start for the weakest man may not leave 2, no slot "
+				"1, another running 1, fEscapeGap 1, the draw 1") >= 1);
+
+		// his killer at his death
+		At<char*>(rv, kActorKiller) = g_player;
+		At<UInt32>(rv, kActorLifeState) = 1;
+		tick();
+		Check("his death: the killer the engine recorded, the player",
+			lines("rival: Cur's killer as the engine recorded it: 00000000 (base 00000000, \"\"), the player") == 1);
+		tick();
+		Check("the target is logged once per return", lines("rival: Cur's combat target at his first tick with a combat "
+			"controller (") == targets);
+		tick();
+		tick();
+		g_rvParentOf = nullptr;
+		members(g_group, g_squadMembers, { g_squadActor[0], g_squadActor[1], g_squadActor[2] });
+		At<char*>(g_squadCtl[1], kControllerState) = st1;
+		At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+		At<float>(st1, kStateHitStamp) = stamp1;
+		At<float>(st1, kStateStrength) = strength1;
+		if (st2) At<float>(st2, kStateStrength) = strength2;
+		At<char*>(man1, kActorProcess) = proc1;
+		Check("version 40 wrote no squad fault", lines("SQUAD FAULT ") == 0);
+	}
 
 	// ---- the scene back
 	At<UInt32>(man1, kFormRefId) = id1;
@@ -5132,7 +5912,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		log.find("weight: first call after a break at frame") != std::string::npos &&
 		log.find("weight: seated at frame") != std::string::npos);
 	// version 11
-	Check("log: version 38", log.find("NVCombat 38, built") != std::string::npos);
+	Check("log: version 41", log.find("NVCombat 41, built") != std::string::npos);
 	// version 28: the five code places are logged, both sight hooks are in, and the setting's name was read
 	Check("log: the sight formula's call installed, its frame read, the radius patched",
 		log.find("sight: the formula's call installed; the looker and the target are read from its caller's frame") !=
@@ -6087,7 +6867,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "squad: Advance's go-on test for group") == 1 &&
 					Count(log, "the group has 3 now (2 with a gun, the highest detection level 80)") == 1);
 				Check("NVCombat.log: version 23's lines at load and after all plugins loaded",
-					Count(log, "NVCombat 38,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
+					Count(log, "NVCombat 41,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
 					Count(log, "after all plugins loaded: Advance's go-on test still points at NVCombat") == 1 &&
 					Count(log, "Advance's start test is not the plugin's") == 0);
 			}
@@ -6284,7 +7064,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "clock: t ") >= 1 && Count(log, " = unix ms ") == Count(log, "clock: t ") &&
 					Count(log, " local (read within ") == Count(log, "clock: t "));
 				Check("NVCombat.log: version 25 at load: the gate's code as read, the call installed, the settings line",
-					Count(log, "NVCombat 38,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
+					Count(log, "NVCombat 41,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
 					Count(log, "settings: weigh on sight 1, men who fled stay weighed 0") >= 1 &&
 					Count(log, "settings: weigh on sight 0, men who fled stay weighed 1 (for 2.0 s") >= 1);
 			}

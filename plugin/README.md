@@ -7,8 +7,10 @@ the start and the stop; from version 11 step M3, the turn toward the direction o
 designs, the numbers and the engine facts
 are in those files; this file says how to build, install, switch stages and read the logs.
 
-State (2026-12-17): version 38 is the DLL in the frozen needs-on profile (`[NoDelete] MU Hardcore Performance Needs
-On` of the FNV Wild Card copy) and the DLL of release 0.38.0. The packaged files and their texts are in `release/`.
+State (2026-12-21): version 41 (its fourth build, SHA-256 95A3EE5A...) is the DLL in the frozen needs-on profile
+(`[NoDelete] MU Hardcore Performance Needs On` of the FNV Wild Card copy; freeze
+`reference/wildcard/modern-into-needs-on/freeze-20261221`) and the DLL of release 0.41.0. Releases 0.37.0 and 0.38.0
+shipped versions 37 and 38. The packaged files and their texts are in `release/`.
 The sections from "Version 7" on record each version as it was built; the newest is at the end.
 
 This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animlist.cpp`); see the last section.
@@ -2086,6 +2088,337 @@ without Stewie's inline, and the README of release 0.37.0 names Stewie's Tweaks 
   Novac, 2026-12-16): "rival: ready", rivals in play (Gage returned and died, Coral got away), "104326 camera frames,
   0 faults" (`MODLOG.md`, 2026-12-17).
 - Released as NVCombat 0.38.0 (`docs/publish-order.md`, C 1): the 0.37.0 files with this DLL.
+
+## Version 39 (2026-12-19): no flight in general combat, a rival's escape (F11)
+
+Ordered in `docs/feature-plan.md`, F11, "Version 39, to build" (steps 1 to 8, 10 to 12; step 9 waits for version 40).
+
+Why: in take 32 (`../showcase/play-20261217/fights/take32`) 76 of 215 men gave way on the odds, 75 of them never hit,
+and Flee was the goal of 6,468 rows. The decision of F11 is that fighters fight to the end and only a rival breaks off.
+
+- `[F10] bNoGiveWay` (0, as version 38): with 1 a man of a full-mode kind with confidence 1 to 3 gets mode reposition:
+  he never gives way on the odds; hurt under his kind's `recover` and in reach he repositions to cover or an ally.
+  Confidence 0 keeps full. `sGiveWayKinds` (`civilian,brahmin,critter`, at most 16 names) keeps full for those kinds;
+  names the table does not have are logged ("f10 (...): sGiveWayKinds: ...; not kinds of the table: ...").
+- A rival's escape (`fEscapeHealth` 0.5, `fEscapeNerve` 1, `fEscapeChance` 0.35, `fEscapeGap` 180 s, `fEscapeTime`
+  60 s, `fEscapeMinPlace` 2500): with `bNoGiveWay` 1 one man at a time may still give way, as a rival's candidate. He
+  must be of a kind whose version 38 mode is full, confidence 1 to 3, high process, fighting the player or a teammate,
+  not held by a script's fight or a last stand, hit in this fight, health under `fEscapeHealth`, R under his kind's
+  nerve x fConf x `fEscapeNerve` x (1 + fNerveSpread x u) (no hurt factor). A rival slot must be free (or he is a
+  returned rival under iRankMax who holds his own), no escape may run, the last must have started `fEscapeGap` ago,
+  and his draw (fixed per man and fight) must be under `fEscapeChance`. One try per fight. Overrides: a script's 0,
+  then the last stand, then a running escape (over the rally and a script's fight).
+- His flight place: he is helpless (home first). A place of none, or cover or an ally nearer than `fEscapeMinPlace`,
+  is refused at the first call: FindCombatLocation is told it failed, the escape is called off (verdict "fight (a
+  rival's escape: no place far enough)") and he stays a man who gave way, so his next verdict ends the candidate. The
+  door is not shut for him. After `fEscapeTime` he is judged as a fighter for the rest of the fight.
+- Log: "f10 escape: <ref> (<kind>; health, hit in this fight; R under the threshold; the draw under fEscapeChance;
+  <slot>) starts at frame N: he gives way and is a candidate"; "f10 escape: <ref>'s escape ends at frame N after S s:
+  <he got away | he is dead | called off | fEscapeTime is over | a load>[; detail]". The "f10 test:" line adds
+  "rivals' escapes started N, refused (once per man and fight) for no slot, another running, fEscapeGap, the draw".
+  The verdict line names version 38's mode where bNoGiveWay changed it: "reposition via picked entry (version 38:
+  full)". The squad CSV's `f10` column is 3 while an escape runs.
+- `src/f10_math.h`: `ModeFor` takes the flag and the give-way kind; `kWhyEscape`, `kWhyEscapeOff`; `Overrides.escape`;
+  `EscapeCfg`, `EscapeIn`, `EscapeStart` (16 refusal reasons), `EscapeThreshold`, `EscapeDraw`, `EscapeTimeOver`,
+  `EscapePlaceOk`, `EscapeCalledOff`; `Man` keeps the escape's start, its once-per-fight flag and its end.
+- `src/config.h`: the eight keys; the INI reader keeps values up to 191 characters (48 before).
+- F7, "Open after 0.38.0", item 1 step 3: a reference the spawn check rejects is sent Disable and, made in the game
+  (FF), MarkForDelete in the same tick; the FAILED line ends "; <ref> (its base <id>) is disabled and marked for
+  delete".
+- F7, item 2 step 1 (logging only): "rival: <name>'s combat target at his first tick with a combat controller (N
+  units from the player): <ref (base, name)>"; at death "rival: <name>'s killer as the engine recorded it: ..." (the
+  actor's killer at +0xC0, written by Actor::Kill 0x89D900 at 0x89E79F); the return line ends "; the player's health
+  0.xx, his fight quiet|not quiet".
+- The co-save record (NVRV version 1), the doctrine table and its format are unchanged.
+- Tests: host, `ModeFor` with and without the flag, the confidence 3 man at R 0.1 (gives way in 38, fights in 39,
+  repositions hurt), the escape's conditions one at a time (17 cases), its threshold, draw, time and place answers, the
+  override order, the eight keys read, cut and at defaults, and the shipped INI. Stub (block 11): the settings line,
+  bNoGiveWay's fight, no slot, the escape's start and candidate, a second man refused, the "f10 test:" counts, a far
+  door taken, near cover refused and called off, home first in a new fight, the getaway, the rejected spawn removed,
+  the target, killer and return lines.
+- 2,395 checks (1,171 host, 1,224 stub), 0 failures, no compiler warning (`build/build39.log`).
+- The DLL: 463,360 bytes, SHA-256 starts AC626D53B02C11E3, staged in `dist/NVCombat`. Version 38 kept as
+  `build/prev/NVCombat.v38.dll` (454,144 bytes, AFC898D8B2ED8451).
+
+## Version 40 (2026-12-20): the weak man's escape (F11)
+
+Ordered in `docs/feature-plan.md`, F11, "Version 40, to build: the weak man's escape" (steps 1 to 8), from "The weak
+man's escape, decided".
+
+Why: version 39's rule picked men who were about to die (median 2.8 s to live in take32), and the engine's flight
+places kept a man within 3000 units of the player. Version 40 picks the weakest man of a group that has lost men, and
+sends him to a point away from the player.
+
+- `bNoGiveWay` 0 does what version 39 does with it; with `bNoGiveWay` 1 and `fEscapeChance` 0 no escape starts. No
+  hook site was added or changed.
+- The group: `F10Walk` notes each group once per update with its men (members that are NPC records and not dead), its
+  peak, a seed, and whether a returned rival under iRankMax is among them. A record not seen for 30 s is made new.
+  Ready: a peak of at least `iEscapeGroup` (3), lost at least `fEscapeLosses` (0.33) of the peak, two men or more
+  left; a returned rival's party is ready from a peak of 2 and may be down to its last man.
+- The decision, once per group and fight, at the first verdict of the group's weakest man after the group is ready:
+  the weakest is the own-slot returned rival when there is one, else the lowest strength at full health (the state's
+  strength over the health share, at least 0.05), equal values to the lower reference ID; a man without a value (not
+  above 0) and a creature are not ranked. His own no spends the decision (he cannot become a rival, not a full-mode
+  kind by version 38, confidence not 1 to 3, a script's fight, his last stand, he had one in this fight); not ready
+  leaves it open (not in high process, another target, no man ranked, the group not ready); the counted ones spend it
+  (`fEscapeChance` 0, no slot, another runs, `fEscapeGap` 600 s, the group's draw at or over `fEscapeChance` 0.5).
+  The draw is fixed for a group and a fight.
+- His place at FindCombatLocation's call: a door the engine found, indoors and outdoors; outdoors his home when it
+  passes the home check and lies at least `fEscapeAway` (3500) from the player; else the away point, `fEscapeRun`
+  (3000) beyond him on the line from the player through him, at his height (a man on the player's spot runs along the
+  player's look). Indoors without a door, without the engine's answer or without the player in his space: no place in
+  this pass (FindCombatLocation is told it failed; he fights on until the next pass). The direct flee's call keeps
+  version 39's way. `fEscapeMinPlace`'s refusal is gone.
+- The turn's rule: 2 s after the start or the last turn without a Flee goal the away point turns by +40, then -40
+  degrees; no Flee goal within `fEscapeTry` (6 s) of the start calls the escape off (he fights on); a Flee goal seen
+  once ends the rule.
+- The fourth way to get away, only for the man whose escape runs: out of view and farther than `fEscapeAway`
+  (`AwayName` 7, "out of view, beyond fEscapeAway (a rival's escape)"). F7's three ways stand for every candidate. A
+  man who got away and stays in the world (an enable parent) keeps the escape's verdict for the rest of the fight.
+- `[Rival] iDebugMake` 3: each change to 3 starts an escape at the next verdict of the nearest man within 4000 units
+  whom F10 judged in the last 5 s and who may leave, whatever his group, the gap and the draw; a slot must be free.
+  "rival debug: iDebugMake 3: <ref>, N units away, may leave: his escape starts at his next verdict".
+- Log (`[F10] bLog` or `[Rival] bLog`): "f10 escape decision: group <ptr> (peak P, N men now) at frame F: its weakest
+  man <ref> (<kind>, value V[, a returned rival under iRankMax]; the others L to H | no other man ranked) -> yes|no
+  (<reason>); the group's draw D, fEscapeChance C"; "f10 escape: <ref> (<kind>; the weakest man of his group | forced
+  by iDebugMake 3; <slots>) starts at frame F, N units from the player: ..."; "f10 escape place: <ref> at frame F[ (he
+  got away and stays in the world)]: a door (the engine's) | his home, N units from the player (fEscapeAway N) | the
+  away point at turn k (straight|+40 degrees|-40 degrees) at (x, y, z), N units from the player, 3000 from him[; his
+  home ...] | refused, <why>: no place in this pass, he fights on; he is N units from the player" (at most one per
+  second and man); "f10 escape: <ref>'s away point turns to turn k ..."; "f10 escape: <ref>'s first Flee goal at frame
+  F, S s after the start, N units from the player"; the end line adds "from the player N units at the start, N at the
+  nearest, N at the end". The "f10 test:" line: "rivals' escapes started N; groups' decisions N, without a start for
+  the weakest man may not leave N, no slot N, another running N, fEscapeGap N, the draw N". The squad CSV's `f10` is
+  3 while an escape runs and for a man who stays out.
+- `src/f10_math.h`: `EscapeCfg` (`chance`, `gap`, `time`, `group`, `losses`, `away`, `run`, `tryTime`); `Group`,
+  `GroupNote`, `GroupReady`, `GroupDraw`; `FullStrength`, `Ranked`, `Weakest`; `EscapeIn` rebuilt, `EscapeStart`
+  with 17 answers and `EscapeSpends`, `EscapeCountIndex`, `EscapeMayLeave`; `AwayPoint`, `EscapeTurn`,
+  `EscapeGotAway`; `Man` gets the turn, its time, "a Flee goal was seen", "got away, stays out" and "may leave".
+  `EscapeThreshold`, `EscapeDraw`, `EscapePlaceOk` are gone; `kWhyEscapeOff` reads "a rival's escape: no place".
+  `squad_math.h`: `kFleeAway` (9, "the away point"). `rival_math.h`: `kAwayEscape` (7).
+- `src/config.h` and the INI: `fEscapeHealth`, `fEscapeNerve`, `fEscapeMinPlace` out; `iEscapeGroup` (2 to 32),
+  `fEscapeLosses` (0 to 1), `fEscapeAway` (500 to 10000), `fEscapeRun` (500 to 8000), `fEscapeTry` (2 to 30) in;
+  `fEscapeChance` 0.5 and `fEscapeGap` 600 by default; `[Rival] iDebugMake` 0 to 3.
+- `tools/f10_flee_count.py` prints each escape's `dist` at its first and last `f10` 3 row; for take32 from 8538.0 its
+  numbers stay those of version 39 (20,772 rows, 215 actors, 76 with a give-way row, 75 not hit, Flee 6,468,
+  HideFromTarget under "fight" 1,281 rows of 42 actors, 1,184 without a gun).
+- The co-save record (NVRV version 1), the doctrine table and its format are unchanged.
+- Tests: host, a group's readiness at peaks 2, 3, 4, 5, 7 and 10 and a returned rival's party, the record made new
+  after 30 s and the oldest replaced, the draw, the strength at full health, the weakest (tie, dog, own slot, none),
+  `EscapeStart`'s 17 cases with whether each spends, `iDebugMake` 3's forced case, the away point at three turns and
+  along the look, the turn's rule and call-off, the fourth way, the eight keys read, cut, at defaults and in the
+  shipped INI. Stub (block 11): the settings line; no decision for a group of two and of three with one man left; a
+  group of four that lost two: its weakest of confidence 4 (no, spent), no slot, the draw over the chance (one
+  decision only), the start; another group's weakest while it runs; the turns and the call-off; a third group within
+  the gap; iDebugMake 3; the away point at turns 0 and 1, a near home passed over, a far home, a door outdoors and
+  indoors, indoors without a door refused while the escape runs; the first Flee goal; in view he stays, out of view
+  he gets away by the fourth way; with an enable parent he keeps the escape's verdict; a returned rival's party of
+  two that lost its escort starts in his own slot; the "f10 test:" counts; the return, target and killer lines.
+- 2,432 checks (1,192 host, 1,240 stub), 0 failures, no compiler warning (`build/build40.log`). One run before it
+  failed a camera check of the stub ("swap: the side setting is the left shoulder's: -38.000 (expected -38.000 +-
+  0.000)"), outside version 40's code; the run again passed it.
+- The DLL: 473,088 bytes, SHA-256 starts 61F3D4D6D90F620D, staged in `dist/NVCombat`. Version 39 kept as
+  `build/prev/NVCombat.v39.dll` (463,360 bytes, AC626D53B02C11E3).
+- The first run in the game (2026-12-20, the lab's character outside the Powder Gangers' camp, six escapes forced
+  with `iDebugMake` 3) passed: five of six had a Flee goal after 1.0 s and stood 1,500 units or more farther from
+  the player after 15 s; none came nearer than his start; one got away by going home; one was killed 0.9 s after
+  his start. Two of the escapes ran down slopes of 13 and 15 % and passed. Four ended at `fEscapeTime`: from the
+  away point, 3,200 to 3,400 units from a player who stood still, the man was still in view. Exit line 0 faults.
+  Details: `docs/feature-plan.md`, F11, "The first run, done". Arca's take in needs-on comes next.
+
+## Version 41 (2026-12-20): the man who got away keeps away (F11)
+
+Ordered in `docs/feature-plan.md`, F11, "Version 41, to build: the man who got away keeps away" (steps 1 to 8), from
+"After version 40's take, decided".
+
+Why: in version 40's take both men who got away had an enable parent, so they stayed in the world, and version 40 kept
+such a man out only for the rest of the fight he left. One walked back into the battle 53 s after "This is not over";
+both were dead before a return, and no message told the player.
+
+- With no rival's record away version 41 does what version 40 does, apart from the two defaults below. No hook site
+  was added or changed.
+- The copy: `RivalSetLastStand` also copies, behind the squad lock, the originals of the records that are away and
+  stay in the world (state away, put "stays"), with the rival's name. Cleared at a load as the other copies are.
+- Keeps away: at each verdict, a man in that copy whose controller's target is the player or a teammate of the player
+  gets the escape's verdict ("give way (a rival's escape)"), mode full, and the escape's place at FindCombatLocation's
+  call, as version 40's man who stays out. With another target he is judged as any man of his gang. It is set again
+  at every verdict, so it ends with the record (the original found dead, forgotten) or with the return; from the
+  return on he is an ordinary man. Version 40's own "stays out" for the rest of the fight he left is unchanged.
+  It does not depend on `bNoGiveWay`: a staying original of a record made with `bNoGiveWay` 0 keeps away too.
+- He is not noted as a candidate (with `iDebugMake` 1 or 2 he still can be; version 35's "no new record" line then
+  stands), he may not leave (no escape of his own), and he is not ranked when his group's weakest man is looked for,
+  as a dog is not.
+- Told: when such an original is found dying or dead before the return, the record ends as before and the HUD gets
+  the table's new text `gone`, "The {kind} who got away from you is dead." ({kind}: the band's word), whoever killed
+  him. A table without the line gives the log line only. On Arca's word (2026-12-21) an original found dead before
+  it was put away (no enable parent, Disable not yet sent) gets the same message when its record ends.
+- Defaults: `fEscapeChance` 1 and `fEscapeGap` 300 (0.5 and 600 in version 40), in `EscapeCfg` and the INI, whose
+  comment also says what a man who stays in the world does.
+- Log (`[F10] bLog` or `[Rival] bLog`), once per fight at his first verdict that keeps him away: "f10 escape keeps
+  away: <ref> (<kind>) at frame F: he is <Name>'s original, whose record is away; N units from the player". The
+  verdict line is written at that verdict too. The place line says "(he got away and stays in the world)" for him.
+  The text: "rival message: "The Jackal who got away from you is dead."".
+- `src/f10_math.h`: `Man` gets `escKept` and `escKeptLogged` (cleared in a new fight); `StaysOut` (version 40's flag
+  or version 41's). `src/rival_math.h`: `kTxtGone` ("gone"), `kTextCount` 8. `src/main.cpp`: `StayCopy`, `g_stay`,
+  `StayingFind`; `EscapeHolds`, `F10Of` and the place line read `StaysOut`; the end of a staying record calls
+  `RivalText(kTxtGone)`.
+- `reference/wildcard/f7/rivals_src.txt` has the `T | gone` line and `tools/f7_table.py` the key. The tool could not
+  run in full here: the roster's CSV files (`reference/wildcard/f10/roster/roster.csv`, `assign.csv`,
+  `doctrines.csv`) are not in the repository (`.gitignore` leaves out `*.csv`) and are not on this disk. Its source
+  reader was run on the new source and gives the eight texts in the order it writes them; the one new line was put
+  into `plugin/NVCombat_Rivals.txt` after the `dead` line, in that form. Nothing else of the table changed (the
+  header keeps its date of 2026-12-05).
+- The co-save record (NVRV version 1), the doctrine table and the return's gates and days are unchanged.
+- Tests: host, the defaults, his record's two new flags (the same fight keeps them, a new fight clears them), the
+  text `gone` read and formatted with the band's word and a table without it; version 40's escape cases keep 0.5
+  and 600. Stub: the stub's table has the `gone` line (8 texts); (10b) the staying original keeps away and is no
+  candidate, and as `iDebugMake` 1's candidate gets "no new record" as in version 35; (10d) and (10h) the record's
+  end gives the message; (11h2) a new fight with the player as target keeps him away (the line once per fight, f10 3,
+  the planner's call, the away point with "stays in the world"), another target judges him as before, the player
+  again in the same fight keeps him away, no candidate and no message, a group of four with him that lost two picks
+  the robot as its weakest man; (11i) after the return his verdict is not the escape's; (10i) without a parent he
+  gets away during a talk (no Disable then) and is found dead before he is put away: the message.
+- 2,444 checks (1,194 host, 1,250 stub), 0 failures, no compiler warning (`build/build41.log`).
+- The DLL: 474,112 bytes, SHA-256 starts E811C3C9223E2C40, staged in `dist/NVCombat`. Version 40 kept as
+  `build/prev/NVCombat.v40.dll` (473,088 bytes, 61F3D4D6D90F620D, copied from needs-on).
+
+### Version 41, the second build (2026-12-21): the first verdict of a new fight
+
+Ordered in `docs/feature-plan.md`, F11, "Version 41, the second build: the first verdict of a new fight", from "After
+the stopped first run, decided". `kVersion` stays 41; the two builds differ in the log's first line (the build's date
+and time) and the DLL's SHA-256.
+
+Why: in the first run (`reference/wildcard/f11/v41-first-run/`) the controller of the man who got away had no target
+yet at a new fight's first verdict, so the keep-away test failed for that one verdict (1 s), and in that second he had
+the goal KillTarget.
+
+- With no record away the second build does what the first does. No hook site was added or changed.
+- The rule, at each verdict of the original of a record that is away, no escape of his running (`f10::KeepsAway`):
+  his controller's target is the player's side: he keeps away; another actor: he is judged as any man of his gang;
+  no target, and the player's side among his group's targets: he keeps away (new); no target, and the player's side
+  not among them (or no target at all): he is judged as any man of his gang.
+- The player's side (`PlayerSide` in `src/main.cpp`): the player, or an NPC or creature with the teammate flag. The
+  first build asked for an NPC, as `RivalCandidateOf` does; who can become a candidate is not changed.
+- The group's targets are the list `F10Walk` hands to `F10Judge` (a target whose strength cannot be read is left
+  out, as before).
+- With no controller's target the ratio test's hook still gives the engine's answer (version 30's rule). The
+  verdict "give way (a rival's escape)" is made at the first verdict, so when the controller gets its target the
+  planner is told 1 at once, without waiting for the next verdict.
+- Log (`[F10] bLog` or `[Rival] bLog`; both lines count toward the escape lines' limit): the "keeps away" line ends
+  with "; his target <ref or none>; N targets of his group, the player's side among them: yes|no". New: "f10 escape
+  judged as his gang: <ref> (<kind>) at frame F: he is <Name>'s original, whose record is away; his target <ref or
+  none>; N targets of his group, the player's side among them: yes|no", at a fight's first verdict that does not
+  keep him away, and at a verdict that follows one of the same fight that kept him away.
+- Tests: host, the four rows of the rule. Stub (11h3): (a) no target at a new fight's first verdict, the player among
+  the group's targets: "none -> give way (a rival's escape)", the "keeps away" line once with "his target none; 2
+  targets of his group, the player's side among them: yes", f10 3; the controller then gets the player and the
+  planner's call answers 1 from that verdict; no target again in the same fight: he still keeps away; the group
+  drops the player: "judged as his gang" once; (b) no target, the group's only target another actor, and (c) no
+  target in the group: judged as before, the line once; (d) his target a creature with the teammate flag: he keeps
+  away. The stub's player has a strength only in (11h3) (`g_f10PlayerStrength`), so the earlier blocks keep the
+  player out of the group's targets as before. (11i) counts the "keeps away" lines from before the return instead of
+  a fixed number.
+- 2,456 checks (1,198 host, 1,258 stub), 0 failures, no compiler warning (`build/build41-second.log`).
+- The DLL: 475,136 bytes, SHA-256 starts ADA257F929FB408A, staged in `dist/NVCombat`. The first build kept as
+  `build/prev/NVCombat.v41-first-build.dll` (474,112 bytes, E811C3C9223E2C40).
+
+### Version 41, the third build (2026-12-21): the place of the man who stays out
+
+Ordered in `docs/feature-plan.md`, F11, "Version 41, the third build: the place of the man who stays out", from
+"After the second stopped run, decided". `kVersion` stays 41; the builds differ in the log's first line and the DLL's
+SHA-256.
+
+Why: in the second stopped run the verdicts were right, but the man who stays out got the straight away point at every
+planner's ask, 3,000 units beyond a man already 7,400 to 10,500 units out, on rising ground. A Flee goal held on it after
+2 of 34 asks; without one the planner took FindTarget (he walked toward the player) or KillTarget.
+
+- With no man who stays out the third build does what the second does; with `[F10] iEscapeStay` 0 it does what the
+  second does in every case. No hook site was added or changed.
+- His place at FindCombatLocation's call (`f10::EscapePlace`), in this order: a door the engine found; outdoors his
+  home when it passes the home check and lies at least `fEscapeAway` from the player; where he stands when he is at
+  least `[Rival] fAwayFar` from the player; nearer, the away point at his try (0 straight, 1 +40, 2 -40 degrees); from
+  try 3 on, where he stands; indoors without a door, or the player not in his space, where he stands. "Where he stands"
+  is written as the away point is: the place as it came in, its point his position, its space his space. The call then
+  answers that a place was found.
+- The try (`f10::EscapeTryNext`, `Man::escTry`, `Man::escAwayLast`): at an ask, when the last place given to him in this
+  fight was an away point and he has no Flee goal now (`MemberGoal(controller) == kGoalFlee`, read before the lock), the
+  next try, up to 3; with a Flee goal it is kept. A new fight sets it to 0 (`ManNewFight`). Reading (Claude): the plan's
+  "an away point was given to him earlier in this fight" is taken as the last place given, so a far man who stands is
+  not moved through tries he never ran.
+- `iEscapeStay` 2: where 1 gives "where he stands" outdoors with the player in his space (far, or after the third try),
+  his home instead when the home check passes or refuses only with "not farther from his target than he is" and his
+  home lies at least `fEscapeAway` from the player.
+- Kept as built (Claude): when the engine's function gives no answer, the place is refused for both men (the hook
+  answers 0 then anyway). The man whose escape runs keeps version 40's place, turn rule, `fEscapeTry` and call-off.
+- `[F10] iEscapeStay` (0 to 2, default 1) in `EscapeCfg`, the INI with a comment, and the settings line ("iEscapeStay N
+  (the man who stays out: ...)").
+- Log (`[F10] bLog` or `[Rival] bLog`): the place line names "where he stands (N units from the player, fAwayFar F)",
+  "where he stands (three away points gave no Flee goal)", "where he stands (indoors without a door)", "where he stands
+  (the player is not in his space)", and with 2 "his home, N units from the player (iEscapeStay 2, in the place of where
+  he stands: <why>; fEscapeAway A)". New, once per try, counted toward the escape lines' limit: "f10 escape place: <ref>
+  at frame F: the away point at turn k gave no Flee goal; the next is <the away point at turn k+1 | where he stands>".
+  The "squad flight" line: "the place he gets: where he stands (a rival's escape; he stays out)". `src/squad_math.h`:
+  the flight branch `kFleeStands` (10, "where he stands"), the CSV's `fplace` 10.
+- Tests: host, each row of the place for the man who stays out, the tries 0 to 3 and "stays at 3", the man whose escape
+  runs with the same inputs, `iEscapeStay` 0, 1 and 2, the try's rule and its reset in a new fight, the key read, cut,
+  at its default and in the shipped INI, the branch name 10. Stub (11h4), the staying original in a new fight with the
+  player as target, `fAwayFar` 6000: (a) 7,000 out, no home: his own position at each call, `fplace` 10; (b) 2,000 out
+  without a Flee goal: straight, +40, -40, then his own position, which stays, a line per try given up; (c) a new fight
+  starts straight again, an ask with a Flee goal keeps the try; (d) indoors without a door: his own position in his
+  cell, the call answers 1; (e) his home 4,000 from the player: his home; (g) `iEscapeStay` 0: the second build's
+  answers; (h) `iEscapeStay` 2: his home 7,000 from the player when refused as "not farther", his own position when
+  refused as another space. (f), the man whose escape runs, is (11h), unchanged.
+- 2,479 checks (1,213 host, 1,266 stub), 0 failures, no compiler warning (`build/build41-third.log`).
+- The DLL: 477,184 bytes, SHA-256 starts EC9ACAEB308B340D, staged in `dist/NVCombat`. The second build kept as
+  `build/prev/NVCombat.v41-second-build.dll` (475,136 bytes, ADA257F929FB408A).
+
+### Version 41, the fourth build (2026-12-21): the cornered man
+
+Ordered in `docs/feature-plan.md`, F11, "Version 41, the fourth build: the cornered man", from "After the stopped
+sitting, decided". `kVersion` stays 41; the builds differ in the log's first line and the DLL's SHA-256.
+
+Why: in the third build's sitting the man who stays out stood beside the player. Once the player was within about 400
+to 650 units the engine asked for his place again every 1.05 s; each "where he stands" started the Flee action anew
+(its voice line, the stand-up), then Hide crouched him. Arca saw him crouch and get up again and again.
+
+- With no man who stays out the fourth build does what the third does; with `[F10] fCornerNear` 0 it does what the
+  third does in every case. No hook site was added or changed.
+- The rule (`f10::EscapePlace`, through `f10::EscapeStandsOrCornered`): wherever the man who stays out would get
+  "where he stands", the player is in his space, his distance from the player is known and under `fCornerNear` (above
+  0), he is cornered: the place is refused with `kEscWhyCornered` (the reason he would have stood in `stood`). The
+  home of `iEscapeStay` 2 is tried first; a door, a home that passes, and an open try come before as built.
+- His record (`Man::escCornered`, `f10::EscapeCornered`): set at FindCombatLocation's call, behind the lock, only when
+  his record's state is this state; the verdict 0, the reason `kWhyCornered` ("a rival's escape: cornered"),
+  `gaveWay` false. The call answers 0 as for the other refusals (the place left as the engine wrote it, `fplace` 8);
+  his try is not moved. `StaysOut` is false for him, so `EscapeHolds`, `F10View.staysOut` and the CSV's `f10` 3 end
+  (the CSV shows 0). `ManNewFight` clears the flag: a new fight starts with "give way (a rival's escape)" and the
+  straight point.
+- `f10::Decide`: the override `cornered` (the last field of `Overrides`): verdict 0 with the new reason, after the
+  script's 0 and the last stand, before the escape. `F10Judge` reads it from his record. A cornered man gets no
+  "keeps away" line and no "judged as his gang" line, starts no escape (also not by `iDebugMake` 3), may not leave
+  (`escMay` false), is not ranked and is no candidate, as before.
+- `[F10] fCornerNear` (0 to 3000, default 1000; 0 off) in `EscapeCfg`, the INI with a comment after `iEscapeStay`,
+  and the settings line ("fCornerNear N units (...)").
+- Log (`[F10] bLog` or `[Rival] bLog`), counted toward the escape lines' limit: once per cornered man and fight "f10
+  escape cornered: <ref> at frame F: where he would stand the player is N units from him (fCornerNear C); he fights for
+  the rest of this fight". The place line of that ask (written whatever the one-second gap) says "refused, cornered: no
+  place in this pass, he fights on". The verdict line names "fight (a rival's escape: cornered)". The "squad flight"
+  line: "he fights on until the next pass (a rival's escape: cornered)". The "f10 test" line ends with "cornered N".
+- Tests: host, the override's place in the order; the place at 2,000, 1,000 and 999 units after the tries, indoors
+  without a door at 300, at `fAwayFar`, with the player in another space, with a try open, at a door, at a home that
+  passes, `iEscapeStay` 2 with and without a home that may stand in; `fCornerNear` 0, `iEscapeStay` 0 and the man whose
+  escape runs unchanged row by row; the record's flag and its reset in a new fight; the key read, cut, at its default
+  and in the shipped INI. Stub (11h5), the staying original with the player as target: (a) 2,000 out: straight, +40,
+  -40, his own position; then 400 units out: the call answers 0, the cornered line, the place line, the verdict line,
+  `fplace` 8, `f10` 0, the ratio test answers 0, and a later ask in that fight changes nothing; (b) a new fight: "give
+  way (a rival's escape)" and the straight point; (c) no escape start, no candidate, no message, no "judged as his
+  gang" line; (d) a fight 300 units out: three away points, cornered at the fourth ask; (e) `fCornerNear` 0: where he
+  stands at 400 and 300. (f), the man whose escape runs, is (11h), unchanged; (g) is (11h4), unchanged (its distances
+  are 2,000 and more, and indoors the player is in another space). Found dead after cornering was not staged in the
+  stub: the record's end and the `gone` message are not changed by this build.
+- 2,496 checks (1,222 host, 1,274 stub), 0 failures, no compiler warning (`build/build41-fourth.log`).
+- The DLL: 478,208 bytes, SHA-256 starts 95A3EE5A6C6904F9, staged in `dist/NVCombat`. The third build kept as
+  `build/prev/NVCombat.v41-third-build.dll` (477,184 bytes, EC9ACAEB308B340D).
 
 ## The second plugin: `zMUAnimList.dll` (not part of NVCombat)
 

@@ -39,7 +39,7 @@ PROBE = {"pg": 28, "fiend": 110, "jackal": 58, "viper": 47, "raider": 105, "scor
 # the hotel's convicts and Primm's quest men: none of them may get an E line
 HOTEL_NAMES = {"joe cobb", "eddie", "cook-cook", "violet", "driver nephi", "motor-runner", "escaped convict"}
 MIN_NAMES = 4
-TEXT_KEYS = ("escape", "return", "return_party", "return_again", "return_again_party", "again", "dead")
+TEXT_KEYS = ("escape", "return", "return_party", "return_again", "return_again_party", "again", "dead", "gone")
 
 
 def fail(msg):

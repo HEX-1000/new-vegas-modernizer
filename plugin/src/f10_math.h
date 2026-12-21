@@ -290,7 +290,13 @@ inline Conf ConfRules(int current, int form, bool as3, int start, int now) {
 }
 
 // The mode a man gets: a full-mode kind with confidence 4 gets "reposition" at most (the user's word, item 3).
-inline int ModeFor(int kindMode, int own) { return kindMode == kFull && own >= 4 ? kReposition : kindMode; }
+// Version 39 (docs/feature-plan.md, F11, "Decided", item 2): with [F10] bNoGiveWay (`noGiveWay`) a full-mode kind gets
+// reposition from confidence 1 on, unless the kind is one of sGiveWayKinds (`giveWayKind`); confidence 0 keeps full.
+inline int ModeFor(int kindMode, int own, bool noGiveWay = false, bool giveWayKind = false) {
+	if (kindMode != kFull) return kindMode;
+	if (own >= 4) return kReposition;
+	return noGiveWay && !giveWayKind && own >= 1 ? kReposition : kFull;
+}
 
 // ---- the draws (F10, "The design", items 5 and 8): fixed for a man, an enemy and a fight
 
@@ -349,13 +355,15 @@ struct ManIn {
 
 enum Why { kWhyOdds = 0, kWhyNoEnemy = 1, kWhyModeNone = 2, kWhyRepoHealth = 3, kWhyRepoRuns = 4, kWhyRepoNotNow = 5,
 	kWhyRepoNoReach = 6, kWhyRally = 7, kWhyScriptFight = 8, kWhyScript0 = 9, kWhyLowRepo = 10, kWhyRepoRefused = 11,
-	kWhyLastStand = 12 };
+	kWhyLastStand = 12, kWhyEscape = 13, kWhyEscapeOff = 14, kWhyCornered = 15 };
 inline const char* WhyName(int w) {
 	static const char* const names[] = { "the odds", "no enemy known", "mode none", "reposition: hurt and in reach",
 		"reposition runs", "reposition: not yet again", "reposition: no enemy reaches him", "a rally holds",
 		"a script started his fight", "a script set his confidence to 0", "reposition: not in high process",
-		"reposition: no cover or ally near enough", "a rival's last stand" };
-	return w >= 0 && w <= 12 ? names[w] : "?";
+		"reposition: no cover or ally near enough", "a rival's last stand", "a rival's escape",
+		"a rival's escape: no place",     // version 40: "no place far enough" until version 39
+		"a rival's escape: cornered" };   // version 41, fourth build
+	return w >= 0 && w <= 15 ? names[w] : "?";
 }
 
 struct Result {
@@ -446,13 +454,18 @@ inline Result Judge(const ManIn& m, const Enemy* enemies, int enemyCount, const 
 // The overrides, in this order: a script that set his confidence to 0 sends him away (as the engine does, whatever his
 // mode); a rally that holds keeps him; a fight a script started keeps him until the first damaging hit after the order
 // ([Squad] bScriptFight). Version 34: a rival of rank [Rival] iRankMax makes his last stand: after the script's 0, before
-// the rally (the field is last, so the initializers of the three before it stay as they were).
-struct Overrides { bool script0, rally, scriptFight, lastStand; };
+// the rally (the field is last, so the initializers of the three before it stay as they were). Version 39: a running rival's
+// escape sends him away, after the last stand and before the rally (F11, "Decided", item 3: the override order). Version
+// 41, fourth build (F11, "After the stopped sitting, decided", item 2): a man who stays out and was cornered in this fight
+// fights, after the last stand and before the escape.
+struct Overrides { bool script0, rally, scriptFight, lastStand, escape, cornered; };
 inline Result Decide(const ManIn& m, const Enemy* enemies, int enemyCount, const Ally* allies, int allyCount, const Cfg& c,
 	const Overrides& o) {
 	Result r = Judge(m, enemies, enemyCount, allies, allyCount, c);
 	if (o.script0) { r.verdict = 1; r.why = kWhyScript0; }
 	else if (o.lastStand) { r.verdict = 0; r.why = kWhyLastStand; }
+	else if (o.cornered) { r.verdict = 0; r.why = kWhyCornered; }
+	else if (o.escape) { r.verdict = 1; r.why = kWhyEscape; }
 	else if (o.rally) { r.verdict = 0; r.why = kWhyRally; }
 	else if (o.scriptFight) { r.verdict = 0; r.why = kWhyScriptFight; }
 	return r;
@@ -489,7 +502,43 @@ struct Man {
 	double holdStart, holdOverAt;
 	float holdLen;
 	int holdMoves, holdAttacks; // moves with fire dropped and plain attacks raised during it
+	// version 39: the rival's escape in this fight (F11, "Decided", item 3): its start, whether he had one, how it ended
+	// (EscapeEnd). Version 40 (F11, "The weak man's escape, decided", item 5): the away point's turn (0, 1, 2) and when it was
+	// last turned; a Flee goal was seen during the escape (the turn's rule is over); he got away and stays in the world, so
+	// he keeps the escape's verdict for the rest of the fight; he may leave (item 3's list held at his last verdict, for
+	// [Rival] iDebugMake 3); the last place line written for him. The refusals counted per man (escNoSeen) are gone: version
+	// 40 counts the group's decisions.
+	double escStart;
+	bool escHad;
+	int escEnd;
+	int escTurn;
+	double escTurnAt;
+	bool escFleeSeen, escStaysOut, escMay;
+	double escPlaceLineAt;
+	// version 41 (F11, "Version 41, to build", step 2): at his last verdict he was the original of a rival's record that
+	// is away and stays in the world, and his controller's target was the player or a teammate, so he keeps away as the
+	// man who stays out; set again at each verdict. The line that says so is written once per fight.
+	bool escKept, escKeptLogged;
+	// version 41, third build (F11, "After the second stopped run, decided", item 2): the man who stays out's try of this
+	// fight (0 to 2: the away point at that turn; 3: where he stands) and whether the last place given to him in this fight
+	// was an away point
+	int escTry;
+	bool escAwayLast;
+	// version 41, fourth build (F11, "After the stopped sitting, decided", item 2): he stayed out and was cornered in this
+	// fight; he fights for the rest of it (EscapeCornered)
+	bool escCornered;
 };
+// He stays out (the escape's verdict and place without a running escape): version 40's "got away, stays out" for the
+// rest of the fight he left, or version 41's original that keeps away. Version 41, fourth build: not once he is cornered.
+inline bool StaysOut(const Man& m) { return !m.escCornered && (m.escStaysOut || m.escKept); }
+// Version 41, second build (F11, "After the stopped first run, decided", item 2): whether the original of a record that is
+// away keeps away at this verdict. His controller's target is none, the player's side (the player, or an NPC or creature
+// with the teammate flag) or another actor; sideInGroup: the player's side is among his group's targets. With no target he
+// keeps away when the player's side is among them (the first verdict of a new fight comes before his controller has one).
+enum StayTarget { kStayTargetNone = 0, kStayTargetPlayerSide = 1, kStayTargetOther = 2 };
+inline bool KeepsAway(int target, bool sideInGroup) {
+	return target == kStayTargetPlayerSide || (target == kStayTargetNone && sideInGroup);
+}
 
 // ---- the fire hold (version 33; docs/feature-plan.md, F10, "The fight wishes, designed", item 5)
 // At his first verdict of a fight at which he knows an enemy, a man in mode full or reposition who has not been damaged in
@@ -543,6 +592,7 @@ inline void ManReset(Man& m, unsigned ref) {
 	for (double& s : m.starts) s = -1e9;
 	m.targetLevel = -1;
 	m.hold = kHoldUndecided;
+	m.escStart = m.escTurnAt = m.escPlaceLineAt = -1e9;
 }
 inline Man* ManFind(Man* list, int n, unsigned ref) {
 	for (int i = 0; i < n; i++)
@@ -577,6 +627,16 @@ inline void ManNewFight(Man& m, const void* state, bool fled, double carryUntil)
 	m.hold = kHoldUndecided;            // version 33: the fire hold is decided again in the new fight
 	m.holdEnd = kHoldEndNone;
 	m.holdMoves = m.holdAttacks = 0;
+	m.escStart = -1e9;                  // version 39: the escape is decided again in the new fight
+	m.escHad = false;
+	m.escEnd = 0;
+	m.escTurn = 0;                      // version 40
+	m.escTurnAt = m.escPlaceLineAt = -1e9;
+	m.escFleeSeen = m.escStaysOut = m.escMay = false;
+	m.escKept = m.escKeptLogged = false;   // version 41
+	m.escTry = 0;                       // version 41, third build: a new fight starts at the straight point again
+	m.escAwayLast = false;
+	m.escCornered = false;              // version 41, fourth build: a new fight, he keeps away again
 	for (Seen& s : m.seen) {
 		if (!s.ref) continue;
 		if (fled) s.carried = true;
@@ -637,8 +697,335 @@ inline void RepoRefused(Man& m, double t) {
 	m.why = kWhyRepoRefused;
 	m.gaveWay = false;
 }
+// Version 41, fourth build: the man who stays out is cornered at the flight place's call (EscapePlace's kEscWhyCornered):
+// he fights now and for the rest of this fight (Overrides.cornered at each later verdict; ManNewFight clears it).
+inline void EscapeCornered(Man& m) {
+	m.escCornered = true;
+	m.verdict = 0;
+	m.why = kWhyCornered;
+	m.gaveWay = false;
+}
 // The reposition's place: cover or an ally's place, at most `max` units from him.
 inline bool RepoPlaceOk(bool cover, bool ally, float dist, float max) { return (cover || ally) && dist >= 0.f && dist <= max; }
+
+// ---- version 39: the rival's escape (docs/feature-plan.md, F11, "Decided", item 3). Version 40: the weak man's escape
+// (F11, "The weak man's escape, decided"; "Version 40, to build", step 1). With [F10] bNoGiveWay 1 no full-mode man of
+// confidence 1 to 3 gives way on the odds. When a group has lost a share of its men, its weakest man may break off once and
+// run away from the player: one decision per group and fight, at most one man at a time, for at most fEscapeTime. Version
+// 39's test by the man's own wounds and odds (fEscapeHealth, fEscapeNerve, a draw per man) and its choice of places
+// (fEscapeMinPlace) are gone.
+
+struct EscapeCfg {
+	// version 41 (F11, "After version 40's take, decided", item 5): 1.0 and 300 (0.5 and 600 in 40)
+	float chance = 1.f;            // fEscapeChance: the group's draw must be under this; 0 turns the escape off (0.35 in 39)
+	float gap = 300.f;             // fEscapeGap: seconds from the last escape's start to the next one's (180 in 39)
+	float time = 60.f;             // fEscapeTime: seconds an escape runs at most
+	int group = 3;                 // iEscapeGroup: the group's peak of men must be at least this
+	float losses = 0.33f;          // fEscapeLosses: the men lost must be at least this share of the peak
+	float away = 3500.f;           // fEscapeAway: his home must lie this far from the player; beyond it, out of view, he got away
+	float run = 3000.f;            // fEscapeRun: the away point lies this far beyond him, on the line from the player
+	float tryTime = 6.f;           // fEscapeTry: an escape whose man has had no Flee goal within this of its start is called off
+	// version 41, third build: the place of the man who stays out (EscapePlace). 0: the second build's (the escape's places);
+	// 1: where he stands when far or when three away points gave no Flee goal; 2: as 1, his home in its stead when it lies
+	// at least `away` from the player and the home check's only refusal is "not farther from his target than he is"
+	int stay = 1;                  // iEscapeStay
+	// version 41, fourth build (F11, "After the stopped sitting, decided", item 2): where the man who stays out would stand
+	// with the player in his space nearer than this, he is cornered and fights; 0 turns it off (the third build)
+	float cornerNear = 1000.f;     // fCornerNear
+};
+
+// ---- the group's record (item 4): its men now and at its peak, and its one decision per fight (behind the squad lock)
+// The men are the members that are NPC records and not dead; a dead man leaves the count, so the count falls as men die.
+const double kGroupForget = 30.0;  // a group not seen for this long starts again as a new fight
+struct Group {
+	const void* ptr;               // the engine's group; null: a free record
+	double seen;                   // the clock at its last update
+	int peak, now;                 // the largest count of men in this fight, and the count at the last update
+	bool decided;                  // its decision in this fight is made
+	unsigned seed;                 // taken when the record is made: the group's draw is fixed for the group and the fight
+	bool returned;                 // a returned rival under iRankMax is among its men at the last update
+};
+inline Group* GroupFind(Group* list, int n, const void* ptr) {
+	for (int i = 0; i < n; i++)
+		if (ptr && list[i].ptr == ptr) return &list[i];
+	return nullptr;
+}
+// Notes a group at its update: its record, or a new one in the place of a free record or of the one seen longest ago. A
+// record not seen for kGroupForget is made new: a new fight. `made` tells whether the record is new.
+inline Group* GroupNote(Group* list, int n, const void* ptr, int men, bool returned, double t, unsigned seed, bool& made) {
+	Group* g = GroupFind(list, n, ptr);
+	made = !g || t - g->seen > kGroupForget;
+	if (!g) {
+		g = &list[0];
+		for (int i = 0; i < n; i++) {
+			if (!list[i].ptr) { g = &list[i]; break; }
+			if (list[i].seen < g->seen) g = &list[i];
+		}
+	}
+	if (made) {
+		g->ptr = ptr;
+		g->peak = 0;
+		g->decided = false;
+		g->seed = seed;
+	}
+	g->seen = t;
+	g->now = men;
+	if (men > g->peak) g->peak = men;
+	g->returned = returned;
+	return g;
+}
+// Ready (item 4): the peak is at least iEscapeGroup, the men lost are at least fEscapeLosses of the peak, and at least 2 men
+// are left (the last man of a group never leaves). For a returned rival's party the peak need only be 2 and he may be the
+// last man.
+inline bool GroupReady(const Group& g, const EscapeCfg& e) {
+	int lost = g.peak - g.now;
+	bool losses = float(lost) >= e.losses * float(g.peak);   // fEscapeLosses 0: ready without a loss
+	if (g.returned) return g.peak >= 2 && g.now >= 1 && losses;
+	return g.peak >= e.group && g.now >= 2 && losses;
+}
+// The group's draw, in (0, 1): fixed for the group and the fight (the seed is new with each new record).
+inline double GroupDraw(unsigned group, unsigned seed) { return Unit(Hash3(group, seed, 0xE5CA9E02u)); }
+
+// ---- the weakest man (item 3)
+// The engine's strength with his wounds taken out: the state's +0xD0 over his health share (at least 0.05). Not above 0
+// (a new state's -1, a weapon term of 0): -1, not ranked.
+inline float FullStrength(float strength, float health) {
+	if (!(strength > 0.f)) return -1.f;
+	return strength / (health > 0.05f ? health : 0.05f);
+}
+struct Ranked {
+	float value;                   // FullStrength
+	unsigned ref;
+	bool man;                      // an NPC record (a dog or a creature is not ranked)
+	bool own;                      // a returned rival under iRankMax (he has his own slot)
+};
+// The weakest man of a list: a returned rival under iRankMax when there is one (whatever his value; the lower ID of two),
+// else the man with the lowest value above 0, equal values to the lower reference ID. -1: nobody can be ranked.
+inline int Weakest(const Ranked* list, int n) {
+	int best = -1;
+	for (int i = 0; i < n; i++)
+		if (list[i].man && list[i].own && (best < 0 || list[i].ref < list[best].ref)) best = i;
+	if (best >= 0) return best;
+	for (int i = 0; i < n; i++) {
+		if (!list[i].man || !(list[i].value > 0.f)) continue;
+		if (best < 0 || list[i].value < list[best].value || (list[i].value == list[best].value && list[i].ref < list[best].ref))
+			best = i;
+	}
+	return best;
+}
+
+// ---- the decision (items 3 and 4)
+// Why no escape starts. kEscYes: it starts. Three kinds of no (EscapeSpends): his own, which spend the group's decision
+// (kEscNoRival to kEscNoHad); not ready, which leave it open (kEscNoGroup, kEscNoValue, kEscNoHigh, kEscNoTarget); the
+// counted ones, which spend it (from kEscNoOff). kEscNoWeakest: he is not his group's weakest and decides nothing.
+enum EscapeNo { kEscYes = 0, kEscNoGroup = 1, kEscNoValue = 2, kEscNoWeakest = 3,
+	kEscNoRival = 4, kEscNoMode = 5, kEscNoConf = 6, kEscNoScript = 7, kEscNoLastStand = 8, kEscNoHad = 9,
+	kEscNoHigh = 10, kEscNoTarget = 11,
+	kEscNoOff = 12, kEscNoSlot = 13, kEscNoRuns = 14, kEscNoGap = 15, kEscNoDraw = 16 };
+inline const char* EscapeNoName(int n) {
+	static const char* const names[] = { "it starts", "the group not ready", "no man of the group has a strength value",
+		"not the weakest", "he cannot become a rival", "not a full-mode kind", "confidence not 1 to 3", "a script started his fight",
+		"his last stand", "he had one in this fight", "not in high process", "his target is not the player or a teammate",
+		"fEscapeChance 0", "no rival slot", "another escape runs", "fEscapeGap", "the draw" };
+	return n >= 0 && n <= 16 ? names[n] : "?";
+}
+// The decision is made (spent) by a start, by his own no and by a counted no.
+inline bool EscapeSpends(int no) { return no == kEscYes || (no >= kEscNoRival && no <= kEscNoHad) || no >= kEscNoOff; }
+// The decisions without a start the "f10 test:" line counts, in its order: the weakest man may not leave (his own no), no
+// slot, another running, the gap, the draw (fEscapeChance 0 counts with the draw: no draw is under it). -1: not counted.
+const int kEscCounted = 5;
+inline int EscapeCountIndex(int no) {
+	if (no >= kEscNoRival && no <= kEscNoHad) return 0;
+	if (no == kEscNoSlot) return 1;
+	if (no == kEscNoRuns) return 2;
+	if (no == kEscNoGap) return 3;
+	if (no == kEscNoDraw || no == kEscNoOff) return 4;
+	return -1;
+}
+
+struct EscapeIn {
+	bool forced;                   // [Rival] iDebugMake 3: his group, the gap and the draw are not asked
+	bool groupReady;               // GroupReady, and its decision is open
+	bool ranked;                   // a man of his group can be ranked (Weakest found one)
+	bool weakest;                  // he is that man
+	bool rival;                    // he can become a rival (F7's item 2, with bParented) and his base has an E line
+	int mode38;                    // the mode version 38 gives him (ModeFor without bNoGiveWay): full for a full-mode kind
+	int conf;                      // his confidence after F10's rules (Conf.own)
+	bool scriptFight, lastStand;
+	bool had;                      // he had an escape in this fight
+	bool high;                     // in high process
+	bool target;                   // his controller's target is the player or a teammate of the player
+	bool slot;                     // a rival slot is free, or he is a returned rival under iRankMax
+	bool runs;                     // an escape runs
+	double sinceLast;              // seconds since the last escape started (large: none yet)
+	double draw;                   // GroupDraw
+};
+// He may leave (item 3's list without the slot): what iDebugMake 3 asks of the man it picks.
+inline bool EscapeMayLeave(const EscapeIn& in) {
+	return in.rival && in.mode38 == kFull && in.conf >= 1 && in.conf <= 3 && !in.scriptFight && !in.lastStand && !in.had &&
+		in.high && in.target;
+}
+inline int EscapeStart(const EscapeIn& in, const EscapeCfg& e) {
+	if (!in.forced) {
+		if (!in.groupReady) return kEscNoGroup;
+		if (!in.ranked) return kEscNoValue;
+		if (!in.weakest) return kEscNoWeakest;
+	}
+	if (!in.rival) return kEscNoRival;
+	if (in.mode38 != kFull) return kEscNoMode;
+	if (in.conf < 1 || in.conf > 3) return kEscNoConf;
+	if (in.scriptFight) return kEscNoScript;
+	if (in.lastStand) return kEscNoLastStand;
+	if (in.had) return kEscNoHad;
+	if (!in.high) return kEscNoHigh;
+	if (!in.target) return kEscNoTarget;
+	if (!in.forced && !(e.chance > 0.f)) return kEscNoOff;
+	if (!in.slot) return kEscNoSlot;
+	if (in.runs) return kEscNoRuns;
+	if (!in.forced && in.sinceLast < double(e.gap)) return kEscNoGap;
+	if (!in.forced && !(in.draw < double(e.chance))) return kEscNoDraw;
+	return kEscYes;
+}
+// How an escape ended.
+enum EscapeEnd { kEscEndNone = 0, kEscEndAway = 1, kEscEndDead = 2, kEscEndOff = 3, kEscEndTime = 4, kEscEndLoad = 5 };
+inline const char* EscapeEndName(int e) {
+	static const char* const names[] = { "-", "he got away", "he is dead", "called off", "fEscapeTime is over", "a load" };
+	return e >= 0 && e <= 5 ? names[e] : "?";
+}
+inline bool EscapeTimeOver(double start, double t, float time) { return t - start >= double(time); }
+// The escape is called off: he fights on now; `gaveWay` stays, so his next verdict ends the candidate ("went back to the
+// fight").
+inline void EscapeCalledOff(Man& m) {
+	m.verdict = 0;
+	m.why = kWhyEscapeOff;
+	m.escEnd = kEscEndOff;
+}
+// A start in his record: the turn's rule starts at turn 0.
+inline void EscapeStarted(Man& m, double t) {
+	m.escHad = true;
+	m.escStart = m.escTurnAt = t;
+	m.escEnd = kEscEndNone;
+	m.escTurn = 0;
+	m.escFleeSeen = m.escStaysOut = false;
+}
+
+// ---- how he leaves (item 5)
+// The away point: on the line from the player through him, `run` beyond him, at his height. `turn` 0, 1, 2 turns the line by
+// 0, +40 and -40 degrees (counter-clockwise seen from above; x east, y north). A man on the player's spot (within 1 unit in
+// the plane) runs along the player's look (`lookHeading`: radians clockwise from north).
+const float kEscTurnRad = 0.6981317f;   // 40 degrees
+inline void AwayPoint(const float* player, const float* man, float run, int turn, float lookHeading, float* out) {
+	float dx = man[0] - player[0], dy = man[1] - player[1];
+	float len = std::sqrt(dx * dx + dy * dy);
+	if (len < 1.f) { dx = std::sin(lookHeading); dy = std::cos(lookHeading); }
+	else { dx /= len; dy /= len; }
+	float a = turn == 1 ? kEscTurnRad : turn == 2 ? -kEscTurnRad : 0.f;
+	float c = std::cos(a), s = std::sin(a);
+	out[0] = man[0] + (dx * c - dy * s) * run;
+	out[1] = man[1] + (dx * s + dy * c) * run;
+	out[2] = man[2];
+}
+// The turn's rule, at each verdict while his escape runs (not at its start): a Flee goal seen once ends the rule; no Flee
+// goal within fEscapeTry of the start calls the escape off; 2 s after the start or the last turn without one, the next turn.
+enum EscTurn { kEscTurnKeep = 0, kEscTurnNext = 1, kEscTurnOff = 2, kEscTurnFlee = 3 };
+const double kEscTurnWait = 2.0;
+inline int EscapeTurn(Man& m, double t, bool fleeGoal, float tryTime) {
+	if (m.escFleeSeen) return kEscTurnKeep;
+	if (fleeGoal) { m.escFleeSeen = true; return kEscTurnFlee; }
+	if (t - m.escStart >= double(tryTime)) return kEscTurnOff;
+	if (m.escTurn < 2 && t - m.escTurnAt >= kEscTurnWait) {
+		m.escTurn++;
+		m.escTurnAt = t;
+		return kEscTurnNext;
+	}
+	return kEscTurnKeep;
+}
+// The fourth way to get away, for the man whose escape runs: in the player's space, farther than fEscapeAway and out of
+// the player's view, whether the fight is quiet or not. F7's three ways (rival_math.h, AwayCheck) come first.
+inline bool EscapeGotAway(bool sameSpace, float dist, bool outOfView, float away) {
+	return sameSpace && dist > away && outOfView;
+}
+
+// ---- version 41, third build (F11, "After the second stopped run, decided", item 2; "Version 41, the third build", step
+// 1): the place at FindCombatLocation's call of a man whose escape runs or who stays out. The man whose escape runs keeps
+// version 40's: a door the engine found; outdoors his home when it passes the home check and lies at least fEscapeAway from
+// the player; the away point at his escape's turn; else refused (no place in this pass, he fights on). The man who stays
+// out (with iEscapeStay 1 or 2): the door; outdoors his home as before; where he stands when he is at least fAwayFar from
+// the player; nearer, the away point at his try (straight, +40, -40); after the third try, where he stands; indoors without
+// a door, or the player not in his space: where he stands. With iEscapeStay 2 his home in the place of where he stands
+// outdoors with the player in his space, when its only refusal is "not farther" (or none) and it lies at least
+// fEscapeAway from the player. With iEscapeStay 0 he gets the running man's places (the second build). The engine's
+// function without an answer: refused, for both (as built).
+enum EscPlace { kEscPlaceRefused = 0, kEscPlaceDoor = 1, kEscPlaceHome = 2, kEscPlaceAway = 3, kEscPlaceStands = 4 };
+// Why: a refusal's reason, or why he stands, or kEscWhyStay2 for the home iEscapeStay 2 gives in the place of standing
+// (with the reason he would have stood in `stood`).
+// Version 41, fourth build: kEscWhyCornered, a refusal where he would stand (the reason he would have stood in `stood`).
+enum EscWhy { kEscWhyNone = 0, kEscWhyNoAnswer = 1, kEscWhyIndoors = 2, kEscWhyNoPlayer = 3, kEscWhyFar = 4,
+	kEscWhyTries = 5, kEscWhyStay2 = 6, kEscWhyCornered = 7 };
+const int kEscTries = 3;               // straight, +40, -40; the fourth ask on gives where he stands
+struct EscPlaceIn {
+	bool staysOut;                     // the man who stays out (else his escape runs)
+	bool answer;                       // the engine's function answered
+	bool door;                         // its answer is a door
+	bool interior;                     // he is indoors
+	bool playerHere;                   // the player is in his space
+	bool homeOk;                       // the home check passes (sq::kHomeOk)
+	bool homeNotFarther;               // its refusal is "not farther from his target than he is" (sq::kHomeNotFarther)
+	float homeToPlayer;                // -1: not known
+	float toPlayer;                    // his distance from the player; -1: not known
+	int tryNo;                         // the man who stays out's try (0 to kEscTries)
+	int turn;                          // the running escape's turn (0 to 2)
+	int stay;                          // iEscapeStay
+	float cornerNear;                  // version 41, fourth build: fCornerNear (0: off)
+};
+struct EscPlaceOut { int place, turn, why, stood; };
+// Version 41, fourth build (F11, "After the stopped sitting, decided", item 2): where the man who stays out would stand,
+// he is cornered when the player is in his space and nearer to him than fCornerNear (above 0): refused, kEscWhyCornered,
+// with the reason he would have stood in `stood`. Else where he stands.
+inline void EscapeStandsOrCornered(const EscPlaceIn& in, EscPlaceOut& o) {
+	if (in.cornerNear > 0.f && in.playerHere && in.toPlayer >= 0.f && in.toPlayer < in.cornerNear) {
+		o.place = kEscPlaceRefused;
+		o.stood = o.why;
+		o.why = kEscWhyCornered;
+		return;
+	}
+	o.place = kEscPlaceStands;
+}
+inline EscPlaceOut EscapePlace(const EscPlaceIn& in, float away, float awayFar) {
+	const bool third = in.staysOut && in.stay > 0;
+	EscPlaceOut o = { kEscPlaceRefused, 0, kEscWhyNone, kEscWhyNone };
+	if (in.answer && in.door) { o.place = kEscPlaceDoor; return o; }
+	if (!in.answer) { o.why = kEscWhyNoAnswer; return o; }
+	if (in.interior) {
+		o.why = kEscWhyIndoors;
+		if (third) EscapeStandsOrCornered(in, o);
+		return o;
+	}
+	if (in.homeOk && in.homeToPlayer >= away) { o.place = kEscPlaceHome; return o; }
+	if (!in.playerHere) {
+		o.why = kEscWhyNoPlayer;
+		if (third) EscapeStandsOrCornered(in, o);
+		return o;
+	}
+	if (!third) { o.place = kEscPlaceAway; o.turn = in.turn; return o; }
+	if (in.toPlayer >= awayFar) o.why = kEscWhyFar;
+	else if (in.tryNo >= kEscTries) o.why = kEscWhyTries;
+	else { o.place = kEscPlaceAway; o.turn = in.tryNo; return o; }
+	if (in.stay == 2 && (in.homeOk || in.homeNotFarther) && in.homeToPlayer >= away) {
+		o.place = kEscPlaceHome;
+		o.stood = o.why;
+		o.why = kEscWhyStay2;
+		return o;
+	}
+	EscapeStandsOrCornered(in, o);
+	return o;
+}
+// The man who stays out's try, at each ask: when the last place given to him in this fight was an away point and he has
+// no Flee goal now, the next, up to kEscTries; with a Flee goal it is kept. ManNewFight sets it to 0.
+inline int EscapeTryNext(int tryNo, bool awayLast, bool fleeGoal) {
+	if (!awayLast || fleeGoal) return tryNo;
+	return tryNo < kEscTries ? tryNo + 1 : kEscTries;
+}
 
 // ---- a fight a script started ([Squad] bScriptFight; docs/feature-plan.md, F3, "After F3", item 6)
 

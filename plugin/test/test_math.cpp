@@ -502,7 +502,468 @@ static void TestF10() {
 		v = Decide(m, &e, 1, nullptr, 0, cfg10, lastRally);
 		True("F10 overrides (version 34): a rival's last stand keeps him, after the script's 0 and before the rally",
 			stands && zeroFirst && v.verdict == 0 && v.why == kWhyLastStand && !plain.lastStand && !rally.lastStand &&
-			!script.lastStand && !zero.lastStand && !strcmp(WhyName(13), "?"));
+			!script.lastStand && !zero.lastStand && !strcmp(WhyName(16), "?"));
+		// version 39: a running rival's escape sends him away after the last stand and before the rally; the script's 0 and
+		// the last stand come first; the four initializers above leave it false
+		Overrides esc = { false, false, false, false, true }, escRally = { false, true, true, false, true },
+			escLast = { false, false, false, true, true }, escZero = { true, false, false, false, true };
+		m.mode = kReposition;                              // as bNoGiveWay gives him; the escape needs no odds
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, esc);
+		bool away = v.verdict == 1 && v.why == kWhyEscape && !strcmp(WhyName(kWhyEscape), "a rival's escape");
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, escRally);
+		bool overRally = v.verdict == 1 && v.why == kWhyEscape;
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, escLast);
+		bool lastFirst = v.verdict == 0 && v.why == kWhyLastStand;
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, escZero);
+		True("F10 overrides (version 39): a running escape sends him away over a rally and a script fight; the last stand and "
+			"the script's 0 come first", away && overRally && lastFirst && v.verdict == 1 && v.why == kWhyScript0 &&
+			!plain.escape && !last.escape && !strcmp(WhyName(kWhyEscapeOff), "a rival's escape: no place"));
+		// version 41, fourth build: a cornered man fights, after the script's 0 and the last stand, before the escape; the
+		// initializers above leave it false
+		Overrides cor = { false, false, false, false, true, true }, corZero = { true, false, false, false, true, true },
+			corLast = { false, false, false, true, true, true };
+		m.mode = kFull;
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, cor);
+		bool corFights = v.verdict == 0 && v.why == kWhyCornered;
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, corZero);
+		bool corZeroFirst = v.verdict == 1 && v.why == kWhyScript0;
+		v = Decide(m, &e, 1, nullptr, 0, cfg10, corLast);
+		True("F10 overrides (version 41, fourth build): a cornered man fights over the escape; the script's 0 and the last "
+			"stand come first", corFights && corZeroFirst && v.verdict == 0 && v.why == kWhyLastStand && !esc.cornered &&
+			!last.cornered && !plain.cornered && !strcmp(WhyName(kWhyCornered), "a rival's escape: cornered"));
+	}
+	{
+		// version 39 (docs/feature-plan.md, F11, "Decided", item 2): bNoGiveWay
+		True("F10 39 mode: without bNoGiveWay every mode is version 38's",
+			ModeFor(kFull, 4, false, false) == kReposition && ModeFor(kFull, 3, false, false) == kFull &&
+			ModeFor(kFull, 1, false, true) == kFull && ModeFor(kFull, 0, false, false) == kFull &&
+			ModeFor(kNone, 2, false, false) == kNone && ModeFor(kReposition, 2, false, false) == kReposition);
+		True("F10 39 mode: with bNoGiveWay a full-mode kind of confidence 1 to 3 gets reposition; confidence 0 keeps full; a kind "
+			"of sGiveWayKinds keeps full below 4; none and reposition stay",
+			ModeFor(kFull, 1, true, false) == kReposition && ModeFor(kFull, 2, true, false) == kReposition &&
+			ModeFor(kFull, 3, true, false) == kReposition && ModeFor(kFull, 4, true, false) == kReposition &&
+			ModeFor(kFull, 0, true, false) == kFull && ModeFor(kFull, 3, true, true) == kFull &&
+			ModeFor(kFull, 4, true, true) == kReposition && ModeFor(kNone, 3, true, false) == kNone &&
+			ModeFor(kReposition, 0, true, false) == kReposition);
+		Enemy e = { 1000.f, 500.f, 1000.f, 0.f, kNow };    // ten times his strength: R 0.1, his threshold 0.7
+		ManIn m = man(kFull, 1.f, 1.f, 3);
+		Result v38 = Judge(m, &e, 1, nullptr, 0, cfg10);
+		m.mode = ModeFor(kFull, 3, true, false);
+		Result v = Judge(m, &e, 1, nullptr, 0, cfg10);
+		True("F10 39: a full-mode man of confidence 3 at R 0.1 under his threshold 0.7: gives way in version 38, fights with "
+			"bNoGiveWay", v38.verdict == 1 && v38.why == kWhyOdds && v.verdict == 0 && v.why == kWhyOdds && close(v.R, 0.1f));
+		m.health = 0.3f;                                   // under his kind's recover 0.4
+		v = Judge(m, &e, 1, nullptr, 0, cfg10);
+		True("F10 39: the same man hurt under `recover` repositions", v.verdict == 1 && v.why == kWhyRepoHealth);
+		ManIn zero = man(ModeFor(kFull, 0, true, false), 1.f, 1.f, 0), listed = man(ModeFor(kFull, 3, true, true), 1.f, 1.f, 3);
+		Result z = Judge(zero, &e, 1, nullptr, 0, cfg10), l = Judge(listed, &e, 1, nullptr, 0, cfg10);
+		True("F10 39: a man of confidence 0 and a man of a listed kind give way on the odds as before", z.verdict == 1 &&
+			z.why == kWhyOdds && l.verdict == 1 && l.why == kWhyOdds);
+	}
+	{
+		// version 40 (F11, "The weak man's escape, decided"; "Version 40, to build", step 1): the weak man's escape
+		EscapeCfg ec;
+		True("F10 40 escape: the defaults (version 41: fEscapeChance 1, fEscapeGap 300): fEscapeTime 60, iEscapeGroup 3, "
+			"fEscapeLosses 0.33, fEscapeAway 3500, fEscapeRun 3000, fEscapeTry 6", ec.chance == 1.f && ec.gap == 300.f &&
+			ec.time == 60.f &&
+			ec.group == 3 && close(ec.losses, 0.33f) && ec.away == 3500.f && ec.run == 3000.f && ec.tryTime == 6.f);
+		ec.chance = 0.5f;   // version 41: the cases below were written for version 40's defaults and keep them
+		ec.gap = 600.f;
+
+		// the group's peak, losses and the two-left rule (item 4)
+		auto ready = [&](int peak, int now, bool returned) {
+			Group g;
+			memset(&g, 0, sizeof(g));
+			g.ptr = &g; g.peak = peak; g.now = now; g.returned = returned;
+			return GroupReady(g, ec);
+		};
+		True("F10 40 group: a peak of 2 is never ready", !ready(2, 2, false) && !ready(2, 1, false) && !ready(2, 0, false));
+		True("F10 40 group: of 3, one lost is ready (2 left); two lost is not (one man left)", !ready(3, 3, false) &&
+			ready(3, 2, false) && !ready(3, 1, false));
+		True("F10 40 group: of 4, one lost is not ready; two lost is (2 left); three lost is not", !ready(4, 3, false) &&
+			ready(4, 2, false) && !ready(4, 1, false));
+		True("F10 40 group: of 5, two lost (3 left) and three lost (2 left) are ready; one lost is not", !ready(5, 4, false) &&
+			ready(5, 3, false) && ready(5, 2, false) && !ready(5, 1, false));
+		True("F10 40 group: of 7, three lost is ready; two lost is not", !ready(7, 5, false) && ready(7, 4, false));
+		True("F10 40 group: of 10, four lost is ready; three lost is not", !ready(10, 7, false) && ready(10, 6, false));
+		True("F10 40 group: a returned rival's party: a peak of 2 with one lost is ready, he may be the last man; nobody lost is "
+			"not", ready(2, 1, true) && !ready(2, 2, true) && ready(3, 1, true) && !ready(1, 1, true));
+		EscapeCfg two = ec;
+		two.group = 2;
+		Group g2;
+		memset(&g2, 0, sizeof(g2));
+		g2.peak = 2; g2.now = 1;
+		True("F10 40 group: iEscapeGroup 2 still keeps the last man (2 of 2 lost one: one left)", !GroupReady(g2, two));
+
+		// the records: a peak kept, made new after 30 s, the oldest taken when full
+		Group list[3];
+		memset(list, 0, sizeof(list));
+		int a = 0, b = 0, c = 0, d = 0;
+		bool made = false;
+		Group* ga = GroupNote(list, 3, &a, 4, false, 10.0, 111u, made);
+		bool first = made && ga->peak == 4 && ga->now == 4 && ga->seed == 111u && !ga->decided;
+		ga->decided = true;
+		GroupNote(list, 3, &a, 2, false, 20.0, 222u, made);
+		bool kept = !made && ga->peak == 4 && ga->now == 2 && ga->seed == 111u && ga->decided && GroupReady(*ga, ec);
+		GroupNote(list, 3, &a, 3, false, 50.0, 333u, made);
+		bool fresh = !made && ga->peak == 4;            // 30 s after 20: not yet
+		GroupNote(list, 3, &a, 3, false, 80.01, 444u, made);
+		bool renewed = made && ga->peak == 3 && ga->now == 3 && ga->seed == 444u && !ga->decided;
+		GroupNote(list, 3, &b, 5, false, 81.0, 1u, made);
+		GroupNote(list, 3, &c, 5, false, 82.0, 2u, made);
+		Group* gd = GroupNote(list, 3, &d, 6, false, 83.0, 3u, made);
+		True("F10 40 group records: the first note makes the record with its seed; the peak stays as men die and the decision "
+			"stays; at 30 s it is the same fight, after 30 s a new one (new peak, new seed, decision open); a fourth group takes "
+			"the record seen longest ago", first && kept && fresh && renewed && made && gd == ga && gd->ptr == &d &&
+			GroupFind(list, 3, &a) == nullptr && GroupFind(list, 3, &b) != nullptr && gd->peak == 6);
+		True("F10 40 group: the draw is fixed for a group and a fight, differs between two fights, in (0, 1)",
+			GroupDraw(7u, 111u) == GroupDraw(7u, 111u) && GroupDraw(7u, 111u) != GroupDraw(7u, 444u) &&
+			GroupDraw(7u, 111u) > 0.0 && GroupDraw(7u, 111u) < 1.0);
+
+		// the weakest man (item 3)
+		Near("F10 40 strength at full health: 50 at health 0.25 is 200", FullStrength(50.f, 0.25f), 200.0, 1e-4);
+		Near("F10 40 strength at full health: the health share counts at least 0.05", FullStrength(50.f, 0.01f), 1000.0, 1e-3);
+		True("F10 40 strength at full health: a value not above 0 (a new state's -1, 0) is -1, not ranked",
+			FullStrength(-1.f, 1.f) == -1.f && FullStrength(0.f, 1.f) == -1.f);
+		Ranked men[] = { { 300.f, 0x30, true, false }, { 120.f, 0x22, true, false }, { 120.f, 0x21, true, false },
+			{ 50.f, 0x40, false, false }, { -1.f, 0x10, true, false } };
+		True("F10 40 weakest: the lowest value; a tie goes to the lower ID; a dog (not a man) and a man without a value are not "
+			"ranked", Weakest(men, 5) == 2);
+		Ranked withOwn[] = { { 300.f, 0x30, true, false }, { 9000.f, 0x50, true, true }, { 120.f, 0x21, true, false } };
+		True("F10 40 weakest: a returned rival under iRankMax is the weakest of his party whatever his value",
+			Weakest(withOwn, 3) == 1);
+		Ranked none[] = { { -1.f, 0x30, true, false }, { 80.f, 0x40, false, false } };
+		True("F10 40 weakest: nobody ranked: -1", Weakest(none, 2) == -1 && Weakest(men, 0) == -1);
+
+		// the decision: one case per no, each with whether the decision is spent
+		EscapeIn all;
+		memset(&all, 0, sizeof(all));
+		all.groupReady = true; all.ranked = true; all.weakest = true; all.rival = true; all.mode38 = kFull; all.conf = 3;
+		all.high = true; all.target = true; all.slot = true; all.sinceLast = 1e9; all.draw = 0.2;
+		bool starts = EscapeStart(all, ec) == kEscYes && EscapeSpends(kEscYes);
+		struct Off { int no; bool spends; EscapeIn in; };
+		auto with = [&](void (*f)(EscapeIn&)) { EscapeIn x = all; f(x); return x; };
+		Off offs[] = {
+			{ kEscNoGroup, false, with([](EscapeIn& x) { x.groupReady = false; x.conf = 4; }) },
+			{ kEscNoValue, false, with([](EscapeIn& x) { x.ranked = false; x.weakest = false; }) },
+			{ kEscNoWeakest, false, with([](EscapeIn& x) { x.weakest = false; x.conf = 4; }) },
+			{ kEscNoRival, true, with([](EscapeIn& x) { x.rival = false; }) },
+			{ kEscNoMode, true, with([](EscapeIn& x) { x.mode38 = kReposition; }) },
+			{ kEscNoMode, true, with([](EscapeIn& x) { x.mode38 = kNone; }) },
+			{ kEscNoConf, true, with([](EscapeIn& x) { x.conf = 4; }) },
+			{ kEscNoConf, true, with([](EscapeIn& x) { x.conf = 0; }) },
+			{ kEscNoScript, true, with([](EscapeIn& x) { x.scriptFight = true; }) },
+			{ kEscNoLastStand, true, with([](EscapeIn& x) { x.lastStand = true; }) },
+			{ kEscNoHad, true, with([](EscapeIn& x) { x.had = true; }) },
+			{ kEscNoHigh, false, with([](EscapeIn& x) { x.high = false; }) },
+			{ kEscNoTarget, false, with([](EscapeIn& x) { x.target = false; }) },
+			{ kEscNoSlot, true, with([](EscapeIn& x) { x.slot = false; }) },
+			{ kEscNoRuns, true, with([](EscapeIn& x) { x.runs = true; }) },
+			{ kEscNoGap, true, with([](EscapeIn& x) { x.sinceLast = 599.9; }) },
+			{ kEscNoDraw, true, with([](EscapeIn& x) { x.draw = 0.5; }) } };
+		int right = 0;
+		for (const Off& o : offs) {
+			int got = EscapeStart(o.in, ec);
+			if (got == o.no && EscapeSpends(got) == o.spends) right++;
+			else printf("     escape case %s: got %s\n", EscapeNoName(o.no), EscapeNoName(got));
+		}
+		True("F10 40 escape: it starts only with every condition; each one switched off stops it with its own reason, and "
+			"his own no and the counted ones spend the group's decision while not ready leaves it open (17 cases: the group "
+			"is asked first, then whether he is the weakest; confidence 4 or 0, a second time, the gap of 600 s)", starts &&
+			right == int(_countof(offs)));
+		EscapeCfg offCfg = ec;
+		offCfg.chance = 0.f;
+		EscapeIn gapDone = all;
+		gapDone.sinceLast = 600.0;
+		True("F10 40 escape: fEscapeChance 0 turns it off and spends the decision; the gap is over at 600 s",
+			EscapeStart(all, offCfg) == kEscNoOff && EscapeSpends(kEscNoOff) && EscapeStart(gapDone, ec) == kEscYes);
+		EscapeIn forced = all;
+		forced.forced = true; forced.groupReady = false; forced.ranked = false; forced.weakest = false;
+		forced.sinceLast = 1.0; forced.draw = 0.99;
+		EscapeIn forcedNoSlot = forced, forced4 = forced, forcedRuns = forced;
+		forcedNoSlot.slot = false;
+		forced4.conf = 4;
+		forcedRuns.runs = true;
+		True("F10 40 escape, iDebugMake 3: forced, his group, the gap, the draw and fEscapeChance 0 are not asked; a slot, no "
+			"running escape and item 3's list are", EscapeStart(forced, ec) == kEscYes && EscapeStart(forced, offCfg) == kEscYes &&
+			EscapeStart(forcedNoSlot, ec) == kEscNoSlot && EscapeStart(forced4, ec) == kEscNoConf &&
+			EscapeStart(forcedRuns, ec) == kEscNoRuns);
+		True("F10 40 escape: he may leave (item 3's list) for iDebugMake 3", EscapeMayLeave(all) && !EscapeMayLeave(forced4) &&
+			!EscapeMayLeave(with([](EscapeIn& x) { x.target = false; })) && !EscapeMayLeave(with([](EscapeIn& x) { x.had = true; })));
+		True("F10 40 escape: the log counts the decisions without a start: may not leave, no slot, another running, the gap, the "
+			"draw (fEscapeChance 0 with it); nothing else", EscapeCountIndex(kEscNoRival) == 0 && EscapeCountIndex(kEscNoHad) == 0 &&
+			EscapeCountIndex(kEscNoSlot) == 1 && EscapeCountIndex(kEscNoRuns) == 2 && EscapeCountIndex(kEscNoGap) == 3 &&
+			EscapeCountIndex(kEscNoDraw) == 4 && EscapeCountIndex(kEscNoOff) == 4 && EscapeCountIndex(kEscYes) == -1 &&
+			EscapeCountIndex(kEscNoHigh) == -1 && EscapeCountIndex(kEscNoWeakest) == -1 && kEscCounted == 5);
+		True("F10 40 escape: it ends after fEscapeTime", !EscapeTimeOver(100.0, 159.9, 60.f) && EscapeTimeOver(100.0, 160.0, 60.f));
+
+		// the away point (item 5c)
+		const float player[3] = { 0.f, 0.f, 0.f }, him[3] = { 1000.f, 0.f, 50.f };
+		float p0[3], p1[3], p2[3], pz[3];
+		AwayPoint(player, him, 3000.f, 0, 0.f, p0);
+		AwayPoint(player, him, 3000.f, 1, 0.f, p1);
+		AwayPoint(player, him, 3000.f, 2, 0.f, p2);
+		const float onPlayer[3] = { 0.f, 0.5f, 20.f };
+		AwayPoint(player, onPlayer, 3000.f, 0, 1.5707963f, pz);   // the player looks east
+		auto unit = [](float x, float y) { return fabs(x - y) < 0.01f; };   // units: a float near 3000 has 0.0002 steps
+		True("F10 40 away point: turn 0 lies 3000 units beyond him on the line from the player, at his height",
+			unit(p0[0], 4000.f) && unit(p0[1], 0.f) && p0[2] == 50.f);
+		True("F10 40 away point: turn 1 is turned +40 degrees (counter-clockwise), turn 2 -40, both 3000 from him",
+			unit(p1[0], 1000.f + 3000.f * 0.76604444f) && unit(p1[1], 3000.f * 0.64278761f) &&
+			unit(p2[0], p1[0]) && unit(p2[1], -p1[1]) && p1[2] == 50.f);
+		True("F10 40 away point: a man on the player's spot runs along the player's look", fabs(pz[0] - 3000.f) < 0.1f &&
+			fabs(pz[1] - 0.5f) < 0.1f && pz[2] == 20.f);
+
+		// the turn's rule and the call-off
+		Man tm;
+		ManReset(tm, 0xE2);
+		int s0 = 0;
+		ManNewFight(tm, &s0, false, -1e9);
+		EscapeStarted(tm, 100.0);
+		bool started = tm.escHad && tm.escStart == 100.0 && tm.escTurn == 0 && !tm.escFleeSeen && tm.escEnd == kEscEndNone;
+		int r1 = EscapeTurn(tm, 101.0, false, 6.f);            // 1 s: nothing yet
+		int r2 = EscapeTurn(tm, 102.0, false, 6.f);            // 2 s: turn 1
+		int r3 = EscapeTurn(tm, 103.5, false, 6.f);            // 1.5 s after the turn: nothing
+		int r4 = EscapeTurn(tm, 104.0, false, 6.f);            // 2 s after it: turn 2
+		int r5 = EscapeTurn(tm, 105.9, false, 6.f);            // no turn 3
+		int r6 = EscapeTurn(tm, 106.0, false, 6.f);            // fEscapeTry: called off
+		True("F10 40 turn's rule: turns at 2 s and 4 s, no third turn, called off at fEscapeTry 6 s without a Flee goal",
+			started && r1 == kEscTurnKeep && r2 == kEscTurnNext && r3 == kEscTurnKeep && r4 == kEscTurnNext && tm.escTurn == 2 &&
+			r5 == kEscTurnKeep && r6 == kEscTurnOff);
+		Man fm;
+		ManReset(fm, 0xE3);
+		ManNewFight(fm, &s0, false, -1e9);
+		EscapeStarted(fm, 100.0);
+		int f1 = EscapeTurn(fm, 102.5, false, 6.f);
+		int f2 = EscapeTurn(fm, 103.0, true, 6.f);
+		int f3 = EscapeTurn(fm, 110.0, false, 6.f);
+		True("F10 40 turn's rule: a Flee goal seen once ends the rule (no call-off later, the turn stays)", f1 == kEscTurnNext &&
+			f2 == kEscTurnFlee && fm.escFleeSeen && f3 == kEscTurnKeep && fm.escTurn == 1);
+
+		// version 41, third build (F11, "After the second stopped run, decided", item 2; "Version 41, the third build", step 1):
+		// the place of the man who stays out. Base: he stays out, the engine answered with no door, outdoors, the player in his
+		// space, his home refused (2000 from the player), 7000 units out, try 0, iEscapeStay 1; fEscapeAway 3500, fAwayFar 6000.
+		True("F10 41c: iEscapeStay is 1 by default", EscapeCfg().stay == 1);
+		EscPlaceIn pb;
+		memset(&pb, 0, sizeof(pb));
+		pb.staysOut = true; pb.answer = true; pb.playerHere = true; pb.homeToPlayer = 2000.f; pb.toPlayer = 7000.f; pb.stay = 1;
+		auto at = [&](void (*f)(EscPlaceIn&)) { EscPlaceIn x = pb; f(x); return EscapePlace(x, 3500.f, 6000.f); };
+		auto is = [](EscPlaceOut o, int place, int turn, int why) { return o.place == place && o.turn == turn && o.why == why; };
+		True("F10 41c place: a door the engine found comes first, outdoors and indoors, for both men",
+			is(at([](EscPlaceIn& x) { x.door = true; }), kEscPlaceDoor, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.door = true; x.interior = true; }), kEscPlaceDoor, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.door = true; x.staysOut = false; }), kEscPlaceDoor, 0, kEscWhyNone));
+		True("F10 41c place: his home when it passes the home check and lies at least fEscapeAway from the player; not when "
+			"nearer", is(at([](EscPlaceIn& x) { x.homeOk = true; x.homeToPlayer = 4000.f; }), kEscPlaceHome, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.homeOk = true; x.homeToPlayer = 3500.f; }), kEscPlaceHome, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.homeOk = true; x.homeToPlayer = 3400.f; }), kEscPlaceStands, 0, kEscWhyFar));
+		True("F10 41c place: at least fAwayFar out, his home refused: where he stands, at every try (6000 stands, 5999 does not)",
+			is(at([](EscPlaceIn&) {}), kEscPlaceStands, 0, kEscWhyFar) &&
+			is(at([](EscPlaceIn& x) { x.tryNo = 2; }), kEscPlaceStands, 0, kEscWhyFar) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 6000.f; }), kEscPlaceStands, 0, kEscWhyFar) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 5999.f; }), kEscPlaceAway, 0, kEscWhyNone));
+		True("F10 41c place: 2000 units out: the away point at his try (straight, +40, -40), then where he stands",
+			is(at([](EscPlaceIn& x) { x.toPlayer = 2000.f; }), kEscPlaceAway, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 2000.f; x.tryNo = 1; }), kEscPlaceAway, 1, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 2000.f; x.tryNo = 2; }), kEscPlaceAway, 2, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 2000.f; x.tryNo = 3; }), kEscPlaceStands, 0, kEscWhyTries) &&
+			is(at([](EscPlaceIn& x) { x.toPlayer = 2000.f; x.tryNo = 2; x.turn = 0; }), kEscPlaceAway, 2, kEscWhyNone));
+		True("F10 41c place: indoors without a door, or the player not in his space: where he stands",
+			is(at([](EscPlaceIn& x) { x.interior = true; }), kEscPlaceStands, 0, kEscWhyIndoors) &&
+			is(at([](EscPlaceIn& x) { x.interior = true; x.homeOk = true; x.homeToPlayer = 4000.f; }), kEscPlaceStands, 0,
+				kEscWhyIndoors) &&
+			is(at([](EscPlaceIn& x) { x.playerHere = false; x.toPlayer = -1.f; x.homeToPlayer = -1.f; }), kEscPlaceStands, 0,
+				kEscWhyNoPlayer));
+		True("F10 41c place: the engine's function without an answer: refused, as built", is(at([](EscPlaceIn& x) {
+			x.answer = false; }), kEscPlaceRefused, 0, kEscWhyNoAnswer) && is(at([](EscPlaceIn& x) { x.answer = false;
+			x.staysOut = false; }), kEscPlaceRefused, 0, kEscWhyNoAnswer));
+		// the man whose escape runs: version 40's answers in the same inputs (his turn, not the try)
+		True("F10 41c place, the man whose escape runs: far out the away point at his turn; indoors and without the player "
+			"refused; his home and the door as before; the try is not read",
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.turn = 2; x.tryNo = 3; }), kEscPlaceAway, 2, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.toPlayer = 2000.f; x.turn = 1; }), kEscPlaceAway, 1, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.interior = true; }), kEscPlaceRefused, 0, kEscWhyIndoors) &&
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.playerHere = false; }), kEscPlaceRefused, 0, kEscWhyNoPlayer) &&
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.homeOk = true; x.homeToPlayer = 4000.f; }), kEscPlaceHome, 0,
+				kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.staysOut = false; x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f; }),
+				kEscPlaceAway, 0, kEscWhyNone));
+		True("F10 41c place, iEscapeStay 0: the man who stays out gets the running man's answers (the second build)",
+			is(at([](EscPlaceIn& x) { x.stay = 0; }), kEscPlaceAway, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.stay = 0; x.tryNo = 3; x.toPlayer = 2000.f; }), kEscPlaceAway, 0, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.stay = 0; x.interior = true; }), kEscPlaceRefused, 0, kEscWhyIndoors) &&
+			is(at([](EscPlaceIn& x) { x.stay = 0; x.playerHere = false; }), kEscPlaceRefused, 0, kEscWhyNoPlayer));
+		const EscPlaceOut s2far = at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f; });
+		const EscPlaceOut s2tries = at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f;
+			x.toPlayer = 2000.f; x.tryNo = 3; });
+		True("F10 41c place, iEscapeStay 2: far, his home refused only as \"not farther\" and 7000 from the player: his home in "
+			"the place of where he stands; after three tries the same", s2far.place == kEscPlaceHome &&
+			s2far.why == kEscWhyStay2 && s2far.stood == kEscWhyFar && s2tries.place == kEscPlaceHome &&
+			s2tries.why == kEscWhyStay2 && s2tries.stood == kEscWhyTries);
+		True("F10 41c place, iEscapeStay 2: where he stands when his home has another refusal, lies under fEscapeAway from the "
+			"player, or he is indoors or without the player; the away point while he has tries",
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeToPlayer = 7000.f; }), kEscPlaceStands, 0, kEscWhyFar) &&
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 3000.f; }), kEscPlaceStands, 0,
+				kEscWhyFar) &&
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f; x.interior = true; }),
+				kEscPlaceStands, 0, kEscWhyIndoors) &&
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f; x.playerHere = false; }),
+				kEscPlaceStands, 0, kEscWhyNoPlayer) &&
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f; x.toPlayer = 2000.f;
+				x.tryNo = 1; }), kEscPlaceAway, 1, kEscWhyNone) &&
+			is(at([](EscPlaceIn& x) { x.stay = 2; x.homeOk = true; x.homeToPlayer = 3000.f; }), kEscPlaceStands, 0, kEscWhyFar));
+		// the try
+		True("F10 41c try: the next only after an away point without a Flee goal; kept with a Flee goal; stays at 3",
+			EscapeTryNext(0, false, false) == 0 && EscapeTryNext(0, true, false) == 1 && EscapeTryNext(1, true, true) == 1 &&
+			EscapeTryNext(1, true, false) == 2 && EscapeTryNext(2, true, false) == 3 && EscapeTryNext(3, true, false) == 3 &&
+			EscapeTryNext(3, false, false) == 3 && kEscTries == 3);
+		Man ym;
+		ManReset(ym, 0xE4);
+		int sy = 0;
+		ManNewFight(ym, &s0, false, -1e9);
+		ym.escTry = 3;
+		ym.escAwayLast = true;
+		ManNewFight(ym, &s0, false, -1e9);
+		const bool sameKept = ym.escTry == 3 && ym.escAwayLast;
+		ManNewFight(ym, &sy, false, -1e9);
+		True("F10 41c try: a new fight starts at the straight point again; the same fight keeps it", sameKept &&
+			ym.escTry == 0 && !ym.escAwayLast);
+
+		// version 41, fourth build (F11, "After the stopped sitting, decided", item 2; "Version 41, the fourth build", step 1):
+		// the cornered man. The same base with fCornerNear 1000.
+		True("F10 41d: fCornerNear is 1000 by default", EscapeCfg().cornerNear == 1000.f);
+		auto atc = [&](void (*f)(EscPlaceIn&)) { EscPlaceIn x = pb; x.cornerNear = 1000.f; f(x); return EscapePlace(x, 3500.f,
+			6000.f); };
+		auto atOff = [&](void (*f)(EscPlaceIn&)) { EscPlaceIn x = pb; f(x); return EscapePlace(x, 3500.f, 6000.f); };
+		auto sameOut = [](EscPlaceOut a, EscPlaceOut b) { return a.place == b.place && a.turn == b.turn && a.why == b.why &&
+			a.stood == b.stood; };
+		const EscPlaceOut c999 = atc([](EscPlaceIn& x) { x.toPlayer = 999.f; x.tryNo = 3; });
+		const EscPlaceOut cIn = atc([](EscPlaceIn& x) { x.interior = true; x.toPlayer = 300.f; });
+		True("F10 41d place: tries spent, 2000 out: where he stands; 1000: where he stands; 999: cornered (refused, the reason "
+			"he would have stood kept); indoors without a door at 300 with the player in his space: cornered",
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 2000.f; x.tryNo = 3; }), kEscPlaceStands, 0, kEscWhyTries) &&
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 1000.f; x.tryNo = 3; }), kEscPlaceStands, 0, kEscWhyTries) &&
+			is(c999, kEscPlaceRefused, 0, kEscWhyCornered) && c999.stood == kEscWhyTries &&
+			is(cIn, kEscPlaceRefused, 0, kEscWhyCornered) && cIn.stood == kEscWhyIndoors);
+		True("F10 41d place: not cornered at fAwayFar and beyond, with the player in another space (outdoors or indoors), with a "
+			"try still open, at a door or at a home that may be his place",
+			is(atc([](EscPlaceIn&) {}), kEscPlaceStands, 0, kEscWhyFar) &&
+			is(atc([](EscPlaceIn& x) { x.playerHere = false; x.toPlayer = -1.f; }), kEscPlaceStands, 0, kEscWhyNoPlayer) &&
+			is(atc([](EscPlaceIn& x) { x.playerHere = false; x.toPlayer = 300.f; }), kEscPlaceStands, 0, kEscWhyNoPlayer) &&
+			is(atc([](EscPlaceIn& x) { x.interior = true; x.playerHere = false; x.toPlayer = -1.f; }), kEscPlaceStands, 0,
+				kEscWhyIndoors) &&
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 300.f; x.tryNo = 2; }), kEscPlaceAway, 2, kEscWhyNone) &&
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 300.f; x.tryNo = 3; x.door = true; }), kEscPlaceDoor, 0, kEscWhyNone) &&
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 300.f; x.tryNo = 3; x.homeOk = true; x.homeToPlayer = 4000.f; }),
+				kEscPlaceHome, 0, kEscWhyNone) &&
+			is(atc([](EscPlaceIn& x) { x.toPlayer = 300.f; x.answer = false; }), kEscPlaceRefused, 0, kEscWhyNoAnswer));
+		const EscPlaceOut c2home = atc([](EscPlaceIn& x) { x.stay = 2; x.homeNotFarther = true; x.homeToPlayer = 7000.f;
+			x.toPlayer = 300.f; x.tryNo = 3; });
+		const EscPlaceOut c2none = atc([](EscPlaceIn& x) { x.stay = 2; x.homeToPlayer = 7000.f; x.toPlayer = 300.f; x.tryNo = 3; });
+		True("F10 41d place, iEscapeStay 2: his home when it may stand in for where he stands; without one, cornered",
+			c2home.place == kEscPlaceHome && c2home.why == kEscWhyStay2 && c2home.stood == kEscWhyTries &&
+			is(c2none, kEscPlaceRefused, 0, kEscWhyCornered) && c2none.stood == kEscWhyTries);
+		// fCornerNear 0, iEscapeStay 0 and the man whose escape runs: the answers as built, row by row
+		void (*const rows[])(EscPlaceIn&) = {
+			[](EscPlaceIn& x) { x.toPlayer = 999.f; x.tryNo = 3; },
+			[](EscPlaceIn& x) { x.interior = true; x.toPlayer = 300.f; },
+			[](EscPlaceIn& x) { x.toPlayer = 300.f; x.tryNo = 1; },
+			[](EscPlaceIn& x) { x.stay = 2; x.homeToPlayer = 7000.f; x.toPlayer = 300.f; x.tryNo = 3; },
+			[](EscPlaceIn& x) { x.playerHere = false; x.toPlayer = -1.f; },
+			[](EscPlaceIn&) {} };
+		bool stay0Same = true, runsSame = true, offStands = true;
+		for (auto f : rows) {
+			EscPlaceIn x = pb; f(x);
+			EscPlaceIn x0 = x; x0.cornerNear = 0.f;
+			EscPlaceIn x1 = x; x1.cornerNear = 1000.f;
+			const EscPlaceOut o0 = EscapePlace(x0, 3500.f, 6000.f);
+			if (o0.why == kEscWhyCornered || o0.stood != kEscWhyNone) offStands = false;
+			EscPlaceIn st0 = x0, st1 = x1; st0.stay = st1.stay = 0;
+			stay0Same = stay0Same && sameOut(EscapePlace(st0, 3500.f, 6000.f), EscapePlace(st1, 3500.f, 6000.f));
+			EscPlaceIn ru0 = x0, ru1 = x1; ru0.staysOut = ru1.staysOut = false;
+			runsSame = runsSame && sameOut(EscapePlace(ru0, 3500.f, 6000.f), EscapePlace(ru1, 3500.f, 6000.f));
+		}
+		True("F10 41d place: fCornerNear 0 gives the third build's answer in each row; iEscapeStay 0 and the man whose escape "
+			"runs are not changed by fCornerNear", offStands && stay0Same && runsSame &&
+			is(atOff([](EscPlaceIn& x) { x.toPlayer = 999.f; x.tryNo = 3; }), kEscPlaceStands, 0, kEscWhyTries) &&
+			is(atOff([](EscPlaceIn& x) { x.interior = true; x.toPlayer = 300.f; }), kEscPlaceStands, 0, kEscWhyIndoors) &&
+			is(atOff([](EscPlaceIn& x) { x.stay = 2; x.homeToPlayer = 7000.f; x.toPlayer = 300.f; x.tryNo = 3; }),
+				kEscPlaceStands, 0, kEscWhyTries));
+		// his record
+		Man cm;
+		ManReset(cm, 0xE5);
+		int sc = 0, sd = 0;
+		ManNewFight(cm, &sc, false, -1e9);
+		cm.verdict = 1; cm.why = kWhyEscape; cm.gaveWay = true; cm.escKept = true;
+		const bool keptBefore = StaysOut(cm);
+		EscapeCornered(cm);
+		const bool setNow = cm.escCornered && cm.verdict == 0 && cm.why == kWhyCornered && !cm.gaveWay && !StaysOut(cm) &&
+			cm.escKept;
+		ManNewFight(cm, &sc, false, -1e9);
+		const bool corSameFight = cm.escCornered;
+		ManNewFight(cm, &sd, false, -1e9);
+		cm.escStaysOut = true;
+		True("F10 41d record: cornered sets the verdict 0 with its reason and gaveWay false; he no longer stays out; the same "
+			"fight keeps it, a new fight clears it", keptBefore && setNow && corSameFight && !cm.escCornered && StaysOut(cm));
+
+		// the away test of item 5: F7's three ways, then the fourth for the escaping man
+		rival::AwayIn ai = { true, false, true, false, true, 4000.f };   // in memory, alive, his space, not quiet, out of view
+		bool f7stays = rival::AwayCheck(ai, 1500.f, 6000.f) == rival::kStay;
+		True("F10 40 away test: the fourth way: out of view beyond fEscapeAway, the fight not quiet (F7's three ways keep him)",
+			f7stays && EscapeGotAway(ai.sameSpace, ai.dist, ai.outOfView, 3500.f) &&
+			!EscapeGotAway(true, 3400.f, true, 3500.f) && !EscapeGotAway(true, 5000.f, false, 3500.f) &&
+			!EscapeGotAway(false, 5000.f, true, 3500.f) && !strcmp(rival::AwayName(rival::kAwayEscape),
+				"out of view, beyond fEscapeAway (a rival's escape)"));
+		rival::AwayIn far = ai, quiet = ai, gone = ai;
+		far.dist = 6500.f; far.outOfView = false;
+		quiet.quiet = true; quiet.dist = 2000.f;
+		gone.inMemory = false;
+		True("F10 40 away test: F7's three ways stand for every candidate", rival::AwayCheck(far, 1500.f, 6000.f) ==
+			rival::kAwayFar && rival::AwayCheck(quiet, 1500.f, 6000.f) == rival::kAwayQuiet &&
+			rival::AwayCheck(gone, 1500.f, 6000.f) == rival::kAwayGone);
+
+		// his record
+		Man em;
+		ManReset(em, 0xE1);
+		int s1 = 0, s2 = 0;
+		ManNewFight(em, &s1, false, -1e9);
+		EscapeStarted(em, 50.0);
+		em.escTurn = 2; em.escFleeSeen = true; em.escStaysOut = true; em.escMay = true; em.escPlaceLineAt = 60.0;
+		em.verdict = 1; em.gaveWay = true;
+		EscapeCalledOff(em);
+		bool off = em.verdict == 0 && em.why == kWhyEscapeOff && em.gaveWay && em.escEnd == kEscEndOff && em.escHad;
+		ManNewFight(em, &s1, false, -1e9);
+		bool same = em.escHad && em.escStaysOut && em.escTurn == 2;
+		ManNewFight(em, &s2, false, -1e9);
+		True("F10 40 escape, his record: called off he fights now and his gaveWay stays (the next verdict ends the candidate); "
+			"the same fight keeps the flags, a new fight clears the turn, the Flee goal seen, stays out and may leave",
+			off && same && !em.escHad && em.escEnd == kEscEndNone && em.escStart < -1e8 && em.escTurn == 0 && !em.escFleeSeen &&
+			!em.escStaysOut && !em.escMay && em.escPlaceLineAt < -1e8 && !strcmp(EscapeEndName(kEscEndAway), "he got away"));
+
+		// version 41 (F11, "Version 41, to build", step 2): the original that keeps away
+		Man km;
+		ManReset(km, 0xE2);
+		ManNewFight(km, &s1, false, -1e9);
+		const bool noFlag = !StaysOut(km) && !km.escKept && !km.escKeptLogged;
+		km.escKept = km.escKeptLogged = true;
+		const bool keptNow = StaysOut(km);
+		ManNewFight(km, &s1, false, -1e9);
+		const bool sameFight = km.escKept && km.escKeptLogged;
+		ManNewFight(km, &s2, false, -1e9);
+		const bool cleared = !km.escKept && !km.escKeptLogged && !StaysOut(km);
+		km.escStaysOut = true;
+		True("F10 41 escape, his record: he stays out when he got away in this fight (version 40) or keeps away (version 41); "
+			"the same fight keeps both flags, a new fight clears them", noFlag && keptNow && sameFight && cleared && StaysOut(km));
+
+		// version 41, second build (F11, "After the stopped first run, decided", item 2): the four rows of the rule
+		True("F10 41 keeps away: his target the player's side, whatever his group's targets", KeepsAway(kStayTargetPlayerSide, true)
+			&& KeepsAway(kStayTargetPlayerSide, false));
+		True("F10 41 keeps away: his target another actor: judged as his gang, whatever his group's targets",
+			!KeepsAway(kStayTargetOther, true) && !KeepsAway(kStayTargetOther, false));
+		True("F10 41 keeps away: no target, the player's side among his group's targets: he keeps away",
+			KeepsAway(kStayTargetNone, true));
+		True("F10 41 keeps away: no target, the player's side not among his group's targets (or none): judged as his gang",
+			!KeepsAway(kStayTargetNone, false));
 	}
 	{
 		// a man's record: his verdict's age, the records' places, his memory of enemies
@@ -646,6 +1107,61 @@ static void TestF10() {
 			w.f10.knownValue == 1 && close(w.f10.c.nerveScale, 0.4f) && w.f10.c.ownHealth == 0.f && w.f10.c.fledHolds == 1 &&
 			w.f10.fireHold && w.f10.fireHoldTime == 8.f && w.f10.fireHoldNear == 900.f && w.f10.fireHoldCost == 3.f &&
 			w.f10.c.hurt == 0.f);
+		// version 39
+		static cfg::Ini v39;
+		// version 40: version 39's fEscapeHealth, fEscapeNerve and fEscapeMinPlace are no longer read; five keys are new
+		const char* v39text = "[F10]\nbNoGiveWay = 1\nsGiveWayKinds = civilian, brahmin\nfEscapeHealth = 0.4\nfEscapeNerve = 1.5\n"
+			"fEscapeChance = 0.25\nfEscapeGap = 90\nfEscapeTime = 30\nfEscapeMinPlace = 3000\niEscapeGroup = 4\n"
+			"fEscapeLosses = 0.5\nfEscapeAway = 4000\nfEscapeRun = 2500\nfEscapeTry = 8\n";
+		v39.Parse(v39text, strlen(v39text));
+		const cfg::Settings s39 = cfg::Load(v39);
+		True("[F10] read (version 40): bNoGiveWay, sGiveWayKinds and the eight escape values; version 39's three are not read",
+			s39.f10.noGiveWay && !strcmp(s39.f10.giveWayKinds, "civilian, brahmin") && s39.f10.esc.chance == 0.25f &&
+			s39.f10.esc.gap == 90.f && s39.f10.esc.time == 30.f && s39.f10.esc.group == 4 && s39.f10.esc.losses == 0.5f &&
+			s39.f10.esc.away == 4000.f && s39.f10.esc.run == 2500.f && s39.f10.esc.tryTime == 8.f);
+		static cfg::Ini cut39;
+		const char* cut39text = "[F10]\nfEscapeChance = 5\nfEscapeGap = 9999\nfEscapeTime = 1\niEscapeGroup = 1\n"
+			"fEscapeLosses = 2\nfEscapeAway = 100\nfEscapeRun = 100\nfEscapeTry = 1\n";
+		cut39.Parse(cut39text, strlen(cut39text));
+		const cfg::Settings c39 = cfg::Load(cut39);
+		static cfg::Ini cut39b;
+		const char* cut39btext = "[F10]\nfEscapeChance = -1\nfEscapeGap = -5\nfEscapeTime = 9999\niEscapeGroup = 99\n"
+			"fEscapeLosses = -1\nfEscapeAway = 99999\nfEscapeRun = 99999\nfEscapeTry = 99\n";
+		cut39b.Parse(cut39btext, strlen(cut39btext));
+		const cfg::Settings b39 = cfg::Load(cut39b);
+		True("[F10] cut (version 40): fEscapeChance 0 to 1, fEscapeGap 0 to 3600, fEscapeTime 5 to 600, iEscapeGroup 2 to 32, "
+			"fEscapeLosses 0 to 1, fEscapeAway 500 to 10000, fEscapeRun 500 to 8000, fEscapeTry 2 to 30",
+			c39.f10.esc.chance == 1.f && c39.f10.esc.gap == 3600.f && c39.f10.esc.time == 5.f && c39.f10.esc.group == 2 &&
+			c39.f10.esc.losses == 1.f && c39.f10.esc.away == 500.f && c39.f10.esc.run == 500.f && c39.f10.esc.tryTime == 2.f &&
+			b39.f10.esc.chance == 0.f && b39.f10.esc.gap == 0.f && b39.f10.esc.time == 600.f && b39.f10.esc.group == 32 &&
+			b39.f10.esc.losses == 0.f && b39.f10.esc.away == 10000.f && b39.f10.esc.run == 8000.f && b39.f10.esc.tryTime == 30.f);
+		// version 41, third build: iEscapeStay 0 to 2, 1 by default
+		static cfg::Ini stayRead, stayLow, stayHigh;
+		const char* stayText = "[F10]\niEscapeStay = 2\n", *stayLowText = "[F10]\niEscapeStay = -1\n",
+			*stayHighText = "[F10]\niEscapeStay = 9\n";
+		stayRead.Parse(stayText, strlen(stayText));
+		stayLow.Parse(stayLowText, strlen(stayLowText));
+		stayHigh.Parse(stayHighText, strlen(stayHighText));
+		True("[F10] iEscapeStay (version 41, third build): read; cut to 0 and 2; 1 without the key",
+			cfg::Load(stayRead).f10.esc.stay == 2 && cfg::Load(stayLow).f10.esc.stay == 0 &&
+			cfg::Load(stayHigh).f10.esc.stay == 2 && s39.f10.esc.stay == 1);
+		// version 41, fourth build: fCornerNear 0 to 3000, 1000 by default
+		static cfg::Ini cornerRead, cornerLow, cornerHigh;
+		const char* cornerText = "[F10]\nfCornerNear = 1400\n", *cornerLowText = "[F10]\nfCornerNear = -50\n",
+			*cornerHighText = "[F10]\nfCornerNear = 9000\n";
+		cornerRead.Parse(cornerText, strlen(cornerText));
+		cornerLow.Parse(cornerLowText, strlen(cornerLowText));
+		cornerHigh.Parse(cornerHighText, strlen(cornerHighText));
+		True("[F10] fCornerNear (version 41, fourth build): read; cut to 0 and 3000; 1000 without the key",
+			cfg::Load(cornerRead).f10.esc.cornerNear == 1400.f && cfg::Load(cornerLow).f10.esc.cornerNear == 0.f &&
+			cfg::Load(cornerHigh).f10.esc.cornerNear == 3000.f && s39.f10.esc.cornerNear == 1000.f);
+		static cfg::Ini long39;
+		const char* longText = "[F10]\nsGiveWayKinds = civilian,brahmin,critter,kind_four,kind_five,kind_six,kind_seven,"
+			"kind_eight,kind_nine,kind_ten,kind_eleven,kind_twelve,kind_thirteen,kind_fourteen,kind_fifteen,kind_sixteen\n";
+		long39.Parse(longText, strlen(longText));
+		const cfg::Settings l39 = cfg::Load(long39);
+		True("[F10] read (version 39): sGiveWayKinds of 16 names (172 characters) is read whole; the reader keeps 191",
+			strlen(l39.f10.giveWayKinds) == 172 && !strcmp(l39.f10.giveWayKinds + strlen(l39.f10.giveWayKinds) - 12, "kind_sixteen"));
 		static cfg::Ini cut;
 		const char* ctext = "[F10]\nfInterval = 0\nfFresh = 0\niKnownLevel = 9\nfRegain = 0.5\nfNerveSpread = 3\nfReachFloor = 2\n"
 			"iKnownValue = 500\nfNerveScale = 0\nfOwnHealth = 2\nfFireHoldTime = 99\nfFireHoldNear = 20000\nfFireHoldCost = 500\n";
@@ -683,6 +1199,10 @@ static void TestF10() {
 			"bFireHold 0 (6 s, 700 units, 2)", d.f10.knownValue == 0 && builtIn.nerveScale == 1.f && builtIn.ownHealth == 1.f &&
 			builtIn.fledHolds == 0 && !d.f10.fireHold && d.f10.fireHoldTime == 6.f && d.f10.fireHoldNear == 700.f &&
 			d.f10.fireHoldCost == 2.f);
+		True("an INI without the version 39 and 40 keys is version 38: bNoGiveWay 0, sGiveWayKinds civilian,brahmin,critter, the "
+			"escape's defaults of version 41", !d.f10.noGiveWay && !strcmp(d.f10.giveWayKinds, "civilian,brahmin,critter") &&
+			d.f10.esc.chance == 1.f && d.f10.esc.gap == 300.f && d.f10.esc.time == 60.f && d.f10.esc.group == 3 &&
+			close(d.f10.esc.losses, 0.33f) && d.f10.esc.away == 3500.f && d.f10.esc.run == 3000.f && d.f10.esc.tryTime == 6.f);
 		True("the move layer does not see the F10 keys", !cfg::MoveDiffers(s, d));
 		FILE* file = nullptr;
 		fopen_s(&file, "NVCombat.ini", "rb");
@@ -711,6 +1231,24 @@ static void TestF10() {
 			True("the settings file names every [F10] key (33 with bOn and bLog; version 33's eight)", found == 31);
 			True("the settings file (version 33): the new keys at version 32's values", sh.f10.knownValue == 0 &&
 				!sh.f10.fireHold && sh.f10.fireHoldTime == 6.f && sh.f10.fireHoldNear == 700.f && sh.f10.fireHoldCost == 2.f);
+			static const char* const keys39[] = { "bNoGiveWay", "fEscapeChance", "fEscapeGap", "fEscapeTime", "iEscapeGroup",
+				"fEscapeLosses", "fEscapeAway", "fEscapeRun", "fEscapeTry" };
+			static const char* const gone39[] = { "fEscapeHealth", "fEscapeNerve", "fEscapeMinPlace" };
+			int found39 = 0, left39 = 0;
+			for (const char* name : keys39) found39 += shipped30.Find("F10", name, v) ? 1 : 0;
+			for (const char* name : gone39) left39 += shipped30.Find("F10", name, v) ? 1 : 0;
+			char kinds39[cfg::kGiveWayText] = "";
+			True("the settings file (version 40) names bNoGiveWay, sGiveWayKinds and the escape's eight keys at their defaults "
+				"(bNoGiveWay 0, civilian,brahmin,critter; version 41: fEscapeChance 1, fEscapeGap 300); version 39's three are out",
+				found39 == 9 && left39 == 0 &&
+				shipped30.Text("F10", "sGiveWayKinds", kinds39, sizeof(kinds39)) && !strcmp(kinds39, "civilian,brahmin,critter") &&
+				!sh.f10.noGiveWay && sh.f10.esc.chance == 1.f && sh.f10.esc.gap == 300.f && sh.f10.esc.time == 60.f &&
+				sh.f10.esc.group == 3 && close(sh.f10.esc.losses, 0.33f) && sh.f10.esc.away == 3500.f && sh.f10.esc.run == 3000.f &&
+				sh.f10.esc.tryTime == 6.f);
+			True("the settings file (version 41, third build) names iEscapeStay at its default 1",
+				shipped30.Find("F10", "iEscapeStay", v) && v == 1.f && sh.f10.esc.stay == 1);
+			True("the settings file (version 41, fourth build) names fCornerNear at its default 1000",
+				shipped30.Find("F10", "fCornerNear", v) && v == 1000.f && sh.f10.esc.cornerNear == 1000.f);
 			char notes30[512];
 			True("the settings file still writes no note (version 30)", cfg::DesignNotes(shipped30, notes30, sizeof(notes30)) == 0);
 		}
@@ -993,6 +1531,20 @@ static void TestRival() {
 		FindE(t, 0x001689CF)->band == 0 && FindE(t, 0x1B000801)->band == 1 && !FindE(t, 0x00000802) && !FindE(t, 0));
 	True("rival table: a gun has its list, a melee weapon none", !t.weapons[0].melee && t.weapons[0].weapon == 0x00004321 &&
 		t.weapons[0].list == 0x0003029C && t.weapons[2].melee && t.weapons[2].list == 0 && t.weapons[3].rank == 3);
+	{
+		// version 41: the text "gone"; a table without its line has none (the plugin then writes the log line only)
+		static Table gone;
+		static char withGone[] = "V\t1\nB\tpg\tPowder Ganger\nE\tFalloutNV.esm\t000001\tpg\n"
+			"T\tgone\tThe {kind} who got away from you is dead.\n";
+		bool a = ParseTable(withGone, sizeof(withGone) - 1, modIndex, nullptr, gone);
+		char out[kTextLen + kNameLen * 2];
+		FormatText(out, sizeof(out), gone.texts[kTxtGone], "Rex", gone.bands[0].word, "a day ago");
+		True("rival table (version 41): the text \"gone\" is read and its {kind} is the band's word; a table without the line "
+			"has no such text", a && gone.badLines == 0 && gone.haveText[kTxtGone] && !gone.haveText[kTxtDead] &&
+			!strcmp(out, "The Powder Ganger who got away from you is dead.") && !t.haveText[kTxtGone] && kTextCount == 8 &&
+			TextKeyOf("gone") == kTxtGone && !strcmp(TextKeyName(kTxtGone), "gone"));
+		FreeTable(gone);
+	}
 	{
 		static Table bad;
 		static char v2[] = "V\t2\nB\tj\tJ\nE\tFalloutNV.esm\t000001\tj\n";
@@ -1538,6 +2090,11 @@ static void TestRival() {
 			d.escorts[1] == 2 && d.escorts[2] == 3 && d.partyOrder == 1800.f && d.approach == 1 && d.engage == 2200.f &&
 			d.taunt == 1500.f && d.lostTime == 180.f && d.lostDistance == 15000.f && d.noteEscape && d.messageSeconds == 5.f &&
 			d.debugReturnSeconds == 0.f && d.debugMake == 0 && d.parented);
+		static cfg::Ini make3, make4;   // version 40: iDebugMake 3 starts an escape; above 3 reads as 3
+		make3.Parse("[Rival]\niDebugMake = 3\n", strlen("[Rival]\niDebugMake = 3\n"));
+		make4.Parse("[Rival]\niDebugMake = 7\n", strlen("[Rival]\niDebugMake = 7\n"));
+		True("[Rival] iDebugMake (version 40): 3 is read; 7 reads as 3", cfg::Load(make3).rival.debugMake == 3 &&
+			cfg::Load(make4).rival.debugMake == 3);
 		FILE* file = nullptr;
 		fopen_s(&file, "NVCombat.ini", "rb");
 		if (file) {
@@ -4046,8 +4603,12 @@ int main() {
 		True("with bFleeHome and a usable home the answer is home, so no refusal",
 			!sq::NoPlaceFights(true, true, 12, true, sq::FleeAnswer(sq::kFleeNothing, true, false, true)) &&
 			sq::NoPlaceFights(true, true, 12, true, sq::FleeAnswer(sq::kFleeNothing, false, false, true)));
-		True("the branch name of 8, and nothing past it", strcmp(sq::FleeBranchName(sq::kFleeFightsOn), "no place, he fights on") == 0 &&
-			strcmp(sq::FleeBranchName(9), "none") == 0);
+		// version 40: 9, the away point of a rival's escape (it was "nothing past 8" until version 39); version 41, third
+		// build: 10, where he stands
+		True("the branch names of 8, 9 and 10, and nothing past them", strcmp(sq::FleeBranchName(sq::kFleeFightsOn),
+			"no place, he fights on") == 0 && strcmp(sq::FleeBranchName(sq::kFleeAway), "the away point") == 0 &&
+			sq::kFleeStands == 10 && strcmp(sq::FleeBranchName(sq::kFleeStands), "where he stands") == 0 &&
+			strcmp(sq::FleeBranchName(11), "none") == 0);
 		sq::Flight r = sq::Flight();
 		True("a place to measure a rally against: not 8", (r.branch = sq::kFleeFightsOn, !sq::FlightHasPlace(r)));
 	}

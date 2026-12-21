@@ -396,7 +396,7 @@
 
 using namespace fnv;
 
-static const UInt32 kVersion = 38;
+static const UInt32 kVersion = 41;
 static_assert(sizeof(sight::Args) == 0x64, "the sight formula's 25 arguments take 0x64 bytes on the stack");
 
 // ---- the part of the xNVSE plugin interface used here (layout from xNVSE PluginAPI.h)
@@ -1119,6 +1119,17 @@ static void LogSettings(const cfg::Settings& s) {
 		"more; 0 off), fNerveScale %.2f, fOwnHealth %.2f, bFledHolds %d, bFireHold %d (fFireHoldTime %.1f s times 0.5 + J, "
 		"fFireHoldNear %.0f units, fFireHoldCost %.1f)", f.knownValue, f.knownValue, f.c.nerveScale, f.c.ownHealth,
 		f.c.fledHolds, f.fireHold, f.fireHoldTime, f.fireHoldNear, f.fireHoldCost);
+	// version 39; version 40: the weak man's escape's values in the place of version 39's escape
+	Log("settings: F10 no flight (version 40): bNoGiveWay %d (a full-mode man of confidence 1 to 3 %s), sGiveWayKinds \"%s\"; "
+		"the weak man's escape: iEscapeGroup %d, fEscapeLosses %.2f, fEscapeChance %.2f, fEscapeGap %.0f s, fEscapeTime %.0f s, "
+		"fEscapeAway %.0f units, fEscapeRun %.0f units, fEscapeTry %.0f s; iEscapeStay %d (the man who stays out: %s); "
+		"fCornerNear %.0f units (%s)",
+		f.noGiveWay, f.noGiveWay ? "never gives way on the odds; only a rival's escape" :
+		"gives way on the odds, as in version 38", f.giveWayKinds, f.esc.group, f.esc.losses, f.esc.chance, f.esc.gap, f.esc.time,
+		f.esc.away, f.esc.run, f.esc.tryTime, f.esc.stay, f.esc.stay == 0 ? "the escape's places, as the second build" :
+		f.esc.stay == 1 ? "where he stands when far or after three away points" :
+		"his home, else where he stands, when far or after three away points", f.esc.cornerNear,
+		f.esc.cornerNear > 0.f ? "where he would stand nearer to the player, he is cornered and fights" : "off");
 	if (f.fireHold && g_fireHoldTried && !(g_costOk[0] && g_costOk[1]))
 		Log("note: [F10] bFireHold is set, but %s; the hold acts only through the calls that are", !g_costOk[0] && !g_costOk[1] ?
 			"neither cost call is the plugin's" : !g_costOk[0] ? "the plain ranged attack's cost call is not the plugin's" :
@@ -1179,6 +1190,8 @@ static void OpenCsv() {
 	Log("frame log: %s", path);
 }
 
+static void GiveWayResolve(const char* when);   // version 39: [F10] sGiveWayKinds as the table's kind indexes
+
 // Reads the INI when its write time changed. A file that is missing gives the built-in values, with both
 // layers off. A file caught half written (no section in it) is read again at the next check.
 static void CheckSettings() {
@@ -1217,6 +1230,7 @@ static void CheckSettings() {
 	InterlockedExchange(&guard::g_guard.logMax, g_set.fix.set3dGuardLog);
 	InterlockedExchange(&guard::g_guard.on, g_set.fix.set3dGuard ? 1 : 0);
 	LogSettings(g_set);
+	GiveWayResolve("the settings were read");   // version 39
 	char notes[512];
 	if (cfg::DesignNotes(ini, notes, sizeof(notes))) Log("note: %s", notes);
 	// a change of iProbeWrite while the game runs asks for one write; the value at start asks for nothing
@@ -3218,6 +3232,50 @@ static bool g_rivalTableOk = false, g_rivalTableTried = false;
 static volatile LONG g_playerTargetMs = 0;      // Now() in ms + 1 at the last group update that listed the player as a target
 static volatile LONG g_candNotes = 0;           // for the exit line
 static int g_rivalLines = 0;                    // log lines under [Rival] bLog (at most 2000)
+// version 39 (docs/feature-plan.md, F11, "Decided", item 3): the rival's escape. Behind g_squadLock: the running escape
+// (ref 0: none) and the last start; the copy of the rival slots F10Judge reads (written by RivalSetLastStand on the main
+// thread, as the last-stand list): the free slots and the out rivals under iRankMax, who have their own. g_giveWay: the
+// table's kinds named in sGiveWayKinds, written at the reads of the settings and of the table.
+// Version 40 (F11, "The weak man's escape, decided"): the running escape keeps his distance from the player at its start
+// and his nearest since (-1: not in the player's space); g_groups, the groups' records (f10_math.h, Group), noted at each
+// group update; g_escForce, the man iDebugMake 3 picked (0: none) and when; g_groupSeeds, a count that makes each new
+// group record's seed.
+struct EscapeRun {
+	UInt32 ref;
+	const void* state;
+	double start, lastStart;
+	int kind;
+	bool own;                                   // a returned rival with his own slot
+	float startDist, nearest;
+};
+static EscapeRun g_escape = { 0, nullptr, -1e9, -1e9, -1, false, -1.f, -1.f };
+static int g_freeSlots = 0;
+static UInt32 g_ownSlot[rival::kSlots];
+static int g_ownSlotCount = 0;
+static bool g_giveWay[f10::kMaxKinds];
+static volatile LONG g_escStarts = 0, g_escEnds[6], g_escRefused[f10::kEscCounted], g_escDecisions = 0;
+static volatile LONG g_escCornered = 0;   // version 41, fourth build: men who stayed out and were cornered
+static int g_escLines = 0;
+static f10::Group g_groups[32];
+static unsigned g_groupSeeds = 0;
+static UInt32 g_escForce = 0;
+static double g_escForceAt = -1e9;
+static bool IsOwnSlot(UInt32 ref) {   // behind g_squadLock
+	for (int k = 0; k < g_ownSlotCount; k++)
+		if (g_ownSlot[k] == ref) return true;
+	return false;
+}
+// Version 41 (F11, "Version 41, to build: the man who got away keeps away", step 1): the originals that stay in the world
+// while their record is away (state kAway, put kPutStays), with the rival's name; written by RivalSetLastStand beside
+// g_ownSlot, behind g_squadLock.
+struct StayCopy { UInt32 ref; char name[rival::kNameLen]; };
+static StayCopy g_stay[rival::kSlots];
+static int g_stayCount = 0;
+static const StayCopy* StayingFind(UInt32 ref) {   // behind g_squadLock
+	for (int k = 0; ref && k < g_stayCount; k++)
+		if (g_stay[k].ref == ref) return &g_stay[k];
+	return nullptr;
+}
 
 static void SquadFault(const char* where, DWORD code) {
 	g_squadFaults++;
@@ -3666,14 +3724,22 @@ static void ConfidenceOf(char* actor, int& current, int& form) {
 }
 
 // What the flight place and the CSV need of a man's record.
-struct F10View { bool have; int verdict, why, mode; bool repo; float R, thr; };
+// Version 39: `escape`, his rival's escape runs (his verdict gives way for it); such a man is no reposition. Version 40: also
+// for a man who got away and stays in the world (`staysOut`), for the rest of that fight. Version 41: also for the original
+// of a record that is away, in a fight with the player or a teammate (f10::StaysOut).
+struct F10View { bool have; int verdict, why, mode; bool repo; float R, thr; bool escape, staysOut; };
+static bool EscapeHolds(const f10::Man* m, UInt32 ref) {   // behind g_squadLock
+	return m->verdict == 1 && m->why == f10::kWhyEscape && (g_escape.ref == ref || f10::StaysOut(*m));
+}
 static F10View F10Of(UInt32 ref, const void* state) {
-	F10View v = { false, -1, 0, -1, false, 0.f, 0.f };
+	F10View v = { false, -1, 0, -1, false, 0.f, 0.f, false, false };
 	EnterCriticalSection(&g_squadLock);
 	if (const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref)) {
 		if (m->state == state && m->verdict >= 0) {
 			v.have = true; v.verdict = m->verdict; v.why = m->why; v.mode = m->mode;
-			v.repo = m->repoWanted || m->repoActive;
+			v.escape = EscapeHolds(m, ref);
+			v.staysOut = v.escape && f10::StaysOut(*m) && g_escape.ref != ref;
+			v.repo = !v.escape && (m->repoWanted || m->repoActive);
 			v.R = m->r.R; v.thr = m->r.thr;
 		}
 	}
@@ -3690,7 +3756,8 @@ static bool F10FullFresh(UInt32 ref, const void* state, double t) {
 }
 
 // The squad CSV's eleven F10 columns: the man's last verdict in this fight and what it was made from; -1 (and "-" for
-// the kind) without one. `f10`: 0 fight, 1 give way, 2 reposition.
+// the kind) without one. `f10`: 0 fight, 1 give way, 2 reposition; version 39: 3 while his rival's escape runs (version
+// 40: and for a man who got away and stays in the world).
 // Version 33: two more, `flvl` (his level of his controller's target at the verdict, -1 not read) and `fhold` (1 while
 // his fire hold is on).
 struct F10Cols { int verdict, known, targets, kind; float own, est, trueSum, R, thr, J, health; int level, hold; };
@@ -3700,7 +3767,8 @@ static F10Cols F10ColsOf(UInt32 ref, const void* state, double t) {
 	EnterCriticalSection(&g_squadLock);
 	const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
 	if (m && m->state == state && m->verdict >= 0) {
-		c.verdict = m->verdict == 1 && m->mode == f10::kReposition ? 2 : m->verdict;
+		c.verdict = EscapeHolds(m, ref) ? 3 :
+			m->verdict == 1 && m->mode == f10::kReposition ? 2 : m->verdict;
 		c.known = m->r.known; c.targets = m->targets; c.kind = m->kind;
 		c.own = m->r.own; c.est = m->r.est; c.trueSum = m->r.trueSum;
 		c.R = m->r.R; c.thr = m->r.thr; c.J = m->r.J;
@@ -3712,11 +3780,35 @@ static F10Cols F10ColsOf(UInt32 ref, const void* state, double t) {
 	return c;
 }
 
+// Version 39: the line that ends a rival's escape (under [F10] bLog or [Rival] bLog), and its count. Version 40: his distance
+// from the player at the start, his nearest during the escape and at the end (-1: not known, not in the player's space).
+static void EscapeEndLine(UInt32 ref, int end, double ran, float startDist, float nearest, float endDist, const char* detail) {
+	if (end >= 0 && end < int(_countof(g_escEnds))) InterlockedIncrement(&g_escEnds[end]);
+	if (!(g_set.f10.log || g_set.rival.log) || g_escLines >= 400) return;
+	g_escLines++;
+	Log("f10 escape: %08X's escape ends at frame %u after %.1f s: %s%s%s; from the player %.0f units at the start, %.0f at "
+		"the nearest, %.0f at the end", ref, g_frameNo, ran, f10::EscapeEndName(end), detail && *detail ? "; " : "",
+		detail ? detail : "", startDist, nearest, endDist);
+}
+// Version 40: the man's distance from the player, -1 when they are not in one space.
+static float PlayerDistance(char* actor) {
+	char* player = Player();
+	if (!actor || !player) return -1.f;
+	void* space = SpaceOf(actor);
+	if (!space || SpaceOf(player) != space) return -1.f;
+	return Dist3(&At<float>(actor, kRefPos), &At<float>(player, kRefPos));
+}
+// Version 40: his nearest distance during the escape, at each look (behind g_squadLock).
+static void EscapeNearest(float d) {
+	if (d >= 0.f && (g_escape.nearest < 0.f || d < g_escape.nearest)) g_escape.nearest = d;
+}
+
 // After the engine's answer: read it, maybe put his home in its stead, keep it, log it. `before` is the place as it
 // came in. Version 27: true when the call is to answer 0 (bNoPlaceFight; the place is then left as the engine wrote it,
-// FindCombatLocation frees it).
+// FindCombatLocation frees it). Version 39: `escape`, his rival's escape runs. Version 41, third build: `staysOut`, he is
+// the man who stays out (F10View.staysOut).
 static bool FleeAfter(int site, char* state, void* path, char* place, int type, const UInt8* before, bool answer,
-	bool repo) {
+	bool repo, bool escape, bool staysOut) {
 	char* controller = At<char*>(state, kStateController);
 	char* man = controller ? At<char*>(controller, kControllerActor) : nullptr;
 	if (!man) return false;
@@ -3756,11 +3848,86 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		F10View fv = F10Of(ref, state);
 		if (fv.have && fv.verdict == 1 && fv.why == f10::kWhyOdds) { ratio = fv.R; thr = fv.thr; }
 	}
-	bool helpless = !repo && sq::Helpless(ratio, thr, g_set.squadHelpless);
+	// version 39: a rival's escape is taken as helpless: his home first when it passes the home check
+	bool helpless = !repo && (escape || sq::Helpless(ratio, thr, g_set.squadHelpless));
 
 	// the plugin's answer: the place as it came in, with his start as its point (the engine's destination point does
 	// the same, 0x99F44C). Version 30: a reposition gets no home.
 	int out = repo ? engine : sq::FleeAnswer(engine, refusal == sq::kHomeOk, helpless, g_set.squadFleeHome);
+	// version 40: a rival's escape at FindCombatLocation's call (F11, "The weak man's escape, decided", item 5): a door the
+	// engine found, indoors and outdoors; outdoors his home when it passes the home check and lies at least fEscapeAway from
+	// the player, else the away point; indoors without a door, without the engine's answer, or without the player in his
+	// space: no place for this planning pass (he fights on until the next pass asks). The engine's ally, cover and
+	// destination are not taken. The direct flee's call keeps version 39's way (the engine's answer, his home first).
+	// Version 41, third build (F11, "After the second stopped run, decided", item 2): the man who stays out gets a place
+	// that can hold, from f10::EscapePlace: the door, his home, where he stands when far, the away point at his try, where
+	// he stands after three tries or without a door indoors or without the player in his space. The man whose escape runs
+	// is not changed.
+	const bool escFind = escape && site == 0;
+	const f10::EscapeCfg& ec = g_set.f10.esc;
+	float escPoint[3] = { 0.f, 0.f, 0.f };
+	float escHomeToPlayer = -1.f, escToPlayer = -1.f, escPointToPlayer = -1.f;
+	int escTurn = 0, escTryWas = 0, escTryNo = 0;
+	f10::EscPlaceOut escOut = { f10::kEscPlaceRefused, 0, f10::kEscWhyNone, f10::kEscWhyNone };
+	const char* escRefused = nullptr;
+	bool escCorneredNow = false;   // version 41, fourth build: his record was set to cornered at this ask
+	if (escFind) {
+		char* cell = At<char*>(man, kRefParentCell);
+		const bool interior = !cell || (At<UInt8>(cell, kCellFlags) & kCellInterior);
+		char* player = Player();
+		const float* playerPos = player && manSpace && SpaceOf(player) == manSpace ? &At<float>(player, kRefPos) : nullptr;
+		if (homeSpace && playerPos) escHomeToPlayer = Dist3(home, playerPos);
+		if (playerPos) escToPlayer = Dist3(manPos, playerPos);
+		const bool third = staysOut && ec.stay > 0;
+		const bool fleeNow = third && MemberGoal(controller) == kGoalFlee;   // as F10Judge reads it, before the lock
+		f10::EscPlaceIn pin;
+		memset(&pin, 0, sizeof(pin));
+		pin.staysOut = staysOut;
+		pin.answer = answer;
+		pin.door = engine == sq::kFleeDoor;
+		pin.interior = interior;
+		pin.playerHere = playerPos != nullptr;
+		pin.homeOk = refusal == sq::kHomeOk;
+		pin.homeNotFarther = refusal == sq::kHomeNotFarther;
+		pin.homeToPlayer = escHomeToPlayer;
+		pin.toPlayer = escToPlayer;
+		pin.stay = ec.stay;
+		pin.cornerNear = ec.cornerNear;
+		EnterCriticalSection(&g_squadLock);
+		if (f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref)) {
+			escTurn = m->escTurn;
+			const bool mine = third && m->state == state;
+			if (mine) {
+				escTryWas = m->escTry;
+				escTryNo = m->escTry = f10::EscapeTryNext(m->escTry, m->escAwayLast, fleeNow);
+			}
+			pin.turn = escTurn;
+			pin.tryNo = escTryNo;
+			escOut = f10::EscapePlace(pin, ec.away, g_set.rival.awayFar);
+			if (mine) m->escAwayLast = escOut.place == f10::kEscPlaceAway;
+			// version 41, fourth build: cornered, he fights now and for the rest of this fight; his try is not moved
+			if (mine && escOut.why == f10::kEscWhyCornered && !m->escCornered) {
+				f10::EscapeCornered(*m);
+				escCorneredNow = true;
+			}
+		} else escOut = f10::EscapePlace(pin, ec.away, g_set.rival.awayFar);
+		LeaveCriticalSection(&g_squadLock);
+		if (escOut.place == f10::kEscPlaceDoor) out = sq::kFleeDoor;
+		else if (escOut.place == f10::kEscPlaceHome) out = sq::kFleeHomeFirst;
+		else if (escOut.place == f10::kEscPlaceStands) out = sq::kFleeStands;
+		else if (escOut.place == f10::kEscPlaceAway) {
+			escTurn = escOut.turn;
+			f10::AwayPoint(playerPos, manPos, ec.run, escTurn, At<float>(kLookHeading), escPoint);
+			escPointToPlayer = Dist3(escPoint, playerPos);
+			out = sq::kFleeAway;
+		} else {
+			escRefused = escOut.why == f10::kEscWhyNoAnswer ? "the engine's function gave no answer" :
+				escOut.why == f10::kEscWhyIndoors ? "indoors without a door" : escOut.why == f10::kEscWhyCornered ? "cornered" :
+				"the player is not in his space";
+			out = sq::kFleeFightsOn;
+		}
+		if (escCorneredNow) InterlockedIncrement(&g_escCornered);
+	}
 	if (out == sq::kFleeHome || out == sq::kFleeHomeFirst) {
 		memcpy(place, before, kPlaceSize);
 		At<float>(place, 0) = home[0];
@@ -3768,9 +3935,22 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		At<float>(place, 8) = home[2];
 		At<void*>(place, kPlaceSpace) = homeSpace;
 		InterlockedIncrement(&g_flightHomes);
+	} else if (out == sq::kFleeAway) {   // version 40: written as his home is, in his space
+		memcpy(place, before, kPlaceSize);
+		At<float>(place, 0) = escPoint[0];
+		At<float>(place, 4) = escPoint[1];
+		At<float>(place, 8) = escPoint[2];
+		At<void*>(place, kPlaceSpace) = manSpace;
+	} else if (out == sq::kFleeStands) {   // version 41, third build: written as the away point is, at his own position
+		memcpy(place, before, kPlaceSize);
+		At<float>(place, 0) = manPos[0];
+		At<float>(place, 4) = manPos[1];
+		At<float>(place, 8) = manPos[2];
+		At<void*>(place, kPlaceSpace) = manSpace;
 	}
 	// version 27: still nothing, so no place at all (FindCombatLocation, type 12)
 	bool noPlace = !repo && sq::NoPlaceFights(g_set.squadNoPlaceFight, site == 0, type, answer, out);
+	if (escRefused) noPlace = true;   // version 40
 	if (noPlace) {
 		out = sq::kFleeFightsOn;
 		InterlockedIncrement(&g_flightNoPlace);
@@ -3807,6 +3987,61 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 				repoOk ? "taken, the door shut; he moves there and rallies at once" : site == 0 ?
 				"refused (only cover or an ally within fRepositionMax), he fights on" :
 				"not cover or an ally near enough, but the direct flee's answer cannot be refused; his next verdict is fight");
+		}
+	}
+	// version 40: one line per place given to an escaping man at FindCombatLocation's call, at most one per second and man
+	if (escFind && (g_set.f10.log || g_set.rival.log)) {
+		bool due = false, stays = false;
+		EnterCriticalSection(&g_squadLock);
+		if (f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref)) {
+			due = escCorneredNow || t - m->escPlaceLineAt >= 1.0;   // version 41, fourth build: the cornered ask has its line
+			if (due) m->escPlaceLineAt = t;
+			stays = (escCorneredNow || f10::StaysOut(*m)) && g_escape.ref != ref;
+		}
+		if (g_escape.ref == ref) EscapeNearest(escToPlayer);
+		LeaveCriticalSection(&g_squadLock);
+		// version 41, third build: a try given up, once per try
+		if (escTryNo > escTryWas && g_escLines < 400) {
+			g_escLines++;
+			char next[48];
+			if (escTryNo < f10::kEscTries) _snprintf_s(next, sizeof(next), _TRUNCATE, "the away point at turn %d", escTryNo);
+			else strcpy_s(next, "where he stands");
+			Log("f10 escape place: %08X at frame %u: the away point at turn %d gave no Flee goal; the next is %s", ref, g_frameNo,
+				escTryWas, next);
+		}
+		// version 41, fourth build: once per cornered man and fight
+		if (escCorneredNow && g_escLines < 400) {
+			g_escLines++;
+			Log("f10 escape cornered: %08X at frame %u: where he would stand the player is %.0f units from him (fCornerNear %.0f); "
+				"he fights for the rest of this fight", ref, g_frameNo, LogNum(escToPlayer), ec.cornerNear);
+		}
+		if (due && g_escLines < 400) {
+			g_escLines++;
+			char what[200];
+			const int stood = escOut.why == f10::kEscWhyStay2 ? escOut.stood : escOut.why;
+			char standWhy[96];
+			if (stood == f10::kEscWhyFar)
+				_snprintf_s(standWhy, sizeof(standWhy), _TRUNCATE, "%.0f units from the player, fAwayFar %.0f", escToPlayer,
+					g_set.rival.awayFar);
+			else strcpy_s(standWhy, stood == f10::kEscWhyTries ? "three away points gave no Flee goal" :
+				stood == f10::kEscWhyIndoors ? "indoors without a door" : "the player is not in his space");
+			if (escRefused)
+				_snprintf_s(what, sizeof(what), _TRUNCATE, "refused, %s: no place in this pass, he fights on", escRefused);
+			else if (out == sq::kFleeDoor) _snprintf_s(what, sizeof(what), _TRUNCATE, "a door (the engine's)");
+			else if (out == sq::kFleeStands) _snprintf_s(what, sizeof(what), _TRUNCATE, "where he stands (%s)", standWhy);
+			else if (out == sq::kFleeHomeFirst && escOut.why == f10::kEscWhyStay2)
+				_snprintf_s(what, sizeof(what), _TRUNCATE, "his home, %.0f units from the player (iEscapeStay 2, in the place of "
+					"where he stands: %s; fEscapeAway %.0f)", escHomeToPlayer, standWhy, ec.away);
+			else if (out == sq::kFleeHomeFirst)
+				_snprintf_s(what, sizeof(what), _TRUNCATE, "his home, %.0f units from the player (fEscapeAway %.0f)", escHomeToPlayer,
+					ec.away);
+			else _snprintf_s(what, sizeof(what), _TRUNCATE, "the away point at turn %d (%s) at (%.0f, %.0f, %.0f), %.0f units from "
+				"the player, %.0f from him%s", escTurn, escTurn == 1 ? "+40 degrees" : escTurn == 2 ? "-40 degrees" : "straight",
+				escPoint[0], escPoint[1], escPoint[2], escPointToPlayer, ec.run,
+				homeSpace ? refusal == sq::kHomeOk ? "; his home is nearer to the player than fEscapeAway" : "; his home fails the "
+				"home check" : "");
+			Log("f10 escape place: %08X at frame %u%s: %s; he is %.0f units from the player", ref, g_frameNo,
+				stays ? " (he got away and stays in the world)" : "", what, LogNum(escToPlayer));
 		}
 	}
 	InterlockedIncrement(&g_flightAnswers);
@@ -3847,7 +4082,17 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		PlaceText(at, sizeof(at), h, manPos, manSpace, targetPos);
 		_snprintf_s(homeText, sizeof(homeText), _TRUNCATE, "%s: %s", at, sq::HomeRefusalName(refusal));
 	} else _snprintf_s(homeText, sizeof(homeText), _TRUNCATE, "%s", g_homeOk ? "none (no start)" : "not read");
-	if (repo && repoOk) _snprintf_s(outText, sizeof(outText), _TRUNCATE, "the engine's (an F10 reposition)");
+	if (escRefused)
+		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "none, FindCombatLocation is told it failed: he fights on until the "
+			"next pass (a rival's escape: %s)", escRefused);
+	else if (escape && (out == sq::kFleeHome || out == sq::kFleeHomeFirst))
+		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "his home (a rival's escape)");
+	else if (out == sq::kFleeAway)
+		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "the away point, turn %d (a rival's escape)", escTurn);
+	else if (out == sq::kFleeStands)
+		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "where he stands (a rival's escape; he stays out)");
+	else if (escape) _snprintf_s(outText, sizeof(outText), _TRUNCATE, "the engine's (a rival's escape)");
+	else if (repo && repoOk) _snprintf_s(outText, sizeof(outText), _TRUNCATE, "the engine's (an F10 reposition)");
 	else if (repo && site == 0)
 		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "none, FindCombatLocation is told it failed: he fights on (an F10 "
 			"reposition takes only cover or an ally within %.0f units)", g_set.f10.repositionMax);
@@ -3871,15 +4116,20 @@ static bool FleePlaceAt(int site, UInt32 next, char* state, void* path, char* pl
 		g_set.squadHelpless > 0.f || g_set.squadRally || g_set.squadNoPlaceFight || g_set.f10.on))
 		return engine(state, path, place, type);
 	UInt8 before[kPlaceSize];
-	bool read = true, repo = false;
+	bool read = true, repo = false, escape = false, staysOut = false;
 	__try {
 		memcpy(before, place, kPlaceSize);
 		// version 30: an F10 reposition shuts the door before the engine looks for a place (the engine's own way: the
-		// stamp at +0xE0 shuts it for fCombatFleeUseDoorRestrictTime)
+		// stamp at +0xE0 shuts it for fCombatFleeUseDoorRestrictTime). Version 39: not for a rival's escape.
 		if (g_set.f10.on) {
 			char* controller = At<char*>(state, kStateController);
 			char* man = controller ? At<char*>(controller, kControllerActor) : nullptr;
-			if (man) repo = F10Of(At<UInt32>(man, kFormRefId), state).repo;
+			if (man) {
+				F10View v = F10Of(At<UInt32>(man, kFormRefId), state);
+				repo = v.repo;
+				escape = v.escape;
+				staysOut = v.staysOut;
+			}
 			if (repo) At<float>(state, kStateDoorStamp) = At<float>(kGameClock);
 		}
 	}
@@ -3887,7 +4137,7 @@ static bool FleePlaceAt(int site, UInt32 next, char* state, void* path, char* pl
 	bool answer = engine(state, path, place, type);
 	if (!read) return answer;
 	bool noPlace = false;
-	__try { noPlace = FleeAfter(site, state, path, place, type, before, answer, repo); }
+	__try { noPlace = FleeAfter(site, state, path, place, type, before, answer, repo, escape, staysOut); }
 	__except (EXCEPTION_EXECUTE_HANDLER) { SquadFault("the flight place", GetExceptionCode()); }
 	// version 27: bNoPlaceFight; FindCombatLocation's own way for a failed place (0x99B459)
 	return noPlace ? false : answer;
@@ -3962,7 +4212,10 @@ static void RallyCheck(char* actor, char* controller, char* state, UInt32 ref, d
 		return;
 	}
 	// version 30: an F10 reposition rallies at its place with or without bRally, and at once (no quiet wait)
-	bool repo = g_set.f10.on && F10Of(ref, state).repo;
+	F10View fv = { false, -1, 0, -1, false, 0.f, 0.f, false };
+	if (g_set.f10.on) fv = F10Of(ref, state);
+	if (fv.escape) return;   // version 39: no rally starts for a man whose rival's escape runs
+	bool repo = fv.repo;
 	if (!(g_set.squadRally || repo) || !sameFight || !sq::FlightHasPlace(f) || MemberGoal(controller) != kGoalFlee) return;
 	// version 33 ([F10] bFledHolds): a man F10 judges in mode full stays away until the true odds change; no rally
 	if (!repo && g_set.f10.on && g_set.f10.c.fledHolds && F10FullFresh(ref, state, t)) return;
@@ -4455,10 +4708,19 @@ static bool IsLastStand(UInt32 ref) {   // behind g_squadLock
 		if (g_lastStand[i] == ref) return true;
 	return false;
 }
+// Version 41, second build (F11, "After the stopped first run, decided", item 3): the player's side for the original that
+// keeps away is the player, or an NPC or creature with the teammate flag. (RivalCandidateOf's test, NPCs only, is not this.)
+static bool PlayerSide(char* a, char* player) {
+	if (!a) return false;
+	if (a == player) return true;
+	const UInt32 v = At<UInt32>(a, 0);
+	return (v == kVtblCharacter || v == kVtblCreature) && At<UInt8>(a, kActorTeammate) != 0;
+}
 
-// One member's verdict. Everything from the game is read first; then his record is taken under the lock.
+// One member's verdict. Everything from the game is read first; then his record is taken under the lock. Version 40:
+// `group`, the engine's group, for the weak man's escape.
 static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targets, int nt, char* members, UInt32 count,
-	double t) {
+	double t, char* group) {
 	const cfg::Settings::F10Set& fs = g_set.f10;
 	f10::KeyOut key = f10::ResolveKey(g_f10Table, KeyOf(actor));
 	if (key.kind < 0) return;
@@ -4469,7 +4731,10 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 		At<UInt8>(state, kStateConfidence));
 	f10::ManIn in;
 	memset(&in, 0, sizeof(in));
-	in.mode = f10::ModeFor(kind.mode, conf.own);
+	// version 39: bNoGiveWay gives a full-mode man of confidence 1 to 3 the mode reposition, unless his kind is in
+	// sGiveWayKinds; `mode38` is the mode version 38 gives him (the verdict line names it when it differs)
+	const int mode38 = f10::ModeFor(kind.mode, conf.own);
+	in.mode = f10::ModeFor(kind.mode, conf.own, fs.noGiveWay, key.kind < f10::kMaxKinds && g_giveWay[key.kind]);
 	in.kindJudgement = kind.judgement;
 	in.kindNerve = kind.nerve;
 	in.recover = kind.recover;
@@ -4493,9 +4758,14 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	char* ctlTarget = controller ? At<char*>(controller, kControllerTarget) : nullptr;
 	int groupValue = At<int>(state, kStateDetection);
 	int targetLevel = -1;
+	// version 41: the original of a record that is away is tested on his controller's target and his group's targets (below)
+	const bool stayOn = g_set.rival.on && g_rivalReady && fs.on;
+	char* const playerNow = stayOn ? Player() : nullptr;
+	bool sideInGroup = false;
 	f10::Enemy enemies[kF10Targets];
 	bool now[kF10Targets];
 	for (int j = 0; j < nt; j++) {
+		if (stayOn && !sideInGroup) sideInGroup = PlayerSide(targets[j].actor, playerNow);
 		f10::Enemy& e = enemies[j];
 		e.strength = targets[j].strength;
 		e.reach = targets[j].reach;
@@ -4529,6 +4799,50 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	bool candidate = g_set.rival.on && g_rivalReady && fs.on &&
 		RivalCandidateOf(actor, ref, key, ctlTarget, in.health, t, cand, candTarget);
 	bool candNoted = false, candEnded = false;
+	// version 41 (F11, "Version 41, to build", step 2; the second build, "After the stopped first run, decided", items 2 and
+	// 3): his controller's target, none, the player's side or another actor, for the original of a record that is away (who
+	// need not be a candidate)
+	const int stayTarget = !ctlTarget ? f10::kStayTargetNone : PlayerSide(ctlTarget, playerNow) ? f10::kStayTargetPlayerSide :
+		f10::kStayTargetOther;
+	const UInt32 stayTargetRef = ctlTarget ? At<UInt32>(ctlTarget, kFormRefId) : 0;
+	// version 39: the rival's escape; version 40: the weak man's escape (F11, "The weak man's escape, decided", items 3 to 5).
+	// Read before the lock: his distance from the player, whether his plan's goal is Flee (as the CSV's `goal` column reads
+	// it), and, when his group is ready and its decision open, the full strength of each of its men.
+	const bool hitNow = f10::HitInFight(stamp);
+	const bool escOn = fs.noGiveWay && g_set.rival.on && g_rivalReady && fs.on;
+	const float myDist = escOn ? PlayerDistance(actor) : -1.f;
+	const bool fleeGoal = escOn && MemberGoal(controller) == kGoalFlee;
+	bool groupAsk = false;
+	if (escOn && group) {
+		EnterCriticalSection(&g_squadLock);
+		const f10::Group* g = f10::GroupFind(g_groups, _countof(g_groups), group);
+		groupAsk = g && !g->decided && f10::GroupReady(*g, fs.esc);
+		LeaveCriticalSection(&g_squadLock);
+	}
+	f10::Ranked ranked[kSquadMaxMembers];
+	int nr = 0;
+	if (groupAsk) {
+		for (UInt32 i = 0; i < count && i < UInt32(kSquadMaxMembers); i++) {
+			char* other = At<char*>(members, i * kMemberSize + kMemberActor);
+			if (!other || At<UInt32>(other, kActorLifeState) != 0) continue;
+			f10::Ranked& k = ranked[nr++];
+			k.ref = At<UInt32>(other, kFormRefId);
+			k.man = At<UInt32>(other, 0) == kVtblCharacter;
+			k.own = false;
+			k.value = -1.f;
+			if (!k.man) continue;
+			if (other == actor) k.value = f10::FullStrength(in.strength, in.health);
+			else if (char* os = MemberState(other)) k.value = f10::FullStrength(At<float>(os, kStateStrength), HealthShare(other));
+		}
+	}
+	bool escStarted = false, escTimeOver = false, escOff = false, escDecided = false, escFleeFirst = false, escForced = false;
+	bool escForceDropped = false, escStays = false;
+	double escRan = 0.0;
+	int escNo = -1, escCounted = -1, escFree = 0, escTurned = -1, escPeak = 0, escNow = 0;
+	bool escOwn = false;
+	float escStartDist = -1.f, escNearest = -1.f, escValue = -1.f, escLow = -1.f, escHigh = -1.f;
+	double escDraw = 1.0;
+	const void* escGroup = group;
 
 	f10::Result r;
 	int before = -1, starts = 0;
@@ -4553,10 +4867,127 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	in.repoActive = m->repoActive;
 	// a reposition is checked and refused at the flight place's call in FindCombatLocation; without that call none starts
 	in.repoAllowed = g_fleeFindOk && f10::RepoAllowed(*m, t, fs.repositionWait, g_set.squadFledMemory, g_set.rallyMax);
+	// version 39: a running escape of his ends when fEscapeTime is over; while it runs he gives way as a full-mode man.
+	// Version 40: after its start verdict the turn's rule reads his plan's goal; no Flee goal within fEscapeTry calls it off.
+	bool escRuns = g_escape.ref == ref;
+	if (escRuns) {
+		escStartDist = g_escape.startDist;
+		EscapeNearest(myDist);
+		escNearest = g_escape.nearest;
+		escRan = t - g_escape.start;
+	}
+	if (escRuns && f10::EscapeTimeOver(g_escape.start, t, fs.esc.time)) {
+		g_escape.ref = 0;
+		escRuns = false;
+		escTimeOver = true;
+		m->escEnd = f10::kEscEndTime;
+	} else if (escRuns && t > m->escStart) {
+		int turn = f10::EscapeTurn(*m, t, fleeGoal, fs.esc.tryTime);
+		if (turn == f10::kEscTurnOff) {
+			g_escape.ref = 0;
+			escRuns = false;
+			escOff = true;
+			f10::EscapeCalledOff(*m);
+		} else if (turn == f10::kEscTurnNext) escTurned = m->escTurn;
+		else if (turn == f10::kEscTurnFlee) escFleeFirst = true;
+	}
+	// version 41: the original of a record that is away keeps away in every fight with the player or a teammate; with another
+	// target he is judged as any man of his gang. He is not ranked (below), not noted as a candidate and may not leave.
+	// The second build: with no controller's target he keeps away when the player's side is among his group's targets.
+	const StayCopy* stayCopy = stayOn && !escRuns ? StayingFind(ref) : nullptr;
+	const bool kept = stayCopy && f10::KeepsAway(stayTarget, sideInGroup);
+	// version 41, fourth build: cornered in this fight (FleeAfter), he fights for the rest of it: no "keeps away" line, no
+	// "judged as his gang" line, no escape, and he may not leave
+	const bool cornered = m->escCornered;
+	if (cornered) m->escMay = false;
+	// the line "judged as his gang": at a fight's first verdict, or after a verdict of this fight that kept him away
+	const bool judgedLine = stayCopy && !kept && !cornered && (m->verdict < 0 || m->escKept);
+	m->escKept = kept;
+	bool keptLine = false;
+	char keptName[rival::kNameLen] = "";
+	if (judgedLine) strcpy_s(keptName, stayCopy->name);
+	if (kept) {
+		m->escMay = false;
+		if (!m->escKeptLogged && !cornered) {
+			m->escKeptLogged = keptLine = true;
+			strcpy_s(keptName, stayCopy->name);
+		}
+	}
+	// version 40: a man who got away and stays in the world keeps the escape's verdict for the rest of this fight
+	escStays = !escRuns && f10::StaysOut(*m);
+	if (escRuns || escStays) in.mode = f10::kFull;
 	// version 33 (bFledHolds): a running rally does not override the verdict of a man in mode full
 	f10::Overrides o = { conf.script0, rally && (in.mode != f10::kFull || !fs.c.fledHolds), scriptFight,
-		g_lastStandCount > 0 && IsLastStand(ref) };   // version 34: a rival's last stand
+		g_lastStandCount > 0 && IsLastStand(ref), escRuns || escStays,   // version 34: a rival's last stand; 39: the escape
+		cornered };                                                      // version 41, fourth build
 	r = f10::Decide(in, enemies, nt, allies, na, fs.c, o);
+	// version 40: a new escape, decided at the first verdict of his group's weakest man after the group is ready (F11, "The
+	// weak man's escape, decided", item 4), or forced by [Rival] iDebugMake 3. Version 41, fourth build: not for a cornered man.
+	if (escOn && !escRuns && !escStays && !cornered) {
+		f10::EscapeIn ei;
+		memset(&ei, 0, sizeof(ei));
+		ei.rival = candidate;
+		ei.mode38 = mode38;
+		ei.conf = conf.own;
+		ei.scriptFight = scriptFight;
+		ei.lastStand = o.lastStand;
+		ei.had = m->escHad;
+		ei.high = in.high;
+		ei.target = candTarget;
+		m->escMay = f10::EscapeMayLeave(ei);
+		ei.forced = g_escForce == ref && t - g_escForceAt <= 10.0;
+		f10::Group* g = group ? f10::GroupFind(g_groups, _countof(g_groups), group) : nullptr;
+		ei.groupReady = g && !g->decided && f10::GroupReady(*g, fs.esc);
+		if (ei.groupReady || ei.forced) {
+			for (int k = 0; k < nr; k++) {
+				ranked[k].own = IsOwnSlot(ranked[k].ref);
+				if (StayingFind(ranked[k].ref)) ranked[k].man = false;   // version 41: he has left already, as a dog is not ranked
+			}
+			int w = f10::Weakest(ranked, nr);
+			ei.ranked = w >= 0;
+			ei.weakest = w >= 0 && ranked[w].ref == ref;
+			escOwn = IsOwnSlot(ref);
+			escFree = g_freeSlots;
+			ei.slot = escFree > 0 || escOwn;
+			ei.runs = g_escape.ref != 0;
+			ei.sinceLast = t - g_escape.lastStart;
+			if (g) escDraw = f10::GroupDraw(reinterpret_cast<UInt32>(group), g->seed);
+			ei.draw = escDraw;
+			escNo = f10::EscapeStart(ei, fs.esc);
+			escForced = ei.forced;
+			if (ei.forced && escNo != f10::kEscNoHigh && escNo != f10::kEscNoTarget) {   // a forced one is asked once
+				g_escForce = 0;
+				escForceDropped = escNo != f10::kEscYes;
+			}
+			if (g) { escPeak = g->peak; escNow = g->now; }
+			if (!ei.forced && f10::EscapeSpends(escNo)) {
+				g->decided = true;
+				escDecided = true;
+				escCounted = f10::EscapeCountIndex(escNo);
+				escValue = w >= 0 ? ranked[w].value : -1.f;
+				for (int k = 0; k < nr; k++) {
+					if (k == w || !ranked[k].man || !(ranked[k].value > 0.f)) continue;
+					if (escLow < 0.f || ranked[k].value < escLow) escLow = ranked[k].value;
+					if (ranked[k].value > escHigh) escHigh = ranked[k].value;
+				}
+			}
+			if (escNo == f10::kEscYes) {
+				g_escape.ref = ref;
+				g_escape.state = state;
+				g_escape.start = g_escape.lastStart = t;
+				g_escape.kind = key.kind;
+				g_escape.own = escOwn;
+				g_escape.startDist = g_escape.nearest = myDist;
+				escStartDist = myDist;
+				f10::EscapeStarted(*m, t);
+				m->repoWanted = m->repoActive = false;
+				escStarted = true;
+				in.mode = f10::kFull;
+				o.escape = true;
+				r = f10::Decide(in, enemies, nt, allies, na, fs.c, o);
+			}
+		}
+	}
 	before = m->verdict;
 	m->madeAt = t;
 	m->verdict = r.verdict;
@@ -4569,11 +5000,12 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	m->health = in.health;
 	m->r = r;
 	m->targets = nt;
-	m->gaveWay = in.mode == f10::kFull && r.verdict == 1 && r.why == f10::kWhyOdds;
+	// version 39: also while his rival's escape runs, so the candidate is noted at its start and ends when it ends
+	m->gaveWay = in.mode == f10::kFull && r.verdict == 1 && (r.why == f10::kWhyOdds || r.why == f10::kWhyEscape);
 	// version 34 (F7, item 3): a man whose gaveWay turns true is noted as a candidate; one whose gaveWay turns false again
 	// went back to the fight and is a candidate no more. Every man who could be one is kept for iDebugMake.
 	if (candidate) {
-		if (!in.gaveWay && m->gaveWay && candTarget) {
+		if (!in.gaveWay && m->gaveWay && candTarget && !kept) {   // version 41: the original that keeps away is not noted
 			rival::CandidateNote(g_cands, rival::kCandidates, cand);
 			candNoted = true;
 		} else if (in.gaveWay && !m->gaveWay) {
@@ -4584,14 +5016,16 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	if (r.why == f10::kWhyRepoHealth) m->repoWanted = true;
 	else if (r.verdict == 0) m->repoWanted = false;
 	if (rally) m->repoActive = false;
-	changed = m->lineVerdict != r.verdict;
+	// version 39: an escape's start and its end by time write a line, also when the verdict's value stays (a reposition)
+	// version 40: the call-off too; version 41: the first verdict of a fight in which he keeps away
+	changed = m->lineVerdict != r.verdict || escStarted || escTimeOver || escOff || keptLine;
 	m->lineVerdict = r.verdict;
 	starts = f10::RepoStartsWithin(*m, t, g_set.squadFledMemory);
 	m->targetLevel = targetLevel;
 	m->targetValue = groupValue;
 	// version 33: the fire hold; a running one is checked first, then one is decided at the first verdict with a known
 	// enemy (with bFireHold; the cost calls act on it only with bOn)
-	bool hit = f10::HitInFight(stamp);
+	bool hit = hitNow;
 	bool holdOver = f10::FireHoldUpdate(*m, t, hit, r.nearest, fs.fireHoldNear);
 	if (fs.fireHold) f10::FireHoldStart(*m, in.mode, r.known, hit, r.nearest, r.J, t, fs.fireHoldTime, fs.fireHoldNear);
 	int hold = m->hold, holdEnd = m->holdEnd, holdMoves = m->holdMoves, holdAttacks = m->holdAttacks;
@@ -4602,6 +5036,69 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	InterlockedIncrement(&g_f10Verdicts);
 	if (r.verdict == 1 && before != 1) InterlockedIncrement(&g_f10GiveWay);
 	if (candNoted) InterlockedIncrement(&g_candNotes);
+	// version 39: the escape's start, its end by time; version 40: the group's decision, the turns, the first Flee goal, the
+	// call-off, the decisions without a start counted by reason
+	if (escStarted) InterlockedIncrement(&g_escStarts);
+	if (escDecided) InterlockedIncrement(&g_escDecisions);
+	if (escCounted >= 0) InterlockedIncrement(&g_escRefused[escCounted]);
+	if (escTimeOver)
+		EscapeEndLine(ref, f10::kEscEndTime, escRan, escStartDist, escNearest, myDist,
+			"he is judged as a fighter for the rest of this fight");
+	if (escOff) {
+		char detail[160];
+		_snprintf_s(detail, sizeof(detail), _TRUNCATE, "no Flee goal within fEscapeTry (%.0f s) at the turns 0 to 2; he fights "
+			"on", fs.esc.tryTime);
+		EscapeEndLine(ref, f10::kEscEndOff, escRan, escStartDist, escNearest, myDist, detail);
+	}
+	const bool escLog = (fs.log || g_set.rival.log) && g_escLines < 400;
+	if (escDecided && escLog) {
+		g_escLines++;
+		char others[64];
+		if (escLow > 0.f) _snprintf_s(others, sizeof(others), _TRUNCATE, "the others %.0f to %.0f", escLow, escHigh);
+		else _snprintf_s(others, sizeof(others), _TRUNCATE, "no other man ranked");
+		Log("f10 escape decision: group %08X (peak %d, %d men now) at frame %u: its weakest man %08X (%s, value %.0f%s; %s) -> "
+			"%s (%s); the group's draw %.3f, fEscapeChance %.2f", reinterpret_cast<UInt32>(escGroup), escPeak, escNow, g_frameNo,
+			ref, kind.name, escValue, escOwn ? ", a returned rival under iRankMax" : "", others, escNo == f10::kEscYes ? "yes" :
+			"no", f10::EscapeNoName(escNo), escDraw, fs.esc.chance);
+	}
+	if (escStarted && escLog) {
+		g_escLines++;
+		char slotText[64];
+		if (escOwn) _snprintf_s(slotText, sizeof(slotText), _TRUNCATE, "his own slot, a returned rival under iRankMax");
+		else _snprintf_s(slotText, sizeof(slotText), _TRUNCATE, "%d free rival slots", escFree);
+		Log("f10 escape: %08X (%s; %s; %s) starts at frame %u, %.0f units from the player: he gives way and is a candidate", ref,
+			kind.name, escForced ? "forced by iDebugMake 3" : "the weakest man of his group", slotText, g_frameNo, myDist);
+	}
+	if (escTurned >= 0 && escLog) {
+		g_escLines++;
+		Log("f10 escape: %08X's away point turns to turn %d (%s degrees) at frame %u: no Flee goal %.1f s after the start", ref,
+			escTurned, escTurned == 1 ? "+40" : "-40", g_frameNo, escRan);
+	}
+	if (escFleeFirst && escLog) {
+		g_escLines++;
+		Log("f10 escape: %08X's first Flee goal at frame %u, %.1f s after the start, %.0f units from the player", ref, g_frameNo,
+			escRan, myDist);
+	}
+	// version 41: once per fight; the second build: with his target and his group's targets, and the line "judged as his gang"
+	char stayText[96] = "";
+	if ((keptLine || judgedLine) && escLog) {
+		char who[16];
+		if (stayTarget == f10::kStayTargetNone) strcpy_s(who, "none");
+		else _snprintf_s(who, sizeof(who), _TRUNCATE, "%08X", stayTargetRef);
+		_snprintf_s(stayText, sizeof(stayText), _TRUNCATE, "his target %s; %d targets of his group, the player's side among them: "
+			"%s", who, nt, sideInGroup ? "yes" : "no");
+	}
+	if (keptLine && escLog) {
+		g_escLines++;
+		Log("f10 escape keeps away: %08X (%s) at frame %u: he is %s's original, whose record is away; %.0f units from the player; "
+			"%s", ref, kind.name, g_frameNo, keptName, PlayerDistance(actor), stayText);
+	}
+	if (judgedLine && escLog) {
+		g_escLines++;
+		Log("f10 escape judged as his gang: %08X (%s) at frame %u: he is %s's original, whose record is away; %s", ref, kind.name,
+			g_frameNo, keptName, stayText);
+	}
+	if (escForceDropped) Log("rival debug: iDebugMake 3: %08X gets no escape: %s", ref, f10::EscapeNoName(escNo));
 	if ((candNoted || candEnded) && g_set.rival.log && g_rivalLines < 2000) {
 		g_rivalLines++;
 		if (candNoted)
@@ -4627,10 +5124,12 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	else if (hold == f10::kHoldOver)
 		_snprintf_s(holdText, sizeof(holdText), _TRUNCATE, "fire hold over (%s)", f10::HoldEndName(holdEnd));
 	else _snprintf_s(holdText, sizeof(holdText), _TRUNCATE, "no fire hold");
-	Log("f10: %08X (%s, %s via %s; confidence %d%s, his value %d, his form's %d) at frame %u: %s -> %s (%s): R %.3g = own "
+	char mode38Text[32] = "";   // version 39: the mode version 38 gives him, when it is another
+	if (mode38 != in.mode) _snprintf_s(mode38Text, sizeof(mode38Text), _TRUNCATE, " (version 38: %s)", f10::ModeName(mode38));
+	Log("f10: %08X (%s, %s via %s%s; confidence %d%s, his value %d, his form's %d) at frame %u: %s -> %s (%s): R %.3g = own "
 		"%.0f / estimate %.0f (true %.0f; %d of %d targets known, %d remembered; his level %d, the group's value %d; %d reach "
 		"him), threshold %.3g, J %.2f, health %.2f, %s process, repositions %d within fFledMemory, %s", ref, kind.name,
-		f10::ModeName(in.mode), f10::SourceName(key.source), conf.own, conf.read3 ? " (4 read as 3)" : "", current, form,
+		f10::ModeName(in.mode), f10::SourceName(key.source), mode38Text, conf.own, conf.read3 ? " (4 read as 3)" : "", current, form,
 		g_frameNo, VerdictName(before, in.mode), VerdictName(r.verdict, in.mode), f10::WhyName(r.why), LogNum(r.R),
 		LogNum(r.own), LogNum(r.est), LogNum(r.trueSum), r.known, nt, r.remembered, targetLevel, groupValue, r.canReach,
 		LogNum(r.thr), r.J, in.health, in.high ? "high" : "not high", starts, holdText);
@@ -4647,9 +5146,12 @@ static void F10TestLine(double t) {
 	g_f10TestLines++;
 	Log("f10 test: answers at its calls (the planner, men not in high process, the state's update): %ld %ld %ld; F10's "
 		"verdict given %ld %ld %ld; of these unlike the engine's %ld %ld %ld; verdicts made %ld, give way %ld, repositions "
-		"%ld (refused %ld); fire hold: moves with fire dropped %ld, plain attacks raised %ld", g_testAnswers[0],
-		g_testAnswers[1], g_testAnswers[2], g_testF10[0], g_testF10[1], g_testF10[2], g_testDiffer[0], g_testDiffer[1],
-		g_testDiffer[2], g_f10Verdicts, g_f10GiveWay, g_repoStarts, g_repoRefusals, g_holdDropped, g_holdRaised);
+		"%ld (refused %ld); fire hold: moves with fire dropped %ld, plain attacks raised %ld; rivals' escapes started %ld; "
+		"groups' decisions %ld, without a start for the weakest man may not leave %ld, no slot %ld, another running %ld, "
+		"fEscapeGap %ld, the draw %ld; cornered %ld", g_testAnswers[0], g_testAnswers[1], g_testAnswers[2], g_testF10[0],
+		g_testF10[1], g_testF10[2], g_testDiffer[0], g_testDiffer[1], g_testDiffer[2], g_f10Verdicts, g_f10GiveWay, g_repoStarts,
+		g_repoRefusals, g_holdDropped, g_holdRaised, g_escStarts, g_escDecisions, g_escRefused[0], g_escRefused[1],
+		g_escRefused[2], g_escRefused[3], g_escRefused[4], g_escCornered);
 }
 
 // The verdicts of a group's members, each at most every fInterval. The player's group is left out: his teammates keep
@@ -4686,6 +5188,23 @@ static void F10Walk(char* group) {
 		e.pos = &At<float>(a, kRefPos);
 	}
 	double t = Now();
+	// version 40 (F11, "The weak man's escape, decided", item 4): the group's men (members that are NPC records and not dead)
+	// are noted once per update, with whether a returned rival under iRankMax is among them
+	if (g_set.f10.noGiveWay && g_set.rival.on && g_rivalReady) {
+		int men = 0;
+		UInt32 refs[kSquadMaxMembers];
+		for (UInt32 i = 0; i < count && i < UInt32(kSquadMaxMembers); i++) {
+			char* actor = At<char*>(data, i * kMemberSize + kMemberActor);
+			if (actor && At<UInt32>(actor, 0) == kVtblCharacter && At<UInt32>(actor, kActorLifeState) == 0)
+				refs[men++] = At<UInt32>(actor, kFormRefId);
+		}
+		EnterCriticalSection(&g_squadLock);
+		bool returned = false, made = false;
+		for (int k = 0; k < men && !returned; k++) returned = IsOwnSlot(refs[k]);
+		unsigned seed = ++g_groupSeeds * 0x9E3779B9u ^ unsigned(t * 1000.0);
+		f10::GroupNote(g_groups, _countof(g_groups), group, men, returned, t, seed, made);
+		LeaveCriticalSection(&g_squadLock);
+	}
 	for (UInt32 i = 0; i < count && i < UInt32(kSquadMaxMembers); i++) {
 		char* actor = At<char*>(data, i * kMemberSize + kMemberActor);
 		if (!actor) continue;
@@ -4696,7 +5215,7 @@ static void F10Walk(char* group) {
 		const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
 		bool due = !m || m->state != state || m->verdict < 0 || t - m->madeAt >= double(g_set.f10.interval);
 		LeaveCriticalSection(&g_squadLock);
-		if (due) F10Judge(actor, state, ref, targets, nt, data, count, t);
+		if (due) F10Judge(actor, state, ref, targets, nt, data, count, t, group);
 	}
 	F10TestLine(t);
 }
@@ -6022,6 +6541,36 @@ static void LoadF10Table(const char* when) {
 	if (t.badLines) Log("f10: the first line not understood: %s", t.firstBad);
 	if (t.unknownPlugin) Log("f10: the first plugin that is not loaded: %s", t.firstUnknownPlugin);
 	g_f10TableOk = ok;
+	GiveWayResolve("the table was read");   // version 39
+}
+
+// Version 39: [F10] sGiveWayKinds as kind indexes of the table. A name the table does not have is logged at each read of the
+// settings or the table; with bNoGiveWay on, the kinds found are logged too.
+static void GiveWayResolve(const char* when) {
+	bool kinds[f10::kMaxKinds];
+	memset(kinds, 0, sizeof(kinds));
+	if (!g_f10TableOk) { memcpy(g_giveWay, kinds, sizeof(kinds)); return; }
+	char list[cfg::kGiveWayText], found[256] = "", missing[256] = "";
+	strcpy_s(list, g_set.f10.giveWayKinds);
+	int names = 0, known = 0, unknown = 0, extra = 0;
+	char* next = nullptr;
+	for (char* name = strtok_s(list, ",", &next); name; name = strtok_s(nullptr, ",", &next)) {
+		while (*name == ' ' || *name == '\t') name++;
+		char* end = name + strlen(name);
+		while (end > name && (end[-1] == ' ' || end[-1] == '\t')) *--end = 0;
+		if (!*name) continue;
+		if (++names > cfg::kGiveWayKindsMax) { extra++; continue; }
+		int k = f10::KindIndex(g_f10Table, name);
+		char* to = k >= 0 ? found : missing;
+		size_t used = strlen(to);
+		_snprintf_s(to + used, 256 - used, _TRUNCATE, "%s%s", used ? ", " : "", name);
+		if (k >= 0) { kinds[k] = true; known++; }
+		else unknown++;
+	}
+	memcpy(g_giveWay, kinds, sizeof(kinds));
+	if (unknown || extra || g_set.f10.noGiveWay)
+		Log("f10 (%s): sGiveWayKinds: %d kinds still give way on the odds (%s)%s%s%s", when, known, known ? found : "none",
+			unknown ? "; not kinds of the table: " : "", missing, extra ? "; more than 16 names: the rest is not read" : "");
 }
 
 // StartCombat's execute in xNVSE's command table (the game runs script commands through xNVSE's copy): replaced by the
@@ -6089,6 +6638,7 @@ struct RivalChecks {
 	UInt32 weaponId;
 	char* nameAt;
 	double waitLogAt;
+	bool targetLogged;   // version 39: his combat target at the first tick with a controller is logged
 };
 static RivalChecks g_checks[rival::kSlots];
 // Disable does not set the disabled bit at once: Cmd_Disable (0x5C45E0) puts the reference on the engine's disable
@@ -6227,7 +6777,34 @@ static void RivalPutAwayEnd(char* ref) {
 	if ((At<UInt32>(ref, kFormRefId) >> 24) == 0xFF) RivalLine("MarkForDelete", ref);
 }
 
+// Version 39 (F7, "Open after 0.38.0", item 2, step 1): "ref (base, "name")" for an actor the engine points at, "none"
+// for none; a pointer that is no actor (any more) is told as such, without a fault.
+static void ActorText(char* out, size_t size, const char* actor) {
+	if (!actor) { _snprintf_s(out, size, _TRUNCATE, "none"); return; }
+	__try {
+		UInt32 vtbl = At<UInt32>(actor, 0);
+		if (vtbl != kVtblCharacter && vtbl != kVtblCreature && vtbl != kVtblPlayer) {
+			_snprintf_s(out, size, _TRUNCATE, "not an actor (%p)", static_cast<const void*>(actor));
+			return;
+		}
+		char* base = At<char*>(actor, kRefBaseForm);
+		const char* name = base ? At<const char*>(base, kBaseFullName) : nullptr;
+		char text[48] = "";
+		if (name) strncpy_s(text, name, _TRUNCATE);
+		_snprintf_s(out, size, _TRUNCATE, "%08X (base %08X, \"%s\")%s", At<UInt32>(actor, kFormRefId), FormIdOf(base), text,
+			actor == Player() ? ", the player" : At<UInt8>(actor, kActorTeammate) ? ", a teammate of the player" : "");
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { _snprintf_s(out, size, _TRUNCATE, "not read (%p)", static_cast<const void*>(actor)); }
+}
+// Version 39: the player's health share for a log line; -1 when it cannot be read.
+static float PlayerHealthShare(char* player) {
+	__try { return player ? HealthShare(player) : -1.f; }
+	__except (EXCEPTION_EXECUTE_HANDLER) { return -1.f; }
+}
+
 // A new reference of a base, made at the player and moved to a point, through the spawn function. Null when it failed.
+// Version 39 (F7, "Open after 0.38.0", item 1, step 3): a reference the check rejects is disabled and, when it was made in
+// the game, marked for delete in the same tick.
 static char* RivalSpawn(UInt32 baseId, const float* point, const float* playerPos, const char* who) {
 	char* base = LookupForm(baseId);
 	if (!base || At<UInt8>(base, kFormType) != kFormTypeNpc) {
@@ -6241,8 +6818,24 @@ static char* RivalSpawn(UInt32 baseId, const float* point, const float* playerPo
 		reinterpret_cast<void*>(INT_PTR(dy)), reinterpret_cast<void*>(INT_PTR(dz)));
 	char* ref = ok && res.type == 2 ? static_cast<char*>(res.form) : nullptr;
 	if (!ref || At<UInt32>(ref, 0) != kVtblCharacter || At<char*>(ref, kRefBaseForm) != base) {
-		RivalFail("the spawn of %s (base %08X): the function %s", who, baseId, !ok ? "did not run" : res.type != 2 ?
-			"gave no form" : !ref ? "gave a null form" : "gave a reference that is not an NPC of that base");
+		char removed[128] = "";
+		if (ref) {
+			// a reference (an actor's vtable, or a form type of a placed reference: 0x3A to 0x3C) is removed; anything else
+			// is left alone
+			UInt32 vtbl = At<UInt32>(ref, 0);
+			UInt8 type = At<UInt8>(ref, kFormType);
+			UInt32 id = At<UInt32>(ref, kFormRefId);
+			bool isRef = vtbl == kVtblCharacter || vtbl == kVtblCreature || (type >= 0x3A && type <= 0x3C);
+			if (isRef) {
+				bool made = (id >> 24) == 0xFF;
+				RivalLine("Disable", ref);
+				if (made) RivalLine("MarkForDelete", ref);
+				_snprintf_s(removed, sizeof(removed), _TRUNCATE, "; %08X (its base %08X) is disabled%s", id,
+					FormIdOf(At<char*>(ref, kRefBaseForm)), made ? " and marked for delete" : " (a placed reference: not deleted)");
+			} else _snprintf_s(removed, sizeof(removed), _TRUNCATE, "; the form (type 0x%02X) is not a reference: left alone", type);
+		}
+		RivalFail("the spawn of %s (base %08X): the function %s%s", who, baseId, !ok ? "did not run" : res.type != 2 ?
+			"gave no form" : !ref ? "gave a null form" : "gave a reference that is not an NPC of that base", removed);
 		return nullptr;
 	}
 	return ref;
@@ -6268,12 +6861,34 @@ static float DistTo(const PlayerNow& p, char* actor, bool& sameSpace) {
 	return sameSpace ? Dist3(p.pos, &At<float>(actor, kRefPos)) : 1e9f;
 }
 
+// Version 39: also the copy of the slots a rival's escape needs: how many are free, and the out rivals (members 0) under
+// iRankMax, who have their own. Version 41: and the originals that stay in the world while their record is away.
 static void RivalSetLastStand() {
-	UInt32 refs[rival::kSlots];
+	UInt32 refs[rival::kSlots], own[rival::kSlots];
+	StayCopy stay[rival::kSlots];
 	int n = g_set.rival.on ? rival::LastStandRefs(g_rivals, g_set.rival.rankMax, refs, rival::kSlots) : 0;
+	int nOwn = 0, free = 0, nStay = 0;
+	if (g_set.rival.on) {
+		for (const rival::Slot& s : g_rivals.slots) {
+			if (s.state == rival::kOut && s.partyCount > 0 && s.returns < g_set.rival.rankMax) own[nOwn++] = s.party[0];
+			if (s.state == rival::kAway && s.put == rival::kPutStays && s.original) {   // version 41
+				stay[nStay].ref = s.original;
+				strcpy_s(stay[nStay].name, s.name);
+				nStay++;
+			}
+		}
+		int lim = g_set.rival.max < rival::kSlots ? g_set.rival.max : rival::kSlots;
+		free = lim - rival::ActiveRivals(g_rivals);
+		if (free < 0) free = 0;
+	}
 	EnterCriticalSection(&g_squadLock);
 	memcpy(g_lastStand, refs, sizeof(UInt32) * size_t(n));
 	g_lastStandCount = n;
+	memcpy(g_ownSlot, own, sizeof(UInt32) * size_t(nOwn));
+	g_ownSlotCount = nOwn;
+	memcpy(g_stay, stay, sizeof(StayCopy) * size_t(nStay));
+	g_stayCount = nStay;
+	g_freeSlots = free;
 	LeaveCriticalSection(&g_squadLock);
 }
 
@@ -6395,8 +7010,9 @@ static void RivalReturn(int slot, int age, const PlayerNow& p) {
 		_snprintf_s(refs + used, sizeof(refs) - used, _TRUNCATE, "%s%08X", k > 1 ? " " : "", s.party[k]);
 	}
 	Log("rival: %s returns (slot %d, rank %d) at the trail point %d (%.0f, %.0f, %.0f), %.0f units from the player: %08X; "
-		"escorts %d of %d: %s; weapon %s", s.name, slot, s.returns, age, point[0], point[1], point[2], Dist3(point, p.pos),
-		s.party[0], s.partyCount - 1, escorts, s.partyCount > 1 ? refs : "none", weaponText);
+		"escorts %d of %d: %s; weapon %s; the player's health %.2f, his fight %s", s.name, slot, s.returns, age, point[0],
+		point[1], point[2], Dist3(point, p.pos), s.party[0], s.partyCount - 1, escorts, s.partyCount > 1 ? refs : "none",
+		weaponText, PlayerHealthShare(p.actor), p.quiet ? "quiet" : "not quiet");   // version 39: the last two
 }
 
 // Item 8 and 9 for one out party, once a second.
@@ -6449,6 +7065,19 @@ static void RivalHunt(int slot, const PlayerNow& p) {
 		Log("rival: %s holds %08X a tick after EquipItem %08X%s", s.name, held, ck.weaponId, held == ck.weaponId ? "" :
 			" (another weapon or none; logged, not a failure)");
 	}
+	// version 39 (F7, "Open after 0.38.0", item 2, step 1): his combat target at the first tick with a combat controller
+	if (!ck.targetLogged && refs[0] && m[0].alive && m[0].controller) {
+		ck.targetLogged = true;
+		char* controller = nullptr;
+		MemberState(refs[0], &controller);
+		char text[128];
+		ActorText(text, sizeof(text), controller ? At<char*>(controller, kControllerTarget) : nullptr);
+		if (RivalLog()) {
+			g_rivalLines++;
+			Log("rival: %s's combat target at his first tick with a combat controller (%.0f units from the player): %s", s.name,
+				m[0].dist, text);
+		}
+	}
 	// he died
 	if (refs[0] && !m[0].alive) {
 		// what "dead" read (F7 take 1 run 7): the life state (0 alive, 1 dying, 2 dead; other values are not death), where
@@ -6457,6 +7086,8 @@ static void RivalHunt(int slot, const PlayerNow& p) {
 		bool havePoint = ck.want[0][0] != 0.f || ck.want[0][1] != 0.f;   // g_checks is not saved: none after a load
 		float fromPoint = havePoint ? Dist3(&At<float>(refs[0], kRefPos), ck.want[0]) : -1.f;
 		UInt32 dead0 = s.party[0];
+		char killer[128];   // version 39: the killer the engine recorded
+		ActorText(killer, sizeof(killer), At<char*>(refs[0], kActorKiller));
 		RivalText(rival::kTxtDead, s, p.day);
 		char name[rival::kNameLen];
 		strcpy_s(name, s.name);
@@ -6470,6 +7101,7 @@ static void RivalHunt(int slot, const PlayerNow& p) {
 		Log("rival: %s's death as read: %08X at %p, life state %u, %s, %.0f units from the player, %s", name, dead0,
 			static_cast<void*>(refs[0]), life, m[0].controller ? "a combat controller" : "no combat controller", m[0].dist,
 			pointText);
+		Log("rival: %s's killer as the engine recorded it: %s", name, killer);
 		return;
 	}
 	if (refs[0] && ck.nameAt != refs[0]) {   // his reference at a new address (a load): the name again
@@ -6512,6 +7144,32 @@ static void RivalHunt(int slot, const PlayerNow& p) {
 	}
 }
 
+// Version 39: ends the running escape when it is this man's (`ref`), or any running one when `ref` is 0 and its time is
+// over. True when it ended. Version 40: `dist`, his distance from the player now (-1 not known); a man who got away is
+// marked "stays out": he keeps the escape's verdict for the rest of that fight.
+static bool EscapeEndFor(UInt32 ref, int end, double t, const char* detail, float dist) {
+	UInt32 who = 0;
+	double ran = 0.0;
+	float startDist = -1.f, nearest = -1.f;
+	EnterCriticalSection(&g_squadLock);
+	bool due = g_escape.ref && (ref ? g_escape.ref == ref : f10::EscapeTimeOver(g_escape.start, t, g_set.f10.esc.time));
+	if (due) {
+		who = g_escape.ref;
+		ran = t - g_escape.start;
+		EscapeNearest(dist);
+		startDist = g_escape.startDist;
+		nearest = g_escape.nearest;
+		g_escape.ref = 0;
+		if (f10::Man* m = f10::ManFind(g_men, _countof(g_men), who)) {
+			m->escEnd = end;
+			if (end == f10::kEscEndAway && m->state == g_escape.state) m->escStaysOut = true;
+		}
+	}
+	LeaveCriticalSection(&g_squadLock);
+	if (due) EscapeEndLine(who, end, ran, startDist, nearest, dist, detail);
+	return due;
+}
+
 // The second's work: candidates, the put-aways, the leftovers, the worldspaces, the forgetting, the parties, a return.
 static void RivalSecond(PlayerNow& p) {
 	const rival::Cfg& cfg = g_set.rival;
@@ -6520,8 +7178,38 @@ static void RivalSecond(PlayerNow& p) {
 	p.quiet = !ms || p.t - double(ms - 1) / 1000.0 >= double(cfg.awayQuiet);
 	p.day = GameDays();
 	if (p.day < 0.0) return;
-	// iDebugMake: a change to 1 or 2 notes the nearest man F10 judged in the last 5 s within 4000 units
-	if (g_debugSeen && cfg.debugMake != g_lastDebugMake && cfg.debugMake != 0) {
+	// iDebugMake: a change to 1 or 2 notes the nearest man F10 judged in the last 5 s within 4000 units. Version 40: a change
+	// to 3 starts an escape at the next verdict of the nearest such man who may leave (F11, "The weak man's escape, decided",
+	// item 3's list), whatever his group, the gap and the draw; a slot must be free (F11, "Version 40, to build", step 6).
+	if (g_debugSeen && cfg.debugMake != g_lastDebugMake && cfg.debugMake == 3) {
+		rival::Candidate judged[_countof(g_judged)];
+		bool may[_countof(g_judged)];
+		EnterCriticalSection(&g_squadLock);
+		memcpy(judged, g_judged, sizeof(judged));
+		for (int i = 0; i < int(_countof(g_judged)); i++) {
+			const f10::Man* m = judged[i].ref ? f10::ManFind(g_men, _countof(g_men), judged[i].ref) : nullptr;
+			may[i] = m && m->escMay;
+		}
+		LeaveCriticalSection(&g_squadLock);
+		int best = -1;
+		float bestDist = 4000.f;
+		for (int i = 0; i < int(_countof(g_judged)); i++) {
+			const rival::Candidate& c = judged[i];
+			if (!c.ref || !may[i] || p.t - c.t > 5.0) continue;
+			char* a = LookupNpc(c.ref);
+			bool same;
+			float d = a && !IsDead(a) ? DistTo(p, a, same) : 1e9f;
+			if (d <= bestDist) { bestDist = d; best = i; }
+		}
+		if (best >= 0) {
+			EnterCriticalSection(&g_squadLock);
+			g_escForce = judged[best].ref;
+			g_escForceAt = p.t;
+			LeaveCriticalSection(&g_squadLock);
+			Log("rival debug: iDebugMake 3: %08X, %.0f units away, may leave: his escape starts at his next verdict", judged[best].ref,
+				bestDist);
+		} else Log("rival debug: iDebugMake 3: no man F10 judged in the last 5 s who may leave stands within 4000 units");
+	} else if (g_debugSeen && cfg.debugMake != g_lastDebugMake && cfg.debugMake != 0) {
 		rival::Candidate judged[_countof(g_judged)];
 		EnterCriticalSection(&g_squadLock);
 		memcpy(judged, g_judged, sizeof(judged));
@@ -6550,10 +7238,21 @@ static void RivalSecond(PlayerNow& p) {
 	}
 	g_lastDebugMake = cfg.debugMake;
 	g_debugSeen = true;
-	// the candidates
+	// version 39: an escape whose man is no longer judged still ends when fEscapeTime is over
+	{
+		EnterCriticalSection(&g_squadLock);
+		UInt32 running = g_escape.ref;
+		LeaveCriticalSection(&g_squadLock);
+		char* ra = running ? LookupNpc(running) : nullptr;
+		bool same = false;
+		float d = ra ? DistTo(p, ra, same) : -1.f;
+		EscapeEndFor(0, f10::kEscEndTime, p.t, "he is judged as a fighter for the rest of this fight", same ? d : -1.f);
+	}
+	// the candidates; version 40: the running escape's man may also get away by the fourth way (EscapeGotAway)
 	rival::Candidate cands[rival::kCandidates];
 	EnterCriticalSection(&g_squadLock);
 	memcpy(cands, g_cands, sizeof(cands));
+	const UInt32 escaping = g_escape.ref;
 	LeaveCriticalSection(&g_squadLock);
 	for (rival::Candidate& c : cands) {
 		if (!c.ref) continue;
@@ -6573,11 +7272,17 @@ static void RivalSecond(PlayerNow& p) {
 			ai.outOfView = a && rival::OutOfView(p.pos, p.look, &At<float>(a, kRefPos), cfg.viewAngle);
 			away = rival::AwayCheck(ai, cfg.awayNear, cfg.awayFar);
 			if (c.debugAway && away == rival::kStay) away = rival::kAwayDebug;
+			if (away == rival::kStay && c.ref == escaping && f10::EscapeGotAway(ai.sameSpace, ai.dist, ai.outOfView,
+				g_set.f10.esc.away))
+				away = rival::kAwayEscape;   // version 40
+			const float escDist = a && ai.sameSpace ? ai.dist : -1.f;
 			if (away == rival::kAwayDead) {
 				end = true;
 				if (RivalLog()) { g_rivalLines++; Log("rival: candidate %08X is dead", c.ref); }
+				EscapeEndFor(c.ref, f10::kEscEndDead, p.t, nullptr, escDist);   // version 39
 			} else if (away != rival::kStay) {
 				if (a) c.health = HealthShare(a);
+				EscapeEndFor(c.ref, f10::kEscEndAway, p.t, rival::AwayName(away), escDist);   // version 39
 				RivalEscaped(c, away, p);
 				end = true;
 			} else if (a) {
@@ -6636,6 +7341,7 @@ static void RivalSecond(PlayerNow& p) {
 		}
 		if (IsDead(a)) {
 			Log("rival: %s's original %08X was found dead before it was put away; the record ends", s.name, s.original);
+			RivalText(rival::kTxtGone, s, p.day);   // version 41, on Arca's word (2026-12-21): told here too
 			rival::SlotClear(s);
 			continue;
 		}
@@ -6655,6 +7361,7 @@ static void RivalSecond(PlayerNow& p) {
 		if (!rival::StayEnds(s, in, life)) continue;
 		Log("rival: %s's original %08X, which stayed in the world, was found dead before his return (life state %u); the "
 			"record ends", s.name, s.original, life);
+		RivalText(rival::kTxtGone, s, p.day);   // version 41: whoever killed him; nothing without the table's line
 		rival::SlotClear(s);
 	}
 	// the leftovers; one sent Disable stays a leftover until its bit is read
@@ -6804,7 +7511,7 @@ static void RivalFrame() {
 static void RivalTick() {
 	if (!g_rivalReady || !g_rivalLoaded || g_disabled || g_squadOff) return;
 	if (!g_set.rival.on) {
-		if (g_lastStandCount) RivalSetLastStand();
+		if (g_lastStandCount || g_ownSlotCount || g_freeSlots || g_stayCount) RivalSetLastStand();
 		return;
 	}
 	__try { RivalFrame(); }
@@ -6870,7 +7577,20 @@ static void RivalClearRuntime() {
 	for (rival::Candidate& c : g_cands) { if (c.ref) cands++; c.ref = 0; }
 	for (rival::Candidate& c : g_judged) c.ref = 0;
 	g_lastStandCount = 0;
+	g_ownSlotCount = 0;   // version 39: the slots' copy and the running escape belong to the game before
+	g_stayCount = 0;      // version 41
+	g_freeSlots = 0;
+	UInt32 escRef = g_escape.ref;
+	double escStart = g_escape.start;
+	float escStartDist = g_escape.startDist, escNearest = g_escape.nearest;
+	g_escape.ref = 0;
+	g_escape.lastStart = -1e9;
+	int groups = 0;   // version 40: the groups' records and a forced escape belong to the game before
+	for (f10::Group& g : g_groups) { if (g.ptr) groups++; g = f10::Group(); }
+	g_escForce = 0;
 	LeaveCriticalSection(&g_squadLock);
+	if (escRef) EscapeEndLine(escRef, f10::kEscEndLoad, Now() - escStart, escStartDist, escNearest, -1.f, "the load clears it");
+	if (groups && (g_set.f10.log || g_set.rival.log)) Log("f10 escape: the groups' records are cleared (%d)", groups);
 	rival::TrailClear(g_trail);
 	for (RivalChecks& c : g_checks) c = RivalChecks();
 	for (rival::PartyRun& r : g_runs) rival::RunReset(r, 0.0);

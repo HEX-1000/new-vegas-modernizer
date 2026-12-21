@@ -22,10 +22,11 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-VERSION = "0.38.0"
-# version 38, the one played: in needs-on since 2026-12-15 (MODLOG.md, Part 3 and Part 4 of
-# docs/modern-into-needs-on.md). 0.37.0 shipped version 37, 6a05d62293321923fbdf2f1c8c83f9d23a98a7ff8516d21034bff5e12824b144.
-DLL_SHA256 = "afc898d8b2ed84518581170ca912cdd8e91745fe01a30869e5cd4148f84760e5"
+VERSION = "0.41.0"
+# version 41's fourth build, the one played: in needs-on since 2026-12-21, its play check passed the same day
+# (docs/v41-play-check-report.md). 0.38.0 shipped version 38, afc898d8b2ed84518581170ca912cdd8e91745fe01a30869e5cd4148f84760e5;
+# 0.37.0 shipped version 37, 6a05d62293321923fbdf2f1c8c83f9d23a98a7ff8516d21034bff5e12824b144.
+DLL_SHA256 = "95a3ee5a6c6904f90a2edc51c83fc48cfa36360c9fbb1a372f8bf796bcbdfa48"
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VCVARS = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvarsall.bat"

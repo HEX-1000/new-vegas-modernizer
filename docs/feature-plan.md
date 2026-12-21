@@ -216,6 +216,8 @@ register there. One step per session; the user judges each step before the next 
 | F9 | Flashlight as immersive as Fallout 4's (asked for by the user 2026-12-03; designed the same day, F9: a trial of an existing mod first, after F8's measurement; the trial's mod kept 2026-12-04; its reach in open ground decided 2026-12-06, F9, "The reach, decided": medium builds, light takes; built and installed 2026-12-06, F9, "The reach, built"; the take is next) | light tries the mod; heavy designs our own only if the trial falls short | one download; a verdict | low to medium: a JIP script mod, perhaps with an ESP; one light more per cell |
 | F5 | Player cover proper (snap, peek, blind fire) (a trial of Take Cover first: proposed by the heavy lane and accepted by the user 2026-12-03, F5; the trial's steps written 2026-12-05, F5, "The trial, the steps": the page and the archive read against the pins, the install as one mod of the copy, Claude's checks of M3, the camera and the lean, the user's fight against four placed Powder Gangers without `tgm`, three verdicts; Take Cover dropped by the user 2026-12-05 after a short try by hand, everything it changed in the copy reverted, F5, "Take Cover dropped"; the user chose no cover the same day: F5 closed) | light tries; heavy designs only if the user wants more | one download; the user's verdict | not known before the design |
 | F7 | Rivals (our own reduced system on F3's flight memory, no trial of Hunted: proposed by the heavy lane and accepted by the user 2026-12-03, F7; designed 2026-12-05, F7, "The design": a raider without a name of his own who gave way to the player and got away comes back two to four game days later on the player's trail, named, with a better weapon and one to three men of his gang, up to three times; inside the NVCombat plugin as version 34, no ESP and no new hook in the game's code; next the medium lane builds it, F7, "Version 34, to build") | heavy designed; medium builds; light takes, the user plays | the play test; the user can overrule one default (death stays a reload, the design's item 15) | medium: no plugin slot and no new patch in the game's code; the plugin runs script commands (it disables a fled man and places up to four actors per return) and keeps a record in xNVSE's co-save |
+| F11 | No flight in general combat (asked for by Arca 2026-12-19 after sitting 3 of the episode's takes, where 76 of 215 actors gave way to Arca's character, 75 of them before any hit; decided the same day, F11: `[F10] bNoGiveWay`, a full-mode man is judged as reposition; flight stays for confidence 0, the kinds of `sGiveWayKinds` and one rival's escape per fight; plugin version 39, taken 2026-12-20. Version 40, decided 2026-12-20: the man who escapes is the weakest man of a group that has lost a third of its men, and he runs to a point away from the player; taken 2026-12-20. Version 41, decided 2026-12-20 after that take: a man who got away and stays in the world keeps away from the player while his record is away, and his death is told. Version 42: any people kind can be a rival when the game would have him attack the player on sight, and a returned party has 3 to 4 or 5 to 6 members) | heavy decides; middle builds; light takes | version 41's first run in the copy, then Arca's own play with the logs on and the verdict | none: the plugin's own mod folder only; its version 38 files are kept for a put-back |
+| F12 | The shooter on the compass (asked for by Arca 2026-12-20: an enemy who has seen the player and shoots shows as a red mark; decided the same day, F12: no mod hides the marks in needs-on, the gap comes from `[Sight]` widening the NPCs' look and not the player's; first a measurement of `[Sight] bPlayerLooks = 1`, no new code) | heavy decided; middle measures; Arca judges in play | three short game starts in the copy, after version 41's first run | none: one INI key of our own, and one value of the list only with Arca's yes |
 | L1 | Far objects that vanish and come back when the camera turns (recorded 2026-12-01; made the first item by the user on 2026-12-04; read the same day, L1: six candidate causes, take 1 written, done and read: the fault was in none of its 13 sweeps and its event counts were artifacts of the measure; a pop is a far LOD ridge that is not drawn for a while, in the record at fixed camera directions; take 2 written and done the same day: the fault on the clip at the user's view and repeated by direction; it stays with water off, occlusion query on, multibound check, first person and LOD Fixes' `bAllowForceUpdates=1`; with LOD Fixes' DLL off the ridge is never drawn; L1, "Take 2, done"; the cause found the same day with the game closed: in the object LOD files the box that decides whether a block is drawn holds only the block's first shape, LOD Fixes draws all shapes, so the others vanish when that box leaves the view; 388 of 1,088 files; the repair is a new mod of the copy with those files and a widened box; L1, "The cause and the repair"; repaired the same day: `[NoDelete] MU Object LOD Box Fix` ticked in the copy, no pop in X0 and X1; L1, "Take 3, done") | heavy read it, wrote both takes, found the cause and decided the repair; light took take 1; medium took take 2; medium built the patch and checked it | done; the user judges it in normal play | low: 24 bytes changed in each of 388 copied LOD files inside a new mod of the copy; the list's own files and the engine plugins are not touched; unticking the mod undoes it |
 
 The rows are in the order of the work; the labels F1 to F7 are kept from the first version of this plan, F8 and F9
@@ -8176,6 +8178,61 @@ timer ran and the rumble was sent.
   sitting" and "Sixth sitting, closed"). The user's answer the same day: `Rival.bOn` 1 and `Rival.bParented` 1 in
   the real game; set in the copy's INI, debug keys 0, distances at the design's values. F7 is done; the user can set
   `Rival.bParented=0` without a build if the second man at an old place bothers in play.
+- Open after 0.38.0 (2026-12-19; "Open after 0.38.0" below): an escort spawn fault and the rivals' quick deaths,
+  both seen in the episode's free play. Nothing is built while the episode's takes are filmed with version 38.
+- Changed 2026-12-19 (F11, "Decided"): with `[F10] bNoGiveWay` 1 a rival no longer comes from a man who gave way
+  on the odds. Item 3 of "The design" is replaced by the rival's escape (F11, item 3). Version 42 (F11, item 4):
+  any people kind can be a rival when the game would have him attack the player on sight, and a party has 3 to 4
+  members for a gang and 5 to 6 for a faction, in place of 2 to 4 (items 2, 7 and 12 of "The design"). The
+  return that picks its moment comes after that (F11, item 5). Of "Open after 0.38.0",
+  item 1's step 3 and item 2's step 1 are built with version 39 (F11, "Version 39, to build", steps 6 and 7);
+  item 1's steps 1 and 2 follow in version 42. The episode's game takes with version 38 are complete.
+- Changed 2026-12-20 (F11, "The weak man's escape, decided"): the man who escapes is the weakest man of a group
+  that is losing, and he runs to a point away from the player; plugin version 40.
+- Changed 2026-12-20, evening (F11, "After version 40's take, decided"): "A man with an enable parent, decided"
+  gets two changes in plugin version 41. The original that stays keeps the escape's verdict against the player
+  in every fight while his record is away, and when he is found dead before the return the player gets the
+  message `gone`. The wider rivals are version 42.
+
+#### Open after 0.38.0 (2026-12-19, heavy lane, Fable 5.2)
+
+Read in `docs/s01-footage-map.md` and the three logs of `../showcase/play-20261217/logs`: five returns in three
+game starts. Nothing here is built before the episode's last take is checked (`docs/video-plan.md`, Decided 8).
+After that it is the start of version 39, in the middle lane.
+
+1. The escort spawn fault. In 2 of the 5 returns (Lowell's escort, base 1B0028E2; Belle's, base 00167DFB) the log
+   says "rival FAILED: the spawn of an escort ...: the function gave a reference that is not an NPC of that
+   base". Both bases take their traits from a leveled NPC list (TPLT to an LVLN); 26 of the 344 E bases read do
+   (`tools/rival_lvln_bases.py`). The rival returns without that escort and the message has no "And not alone",
+   which is true. The fault is that the placed NPC is not removed: it stays in the world with no order, outside
+   the party and the leftovers.
+   - Not yet read: what the returned reference is. The check of the design's item 7 ("an actor of that base")
+     most likely fails because the engine gives such a reference a base made at the spawn. That comes from the
+     records, not from a read of the reference.
+   - Step 1, a read in the copy profile: with `fDebugReturnSeconds` and a table whose E lines of one band are
+     LVLN-template bases only, one return. A debug log line for the returned reference: its form type, its
+     base's form ID and flags, and the base named in its leveled-creature extra data if it has one.
+   - Step 2, if step 1 finds a field that names the asked base: the reference is accepted when it is an NPC and
+     that field is the asked base. Host tests for the rule.
+   - Step 3, in every case: a reference the check rejects is disabled and marked for delete in the same tick,
+     and the FAILED line says so. This holds for the rival's own spawn as well as an escort's.
+   - If step 1 finds no such field: LVLN-template bases are left out of the E lines by `tools/f7_table.py`
+     (the rule of `tools/rival_lvln_bases.py`), and step 3 is still built.
+   - Check, in the copy: three returns with an LVLN-template escort give "escorts 1 of 1" and no FAILED line;
+     one forced rejection shows the reference removed (the log's line and the disabled bit read back).
+2. The rivals' quick deaths. Each of the five rivals was dead 7 to 39 s after he appeared (Lowell 7, Ember 39,
+   Coral 22, Lefty 21, Belle 20). Four died 420 to 854 units from their spawn points; Ember died 6630 units from
+   his. In three of the four returns on film the player fired no shot. The logs hold no message with a rival's
+   line: it needs him within 1500 units with a combat controller, 4 s after the return's message. Lowell, Lefty
+   and Belle had a combat controller one tick after the spawn, 3700 to 4100 units from the player, so "has
+   found you" came while the rival was out of view and already in a fight.
+   - Not known: whom he fights at that tick and who kills him. A teammate of the player is the likely one (the
+     squad CSV gives Lowell's and Coral's group two targets); the log does not say.
+   - Step 1, logging only, built with item 1: the rival's combat target at the first tick with a controller,
+     and at his death the killer the engine recorded for him, each by reference, base and name.
+   - Then one free play session by Arca with `[Rival] bLog = 1` and that build. With those lines the heavy lane
+     decides whether the design changes (where he appears, when the message comes, whether he is kept out of
+     other fights until he is near). No value is changed before that.
 
 #### The design (2026-12-05, heavy lane, Fable 5.2; read in F3's and F10's sections, the plugin's source, the F10 roster, xNVSE 6.3.10's `PluginAPI.h` and JIP LN's source on GitHub, the copy's DLLs and `FalloutNV.esm`; nothing built; the copy and the game not touched)
 
@@ -12134,6 +12191,10 @@ debug lines go to `reference/wildcard/f9/reach/take/`.
 Opened by the user on 2026-12-03, after Jacklyn's flight (F3, "After F3: Jacklyn flees where the game has her
 attack"). Nothing designed or built yet.
 
+Changed 2026-12-19 (F11): Arca no longer wants flight on the odds. The wish of 2026-12-04 ("clearly outmatched
+they flee") gave flight at sight against Arca's strong character. From version 39, with `[F10] bNoGiveWay` 1, the
+verdict by the odds stays only for men of confidence 0 and for the kinds of `sGiveWayKinds`.
+
 1. The user's wish (F3, "After F3", item 7): whether a man gives way should come from a mix of factors: the
    strength and level of both sides, his health, alone or with allies, the enemy's numbers, the weapons and how the
    place changes their worth, his ammunition. How well he judges the odds at a glance should depend on his kind: a
@@ -12894,6 +12955,2016 @@ Choices the steps left open, made in the build (none changes a check, a key's me
 - Decision: the take's keys stay as the setting: `F10.bOn=1 iKnownValue=1 fHurt=0 fOwnHealth=0 fNerveScale=0.4
   bFledHolds=1 bFireHold=1`, `bLog` 0 (the logs are off). Item 6 of "The design, changed" (hidden enemies) is
   dropped. Open for later only if the user asks: a shorter fire hold (`fFireHoldTime` 6.0).
+
+### F11. No flight in general combat
+
+Asked for by Arca on 2026-12-19 (`docs/nvcombat-no-flee-request.md`): no enemy flees or waits terrified; every
+enemy fights to the death, with cover, flanks and pull-backs to a better position; the one exception is a man who
+leaves a fight to become a rival. Decided the same day (below). Version 39 is built and its take is done
+(2026-12-20; "Version 39's take, done"). Arca then asked that the man who leaves be the weakest of his group, and
+decided that this goes into the same release: "The weak man's escape, decided" (2026-12-20). Version 40 is built
+and its take is done the same day ("Version 40's take, done"); it stays in needs-on. The take showed that both
+men who got away stayed in the world and were dead within minutes, one of them after he had come back into the
+battle: "After version 40's take, decided" (2026-12-20). Next: the middle lane builds plugin version 41
+("Version 41, to build: the man who got away keeps away") with its first run in the copy, then Arca's own play
+with the logs on ("Version 41's play check"), the new freeze and release 0.41.0. Version 41 was built three times
+by 2026-12-21; the third build's sitting stopped on a man who stood up and crouched once a second beside the
+player, decided the same day ("After the stopped sitting, decided": near the player he is cornered and fights).
+The fourth build ("Version 41, the fourth build: the cornered man") was built and its sitting passed the same
+day ("The sitting of the fourth build, done"). Its step 8, the play check's commands and texts, is written ("The
+play check's commands", with `tools/v41_play_check.py`). Next now: the play check, light lane. After that: the
+episode's pair
+G08 and G10 (`docs/video-plan.md`, Decided 13), the read of the engine's Hide ("After version 40's take,
+decided", item 1), F12 and version 42 ("Version 42, to build: the wider rivals", called version 40 until the
+morning of 2026-12-20 and version 41 until that evening).
+
+#### Decided (2026-12-19, heavy lane, Fable 5.2; read in sitting 3's log and squad CSV, F7's and F10's sections, `plugin/src/f10_math.h`, `plugin/src/main.cpp`, the doctrine table and `rivals_src.txt`; nothing built; the game not started)
+
+Lines marked (Claude) are start values or choices without Arca's word; Arca's play and word overrule them.
+
+1. What produces the passive state: F10's verdict by the odds, held by `bFledHolds`. Counted in
+   `../showcase/play-20261217/fights/take32/NVCombat_squad.csv` from the first load of `S01gang` (8538.0 s) to the
+   exit, 3518 s of game time, plugin version 38 with the release's `[F10]` values:
+   - 20,772 rows of 215 actors. Rows by F10's verdict: fight 11,072, give way 7,300, reposition 12, none 2,388.
+     The planner's goal Flee is the most frequent goal of all rows: 6,468 (31 %), ahead of KillTarget with 5,891.
+   - 76 of the 215 actors have a give-way row. 75 of them had not been hit in that fight at their first such row.
+     That row comes a median of 1.0 s after the actor's first row (within 3 s for 45, within 10 s for 56). 88 % of
+     the give-way rows have the goal Flee.
+   - By kind: 31 of 111 Fiends, 21 of 24 war dogs, 8 of 9 raiders, 3 of 3 coyotes, 3 of 9 Vipers.
+   - Their odds: R mostly 0.00 to 0.14 against thresholds of 0.10 to 0.15 (Fiends and war dogs). Arca's character
+     counts for 7 to 50 times the side each of them counts for himself. `fNerveScale` 0.4 was set on 2026-12-04
+     with the lab's character, where one convict gave way while the user held a riot shotgun and none while he
+     held a pistol ("Version 33's take, done"). The same rule gives flight at sight against a strong character.
+   - The chain: `iKnownValue` 1 makes the player known on the group's word at the fight's start; the verdict is
+     "give way (the odds)"; the engine's Flee picks a place (home, an ally, a door, cover) and runs
+     `CombatProcedureHideFromTarget` there, which is the crouch; `bFledHolds` keeps the verdict until the true odds
+     change, for up to `fFledMemory` (300 s), and no rally starts for such a man.
+   - The rival part of the same log: 50 candidates and 8 escapes in one game start, and two more men who got away
+     with no slot free. `[Squad] bEnable` was 0 in these fights (G08's keys); the verdict does not read it.
+   - A second, smaller source that is the engine's own and not F10's: among the rows with the verdict "fight" the
+     goal HideFromTarget (the planner's last goal, a hide of 60 s) has 1,281 of 11,072 rows (12 %), 42 actors;
+     1,184 of those rows belong to actors without a gun (war dogs, insects, melee Fiends). Why KillTarget finds no
+     plan for them was not read. Version 39 does not touch it; its take reports it (item 9).
+
+2. No flight on the odds. A new key `[F10] bNoGiveWay` (0 as built, which is version 38; 1 in the take, in
+   needs-on and in the next release). With it a man of a full-mode kind is judged in mode reposition whatever his
+   confidence, as only a confidence-4 man is today: he never gives way; hurt under his kind's `recover`, with a
+   known enemy who can reach him, he moves to cover or an ally at most `fRepositionMax` away and fights on from
+   there. This is Arca's pull-back to a better position, and it is code that runs since version 30. Flight stays
+   for three cases only:
+   - his confidence now is 0: a script's 0 sends him away at once, as today; a base whose own value is 0
+     (Cowardly in the game's data) is judged by the odds, as today. This covers Arca's item 4, the places where
+     the game forces flight;
+   - his kind is named in `[F10] sGiveWayKinds`, a comma-separated list of kind names of `NVCombat_F10.txt`:
+     `civilian,brahmin,critter` (Claude's list; Arca said yes to it the same day). These are not fighters;
+     without the list an unarmed settler drawn into a fight would attack to the death;
+   - a rival's escape (item 3).
+   Unchanged: mode none; the squad strategies, with the group's fall back (the members' average health share at
+   most 0.33, a move of the whole group); flank; the fire hold; the script fight; the last stand; the player's
+   teammates, who keep the engine's test. `fNerveScale`, `bFledHolds`, `bFleeHome`, `fHelpless`, `bRally`,
+   `bWeighOnSight` and `bFledRemember` keep their values and act only on the men who can still give way.
+
+3. The rival's escape, the one exception. It replaces F7's event ("The design", item 3: a man whose `gaveWay`
+   turns true is noted as a candidate) while `bNoGiveWay` is 1. With `bNoGiveWay` 0 the event of version 38 stands.
+   - Who: a man who can become a rival (F7, "The design", item 2, with `bParented`), whose kind is full-mode and
+     whose confidence after F10's rules is 1 to 3 (the men version 38 let give way), in high process, his
+     controller's target the player or a teammate of the player, not held by a script fight, not at his last
+     stand. A confidence-4 man never leaves, as the user said on 2026-12-03.
+   - When, all at one verdict: a hit has damaged him in this fight and his health share is under `fEscapeHealth`
+     (Claude: 0.5); his odds R are under his kind's nerve x `fConf` of his confidence x `fEscapeNerve` (Claude:
+     1.0, in the place of `fNerveScale`) x his spread; a rival slot is free, or he is a returned rival under
+     `iRankMax`, who has his own; no escape runs and the last one started at least `fEscapeGap` (Claude: 180 s)
+     ago; his draw, fixed for the man and the fight, is under `fEscapeChance` (Claude: 0.35; 0 turns the escape
+     off); he has had no escape in this fight.
+   - What he does: the verdict is "give way", with the reason "a rival's escape". The engine's Flee runs on the
+     path that is not a reposition, with the man taken as helpless, so his home comes first when it passes the
+     home check. At FindCombatLocation's call an answer that is cover or an ally nearer than `fEscapeMinPlace`
+     (Claude: 2500 units) from him, or no place, is refused as a reposition's wrong answer is, and the escape is
+     called off. He is a candidate from the escape's first verdict. Getting away, the put-away, the slot, the name
+     and the message are F7's item 4, unchanged.
+   - How it ends: he got away; he dies; it is called off; or `fEscapeTime` (Claude: 60 s) passes, after which he
+     is judged as in item 2 for the rest of the fight and the candidate ends with the "went back to the fight"
+     line. So at most one man per fight runs, and for at most a minute.
+   - A man who still gives way on the odds (confidence 0, a listed kind) is a candidate as in version 38.
+   - The override order: a script's 0, the last stand, a running escape, a rally, a script fight.
+   - Threads: the rival slots belong to the main thread. `F10Judge` reads a copy kept behind the squad lock, as
+     it reads the last-stand list: the count of free slots, the references of the rivals who are out under
+     `iRankMax`, and the running escape's reference and start. No script line runs under the lock.
+   - The co-save record `NVRV` stays version 1 with its layout; a save of version 39 loads in version 38.
+   - The return's time (Arca: "hours or days later"): `fReturnDaysMin` 2 -> 0.25, `fReturnDaysMax` 4 -> 3,
+     `fGapDays` 1 -> 0.5 (Claude), in needs-on's INI for the take and in the next release's INI.
+
+4. Any humanoid can be a rival (Arca), with Arca's two answers of the same day. This is version 42 ("Version 42,
+   to build: the wider rivals"; called version 40, then 41, on 2026-12-20); it does not hold up version 39 or its take.
+   - The kinds. The table's `G` lines are widened from the six gang kinds to every people kind of the F10 table:
+     the NCR's, the Legion's and the Brotherhood's kinds, the Remnants, Great Khans, Kings, Freeside thugs,
+     Omertas, Chairmen, Van Graffs, security, caravan guards, mercenaries, Boomers, White Legs, Dead Horses,
+     Sorrows, Marked Men, deserters, slavers, wanderers and crazed addicts. Out: the kinds of `sGiveWayKinds`, the
+     named lines, `npc_default`, and every creature (super mutants and ghouls are creature records; the spawn,
+     the name and the weapon are built for NPC records). The guards of item 2 of F7's design stay: no base with
+     a named line, a script of its own, or a quest, dialogue line, package, terminal or script that names it.
+   - Only an enemy on sight (Arca: "if I am an enemy of those groups, if they attack me when they see me, then
+     yes; the loss of reputation is normal"). A man can start an escape, or be noted as a candidate, only when
+     the game itself would have him attack the player on sight. A member of a friendly faction whom the player
+     hit does not become a rival, so no party of a friendly faction comes for the player. The rule is one for
+     every band (Claude): for a Fiend the answer is always yes, and Powder Gangers, who have a reputation too,
+     fall under it. Which game function gives that answer is not read yet; the build starts with that read.
+   - The party's size (Arca: "two are too few; gangers and raiders three to four, the others five to six").
+     Escorts by rank, in place of 1, 2, 3: for a gang band 2, 3, 3 (a party of 3, 4, 4); for a faction band 4, 5,
+     5 (a party of 5, 6, 6) (Claude's split by rank). Gang bands (Claude, for the kinds Arca did not name):
+     Powder Gangers, Fiends, Jackals, Vipers, raiders, Scorpions, Freeside thugs, crazed addicts, slavers,
+     wanderers, deserters. Faction bands: every other band. This widens the party from 4 to 6 members, which
+     changes the co-save record: version 2, which also reads version 1.
+   - The cost Arca accepted: the returned party of a faction with a reputation is killed like any member of it,
+     with the same loss of standing.
+
+5. Arca's wish for a rival who picks his moment (he comes when the player's health is low, when the player is
+   in a fight and weakened, or when the player fights men of the rival's own side): possible, and not designed
+   here. The return's gates are the plugin's own (F7, "The design", item 6); two of them, the quiet fight and the
+   clear place, were built to keep a party away from other fights, which is the opposite of the wish. Five
+   returns were logged and each rival was dead 7 to 39 s after he appeared, with the killer not known ("Open after
+   0.38.0", item 2). Version 39 logs the rival's first target and his killer; with one play's log the heavy lane
+   designs the new gates, for the version after the wider rivals. No gate changes before that.
+
+6. The episode S01 (`docs/video-plan.md`, Decided 12 to 15): G10 is not filmed with version 38 and take32 to
+   take37 are not G08; the third step is carried by take27, as that plan's Decided 6 and 10 already allow. Arca
+   wants the pair: it is taken with version 39 after that version's play verdict (Decided 13). The episode's
+   game takes with version 38 are complete, so the plugin's code is free for version 39.
+
+7. The release and the frozen set. 0.38.0 stays published as it is. Version 39 goes out as 0.39.0 through
+   `docs/publish-order.md` after Arca's verdict in the take, with Arca's yes. In needs-on only the mod folder
+   `[NoDelete] MU NVCombat` changes: its version 38 files are copied with their sha256 before the install, and
+   after Arca's yes a new freeze is made (`final_freeze.py make` into a new folder), which later sittings verify
+   against. Without Arca's yes the version 38 files go back byte for byte.
+
+8. Where it is tested: in needs-on with Arca's character and the save `S01gang`. The lab's character does not
+   show the fault (item 1), and `S01gang` is the fight the baseline numbers come from.
+
+9. What comes back to the heavy lane after the take: Arca still sees enemies who crouch and wait (then item 1's
+   HideFromTarget rows are read: who, and why KillTarget had no plan); the fights feel like mindless charging
+   (candidates, not built: a reposition for an unhurt man who is clearly outmatched; a higher `recover`); an
+   escape that looked wrong or came too often (the values of item 3).
+
+#### Version 39, to build (middle lane, Opus 5.5; from "Decided")
+
+Done 2026-12-19 (`MODLOG.md`; `plugin/README.md`, "Version 39"): 2,395 checks pass; installed in needs-on with
+`bNoGiveWay` 0; the take's commands are under "Version 39's take", "The take's commands".
+
+Version 39 with `bNoGiveWay` 0 and the new keys missing does what version 38 does, except steps 6 and 7. No hook
+site is added or changed. Defaults in `config.h` and `plugin/NVCombat.ini`: `bNoGiveWay` 0, `sGiveWayKinds`
+`civilian,brahmin,critter`, `fEscapeHealth` 0.5, `fEscapeNerve` 1.0, `fEscapeChance` 0.35, `fEscapeGap` 180,
+`fEscapeTime` 60, `fEscapeMinPlace` 2500; `fReturnDaysMin`, `fReturnDaysMax` and `fGapDays` keep their built
+defaults.
+
+1. `plugin/src/f10_math.h`.
+   - The mode: `ModeFor` (line 293 as read today) also gives reposition to a full-mode kind whose confidence is 1
+     or more when `bNoGiveWay` is on and the kind is not a give-way kind. Confidence 0 keeps full.
+   - The escape as pure functions the host test calls: the start test of "Decided", item 3 (inputs: the mode
+     version 38 would give, the confidence, the health share, hit or not, R, the kind's nerve, `fConf`, the
+     spread, the draw, free slot or own slot, the gap, an escape already had in this fight, script fight, last
+     stand), the end by time, and the place test (cover or ally nearer than `fEscapeMinPlace`, or none: refused).
+     A reason `kWhyEscape` with the text "a rival's escape". `Man` gets the escape's start, a "had one in this
+     fight" flag and its end reason; `ManNewFight` clears them.
+   - Check, host tests in `plugin/test/test_math.cpp`: every existing F10 case passes unchanged with
+     `bNoGiveWay` 0; with 1, a full-mode man of confidence 3 at R far under his threshold gets "fight", the same
+     man hurt under `recover` gets a reposition, a man of confidence 0 and a man of a listed kind give way as
+     before; the escape starts only with all conditions (one case per condition switched off), never for
+     confidence 4, never twice in a fight, ends after `fEscapeTime`; the place test's three answers.
+2. `plugin/src/config.h`: the keys and their ranges (`fEscapeHealth` 0 to 1, `fEscapeNerve` 0.05 to 4,
+   `fEscapeChance` 0 to 1, `fEscapeGap` 0 to 3600, `fEscapeTime` 5 to 600, `fEscapeMinPlace` 0 to 10000;
+   `sGiveWayKinds` up to 16 names). Check: the settings lines name them; the stub test of the INI's reading
+   covers them as it covers `fRegain`.
+3. `plugin/src/main.cpp`, `F10Judge` (line 4460) and the table's read: the give-way kinds are resolved to kind
+   indexes when the table is read (a name the table does not have is logged once); the mode call gets the flag;
+   the escape is decided under the lock where the candidate is noted (lines 4572 to 4583), and `m->gaveWay` is
+   also true while an escape runs, so the candidate note and its end work as they do now. The copy of the rival
+   state (free slots, the references out under `iRankMax`, the running escape) is written by `RivalTick` behind
+   the squad lock, next to `RivalSetLastStand`.
+   Check, stub tests: with `bNoGiveWay` 1 a man who got "give way (the odds)" in an existing case gets "fight";
+   an escape gives the candidate; no free slot gives none; a second man gets none while one runs.
+4. `plugin/src/main.cpp`, the flight place (`FleePlaceAt` 3868, `FleeAfter` 3718): an escaping man takes the path
+   that is not a reposition, with `helpless` true; the refusal of "Decided", item 3, at site 0 calls the escape
+   off in his record, as `RepoRefused` does for a reposition. The door is not shut for him. Check: stub cases
+   for home first, a near cover refused, a far door taken.
+5. The log and the CSV. Under `[F10] bLog` or `[Rival] bLog`: one line when an escape starts (the man, his kind,
+   health share, R, the threshold, the draw, the slot), one when it ends (got away, dead, called off with the
+   place's answer, its time), and every 10 s in the "f10 test:" line the count of escapes refused by reason (no
+   slot, the gap, the draw). The squad CSV's `f10` writes 3 while an escape runs. The verdict line names the mode
+   version 38 would have given beside the mode used. Check: the header's and the lines' stub tests.
+6. From F7, "Open after 0.38.0", item 1, step 3: a reference the spawn's check rejects is disabled and marked
+   for delete in the same tick, and the FAILED line says so. Steps 1 and 2 of that item (the read in the copy,
+   the rule) stay for version 42 (the wider rivals).
+7. From F7, "Open after 0.38.0", item 2, step 1, logging only: the rival's combat target at the first tick with
+   a controller, and at his death the killer the engine recorded, each by reference, base and name; and at the
+   return the player's health share and whether the player's fight was quiet.
+8. `plugin/README.md`, "Version 39", in the form of the earlier versions; `kVersion` 39; the INI's comments for
+   the new keys in plain words. `plugin\build.cmd` from PowerShell, both PASSED lines read. `plugin/release/` is
+   not changed before the publish step.
+9. Moved to version 42 ("Version 42, to build: the wider rivals"): the wider table needs the on-sight test and a
+   wider party, which change the DLL and the co-save record. Nothing of it is built in version 39.
+10. `tools/f10_flee_count.py` (new): for a squad CSV and a start time it prints the rows and actors, the rows by
+    verdict and by goal name, the actors with a give-way row (kind, the `hurt` column and the seconds since the
+    actor's first row at the first such row), the HideFromTarget rows under the verdict "fight" by the gun
+    column, and the escapes. Check: for `../showcase/play-20261217/fights/take32/NVCombat_squad.csv` from 8538.0
+    it prints the numbers of "Decided", item 1 (20,772 rows, 215 actors, 76 with a give-way row, 75 of them not
+    hit, Flee 6,468, HideFromTarget under "fight" 1,281 rows of 42 actors, 1,184 without a gun).
+11. The install, with MO2 and the game closed: the files of `C:\Modlists\FNV Wild Card\mods\[NoDelete] MU
+    NVCombat` that the install changes are copied with their sha256 to
+    `C:\Modlists\_backup\20261219-nvcombat-v38-needs-on` (the day's date if later); then `plugin/install_mo2.py`
+    for needs-on; `--status` shows the DLL as "same". needs-on's INI gets the new keys at the defaults above and
+    `fReturnDaysMin` 0.25, `fReturnDaysMax` 3, `fGapDays` 0.5; `bNoGiveWay` stays 0 until the take sets it.
+12. The take's commands, exact log texts and Turkish texts are written under "Version 39's take" (plain words,
+    no letter or code names in what Arca reads).
+
+Not to be touched: the ratio test's three calls and every other hook site (a new site: back to the heavy lane);
+the doctrine table's values and the format of `NVCombat_F10.txt`; the squad strategies, the fire hold, `[Sight]`,
+the camera, movement and rumble; the co-save record's version and layout; Arca's saves; every other mod folder
+and the modlist; the published 0.38.0 files. If a step needs a change to a check above, to what a key means or to
+a rule of "Decided": stop and hand back to the heavy lane.
+
+#### Version 39's take (light lane; one short sitting; Arca plays; needs-on; the commands and texts by the middle lane after the build)
+
+1. Before, the game closed: `--status` "same"; both crash folders read; the three files of the take order's B5
+   copied with their sha256. Keys with `tools/nvc_ini.py`: `F10.bNoGiveWay=1 F10.bLog=1 Squad.bLog=1
+   Rival.bLog=1`; `[Squad] bEnable` and `bFlank` at 1, the release's values.
+2. Arca starts the game, loads `S01gang` from the console and plays the fight at the clinic as in ordinary play,
+   about 10 minutes or until it ends; a second load only if Arca wants one. No recording unless Arca asks for
+   one. No console move, no `tgm`.
+3. After the exit: the logs copied; `tools/f10_flee_count.py` over the squad CSV from the load's time. Passes
+   when: every "give way (the odds)" verdict line belongs to a man of confidence 0 or of a listed kind; never
+   two escapes at one time; every escape has its end line; the exit line has 0 faults; no new crash file.
+   Reported beside the baseline of "Decided", item 1, without a pass line: the share of rows with the goal Flee
+   (repositions and escapes count there), the Flee rows under the verdict "fight" (36 of 11,072 in the
+   baseline), the HideFromTarget rows under "fight", the escapes with their reasons and ends.
+4. Questions to Arca, in Turkish, each with why: did any enemy crouch and wait, before or during the fight
+   (the point of the change); did they fight to the end; did they take cover, change place or come round, or run
+   straight in (item 9 of "Decided"); did a man break off and get away, did it look right, how often (the
+   escape's values); anything senseless.
+5. After the sitting `F10.bLog=0 Squad.bLog=0 Rival.bLog=0`. With Arca's yes `bNoGiveWay` stays 1 and the middle
+   lane makes the new freeze and prepares 0.39.0 (`docs/publish-order.md`). Without it the version 38 files go
+   back from the backup, checked by sha256.
+6. Stop and report to the middle lane: a failed pass line of item 3, a crash or freeze, a "FAILED" or "SQUAD
+   FAULT" line. To the heavy lane: Arca's answers when any of them is a no (item 9 of "Decided").
+
+##### The take's commands (written by the middle lane on 2026-12-19, after the build and the install)
+
+State after the install (2026-12-19, 21:33): needs-on has version 39 (`NVCombat.dll` 463,360 bytes, SHA-256
+starts ac626d53b02c11e3; `--status` "same" for the DLL, the two tables and the tweaks fragment; the INI "differs",
+as it is the tuned copy). The version 38 files are in `C:\Modlists\_backup\20261219-nvcombat-v38-needs-on` with
+`sha256.txt` (DLL afc898d8b2ed8451, INI edd62346404a9f7a, F10 table 4e626c023cb9637d, rivals table
+56e59046ff7ff2ab, tweaks fragment b0ae991b04906ecf; the tables and the fragment differ from version 39's only in
+their comment line's folder and blank lines). needs-on's INI has the eight new keys at their defaults with
+`bNoGiveWay = 0`, and `[Rival] fReturnDaysMin = 0.25`, `fReturnDaysMax = 3`, `fGapDays = 0.5`; its SHA-256 starts
+0dcc3c7a8038f8a7. Crash folders on 2026-12-19: newest `$G/Crash Logs/CrashLogger.2026-12-14-11-40-47.log`, newest
+`$M/overwrite/Root/Crash Logs/CrashLogger.2026-12-11-18-51-55.log`, `$M/crashDumps` empty.
+
+The names, the rules and B1 to B8, E1, E3 and S1 to S6 are those of `docs/video-take-order.md` ("Names", "Rules
+for the light lane", "Before every sitting", "After every game exit", "After every sitting"), with these changes.
+`<k>` is `v39` (folders `$D/ini/sitv39`, `$D/logs/sitv39-start<j>`); `L="$D/logs/sitv39-start<j>"`. No take is
+recorded, so `takes.md` gets no row; the crash folders' names (B7) go into the report.
+
+- T1. B1, B2, B3. B4: the `DIFFERENCE` lines may name only `Death Counter.ini` and these files under
+  `\[NoDelete] MU NVCombat\NVSE\Plugins\`: `NVCombat.dll` (-> ac626d53b02c11e3), `NVCombat.ini`,
+  `NVCombat_F10.txt` (-> 89087eb73dc28aa0), `NVCombat_Rivals.txt` (-> 8c82a7a08f6ca7a7),
+  `tweaks\inis\NVCombat_Tweaks.ini` (-> 36858b9afa42ebd6; the game may write it back to the frozen b0ae991b,
+  then it is not listed); so 5 or 6 differences. Any other file: stop and hand up. B5 without the
+  `vfs_winners.py` line; expected `0dcc3c7a8038f8a7...`, `73e6df216a1d8681...`, `df7b1395d7ea1b92...`.
+- T2. In place of B6: `python tools/nvc_ini.py --mo2 "$M" set F10.bNoGiveWay=1 F10.bLog=1 Squad.bLog=1
+  Rival.bLog=1`; then `python tools/nvc_ini.py --mo2 "$M" show Squad | grep -E "^(bEnable|bFlank) "` prints
+  `bEnable = 1` and `bFlank = 1` (if not: `set Squad.bEnable=1 Squad.bFlank=1` and say so in the report), and
+  `python tools/nvc_ini.py --mo2 "$M" show F10 | grep -E "^(bNoGiveWay|bLog|sGiveWayKinds|fEscape)"` prints
+  `bNoGiveWay = 1`, `bLog = 1`, `sGiveWayKinds = civilian,brahmin,critter` and the six `fEscape` keys at 0.5,
+  1.0, 0.35, 180, 60, 2500. B7. B8 is replaced by T3's text.
+- T3. Arca reads, then plays:
+
+  > Bu oturum kısa: yeni sürümde düşmanların kavgada nasıl davrandığına bakıyoruz. Kayıt (video) yok.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat. Ana
+  > menüde konsolu aç (sağ Ctrl), `load S01gang` yaz ve Enter'a bas. Bu, klinik yakınındaki kavgadan önce
+  > aldığın kayıt.
+  >
+  > Kavgayı her zamanki oyununda oynadığın gibi oyna, yaklaşık 10 dakika ya da kavga bitene kadar. Ölürsen ya
+  > da bir kez daha görmek istersen aynı şekilde `load S01gang` yazıp yeniden başlayabilirsin; bu isteğe bağlı.
+  > Konsolda başka bir şey yazma (ölümsüzlük ya da başka bir yere ışınlanma yok), çünkü düşmanların gerçek bir
+  > kavgadaki davranışını görmek istiyoruz.
+  >
+  > Oynarken şunlara dikkat et, sonra soracağım: düşmanlar çömelip bekliyor mu; sonuna kadar savaşıyorlar mı;
+  > siper alıyorlar mı, yer değiştiriyorlar mı, yanından dolanıyorlar mı, yoksa düz üstüne mi koşuyorlar; biri
+  > kavgayı bırakıp kaçıyor mu.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma;
+  > Alt-Tab yapıp bana söyle.
+
+  A load screen that does not end: "The load that does not end" of the take order.
+- T4. On "bitti": E1 with `<j>` 1 (and 2 for a second game start), then in the copy `$L/NVCombat.log`:
+  - `head -1` starts with `NVCombat 39, built`;
+  - `grep -c "settings: F10 no flight (version 39): bNoGiveWay 1 (a full-mode man of confidence 1 to 3 never
+    gives way on the odds; only a rival's escape), sGiveWayKinds \"civilian,brahmin,critter\"; a rival's escape:
+    fEscapeHealth 0.50, fEscapeNerve 1.00, fEscapeChance 0.35, fEscapeGap 180 s, fEscapeTime 60 s,
+    fEscapeMinPlace 2500 units"` (one line, without the line breaks here) is 1 or more;
+  - `grep "sGiveWayKinds: " "$L/NVCombat.log" | sed -E 's/^\[[^]]*\] //' | sort | uniq -c` shows only lines ending `sGiveWayKinds: 3 kinds
+    still give way on the odds (civilian, brahmin, critter)`; a line with "not kinds of the table" or "more than
+    16 names" fails;
+  - `grep -c "rival: ready"` is 1 or more; `grep "exit message"` prints "exit message 1: N camera frames, 0
+    faults, player FOV field ..." (F above 0: into the report, as E2).
+  E3.
+- T5. The pass lines of item 3:
+  - `grep -E -- "-> give way \(the odds\)" "$L/NVCombat.log" | grep -v -E "\] f10: [0-9A-F]+ \((civilian|brahmin|critter), " | grep -v -E "; confidence 0[ ,]" | wc -l`
+    prints 0. Above 0: the first three such lines go into the report; it fails.
+  - `awk '/\] f10 escape: [0-9A-F]+ \(/{s++; if (run) o++; run=1} /s escape ends at frame/{e++; run=0} END{printf "starts %d, ends %d, overlaps %d\n", s, e, o}' "$L/NVCombat.log"`
+    prints `overlaps 0` and ends equal to starts. One end fewer passes only when the exit message comes less than
+    60 s after the last start (the report says so); otherwise it fails.
+  - `grep -c -E "rival FAILED|SQUAD FAULT" "$L/NVCombat.log"` prints 0. Above 0: stop and report the lines.
+  - E3 found no new crash file.
+- T6. The numbers for the report, without a pass line:
+  - `T=$(grep "state reset (game loaded)" "$L/NVCombat.log" | head -1 | sed -E 's/^\[ *([0-9.]+)\].*/\1/'); echo $T; python tools/f10_flee_count.py "$L/NVCombat_squad.csv" $T --actors`
+    (the whole output into the report, beside the baseline: Flee 31.1 % of the rows; Flee under "fight" 36;
+    HideFromTarget under "fight" 1,281 rows of 42 actors; 76 actors with a give-way row);
+  - `grep -E "\] f10 escape: " "$L/NVCombat.log"` (every start and end line);
+  - `grep "rivals' escapes started" "$L/NVCombat.log" | tail -1 | sed -E 's/.*(rivals. escapes started)/\1/'`;
+  - `grep -E "reposition via .* \(version 38: full\)" "$L/NVCombat.log" | wc -l` (verdict lines that version 38
+    would have judged in mode full);
+  - `grep -E "combat target at his first tick|killer as the engine recorded it|returns \(" "$L/NVCombat.log"`
+    (F7, "Open after 0.38.0", item 2, step 1).
+- T7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. Düşmanlardan biri kavgadan önce ya da kavga sırasında çömelip bir yerde bekledi mi? (Bu değişikliğin
+  >    amacı buydu: kaçan adam çömelip saklanıyordu.)
+  > 2. Düşmanlar sonuna kadar savaştı mı, yoksa bazıları erkenden kaçtı mı?
+  > 3. Siper aldılar mı, yer değiştirdiler mi, yanından dolanmaya çalıştılar mı; yoksa düz üstüne mi koştular?
+  >    (Bunu sonraki adımın kararı için soruyorum.)
+  > 4. Biri kavgayı bırakıp kaçtı ve gözden kayboldu mu? Olduysa doğal göründü mü, ve bu ne sıklıkta olsun
+  >    isterdin: hiç, ara sıra, daha sık?
+  > 5. Saçma gelen, garip duran bir şey oldu mu?
+
+- T8. S1. In place of S2: `python tools/nvc_ini.py --mo2 "$M" set F10.bLog=0 Squad.bLog=0 Rival.bLog=0`
+  (`bNoGiveWay` stays 1 until the verdict below); then the two other files of B5 put back as in S2 and checked by
+  sha256. S3, S4 (T1's expected answer), S5, S6.
+- T9. The verdict. Arca's yes to questions 1, 2 and 4 with T5 passed: `bNoGiveWay` stays 1; the report goes to
+  the middle lane for the new freeze and 0.39.0. A no to question 1, 2, 3 or 4: the report goes to the heavy lane
+  (item 9 of "Decided" for question 3). Arca wants version 38 back: MO2 and the game closed,
+  `B="C:/Modlists/_backup/20261219-nvcombat-v38-needs-on"; cp -p "$B/NVSE/Plugins/NVCombat.dll" "$B/NVSE/Plugins/NVCombat.ini" "$B/NVSE/Plugins/NVCombat_F10.txt" "$B/NVSE/Plugins/NVCombat_Rivals.txt" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/" && cp -p "$B/NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/tweaks/inis/"`,
+  then `(cd "$M/mods/[NoDelete] MU NVCombat" && sha256sum NVSE/Plugins/NVCombat.dll NVSE/Plugins/NVCombat.ini NVSE/Plugins/NVCombat_F10.txt NVSE/Plugins/NVCombat_Rivals.txt NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini)`
+  prints the five values of `$B/sha256.txt` (lower case there in upper case), and B4 prints only the
+  `Death Counter.ini` line.
+
+#### Version 39's take, done (2026-12-20, light lane)
+
+`docs/v39-take-results.md`: every pass line passed, and Arca said yes to no crouching, a fight to the end, cover
+and a flank. No escape started. Arca's wish from question 4 is decided below, and by Arca's decision of the same
+day it goes into the same release as version 39.
+
+#### The weak man's escape, decided (2026-12-20, heavy lane, Fable 5.2; read in the take's log and squad CSV, take32's log and squad CSV, F3's, F7's and F11's sections, `plugin/src/f10_math.h`, `squad_math.h`, `rival_math.h`, `engine.h` and `main.cpp`; nothing built; the game not started)
+
+Arca's wish (2026-12-20): now and then one man of a group leaves the fight, and he is the group's weakest man,
+the one with the poorest gear and the least chance to do damage (of five raiders, the weakest); neither too
+often nor too rarely; it must look right. Lines marked (Claude) are start values or choices without Arca's word;
+Arca's play and word overrule them.
+
+1. What the records say.
+   - The take had no man who could become a rival. Its 64 actors from t 104.326 are 18 nightkin, 17 centaurs, 16
+     super mutants, 9 insects, a deathclaw, a small beast, a Brotherhood knight and the player; the player's
+     first row lies at -12380, -3479, not at `S01gang`'s place (-33430, 126778 in take32). The four refusal
+     counts of the "f10 test:" line are 0, so every man stopped at the first test, "he cannot become a rival".
+     Version 39's escape was not run once in the game. Its values are as untested as before the take.
+   - Version 39's rule picks men who are about to die. take32 from 8538.0 (version 38, Arca's character): of 132
+     gang men 62 were hit and 34 have a row under half health after a hit. From the first such row to the man's
+     last row the median is 2.8 s; for 23 of the 34 it is 5 s or less.
+   - No man has yet left a close fight. Of the 12 men take32's log counts as away, 11 were counted 0.3 to 6.6 s
+     after their candidate line, by `fAwayFar`: they gave way at sight, already that far off. One left through a
+     door after 39.6 s. Of the 19 gang men whose first give-way row lies within 3000 units of the player, the
+     farthest point from the player within 60 s has a median of 773 units; one man passed 3500.
+   - The engine's flight is a move to a hiding place near the man: an ally 1000 to 3000 units from him, a door
+     within 1400, cover 1500 to 3000 (the copy's settings; F3, "After step 7b", item 3). For gang men within 3000
+     units of the player take32 has 26 place answers, 4 of them 3500 units or more from the player. His home is
+     his start, most often beside the fight. The engine's path without a place: 6 runs that start within 3000
+     units, legs of 370 to 2570 units, 3 of them away from the player; in the Bison Steve one passed 59 units
+     from the player (F3, step 8's read, item 6). An escape that takes one of these places ends as the crouch
+     Arca asked to remove, for up to `fEscapeTime`. Version 39's escape takes the home at any distance, and
+     cover or an ally from 2500 units.
+   - Groups. take32 has 105 fights of groups with gang men (one group pointer's rows, split at a break over
+     30 s). The member count peaks at 1 in 60 of them, at 2 in 16, at 3 or more in 29, at 5 or more in 16, in 58
+     minutes on the densest gang ground of the map. A dead man leaves the member list: the count falls as men die.
+   - Strength. The state's +0xD4 is the man's weapon term, and +0xD0 is that term times his effective health,
+     Health raised by armour (F3, "After step 5b", item 3). For take32's 131 gang men with a filled value the
+     weapon term runs from 0 to 305 (quartiles 41, 61, 78) and the strength at full health from 62 to 8,758,772
+     (quartiles 7,741, 11,133, 16,239; six above 100,000, which Claude reads as an armour term at its cap and
+     did not check). A new state's first rows hold -1.
+   - Enable parents (F7, "A man with an enable parent, decided"): 515 of the 772 placed gang references have one,
+     and 6 of the 8 men who took a slot in take32. Such a man is not put away; he stays in the world.
+   - The game's run speed is 340 units a second (`fMoveBaseSpeed` 85 times `fMoveRunMult` 4, the log's line).
+
+2. The escape stays the one exception to "no flight" and stays a rival's escape: the slot, the name, the
+   message and the return are F7's. What changes is who leaves, when, and how he leaves. Version 39's test by
+   the man's own wounds and odds (a hit, `fEscapeHealth`, `fEscapeNerve`, a draw per man) is dropped, and so is
+   its choice of places (`fEscapeMinPlace`). `bNoGiveWay`, `sGiveWayKinds`, the override order, the threads' rule
+   and the co-save record stay as "Decided" of 2026-12-19 has them.
+
+3. Who: the weakest man of his group (Arca).
+   - The measure is the engine's strength with his wounds taken out: the state's +0xD0 over his health share
+     (at least 0.05). It counts his weapon, his armour and his Health, which is Arca's "poorest gear, least
+     chance to do damage" in the one number the engine itself fights by; without his wounds, so that the pick
+     is the poorly armed man and not the man who was just shot (item 1). A member whose value is not above 0 is
+     not ranked.
+   - Ranked are the group's members that are NPC records, here "men": no dogs, no creatures. The weakest is the
+     man with the lowest value; equal values go to the lower reference ID.
+   - He must also be a man who may leave, which is version 39's list: he can become a rival (F7, "The design",
+     item 2, with `bParented`), his kind is full-mode, his confidence after F10's rules is 1 to 3, he is in high
+     process, his controller's target is the player or a teammate of the player, no script fight holds him, it
+     is not his last stand, and he has had no escape in this fight.
+   - When the weakest man may not leave, nobody of that group leaves (Claude). The second weakest is not taken
+     in his place: Arca's rule names the weakest, and a Foolhardy man with a knife who stays is in character.
+   - A returned rival under `iRankMax` is taken as the weakest man of his party, whatever his value (Claude). He
+     is the man who ran before; his better weapon would otherwise keep him from ever leaving again, and F7's
+     ranks need his second escape.
+
+4. When: his group is losing (Claude). This stands in the place of his own wounds, which leave him seconds to
+   live, and of the odds, which against a strong character are bad from the first second.
+   - The group's men are counted at each group update, and the plugin keeps the largest count of the fight, the
+     peak. A group not seen for 30 s starts again as a new fight.
+   - The group is ready when the peak is at least `iEscapeGroup` (Claude: 3), the men lost (the peak less the
+     count now) are at least `fEscapeLosses` of the peak (Claude: 0.33, which is 1 of 3, 2 of 4 to 6, 3 of 7 to
+     9, 4 of 10 to 12), and at least 2 men are left. The last man of a group never leaves. For a returned
+     rival's party the peak need only be 2 and he may be the last man.
+   - A ready group gets one decision per fight, at the first verdict of its weakest man after it is ready. He
+     starts his escape when he may leave (item 3), a rival slot is free or he has his own, no escape runs, the
+     last one started at least `fEscapeGap` ago (Claude: 600 s; it was 180), and the group's draw, fixed for the
+     group and the fight, is under `fEscapeChance` (Claude: 0.5; it was 0.35 per man; 0 turns the escape off).
+     Whatever the answer, that group has no second decision in that fight. A weakest man who is only not ready
+     yet (not in high process, another target, no strength value) leaves the decision open.
+   - What this gives (Claude's estimate; the take's counts replace it). On take32's ground at most 29 groups an
+     hour come to a decision; the gap allows 6 starts an hour, and the three slots allow three men away at a
+     time. In ordinary travel, with a group of three or more gang men every 10 to 20 minutes, a start every 20
+     to 40 minutes. A start is a man who turns and runs. Many will be shot: at 340 units a second he needs 9 s
+     for 3000 units.
+
+5. How he leaves: he runs away from the player and is taken out of the world when he is far enough and not
+   looked at.
+   - His verdict is "give way (a rival's escape)" as in version 39, and the engine's Flee asks for its place at
+     the same call. For this man the place is the plugin's:
+     a. a door, when the engine's answer is one: taken, indoors and outdoors (he is away once he is through);
+     b. outdoors, his home when it passes the home check and lies at least `fEscapeAway` from the player;
+     c. outdoors, else the away point: on the line from the player through him, `fEscapeRun` (Claude: 3000
+        units) beyond him, at his height, in his space, written into the place as the home is written. It is
+        worked out again at every call, so it moves off as he runs and he does not arrive;
+     d. indoors without a door, and whenever the engine's function gave no answer: no place for this planning
+        pass (the call answers 0, as for a reposition's wrong answer), and he fights on until the next pass asks.
+     The engine's ally, cover and destination and its path without a place are not taken (item 1).
+   - The engine tests a path to the point. Without one the Flee goal gets no plan in that pass (engine.h, "The
+     flight place") and he fights on. The plugin sees that at his next verdicts: his plan's goal is not Flee.
+     Then the away point is turned 40 degrees to one side, then 40 to the other (Claude). An escape whose man
+     has had no Flee goal at any verdict within `fEscapeTry` (Claude: 6 s) of its start is called off: he
+     fights on and the group's decision is spent. A called-off escape shows nothing to the player.
+   - Not known: whether the engine's path test takes a point that does not lie on the walkable ground (on a
+     slope the point hangs in the air or lies under the ground). The home, the one point the plugin has written
+     so far, is a place the editor put the man. The build's first run in the game answers it ("Version 40, to
+     build", step 9), before Arca's take.
+   - Got away, for a man whose escape runs: F7's three ways (another cell or worldspace; farther than
+     `fAwayFar`; out of view beyond `fAwayNear` while the fight is quiet) and a fourth: farther than
+     `fEscapeAway` (Claude: 3500 units, 50 m, the nearest a rival's party may appear) from the player and out
+     of the player's view (`fViewAngle`), quiet or not. The put-away, the slot, the name and the message follow
+     as in F7. A man the player keeps looking at runs on until `fAwayFar`, 6000 units.
+   - It ends as in version 39: he got away, he is dead, it is called off, or `fEscapeTime` (60 s) is over and he
+     is judged as a fighter for the rest of the fight.
+   - A man who got away and is still in the world (he has an enable parent, or the last slot went to another man
+     meanwhile) keeps his escape's verdict and its place for the rest of that fight, with no time limit
+     (Claude). Without this the man the message has just named would turn round and attack. In a later fight he
+     is an ordinary man of his gang, as F7 decided on 2026-12-06. On take32's ground most placed Fiends are such
+     men, so the take asks Arca whether a man who ran was seen again.
+
+6. The keys. No longer read and taken out of the INI: `fEscapeHealth`, `fEscapeNerve`, `fEscapeMinPlace`
+   (version 39 was never published, so no player has them). New, in `[F10]`: `iEscapeGroup` 3, `fEscapeLosses`
+   0.33, `fEscapeAway` 3500, `fEscapeRun` 3000, `fEscapeTry` 6. New defaults: `fEscapeChance` 0.5, `fEscapeGap`
+   600. `fEscapeTime` stays 60.
+
+7. The numbers. This build is plugin version 40. The wider rivals, called version 40 until today, are version
+   41 (version 42 since the evening: "Version 42, to build: the wider rivals"); in texts written before
+   2026-12-20 "version 40" means them.
+   Arca's decision of 2026-12-20 stands: one release holds version 39's change and this one. Its number is
+   Arca's to set (asked in chat on 2026-12-20): 0.37.0 and 0.38.0 carried the plugin's version, whose first log
+   line is "NVCombat 38", so the release of plugin version 40 would be 0.40.0 with no 0.39.0 (Claude's advice);
+   Arca named it 0.39.0 before this build had a number. The middle lane uses Arca's answer at the publish step.
+   Decided 2026-12-20 (Arca left it to Claude's advice): the release is 0.40.0, and there is no 0.39.0.
+   Changed the same evening ("After version 40's take, decided", item 7): the release holds plugin version 41
+   and is 0.41.0 by the same rule.
+
+8. Accepted when: the build's checks pass; the first run in the copy passes its line (step 9); in Arca's take
+   the pass lines hold, the log has at least three group decisions and one escape that Arca saw, and Arca says
+   the man who ran was the poorly armed one and that it looked right. The rate is not judged in the take: it
+   runs with every ready group deciding yes, so that Arca sees the escape; the rate is judged in Arca's own
+   play with the release's values.
+
+9. What comes back to the heavy lane: the first run fails its line twice (the away point is not taken, or men
+   run toward the player); more than half of the take's escapes are called off for no place; Arca says the run
+   or the vanishing looks wrong; a man who ran came back into the same fight. Not back: the rate. The light or
+   middle lane sets it on Arca's word: too often, `fEscapeChance` 0.3 and `fEscapeGap` 900; too rare, 0.8 and
+   300; then `iEscapeGroup` 2 only on Arca's word.
+
+#### Version 40, to build: the weak man's escape (middle lane, Opus 5.5; from "The weak man's escape, decided")
+
+Version 40 with `bNoGiveWay` 0 does what version 39 does with it. With `bNoGiveWay` 1 and `fEscapeChance` 0 no
+escape starts and the rest is version 39. No hook site is added or changed: the pick is made in `F10Judge`, the
+place in `FleeAfter` at site 0, the away test in `RivalSecond`. Defaults in `config.h` and `plugin/NVCombat.ini`:
+the values of "decided", item 6.
+
+1. `plugin/src/f10_math.h`, pure functions the host test calls.
+   - `EscapeCfg` loses `health`, `nerve` and `minPlace` and gets `group`, `losses`, `away`, `run`, `tryTime`.
+     `EscapeThreshold`, `EscapeDraw` and `EscapePlaceOk` go; `kWhyEscapeOff`'s text becomes "a rival's escape:
+     no place".
+   - A group's record: the group's pointer, when it was last seen, the peak and the count of men now, whether
+     its decision is made, and a seed taken when the record is made. Noting a group: its record, or a new one in
+     place of the record seen longest ago; a record not seen for 30 s is made new. Ready: item 4's three tests,
+     with the returned rival's two exceptions. The group's draw: in (0, 1) from the pointer and the seed.
+   - The strength at full health (strength over the health share, at least 0.05; not above 0: not ranked) and
+     the weakest of a list of men (value, reference ID, own-slot flag): the own-slot man when there is one, else
+     the lowest value, equal values to the lower ID.
+   - `EscapeStart` with its inputs rebuilt and three kinds of no: his own, which spend the group's decision (he
+     cannot become a rival, not a full-mode kind, confidence not 1 to 3, a script fight, his last stand, he had
+     one in this fight); not ready, which leave it open (not in high process, another target, no strength
+     value, the group not ready); the counted ones, which spend it (`fEscapeChance` 0, no slot, another runs,
+     `fEscapeGap`, the draw). A man who is not his group's weakest gets "not the weakest" and decides nothing.
+   - The away point (the player's place, the man's place, `fEscapeRun`, the turn's index 0, 1, 2 for 0, +40
+     and -40 degrees; the man's height; a man on the player's spot runs along the player's look); the turn's
+     rule (2 s after the start or the last turn with no Flee goal: the next index; no Flee goal within
+     `fEscapeTry` of the start: called off; a Flee goal seen once ends the rule); the away test of item 5.
+   - `Man` gets the turn's index and time, "a Flee goal was seen" and "got away, stays out"; `ManNewFight`
+     clears them.
+   - Check, host tests in `plugin/test/test_math.cpp`: the existing F10 cases pass unchanged apart from the
+     removed escape cases; a group's peak, losses and the two-left rule at sizes 2, 3, 4, 5, 7 and 10; a record
+     made new after 30 s; the weakest with a tie, with a value not above 0, with a dog in the list (not ranked)
+     and with an own-slot man; one case per no of `EscapeStart`, each with whether the decision is spent; the
+     draw fixed for a group and a fight and differing between two fights; the away point at the three turns;
+     the turn's rule and the call-off; the away test's four ways.
+2. `plugin/src/config.h`: the three keys out, the five in with their ranges (`iEscapeGroup` 2 to 32,
+   `fEscapeLosses` 0 to 1, `fEscapeAway` 500 to 10000, `fEscapeRun` 500 to 8000, `fEscapeTry` 2 to 30), the new
+   defaults of `fEscapeChance` and `fEscapeGap`. `[Rival] iDebugMake` takes 3 (step 6). Check: the settings line
+   names them; the stub test of the INI's reading covers them.
+3. `plugin/src/main.cpp`, `F10Walk` (line 4833 as read today) and `F10Judge` (4546). `F10Walk` notes the group
+   with its count of men (members that are NPC records and not dead) under the squad lock, once per update.
+   `F10Judge` gets the group. With `bNoGiveWay` 1, a man who can be a candidate and a ready group whose decision
+   is open, it reads the other men's strengths and health shares as the allies' loop reads their states, finds
+   the weakest, and for the weakest runs `EscapeStart` under the lock, where version 39 does it (4669 to 4716).
+   A start sets what version 39 sets. While his escape runs each verdict reads his plan's goal (as the CSV's
+   `goal` column does) and applies the turn's rule; a call-off ends the escape as `EscapeCalledOff` does. A man
+   marked "got away, stays out" gets the escape's override for the rest of the fight.
+   Check, stub tests: a group of four that loses two men gives one start, for its weakest man; the same group
+   with the draw over the chance gives none and no second decision; a group of two, and a group of three with
+   one man left, give none; a weakest man of confidence 4 gives none and spends the decision; no free slot, a
+   running escape and the gap each give none; a returned rival with one escort dead starts; with `bNoGiveWay`
+   0 nothing of this runs.
+4. `plugin/src/main.cpp`, `FleeAfter` (3758): for an escaping man at site 0 the place of item 5 (a to d), in
+   that order; the direct flee's call keeps the engine's answer, as in version 39. An interior is the man's
+   parent cell with the interior flag, as `RivalCandidateOf` reads it. The refusal of version 39 by
+   `fEscapeMinPlace` goes. Check, stub cases: a door taken indoors and outdoors; a far home taken; a near home
+   passed over for the away point; the away point's coordinates at turn 0 and 1; indoors without a door
+   refused and the escape still running.
+5. `plugin/src/main.cpp`, `RivalSecond` (6814) and `EscapeEndFor` (6797): the fourth way to get away, only for
+   the candidate whose escape runs; an escape that ends with "he got away" marks the man "got away, stays out".
+   `rival_math.h`'s `AwayCheck` keeps its three ways for every other candidate. Check: stub cases for the
+   fourth way in view and out of view, and for a man with an enable parent who got away and still gets the
+   escape's verdict at his next verdict in that fight.
+6. `[Rival] iDebugMake` 3, for step 9: each change to 3 starts an escape at the next verdict of the nearest man
+   within 4000 units whom F10 judged in the last 5 s and who may leave (item 3's list), whatever his group, the
+   gap and the draw; a slot must be free. Check: one stub case.
+7. The log and the CSV, under `[F10] bLog` or `[Rival] bLog`. One line per group decision: the group, its peak
+   and count, the weakest man with his kind and value, the lowest and highest value of the others, and the
+   answer with its reason. One line per place given to an escaping man (a door; his home with its distance from
+   the player; the away point with its turn and distance; refused indoors), at most one per second and man. One
+   line per turn. The start and end lines of version 39, the end line with his distance from the player at the
+   start and at the end. The "f10 test:" line counts the starts and the decisions without a start by reason
+   (the weakest man may not leave, no slot, another running, `fEscapeGap`, the draw). The squad CSV's `f10`
+   writes 3 while an escape runs and for a man who stays out; no column is added. `tools/f10_flee_count.py`
+   prints each escape's `dist` at its first and last row; its numbers for take32 stay as "Version 39, to
+   build", step 10, has them.
+8. `plugin/README.md`, "Version 40", in the form of the earlier versions; `kVersion` 40; the INI's comments for
+   the keys in plain words, in the place of version 39's escape comment. `plugin\build.cmd` from PowerShell,
+   both PASSED lines read. `plugin/release/` is not changed before the publish step.
+9. The first run, in the copy with the lab's character, before needs-on is touched; driven by the middle lane
+   as version 35's take was (the user starts and closes the game; no console move). A lab save with gang men
+   outdoors who can become rivals (F7's and F10's takes used such saves); `bNoGiveWay` 1, the three logs on.
+   Six escapes forced with `iDebugMake` 3 in fights outdoors, at least two of them on sloping ground when the
+   place has any; the character does not shoot the runner. Read for each: the place lines, the seconds to his
+   first Flee goal, his distance from the player at the start, after 15 s and at the end, his nearest distance
+   to the player during the escape, the end line.
+   - Passes when at least 4 of the 6 have a Flee goal within `fEscapeTry` and stand at least 1500 units
+     farther from the player after 15 s than at the start, no runner comes nearer to the player than his start
+     distance less 200 units, and at least one ends with "he got away".
+   - Fails: once more with `fEscapeRun` 1500 (a nearer point may pass a path test that a far one fails). Fails
+     again: stop and hand to the heavy lane with the twelve escapes' lines. If only the escapes on slopes fail,
+     it passes and the README says that an escape on a slope is often called off.
+   The result goes under "Version 40's take" as "The first run, done".
+10. The install in needs-on, with MO2 and the game closed, after step 9 has passed: the version 39 files of
+    `C:\Modlists\FNV Wild Card\mods\[NoDelete] MU NVCombat` copied with their sha256 to
+    `C:\Modlists\_backup\20261220-nvcombat-v39-needs-on` (the day's date if later); `plugin/install_mo2.py` for
+    needs-on, `--status` "same" for the DLL. needs-on's INI: the three keys out, the five in at their defaults,
+    `fEscapeChance` 0.5, `fEscapeGap` 600; `bNoGiveWay` stays 1; nothing else in it changes.
+11. The take's commands, exact log texts and Turkish texts, written under "Version 40's take" in the form of
+    version 39's T1 to T9 (plain words, no letter or code names in what Arca reads).
+
+Not to be touched: every hook site (a new one: back to the heavy lane); the ratio test's three calls; the
+doctrine table's values and the format of `NVCombat_F10.txt`; `NVCombat_Rivals.txt`; the co-save record's
+version and layout; the return's gates and days; the squad strategies, the fire hold, `[Sight]`, the camera,
+movement and rumble; `bNoGiveWay` 1 in needs-on; Arca's saves (four were deleted by Arca on 2026-12-20 and are
+not restored); every other mod folder and the modlist; the published 0.38.0 files; `docs/v39-take-results.md`.
+If a step needs a change to a check above, to what a key means or to a rule of "decided": stop and hand back
+to the heavy lane.
+
+#### Version 40's take (light lane; one short sitting; Arca plays; needs-on; the commands and texts by the middle lane after the build and the first run)
+
+1. Before, the game closed: as version 39's T1, with version 40's files as the expected differences. Keys for
+   the sitting with `tools/nvc_ini.py`: `F10.bLog=1 Squad.bLog=1 Rival.bLog=1 F10.fEscapeChance=1
+   F10.fEscapeGap=60`, so that every ready group decides yes and Arca sees the escape in a short sitting.
+   `Rival.iMax` stays 3; only if the log's decisions say "no slot" the light lane sets it to 8 for the sitting
+   and says so in the report.
+2. Arca loads a save that has groups of three or more gang men ahead: `S01gang` and the Fiends at the clinic
+   and south of it. In the last take the player's first row was not at that place, so the text says where to
+   go, and the first log check after the exit is that gang men were fought. Arca plays as in ordinary play,
+   about 15 minutes or until two or three men have been seen running. No console move, no `tgm`, no recording
+   unless Arca asks.
+3. After the exit, the pass lines: the first line says `NVCombat 40, built`; the settings line holds the
+   sitting's values; the exit line has 0 faults; no new crash file; no "rival FAILED" or "SQUAD FAULT"; version
+   39's line for "give way (the odds)" prints 0; every escape start has its end line (one fewer only when the
+   exit comes within `fEscapeTime` of the last start); never two escapes at one time; in every decision line
+   that says yes the man's value is the lowest of the line, or he is a returned rival; no start from a group
+   with a peak under 3 (a returned rival's: under 2) or with one man left.
+   The take counts when the log has at least three group decisions; with fewer the light lane says so and Arca
+   plays on or loads again.
+4. Reported without a pass line: the decisions by answer and reason; the escapes by end (got away by which way,
+   dead, called off, time over); for each escape its seconds and the man's distance from the player at the
+   start and at the end; the men who stayed out after getting away and their last distance;
+   `tools/f10_flee_count.py`'s output beside version 39's take.
+5. Questions to Arca, in Turkish, one at a time, each with why: was a man seen breaking off and running; was he
+   the poorly armed one of his group; did the moment fit (after the group had lost men); did the run and the
+   way he was gone look right; did a man who ran come back into the same fight; did any enemy crouch and wait
+   (version 39's question, asked again because the escape touches the same code); anything senseless.
+6. After the sitting: the three log keys 0; `F10.fEscapeChance=0.5 F10.fEscapeGap=600` (the release's values);
+   `bNoGiveWay` stays 1. With Arca's yes the middle lane makes the new freeze and prepares the release
+   (`docs/publish-order.md`, `docs/release-plan.md`) with the number of "decided", item 7. Arca then judges the
+   rate in ordinary play; a word from Arca on it is set by item 9 of "decided". Without Arca's yes the version
+   39 files go back from step 10's backup, checked by sha256, and the report goes to the heavy lane.
+7. Stop and report to the middle lane: a failed pass line, a crash or freeze, a "FAILED" or "SQUAD FAULT"
+   line. To the heavy lane: the cases of item 9 of "decided".
+
+##### The first run, done (2026-12-20, middle lane)
+
+Step 9 passed at the first try; `fEscapeRun` stays 3000. The copy and needs-on use one NVCombat folder, and the
+copy's saves folder was empty, so by Arca's choice of the same day step 10's backup came first, version 40 went
+into the shared folder, and two lab saves were copied into the copy's saves: `V40a.fos` (=
+`reference/wildcard/crash/20261206/saves/a09_2114_before.fos`, the lab's character Spike outside the Powder
+Gangers' camp, worldspace 000DA726) and `V40b.fos` (= `a10_2116_first.fos`, not used). Arca started and closed
+the game; the middle lane loaded `V40a` three times by the console (`load`, no move), typed `tgm`, and forced six
+escapes with `iDebugMake` 3 as men came within 4000 units. The character stood still and fired no shot.
+`bNoGiveWay` 1, the three logs on. Logs, the console lines and `tools/v40_first_run.py`'s report:
+`reference/wildcard/f11/v40-first-run/`.
+
+| # | man | start (units) | first Flee goal | place | after 15 s | nearest | end |
+|---|-----|---------------|-----------------|-------|------------|---------|-----|
+| 1 | 0010A72F | 1515 | 1.0 s | his home, 7143 from the player | 3604 (end line, 9.0 s) | 1426 | he got away; out of view, beyond `fEscapeAway`, after 9.0 s |
+| 2 | 0010A72F | 1761 | none | his home | 1607 (end line, 0.9 s) | 1607 | he is dead after 0.9 s (killed by the fight, not by the character) |
+| 3 | 000F1050 | 94 | 1.0 s | the away point, turn 0 (his home fails the home check) | 3206 | 94 | `fEscapeTime` over after 60.1 s, 3332 at the end |
+| 4 | 000F104C | 139 | 1.0 s | the away point, turn 0 | 2130 | 139 | `fEscapeTime` over after 60.0 s, 3284 at the end |
+| 5 | 000F104C | 175 | 1.0 s | the away point, turn 0 | 2048 | 175 | `fEscapeTime` over after 60.9 s, 3376 at the end |
+| 6 | 000F1050 | 114 | 1.0 s | the away point, turn 0 | 1975 | 114 | `fEscapeTime` over after 60.0 s, 3174 at the end |
+
+- The pass line: 5 of 6 have a Flee goal within `fEscapeTry` and stand at least 1500 units farther after 15 s
+  (4 needed); no runner came nearer than his start less 200 (escapes 3 to 6: the nearest is the start; escape
+  1: 1426 against 1315); escape 1 got away.
+- Slopes, from the squad CSV between the start and 15 s: escape 5 went down 284 units over 1880 (15 %), escape
+  6 down 232 over 1828 (13 %), escape 1 up 275 over 3724 (7 %); 3 and 4 on flat ground. Both escapes on slopes
+  passed, so the README gets no sentence on slopes.
+- Seen, without a pass line. Four of the six ended at `fEscapeTime`: the away point lies 3000 units beyond the
+  man, he reached it and stood there 3,200 to 3,400 units from a player who stood still, in view, so none of
+  the four ways to get away applied and he fought on after 60 s. Only the man whose home passed the check got
+  away. Item 4 of the take reports how the escapes end in ordinary play.
+- The run's only group decision: group 8AA214D4 (peak 4, 2 men now), its weakest man 0010A72D, "-> no (not a
+  full-mode kind)". Of the camp's men 149 verdict lines say "reposition via picked entry (version 38: full)":
+  Powder Gangers of confidence 4 are not in full mode, so they never escape (as built; the forced men were of
+  confidence 3).
+- The exit line: "exit message 1: 99946 camera frames, 0 faults". No "rival FAILED" or "SQUAD FAULT", no new
+  crash file (newest 2026-12-14 and 2026-12-11, `crashDumps` empty).
+- In the second load the game stopped on about ten message boxes "<name> has died" (a Powder Ganger, a
+  bloatfly and others) until Arca pressed OK on each; the plugin's log paused from 14:22 to 15:01 and went on
+  without a fault. NVCombat has no message box; the source is not known. It did not come back in the third load.
+- MO2 changed the copy's `modlist.txt` when the copy was opened (14:17): two lines added, both off,
+  `-[NoDelete] MU Millenia Shop Fix` and `-[NoDelete] MU Modern Settings`. The mods turned on are the same.
+  `verify` lists it and the `needs_on_vs_copy` line from now on (the take's T1).
+- The copy's saves now hold `V40a`, `V40b`, `0xC0_Init_Save` and `Autosave - 2` and `- 3` (lab saves, throwaway).
+
+##### The install in needs-on, done (2026-12-20, middle lane)
+
+- The backup: `C:\Modlists\_backup\20261220-nvcombat-v39-needs-on` (the whole mod folder, 8 files, each SHA-256
+  equal to the source) with `C:\Modlists\_backup\20261220-nvcombat-v39-needs-on.sha256.txt`: DLL ac626d53b02c11e3
+  (463,360 bytes), INI 7d091c78, F10 table 89087eb73dc28aa0, rivals table 8c82a7a08f6ca7a7, tweaks fragment
+  b0ae991b04906ecf.
+- `plugin/install_mo2.py --no-tweaks` copied the DLL; the two tables were already version 40's (the same bytes).
+  `--status` for needs-on: the DLL, both tables "same" (DLL 61f3d4d6d90f620d, 473,088 bytes); the INI and the
+  tweaks fragment "differ", as before (the tuned copies).
+- needs-on's INI against the backup: out `fEscapeHealth = 0.5`, `fEscapeNerve = 1.0`, `fEscapeMinPlace = 2500`;
+  `fEscapeChance` 0.35 to 0.5, `fEscapeGap` 180 to 600; in `iEscapeGroup = 3`, `fEscapeLosses = 0.33`,
+  `fEscapeAway = 3500`, `fEscapeRun = 3000`, `fEscapeTry = 6`; nothing else (the three logs back at 0,
+  `iDebugMake` 0). `bNoGiveWay = 1`. Its SHA-256 starts dd75c68295fab317 (10,973 bytes).
+
+##### The take's commands (written by the middle lane on 2026-12-20, after the first run and the install)
+
+The names, the rules and B1 to B8, E1, E3 and S1 to S6 are those of `docs/video-take-order.md`, with these
+changes. `<k>` is `v40` (folders `$D/ini/sitv40`, `$D/logs/sitv40-start<j>`); `L="$D/logs/sitv40-start<j>"`. No
+take is recorded, so `takes.md` gets no row; the crash folders' names (B7) go into the report.
+
+- T1. B1, B2, B3. B4: the `DIFFERENCE` lines may name only `Death Counter.ini`; these files under
+  `\[NoDelete] MU NVCombat\NVSE\Plugins\`: `NVCombat.dll` (-> 61f3d4d6d90f620d), `NVCombat.ini`
+  (-> dd75c68295fab317), `NVCombat_F10.txt` (-> 89087eb73dc28aa0), `NVCombat_Rivals.txt` (-> 8c82a7a08f6ca7a7),
+  `tweaks\inis\NVCombat_Tweaks.ini` (-> 36858b9afa42ebd6; not listed while it is the frozen b0ae991b);
+  `profiles\[NoDelete] MU Hardcore Performance\modlist.txt` (-> cc2b1ee7c907bc8d); and the line that starts
+  `DIFFERENCE: needs_on_vs_copy:` (MO2's two lines that are off, "The first run, done"). So 7 or 8 differences.
+  Any other: stop and hand up. B5 without the `vfs_winners.py` line; expected `dd75c68295fab317...`,
+  `73e6df216a1d8681...`, `df7b1395d7ea1b92...`.
+- T2. In place of B6: `python tools/nvc_ini.py --mo2 "$M" set F10.bLog=1 Squad.bLog=1 Rival.bLog=1
+  F10.fEscapeChance=1 F10.fEscapeGap=60`; then
+  `python tools/nvc_ini.py --mo2 "$M" show Squad | grep -E "^(bEnable|bFlank) "` prints `bEnable = 1` and
+  `bFlank = 1` (if not: `set Squad.bEnable=1 Squad.bFlank=1` and say so in the report);
+  `python tools/nvc_ini.py --mo2 "$M" show F10 | grep -E "^(bNoGiveWay|bLog|sGiveWayKinds|fEscape|iEscape)"`
+  prints `bNoGiveWay = 1`, `bLog = 1`, `sGiveWayKinds = civilian,brahmin,critter`, `fEscapeChance = 1`,
+  `fEscapeGap = 60`, `fEscapeTime = 60`, `iEscapeGroup = 3`, `fEscapeLosses = 0.33`, `fEscapeAway = 3500`,
+  `fEscapeRun = 3000`, `fEscapeTry = 6`; `python tools/nvc_ini.py --mo2 "$M" show Rival | grep -E "^(bOn|iMax|iDebugMake) "`
+  prints `bOn = 1`, `iMax = 3`, `iDebugMake = 0`. B7. B8 is replaced by T3's text.
+- T3. Arca reads, then plays:
+
+  > Bu oturum kısa: yeni sürümde, adam kaybeden bir düşman grubunun en zayıf adamının kaçıp kaçmadığına
+  > bakıyoruz. Kayıt (video) yok.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat. Ana
+  > menüde konsolu aç (sağ Ctrl), `load S01gang` yaz ve Enter'a bas.
+  >
+  > Kaçış yalnızca çete adamlarında olur (Fiend'ler, Powder Ganger'lar, Great Khan'lar, Jackal'lar, Viper'lar
+  > gibi), ve en az üç kişilik bir grup adam kaybettiğinde. Geçen sefer kavga canavarlarlaydı, o yüzden kaçış
+  > hiç olmadı. Bu kez Fiend'lerin olduğu yere git: New Vegas Medical Clinic'in kapısının önü (Freeside'ın
+  > kuzey kapısından yaklaşık 170 metre doğuda) ya da kliniğin yaklaşık 220 metre kuzeydoğusundaki açık arazi
+  > (Fields' Shack'in yaklaşık 120 metre batısı). Yürüyerek ya da koşarak git; konsolla ışınlanma yok.
+  >
+  > Kavgayı her zamanki oyununda oynadığın gibi oyna, yaklaşık 15 dakika ya da iki üç adamın kaçtığını görene
+  > kadar. Ölürsen ya da yeniden denemek istersen aynı şekilde `load S01gang` yazıp başlayabilirsin. Konsolda
+  > başka bir şey yazma (ölümsüzlük yok), çünkü gerçek bir kavgayı görmek istiyoruz.
+  >
+  > Oynarken şunlara dikkat et, sonra soracağım: bir adam kavgayı bırakıp koşarak uzaklaşıyor mu; grubun en
+  > kötü silahlı ya da en zayıf adamı mı; bu, grup adam kaybettikten sonra mı oluyor; kaçan adam gözden
+  > kayboluyor mu, yoksa geri dönüp aynı kavgaya giriyor mu; çömelip bekleyen düşman var mı.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma;
+  > Alt-Tab yapıp bana söyle.
+
+  A load screen that does not end: "The load that does not end" of the take order.
+- T4. On "bitti": E1 with `<j>` 1 (and 2 for a second game start), then in the copy `$L/NVCombat.log`:
+  - `head -1` starts with `NVCombat 40, built`;
+  - `grep -c "settings: F10 no flight (version 40): bNoGiveWay 1 (a full-mode man of confidence 1 to 3 never
+    gives way on the odds; only a rival's escape), sGiveWayKinds \"civilian,brahmin,critter\"; the weak man's
+    escape: iEscapeGroup 3, fEscapeLosses 0.33, fEscapeChance 1.00, fEscapeGap 60 s, fEscapeTime 60 s,
+    fEscapeAway 3500 units, fEscapeRun 3000 units, fEscapeTry 6 s"` (one line, without the line breaks here) is
+    1 or more;
+  - `grep -c "rival: ready"` is 1 or more; `grep "exit message"` prints "exit message 1: N camera frames, 0
+    faults, player FOV field ..." (F above 0: into the report, as E2);
+  - gang men were fought: `grep -oE "\] f10: [0-9A-F]+ \([a-z_]+" "$L/NVCombat.log" | sed -E 's/.*\(//' | sort | uniq -c | sort -rn | head -8`
+    names at least one gang kind (fiend, powder_ganger, khan, jackal, viper, raider and the like). If none: the
+    take does not count; Arca is told so and plays on or loads again.
+  E3.
+- T5. The pass lines of item 3:
+  - `grep -E -- "-> give way \(the odds\)" "$L/NVCombat.log" | grep -v -E "\] f10: [0-9A-F]+ \((civilian|brahmin|critter), " | grep -v -E "; confidence 0[ ,]" | wc -l`
+    prints 0. Above 0: the first three such lines go into the report; it fails.
+  - `T=$(grep "state reset (game loaded)" "$L/NVCombat.log" | head -1 | sed -E 's/^\[ *([0-9.]+)\].*/\1/'); python tools/v40_first_run.py "$L/NVCombat.log" "$L/NVCombat_squad.csv" --since $T --take`
+    (the whole output into the report; its line "the first run's line (step 9)" is not a pass line here). It
+    passes when it prints `yes lines against the rules: 0` and `overlaps 0; escapes without an end line 0`.
+    One escape without an end line passes only when the exit message comes less than 60 s after the last
+    start (the report says so). Its first line `decisions N (...)`: with N under 3 the take does not count
+    yet, Arca is told so and plays on or loads again.
+  - `grep -c -E "rival FAILED|SQUAD FAULT" "$L/NVCombat.log"` prints 0. Above 0: stop and report the lines.
+  - E3 found no new crash file.
+  - If T5's output shows `no (no rival slot)` and no escape started: `Rival.iMax=8` for the rest of the sitting
+    (item 1), said in the report.
+- T6. The numbers for the report, without a pass line:
+  - T5's output of `tools/v40_first_run.py` (the decisions by answer and reason, the escapes by end, each
+    escape's seconds and distances, the men who stayed out);
+  - `python tools/f10_flee_count.py "$L/NVCombat_squad.csv" $T --actors` (the whole output, beside version 39's
+    take in `docs/v39-take-results.md`: Flee 11 rows, 0.1 %; Flee under "fight" 0; HideFromTarget under "fight"
+    1,069 rows of 17 actors);
+  - `grep "rivals' escapes started" "$L/NVCombat.log" | tail -1 | sed -E 's/.*(rivals. escapes started)/\1/'`;
+  - `grep -E "combat target at his first tick|killer as the engine recorded it|returns \(" "$L/NVCombat.log"`.
+- T7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. Bir düşmanın kavgayı bırakıp koşarak uzaklaştığını gördün mü? (Bu sürümün yeniliği bu.)
+  > 2. Kaçan, grubunun en kötü silahlı ya da en zayıf adamı gibi göründü mü? (Kaçanı böyle seçiyoruz.)
+  > 3. Kaçış, grup birkaç adam kaybettikten sonra mı oldu; zamanı yerinde miydi?
+  > 4. Koşuşu ve gözden kayboluşu doğal göründü mü?
+  > 5. Kaçan adam aynı kavgaya geri döndü mü?
+  > 6. Çömelip bir yerde bekleyen düşman oldu mu? (Geçen sürümde düzelttiğimiz şey; bu değişiklik aynı yere
+  >    dokunduğu için yeniden soruyorum.)
+  > 7. Saçma gelen, garip duran bir şey oldu mu?
+
+- T8. S1. S2 (B5's copy of the INI has the logs at 0, `fEscapeChance = 0.5`, `fEscapeGap = 600`, `iMax = 3`,
+  so putting it back ends the sitting's keys). S3, S4 (T1's expected answer), S5, S6.
+- T9. The verdict. Arca's yes to questions 1 to 4 with T5 passed: the report goes to the middle lane for the
+  new freeze and the release (`docs/publish-order.md`, `docs/release-plan.md`; the number by "decided", item 7).
+  No escape seen while T5 printed starts: the report says so and goes to the middle lane with Arca's word on
+  it. A no to question 2, 3, 4 or 5, or a yes to 6: the report goes to the heavy lane (item 9 of "decided").
+  Arca wants version 39 back: MO2 and the game closed,
+  `B="C:/Modlists/_backup/20261220-nvcombat-v39-needs-on"; cp -p "$B/NVSE/Plugins/NVCombat.dll" "$B/NVSE/Plugins/NVCombat.ini" "$B/NVSE/Plugins/NVCombat_F10.txt" "$B/NVSE/Plugins/NVCombat_Rivals.txt" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/" && cp -p "$B/NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/tweaks/inis/"`,
+  then `(cd "$M/mods/[NoDelete] MU NVCombat" && sha256sum NVSE/Plugins/NVCombat.dll NVSE/Plugins/NVCombat.ini NVSE/Plugins/NVCombat_F10.txt NVSE/Plugins/NVCombat_Rivals.txt NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini)`
+  prints the values of `C:/Modlists/_backup/20261220-nvcombat-v39-needs-on.sha256.txt` for those five files.
+
+#### Version 40's take, done (2026-12-20, light lane)
+
+`docs/v40-take-report.md`: one game start, 47 minutes, every pass line passed (0 faults, no new crash file, 19
+group decisions, 3 escapes, each with its end line, no overlap, 0 yes lines against the rules, 0 give-ways on the
+odds outside the rules). Arca: "muazzam çalışıyor", "kesinlikle daha iyi bu son değişikliklerle". Arca saw no man
+run, only two "got away" messages, and saw one enemy who crouched and waited, "ilk başta". Question 6 is a yes,
+so the report came to the heavy lane (T9). Decided below.
+
+#### After version 40's take, decided (2026-12-20, heavy lane, Fable 5.2; read in the take's log and squad CSV, take32's and version 39's squad CSVs, F7's "A man with an enable parent, decided", `plugin/src/main.cpp`, `rival_math.h` and `plugin/NVCombat_Rivals.txt`; nothing built; the game not started)
+
+Lines marked (Claude) are start values or choices without Arca's word; Arca's play and word overrule them.
+
+1. The enemy who crouched and waited (question 6) is the engine's own Hide, as it is in version 38. It is not
+   the give-way crouch come back, and at that moment it was not the escape (the first escape started at
+   1506 s, 23 minutes into the play).
+   - Version 39's change holds: 0 "give way (the odds)" lines outside the rules, 0 Flee rows under the verdict
+     "fight" (version 38: 36).
+   - The report's "higher" is the sitting's size. HideFromTarget under "fight" as a share of the fight rows:
+     version 38 (take32) 1,281 of 11,072, 11.6 %; version 39's take 1,069 of 8,305, 12.9 %; version 40's take
+     1,925 of 17,830, 10.8 %. Version 40's take has 239 actors, version 39's 64.
+   - Who, in version 40's take (rows, actors): insects 409, 10; wild dogs 364, 4; war dogs 332, 6; NCR troopers
+     197, 6; geckos 189, 3; coyotes 144, 3; brahmin 113, 2; deathclaws 70, 5; Jackals 36, 2; Fiends 32, 4 (of 83
+     Fiends; 1 % of their fight rows, 3 % in take32); a civilian 22; a small beast 17. Most of them stand 2,200
+     to 11,800 units from the player (the median by actor).
+   - The start of the sitting. NCR trooper 1B0242F2, a gun man, has 70 Hide rows from the load's first row
+     (139.6 s) to 216.2 s, the longest unbroken stretch 33.4 s, 2,770 to 2,975 units from the player at the
+     start; his target is detected at 1 and was last seen at a fixed point that is not the player's. take32 has
+     the same man in the same state after the same load of `S01gang`: 77 rows, 38.0 s, 2,927 units. The two
+     Jackals, the coyotes and the wild dogs that hide in the first 80 s also hide after take32's load. So the
+     save holds a fight that is already running, with this trooper in his Hide. He is the only human with Hide
+     rows nearer than 3,600 units in the first 25 minutes of play, so he is most likely the man Arca saw.
+     Version 39's take did not start at that place (its first row lies elsewhere), which fits Arca's "hayır"
+     there. Not asked of Arca: the kind and the moment. One question settles it; the decision does not wait
+     for it, because every hider of the first minutes is in take32 too.
+   - Decided: nothing changes for it in this release. Why KillTarget finds no plan for a gun man who has
+     detected his target is still not read; the trooper at `S01gang`'s load is a case that repeats (two takes,
+     two versions). The read is a middle-lane item after the release, a read and not a build.
+   - Beside it: six deathclaws gave way with the reason "a script set his confidence to 0" (their form's value
+     is 4); four of them fought on after 5 to 7 s, two have no later verdict line before the reload. It is a
+     script of the game or of a mod, the case item 2 of "Decided" keeps; which script was not read.
+
+2. What the escapes did.
+   - The 19 decisions: 3 yes, all Fiends. 6 "no (not a full-mode kind)": 5 Fiends and a Viper. 10 "no (he cannot
+     become a rival)": 6 NCR troopers, a security man, a Great Khan, a mercenary, a Viper. So with
+     `fEscapeChance` 1 a sixth of the ready groups had a man who left; "no slot", "another running",
+     `fEscapeGap` and the draw refused nothing.
+   - The three men were each the lowest value of their group by far (3,644 against 6,164 to 27,910; 3,098
+     against 10,495 to 16,525; 6,919 against 9,322 to 16,838), so the pick is the poorly armed man, by the log.
+     They started 3,392, 6,445 and 3,961 units from the player (48, 92 and 57 m): the take's fights ran at long
+     range, which is why Arca saw nobody run. The second was beyond `fAwayFar` at his start and was counted
+     away after 0.7 s.
+   - Both men who got away have the enable parent 16086754 and stayed in the world (F7, "A man with an enable
+     parent, decided"), and both were dead before a return. The report's "one man stayed out" and Arca's guess
+     that they come back are corrected by the log:
+     - 000F9CDD ("Itch"): away at 1524.4 s, 6,095 units out. He stood at his away point in the Hide procedure
+       (the CSV's `proc2` 01091A64) from 1525.6 to at least 1539.4. At 1577.9, 53 s after the message, he had a
+       new combat state, was judged "fight", joined group A2420F90 in a flank and came within 1,760 units of the
+       player. Found dead at 1598.7. The record ended with a log line and no message.
+     - 00178903 ("Needles"): away at 1880.8 s. He stood at his home in the Hide procedure from 1884.4 to 2053.7,
+       169 s, 5,250 to 8,300 units from the player. At 2053.7 a hit took him from full health to 0.23; found
+       dead at 2071.4. Who shot him is not in the log. The record ended the same way.
+     - The exit line: "3 candidates, 2 escapes, 0 returns". No rival is out.
+   - What this shows. On Fiend ground most placed men stay in the world when they get away (311 of 404
+     placed Fiend references have an enable parent), and version 40 keeps such a man out only for the rest of
+     the combat state he left. Itch walked back into what the player takes for the same battle 53 s after "This
+     is not over" and died as a Fiend without a name. This is the case item 9 of "The weak man's escape,
+     decided" sends back (a man who ran came back into the same fight); the engine counts it as a new fight.
+     In both cases the message promised a return and nothing followed. The escape also has a crouch of its
+     own: the man who waits at his place waits in the engine's Hide, 5,250 units or more from the player here.
+
+3. Decided: version 40 stays in needs-on, and nothing goes back to version 39. The no-flight change is
+   confirmed by two takes and by Arca's words; the pass lines hold; the fault found lies after "he got away"
+   and is repaired forward. The release waits for version 41 (item 4), so that one release holds the whole
+   change, as Arca decided on 2026-12-20. The version 39 backup stays where it is until the new freeze.
+
+4. Version 41: the man who got away keeps away, and his death is told.
+   - Keeps away. While a rival's record is away and its original stays in the world, the original gets the
+     escape's verdict and place (version 40's "got away, stays out") in every fight in which his controller's
+     target is the player or a teammate of the player, not only for the rest of the fight he left. With another
+     target he is judged as any man of his gang, so he still defends himself against others. It ends when the
+     record ends or the rival returns; from the return on the original is an ordinary man, as F7 decided on
+     2026-12-06.
+   - Not ranked. Such an original is left out when his group's weakest man is looked for, as a dog is (Claude).
+     He has left already; without this he would be the weakest man of every later group of his and no second
+     man of that camp could ever leave.
+   - Told. When the original is found dead before the return, the record ends as now and the player gets a
+     message, whoever killed him: a new text line `T	gone	The {kind} who got away from you is dead.` (Claude's
+     text). With a table that lacks the line there is only the log line, as today.
+   - Known and accepted (Claude): such a man waits at his place in the engine's Hide while a fight with the
+     player lasts, at least `fEscapeAway` away and out of view, or `fAwayFar` away. He can be found and shot
+     there, and then the new message says so. What he does when the player walks up to him is read in the
+     first run, without a pass line.
+   - Left as it is: who leaves and when, the run, the away test, and a start beyond `fAwayFar` that is counted
+     away at once (the second man here). Arca took both messages without complaint.
+
+5. The rate's start values (Claude): `fEscapeChance` 1.0 and `fEscapeGap` 300 as built, in needs-on and in the
+   release, in place of 0.5 and 600. The take replaces the estimate of "The weak man's escape, decided", item 4:
+   24 decisions an hour on the densest gang ground, and only 3 of 19 with a man who may leave. The three starts
+   lie 374 and 315 s apart, so 1.0 and 300 give the same three starts in this take, which is the rate Arca
+   played and called good; 0.5 and 600 would have given one or two in 47 minutes, and far fewer in ordinary
+   travel. The three slots stay the upper limit. Arca's word after ordinary play still sets it: too often, 0.5
+   and 600; too rare, `iEscapeGroup` 2 on Arca's word (item 9 of that section, with these values in place of
+   its own).
+
+6. The return. No return could happen in the take, because both records ended. The return's code is F7's and
+   ran in take32 (five returns); what the new escape adds is only the slot it fills. Version 41's first run
+   forces one return after a new escape, so Arca need not wait game days for the check. The days
+   (`fReturnDaysMin` 0.25, `fReturnDaysMax` 3, `fGapDays` 0.5) are judged in Arca's play.
+
+7. The numbers. This build is plugin version 41. The wider rivals, version 40 until the morning of 2026-12-20
+   and version 41 until this decision, are version 42 ("Version 42, to build: the wider rivals"). By the rule
+   Arca accepted on 2026-12-20 (the release carries the plugin's version) the release is 0.41.0, with no 0.39.0
+   and no 0.40.0 (Claude; Arca's word overrules).
+
+8. Arca's part after the build: no take with a script. Arca plays as usual in needs-on with the three logs on;
+   the light lane reads the pass lines afterwards ("Version 41's play check"). With Arca's yes the middle lane
+   makes the new freeze and the release.
+
+9. What comes back to the heavy lane: the first run fails a line twice; in Arca's play a man who got away
+   attacks the player while his record is away; Arca says the messages or the far crouch look wrong.
+
+10. Arca's ask for the compass (the same report) is its own item, F12.
+
+#### Version 41, to build: the man who got away keeps away (middle lane, Opus 5.5; from "After version 40's take, decided")
+
+Version 41 with no record away does what version 40 does, apart from the two defaults of step 4. No hook site is
+added or changed.
+
+1. `plugin/src/main.cpp`, `RivalSetLastStand` (line 6706 as read today): the copy behind the squad lock also
+   holds the references of the originals that stay (slots with state `kAway`, put state `kPutStays` and an
+   original), beside `g_ownSlot`. Cleared where `g_ownSlotCount` is cleared (7409).
+2. `plugin/src/main.cpp`, `F10Judge` (4619). Where `escStays` is set (4781): it is also true for a man whose
+   reference is in that copy when his controller's target is the player or a teammate of the player (the test
+   `RivalCandidateOf` makes for `candTarget`; it must be answered for him although he is no candidate). His
+   record's `escStaysOut` is set, so the flight place (`EscapeHolds` 3713, the place lines at 3933) treats him as
+   the man who stays out. He is not noted as a candidate (F7's rule for the staying original of a living record,
+   unchanged). Where the group's men are ranked (4711 to 4722 and 4805): a reference of the copy is not ranked.
+   One log line under `[F10] bLog` or `[Rival] bLog` at his first such verdict in a combat state: the man, the
+   rival's name, his distance from the player.
+   Check, stub tests: a staying original in a new combat state with the player as target gives way with the
+   reason "a rival's escape" and gets the escape's place; with another target he is judged as before; after the
+   record ends or the rival returns he is judged as before; he is no candidate and gets no second message; a
+   group of four with him and two men lost picks the weakest of the three others.
+3. The record's end (7184 to 7195): after the log line the message `gone` is queued as the other messages are,
+   with the band's word. `reference/wildcard/f7/rivals_src.txt` gets the `T` line of item 4 of "decided";
+   `tools/f7_table.py` writes `plugin/NVCombat_Rivals.txt`; a table without the line gives the log line only.
+   Check: a stub case for the message's text and for a table without the line; the tool's run changes only that
+   line of the table.
+4. `plugin/src/config.h` and `plugin/NVCombat.ini`: the defaults `fEscapeChance` 1.0 and `fEscapeGap` 300; the
+   INI's comment for the two keys and for the man who stays (plain words). Check: the settings line and the stub
+   test of the INI's reading.
+5. `plugin/README.md`, "Version 41", in the form of the earlier versions; `kVersion` 41. `plugin\build.cmd` from
+   PowerShell, both PASSED lines read. `plugin/release/` is not changed before the publish step.
+6. The first run, in the copy with the lab's character, driven by the middle lane as version 40's was (Arca
+   starts and closes the game; no console move). `V40a` or another lab save with gang men outdoors;
+   `bNoGiveWay` 1, the three logs on. An escape is forced with `iDebugMake` 3 until a man gets away whose
+   got-away line names an enable parent (156 of the 224 placed Powder Ganger references have one).
+   - Keeps away. The character stays within 4,000 units of the fight for 180 s after the message and starts
+     at least one new fight with that man (a shot toward him, or a walk toward him once the fight is over).
+     Passes when every verdict line of his with the player as target after the got-away says "give way (a
+     rival's escape)", and 15 s after the first row of each new combat state he is not nearer to the player
+     than at that row less 200 units. Read without a pass line: what he does when the character walks up to
+     his place.
+   - Told. The man is killed (a shot; the console's `kill` on his reference if he cannot be reached). Passes
+     when the log has the "found dead before his return" line and `rival message: "The Powder Ganger who got
+     away from you is dead."` (the band's word as the table has it), and no `returns (` line for that slot.
+   - The return. A second man with an enable parent gets away; `fDebugReturnSeconds` brings the return as F7's
+     takes did. Passes when the log has the `returns (` line with its escorts and no "rival FAILED", and the
+     original's next verdict with the player as target after the return is not the escape's.
+   - The exit line has 0 faults; no "SQUAD FAULT"; no new crash file.
+   A line fails: once more. It fails again: stop and hand to the heavy lane with the log. The result goes
+   under "Version 41's play check" as "The first run, done".
+7. The install in needs-on, with MO2 and the game closed, after step 6 has passed: the version 40 files of
+   `C:\Modlists\FNV Wild Card\mods\[NoDelete] MU NVCombat` copied with their sha256 to
+   `C:\Modlists\_backup\20261220-nvcombat-v40-needs-on` (the day's date if later); `plugin/install_mo2.py` for
+   needs-on, `--status` "same" for the DLL and both tables. needs-on's INI: `fEscapeChance` 1.0, `fEscapeGap`
+   300; nothing else in it changes.
+8. The play check's commands, exact log texts and Turkish texts, written under "Version 41's play check" in the
+   form of version 40's T1 to T9 (plain words, no letter or code names in what Arca reads).
+
+Not to be touched: every hook site; who leaves, when and how he runs (version 40's rules and keys other than the
+two defaults); the co-save record's version and layout; the return's gates and days; `sGiveWayKinds`,
+`bNoGiveWay`; the squad strategies, the fire hold, `[Sight]`, the camera, movement and rumble; Arca's saves; every
+other mod folder and the modlist; the published 0.38.0 files; `docs/v40-take-report.md` apart from its pointer.
+If a step needs a change to a check above or to a rule of "decided": stop and hand back to the heavy lane.
+
+Steps 1 to 5, done (2026-12-20, middle lane): `plugin/README.md`, "Version 41"; 2,444 checks, 0 failures; DLL SHA-256
+starts E811C3C9223E2C40 (rebuilt on 2026-12-21 for Arca's answer 5 below). Three things the steps left open, as built: the original that keeps away is marked by a
+flag of its own (`escKept`), set again at every verdict, beside version 40's `escStaysOut`, so another target or the
+return ends it within the same fight; the keeping away does not depend on `bNoGiveWay`; an original found dead
+before it was put away (no enable parent) got no message (changed on Arca's word, answer 5 below). The log line is "f10 escape keeps away: <ref>
+(<kind>) at frame F: he is <Name>'s original, whose record is away; N units from the player" (its first words differ
+from an escape's start line so that the start's count stays apart). `tools/f7_table.py` could not run in full (the
+roster's CSV files are not on this disk); the `gone` line was put into the table in the tool's form. Steps 6 to 8
+are open.
+
+Arca's answers (2026-12-21) to the open questions of "decided" and of the build:
+1. The crouching, waiting man was a Fiend or a Viper ("a kind of raider"), not an NCR trooper. This goes against item
+   1's "most likely the NCR trooper 1B0242F2" (the only human with Hide rows nearer than 3,600 units in the first 25
+   minutes). Not read further here; for the heavy lane, with the play check's question on crouching men.
+2. Release 0.41.0: yes; Arca leaves version and release numbers to Claude.
+3. The text "The {kind} who got away from you is dead.": yes.
+4. The rate: not too rare and not too often, judged in play; `fEscapeChance` 1 and `fEscapeGap` 300 stay.
+5. An original found dead before it was put away gets the message too: built (stub case (10i)).
+
+#### Version 41's play check (light lane; Arca's own play in needs-on; the commands and texts by the middle lane after the build and the first run)
+
+1. Before, the game closed: as version 40's T1, with version 41's files as the expected differences. Keys:
+   `F10.bLog=1 Squad.bLog=1 Rival.bLog=1`; no other key changes, so the play runs at the release's values.
+2. Arca plays as usual, any save, at least 30 minutes with gang fights in them, more than one start if Arca
+   likes. No console move, no `tgm`, no recording unless Arca asks. No list of things to watch beyond one
+   sentence: a man may run from a losing group, and a message tells when he got away or died.
+3. After the exit, the pass lines: version 40's (the first line says `NVCombat 41, built`; the exit line has 0
+   faults; no new crash file; no "rival FAILED" or "SQUAD FAULT"; 0 "give way (the odds)" lines outside the
+   rules; every escape has its end line; never two at one time; 0 yes lines against the rules) and one new line,
+   in the words of item 4 of "After the stopped first run, decided": while his record is away, every verdict
+   line of a staying original says "give way (a rival's escape)", except a line with "0 of 0 targets known" and
+   a line that follows a "judged as his gang" line of the same fight naming another actor as his target. A second
+   new line: for each staying original the distance part (a) and the goal part (b) of item 4 of "After the second
+   stopped run, decided". A third new line: (c1) to (c3) of item 5 of "After the stopped sitting, decided"; a
+   staying original's verdict lines "fight (a rival's escape: cornered)" after his "cornered" line of that fight
+   do not fail the first new line. The
+   check counts with at least three group decisions; with fewer Arca is told and plays on another time.
+4. Reported without a pass line: the decisions by answer and reason; each escape's start distance, seconds and
+   end; the staying originals with their seconds at their place and their distance; the `gone` messages and
+   the returns; `tools/f10_flee_count.py`'s output beside version 40's take, with the HideFromTarget rows under
+   "fight" as a share of the fight rows.
+5. Questions to Arca, in Turkish, one at a time, each with why: did a message come that a man got away, and
+   did anything follow it (he attacked again, a message that he is dead, a return); did a man run in view and
+   did it look right; was a man seen crouching and waiting, and where and when (near or far, at the start or
+   in a fight); too many or too few escapes; anything senseless.
+6. After it the three log keys go back to 0. With Arca's yes the middle lane makes the new freeze and prepares
+   release 0.41.0 (`docs/publish-order.md`, `docs/release-plan.md`). A word from Arca on the rate is set by
+   item 5 of "decided". Without Arca's yes the version 40 files go back from step 7's backup, checked by
+   sha256, and the report goes to the heavy lane.
+7. Stop and report to the middle lane: a failed pass line, a crash or freeze, a "FAILED" or "SQUAD FAULT" line.
+   To the heavy lane: the cases of item 9 of "decided".
+
+##### The first run, stopped (2026-12-21, middle lane; step 6 of "Version 41, to build")
+
+Stopped by step 6's rule: the "keeps away" line failed twice. To the heavy lane. Logs, the console lines and
+`tools/v40_first_run.py`'s output (`escapes.txt`): `reference/wildcard/f11/v41-first-run/`.
+
+- Before: with Arca's yes and MO2 closed, the version 40 folder copied to
+  `C:\Modlists\_backup\20261221-nvcombat-v40-needs-on` (`.sha256.txt` beside it, each copy checked); version 41
+  installed with `install_mo2.py --no-tweaks` for the copy (the folder is needs-on's too); `--status` "same" for the
+  DLL and both tables. The INI: `fEscapeChance` 1, `fEscapeGap` 300, the three logs 1 for the run, 0 again after it.
+  So needs-on holds version 41 now, before step 6 passed (the shared folder, as with version 40).
+- The run: Arca started and closed the game; `V40a` loaded twice by the console, `tgm`, no move. In the first load
+  0010A72F (the camp's man with the enable parent 0010A726) was killed by the fight within a minute, and the only
+  other parented man near the lab spot, 0010A72D, is of confidence 4 and may not leave. In the second load 000F104C
+  was killed by the console so that 0010A72F would be the nearest man who may leave. Four escapes forced (one by a
+  console left open that paused the game, so the change came late and took 000F1050): two ended at `fEscapeTime`
+  at the away point in view, 000F1050 got away (farther than `fAwayFar`, no parent, put away; lost with the
+  reload), 0010A72F got away (out of view beyond `fEscapeAway`) at 796.9: Dobbs, parented, "stays in the world".
+- Keeps away, failed twice. After the got-away the first new fight came at 839.8 (his combat stopped by the console,
+  the engine started a new one 5 s later), the second at 989.0 (stopped again, then `StartCombat player`). In both
+  the new combat state's first verdict was not the escape's: "none -> fight (the odds)" (839.8, "1 of 1 targets
+  known") and "reposition -> fight (a script started his fight)" (989.0); the next verdict 1.0 s later was "give way
+  (a rival's escape)" with the "keeps away" line (840.8) or without it (990.0, logged once per fight). At 996.1 a
+  third verdict "reposition -> fight (a script started his fight)" with "0 of 0 targets known", and no later verdict
+  line until his death (the line is written at a change). Mode "reposition via picked entry (version 38: full)" in
+  the three: `kept` was false there. Not read: whether his controller's target was empty at those verdicts (the
+  test `stayTarget` in `F10Judge` reads it, likely not yet set at a new state's first verdict, and empty at 996.1).
+  The distance part passed in both fights: 7,240 at the first row and 7,270 15 s later (839.8); 6,886 and 7,091
+  (989.0); his nearest after the got-away 6,909. The character never walked up to his place.
+- Told, passed: "Dobbs's original 0010A72F, which stayed in the world, was found dead before his return (life state
+  1); the record ends" and `rival message: "The Powder Ganger who got away from you is dead."` (1039.8, after the
+  console's `kill`), no `returns (` line.
+- The return: not run (the stop; and no second parented man who may leave stood within 4000 units of the lab spot).
+- The exit line: "exit message 1: 52045 camera frames, 0 faults"; "rival: 4 candidates, 2 escapes, 0 returns ... 0
+  FAILED"; no "SQUAD FAULT"; no new crash file (newest 2026-12-11).
+- For the heavy lane: whether a new combat state's first verdict (and a verdict with no target) may be the
+  ordinary one, or the keep-away test must also take an empty controller target with the player among the group's
+  targets; whether version 41 stays in needs-on until then or the version 40 files go back from the backup; a lab
+  place with two parented men who may leave for the return's part.
+
+##### After the stopped first run, decided (2026-12-21, heavy lane, Fable 5.2; read in the run's log and squad CSV, "After version 40's take, decided", `plugin/src/main.cpp` (`F10Judge`, `F10Walk`), `f10_math.h`, `rival_math.h`, `engine.h` and `plugin/test/test_stub.cpp`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word; Arca's play and word overrule them.
+
+1. What the log and the CSV show.
+   - At a new combat state's first verdict the man's controller has no target yet. Both first verdicts (839.824,
+     989.048) have "his level -1" (no target of the group was his controller's) and "the group's value -1", the
+     value `kStateDetection` holds before the engine's first read (`engine.h`), with "1 of 1 targets known, 1
+     remembered": the group's list held the player already. One verdict later (`fInterval`, 1.0 s) the line has
+     "his level 0" and a group's value, and the keep-away test passed. The pointer itself was not logged; the
+     second build's lines name it (step 3 below).
+   - That second is not empty. In the 839.8 state the CSV's rows at 840.2 and 840.7 have the goal 14
+     (KillTarget) under the verdict "fight", and he went from 7,260 to 7,192 units from the player; from 841.2
+     the goal is Flee again and he went back to 7,270. At 7,000 units this changes nothing. Beside the player
+     (the walk up to his place, not run yet) it is a second of attack by a man the player was told got away,
+     the case of item 9 of "After version 40's take, decided". In the 989.0 state he had no goal in that second.
+   - The verdict at 996.1 is another case. The group dropped its only target between 995.2 and 995.7 (the CSV's
+     `targets` 0). From then on he had no goal and no procedure, under the escape's verdict (the row at 995.7)
+     and under "fight" alike, and stood still (7,093 to 7,091 units); the fight's rows end at 1004.2, 8 s later.
+     No verdict was made after that because he was in no fight: "stood until his death" is the line's last
+     change, not 43 s of fighting. While the group still searched for the player (989.5 to 995.2, the group's
+     value -58, "0 of 1 targets known") his controller's target stayed the player and he kept away.
+
+2. Decided: the keep-away test also takes a man whose controller has no target, and version 41 is built a second
+   time (below). The rule for the original of a record that is away, at each verdict, no escape of his running:
+   - his controller's target is the player or a teammate of the player: he keeps away (unchanged);
+   - it is any other actor: he is judged as any man of his gang (unchanged; he defends himself);
+   - he has no controller's target, and the player or a teammate of the player is among his group's targets (the
+     list `F10Walk` hands to `F10Judge`): he keeps away. This is the new part; it closes the first verdict of
+     every new fight;
+   - he has no controller's target, and no target of his group is the player or a teammate (the group may have
+     no target at all): he is judged as any man of his gang. This is the 996.1 case and it stays as built:
+     without a target the engine gives him no goal whatever the verdict says (item 1), and a verdict "give way"
+     with nobody to give way to was seen in one row only. (Claude)
+   The mirror case is accepted: a man attacked by others, in a group that also has the player as a target, keeps
+   away at his first verdict (1 s), until his controller has its target.
+
+3. A teammate, for this test, is any actor with the teammate flag, NPC or creature (Claude). The first build asks
+   for an NPC, as `RivalCandidateOf` does, so the original would fight as an ordinary man whenever his
+   controller's target is ED-E or Rex. Item 4 of "After version 40's take, decided" says "a teammate of the
+   player"; the NPC limit came with the build step's pointer to `RivalCandidateOf`. Who can become a candidate
+   is not changed.
+
+4. The pass line "keeps away", restated so that it can be read off the log: from the got-away until the record
+   ends or the rival returns, every verdict line of the original says "give way (a rival's escape)", except (a) a
+   line with "0 of 0 targets known" and (b) a line that follows a "judged as his gang" line (step 3 below) of the
+   same fight naming another actor as his target. The first verdict line of each new combat state is "none ->
+   give way (a rival's escape)" unless (b). In the lab the player is the only enemy, so only (a) can occur
+   there. The distance part is unchanged, and one read is added: in the rows with `targets` 0 he does not come
+   more than 200 units nearer to the player.
+
+5. Version 41's first build stays in needs-on until the second build is installed; nothing goes back to version
+   40. With no record away it does what version 40 does. With a record away it differs from version 40 by
+   keeping the original away from the second verdict of a fight on, and by the `gone` message, which passed.
+   0 faults, 0 "FAILED", no crash file. Arca may play meanwhile; the play check waits for the second build. The
+   version 40 backup of 2026-12-21 stays where it is until the new freeze.
+
+6. The return's part needs no second man and no other lab place: 0010A72F again, in a second load of `V40a`. A
+   reload drops the record (000F1050's was lost that way), so each load starts with no record away. The first
+   load checks "keeps away" and then "told", as the stopped run did; the second load checks the return. The men
+   near 000F104D and TLD's 1B0117E8 to 1B0117EB are not used (4,400 to 6,800 units off, and no console move).
+   If the return has not come 300 s after its due time and the log's "is due" line names a gate the lab cannot
+   meet without a console move (no trail point, the place not clear, the territory), the return's line counts
+   as not run, not as failed: the result names the gate, and the return is looked for in Arca's play check (its
+   item 4 reports the returns). The return's code is F7's and made five returns in take32; what version 41
+   adds, the original being an ordinary man from the return on, is held by the stub case (11i). (Claude)
+
+7. The number stays 41 (Claude). The first build was never frozen or released, and 42 is the wider rivals. The
+   two builds are told apart by the log's first line (the build's date and time) and the DLL's SHA-256. The
+   release is 0.41.0, as decided.
+
+8. What comes back to the heavy lane: a first verdict of a new fight that is not the escape's although the new
+   line shows the player's side among the group's targets (then the cause is not the empty target); a fault;
+   the cases of item 9 of "After version 40's take, decided".
+
+9. Open as before, not part of this decision: the crouching Fiend or Viper (Arca's answer 1), which waits for
+   the play check's question on where and when; F12.
+
+##### Version 41, the second build: the first verdict of a new fight (middle lane, Opus 5.5; from "After the stopped first run, decided")
+
+With no record away the second build does what the first does. No hook site is added or changed.
+
+1. `plugin/src/f10_math.h`: the rule of item 2 as one pure function. Its inputs: the controller's target (none,
+   the player's side, another actor) and whether the player's side is among the group's targets.
+   Check: a host test of the four rows of item 2.
+2. `plugin/src/main.cpp`, `F10Judge` (`stayTarget`, line 4710 as read today): the test uses that function. "The
+   player's side" is the player, or an actor whose vtable is `kVtblCharacter` or `kVtblCreature` and whose
+   `kActorTeammate` byte is set (item 3). Whether it is among the group's targets is read from `targets` in the
+   loop that is there (4672). `RivalCandidateOf` and `candTarget` are not changed.
+   Check, stub cases beside (11h2): (a) a new combat state whose controller has no target at its first verdict,
+   the player among the group's targets: the first verdict line is "none -> give way (a rival's escape)", the
+   "keeps away" line once, the squad CSV's `f10` 3, the planner's call answers 1; (b) no controller's target,
+   the group's only target another actor: judged as before, the line of step 3 once; (c) no controller's target
+   and no target in the group: judged as before, the line of step 3 once; (d) his controller's target a
+   creature with the teammate flag: he keeps away; (e) the checks of (11h2) and (11i) pass unchanged.
+3. The log, under `[F10] bLog` or `[Rival] bLog`. A new line for a man of the copy who is not kept away: at a
+   combat state's first verdict, and at a verdict that follows one of the same state that kept him away. It
+   names the man, the rival, his controller's target (the reference, or "none"), the number of his group's
+   targets and whether the player's side is among them. Its first words differ from "f10 escape keeps away: "
+   and from an escape's start line, so those counts stay apart. Suggested: "f10 escape judged as his gang:
+   <ref> (<kind>) at frame F: he is <Name>'s original, whose record is away; his target <ref or none>; N targets
+   of his group, the player's side among them: yes|no". The "keeps away" line gets the same last two clauses,
+   so the run shows what the test saw. Both count toward the escape lines' limit.
+   Check: the stub cases of step 2 read both lines.
+4. `plugin/README.md`, "Version 41": the rule as built, in the section's form. `kVersion` stays 41. The first
+   build's DLL (SHA-256 starts E811C3C9223E2C40) is kept in `plugin/build/prev/` under a name that says so.
+   `plugin\build.cmd` from PowerShell, both PASSED lines read. `plugin/release/` is not changed before the
+   publish step.
+5. The install, with Arca's yes, MO2 and the game closed: `plugin/install_mo2.py --no-tweaks` as on 2026-12-21,
+   `--status` "same" for the DLL and both tables. No new backup: `C:\Modlists\_backup\20261221-nvcombat-v40-needs-on`
+   stays as it is, and the first build is in `plugin/build/prev/`. The INI as it is (`fEscapeChance` 1,
+   `fEscapeGap` 300); the three logs 1 for the run; after the run the logs, `iDebugMake` and
+   `fDebugReturnSeconds` are 0 again.
+6. The first run, from the start, in the copy with the lab's character, driven by the middle lane (Arca starts
+   and closes the game; no console move; the character may walk by keys). `V40a`, `tgm`, two loads. In each,
+   000F104C is killed by the console first so that 0010A72F is the nearest man who may leave (the stopped run's
+   second load), then his escape is forced with `iDebugMake` 3 until his got-away line names the enable parent.
+   - Load 1, keeps away: the character stays within 4,000 units of the fight for 180 s after the message; at
+     least two new fights with him are made as in the stopped run (his combat stopped by the console;
+     `StartCombat player`). Passes by item 4 of "decided" and the distance part of step 6 of "Version 41, to
+     build". Then the walk up to his place by keys: what he does is written down, without a pass line. A hit by
+     him on the character, or a verdict of his against item 4, in that walk is item 8's case: stop.
+   - Load 1, told: the kill, and the pass line, as in step 6 of "Version 41, to build".
+   - Load 2, the return: `fDebugReturnSeconds` 60, set before his got-away (the due time is taken there). The
+     fight is left to end, and the character walks a short way by keys so that a trail exists. Passes when the
+     log has the `returns (` line with its escorts and no "rival FAILED", the original's first verdict in a new
+     fight after the return (`StartCombat player` on him) is not the escape's, and no "keeps away" line of his
+     follows the return. Not run, by item 6 of "decided", when 300 s after the due time the "is due" line names
+     a gate of the lab.
+   - The exit line has 0 faults; no "SQUAD FAULT"; no new crash file.
+   A line fails: once more. It fails again: stop and hand to the heavy lane with the log. The result goes under
+   "Version 41's play check" as "The first run, done"; the logs to `reference/wildcard/f11/v41-first-run-2/`.
+7. Then step 8 of "Version 41, to build" (the play check's commands and texts). Its step 7 is done: the folder
+   is shared and the backup exists.
+
+Not to be touched: what "Version 41, to build" lists; `RivalCandidateOf`; the `gone` message and the record's
+end; `escStaysOut`; who is ranked; the version 40 backup; Arca's saves. If a step needs a change to a check above
+or to a rule of "decided": stop and hand back to the heavy lane.
+
+Steps 1 to 4 of the second build, done (2026-12-21, middle lane): `plugin/README.md`, "Version 41, the second build";
+2,456 checks (1,198 host, 1,258 stub), 0 failures, no compiler warning; DLL 475,136 bytes, SHA-256 starts
+ADA257F929FB408A; the first build in `plugin/build/prev/NVCombat.v41-first-build.dll`. One thing step 2's check (a)
+did not foresee, as built: with no controller's target the ratio test's hook gives the engine's answer (version 30's
+rule, not changed), so "the planner's call answers 1" is checked the moment the controller gets the player as its
+target, from the first verdict and without a new one. That is the order of the stopped run (the target came within
+the second after the first verdict). (11i)'s count of "keeps away" lines is taken before the return instead of a
+fixed number, since (11h3) adds two. Steps 5 to 7 are open.
+
+##### The first run of the second build, stopped (2026-12-21, middle lane; step 6 of "Version 41, the second build")
+
+Stopped by step 6's rule: the distance part of "keeps away" failed twice. To the heavy lane. Logs and console
+lines: `reference/wildcard/f11/v41-first-run-2/`.
+
+- Step 5, done with Arca's yes: `install_mo2.py --no-tweaks`, `--status` "same" for the DLL (ADA257F929FB408A) and
+  both tables. The INI as it was; the three logs 1 for the run; after it the logs, `iDebugMake` and
+  `fDebugReturnSeconds` 0 again. needs-on holds the second build now. Arca started and closed the game; the console
+  load left the console open, so `tgm` was typed by `wc_f3.py console` afterwards.
+- Load 1 only. 000F104C killed by the console. Before `iDebugMake` 3 was written, 0010A72F's group had decided
+  itself (228.8: group 95A42B3C, peak 3, 2 men now, its weakest man 0010A72F, yes): he got away at 229.8 (Dobbs,
+  enable parent 0010A726, "stays in the world"), "keeps away" with "his target 00000014; 1 targets of his group, the
+  player's side among them: yes". `iDebugMake` 3 then forced 000F1050 (no parent) as a second escape; set to 0 at
+  once. The character never moved.
+- The verdict part passed in every fight: from the got-away on, every verdict line of 0010A72F says "give way (a
+  rival's escape)" except two lines with "0 of 0 targets known" (401.5, 499.8, the fights' tails, each with its
+  "judged as his gang" line: "his target none; 0 targets of his group, the player's side among them: no"). Each new
+  combat state's first line is "none -> give way (a rival's escape)" with "his target none; 1 targets of his group,
+  the player's side among them: yes" (389.5, 408.7, 487.7): the second build's rule did what it was built for.
+- The distance part, per fight (the squad CSV's `dist`; the player stood still):
+  - The console's first `StopCombat` (about 280): the engine took him back into combat at 300.8 without a new
+    combat state (no first-verdict line; group 866E5E3C), so his verdict stayed the escape's. 7,436 at the first row,
+    8,272 at 316.4: passed. But from 302.3 to 310.4 (8 s) his goal was 14 (KillTarget) with
+    `proc1` 01090ED4 (AttackRanged) under `f10` 3, while FindCombatLocation gave him the away point; Flee from
+    310.4. He came no nearer (7,408 at the nearest).
+  - 389.5 (`StopCombat`, `StartCombat player`; group 9B29F014): 9,859 at the first row, 8,764 at 401.6 when the
+    group dropped its target (12 s): 1,095 nearer. Failed. His goal went -1, 12 (Search), 2 (Flee) in turn about
+    once a second; "his level -1, the group's value -1"; the place lines gave the away point 3,000 units beyond him
+    each time, and he walked toward his home (2,874 to 2,100 units from it), which is nearer to the player.
+  - 408.7 (group 866E5E3C): 8,172 at the first row (goal 14 with AttackRanged in that row, Flee 1 s later), 11,148
+    15 s later. Passed.
+  - 487.7, the line's second try (group 8A428C70): 10,543 at the first row, 9,853 at 499.8 when the group dropped
+    its target (12 s): 690 nearer. Failed, the same pattern: the group's value -35, goals Search and Flee in turn.
+- Not run, by the stop: the walk up to his place, "told", the return (load 2).
+- The exit line: "exit message 1: 33023 camera frames, 0 faults"; "rival: 2 candidates, 2 escapes, 0 returns ... 0
+  FAILED"; no "SQUAD FAULT"; no new crash file (newest 2026-12-11).
+- For the heavy lane: in both failed fights the group never detected the player (about 10,000 units, fights made
+  by `StartCombat`), and the engine's Search goal took him toward the player's last known place while every verdict
+  was the escape's; the stopped first run's fights at 7,000 units, where the group searched too (989.5 to 995.2),
+  did not show it. Whether such a fight (no detection, started by a script) counts for the distance part, or the
+  keeping away must also hold against Search. And the 8 s of KillTarget with AttackRanged under the escape's
+  verdict at 302.3, in a fight that kept its combat state.
+
+##### After the second stopped run, decided (2026-12-21, heavy lane, Fable 5.2; read in both stopped runs' logs and squad CSVs, version 40's first run's log, `plugin/src/main.cpp` (`FleeAfter`, `FleePlaceAt`, `RatioTestAt`, `F10Judge`), `f10_math.h`, `squad_math.h` and `engine.h`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word; Arca's play and word overrule them.
+
+1. What the logs show.
+   - The verdicts were right in all of it. Every row of the two failed fights has `f10` 3 until the group dropped
+     its target, and the ratio test's hook gave the verdict to the planner: in the 10 s from 389.5 it answered 27 of
+     the planner's 27 asks with F10's verdict, 16 of them unlike the engine's (the camp's other men are in the
+     count). The planner asked for a flight place about once a second (34 place lines in the four fights) and got
+     the straight away point each time. The Flee goal held after 2 of the 34: at 310.3 and at 409.8.
+   - What "did not hold" looks like. In 389.5 and 487.7 a cycle of 2.5 s: no goal for 1 s, FindTarget (12) for 1 s,
+     Flee in one row (`fst` 1), then no goal again; the CSV's `fled` (seconds since he was seen fleeing) starts
+     again in each cycle. In 300.8 the same with KillTarget (14) in place of FindTarget: no row has the goal Flee
+     until 310.4, and `fled` starts again at 304.3, 306.3 and 308.4. So the planner took Flee and lost it within
+     half a second, each time.
+   - It is not the script's fight and not the missing detection. The stopped first run's fight at 989.0 was made the
+     same way (`StopCombat`, `StartCombat player`), its group's value was -58, and Flee held from the first place
+     line (992.6) until the group dropped its target. The fight at 840.8 held after one pass. In both his place was
+     his home. In the second run his home was refused in every fight ("not farther from his target than he is": he
+     stood 7,430 to 10,540 units out, and his home lies 7,124 from the player), so he got the away point: 3,000
+     units beyond a man who was already that far out, at his own height, on ground that rises to the north (his
+     height 6,006 at his home, 6,508 at his northmost place).
+   - Near the camp, on flatter ground, the straight point held at the first pass in the four escapes of version 40's
+     first run that used it (first Flee goal after 1.0 s), and one escape of the stopped first run needed the turn
+     to +40 degrees (4.0 s). So the away point is a place that sometimes holds and sometimes does not, by the
+     ground. Why it does not hold was not read in the engine: the path test after the place's call (0x9A02A0) and
+     the Flee procedure's own path are the two candidates. The decision does not need it.
+   - Without a Flee plan the planner takes its next goal. With a target that is not detected that is FindTarget,
+     which walks him to the target's last known place: after `StartCombat player` that is the player's real place,
+     so he came 1,095 and 690 units nearer in 12 s. With a detected target it is KillTarget: 302.3 to 310.4 with
+     AttackRanged, detection 7, in a fight the engine itself had started again. At 7,400 units that did nothing.
+     Beside the player it is a man who got away shooting at the player for as long as the place fails: the case of
+     item 9 of "After version 40's take, decided".
+   - Two faults of the rule as built, both for the man who stays out (version 40's flag and version 41's). (a) The
+     turn's rule and the call-off run only while an escape runs (`F10Judge`, `escRuns`), so in every later fight he
+     gets the straight point at every pass and nothing else. (b) Every new fight sends him 3,000 units farther,
+     however far out he is: 9,859 units out he was sent to a point 12,851 from the player.
+   - Beside it, not decided: at 300.8 his combat state was a fresh one (threshold 1000 and confidence 0 in its
+     first row) and got no first-verdict line. The record knows a fight by the state's address, so a new state at
+     the old one's address is taken as the same fight. Here that kept him away, by version 40's flag. Noted for a
+     later read; it changes nothing in this build.
+
+2. Decided: the two failed fights count and the distance part stands. A fight a script started, without
+   detection, is no exception: what failed there fails in the engine's own fights too. Keeping away is held
+   through the place, not by forbidding goals: no hook site is added and the planner keeps its goals. Version 41
+   is built a third time (below). The man who stays out always gets a place that can hold.
+   His place at FindCombatLocation's call, in this order:
+   - a door the engine found (unchanged);
+   - outdoors his home, when it passes the home check and lies at least `fEscapeAway` from the player (unchanged);
+   - where he stands, when he is outdoors in the player's space and at least `fAwayFar` (6000) from the player. He
+     has left; nothing sends him farther (new);
+   - outdoors and nearer than that: the away point, straight, then +40, then -40 degrees. The next one is taken
+     whenever the planner asks again and he has no Flee goal from the last answer (about 1 s a try). After the
+     third without a Flee goal: where he stands, for the rest of that fight (new);
+   - indoors without a door, or the player not in his space: where he stands (new; as built he got no place and
+     fought on).
+   "Where he stands" is his own position in his own space at the call. A new fight starts at the straight point
+   again. The man whose escape runs is not changed: version 40's place, turn rule, `fEscapeTry` and call-off.
+
+3. Known and accepted (Claude).
+   - Whether the engine holds a Flee goal on a man's own position is not known, and the stub cannot show it. At his
+     home and at his away point he stood within 15 units of his place for 30 to 40 s with the goal Flee and the
+     Hide procedure, which speaks for it. It is the first thing read in the sitting. A second way is built behind
+     a key so that the sitting can try it without a fourth build: `[F10] iEscapeStay` 2 gives his home in place of
+     "where he stands" when the home check's only refusal is "not farther from his target than he is" and his home
+     lies at least `fEscapeAway` from the player. A Flee goal held on his home in three of three fights. With 2 he
+     may walk toward the player on his way home and stops at least `fEscapeAway` out.
+   - Near the player, on ground where no away point holds, he has the engine's own goal for up to three planner
+     passes (about 3 s) before he stands. Read in the sitting. If he shoots at Arca in those seconds in play, it
+     comes back (item 8).
+   - A man the player walks up to, who cannot run, crouches where he is (the engine's Hide, as at his home) and
+     does not fight back. He can be shot there, and the `gone` message says so. This is the "known and accepted"
+     of item 4 of "After version 40's take, decided", now also beside the player. (Replaced on 2026-12-21 after
+     the third build's sitting: near the player he is cornered and fights; "After the stopped sitting, decided",
+     item 2.)
+
+4. The distance part, restated so that it can be read off the squad CSV, for the sitting and for the play check.
+   For the original of a record that is away, in the rows with `f10` 3 after his got-away:
+   - (a) as before: 15 s after the first row of each new combat state he is not nearer to the player than at that
+     row less 200 units; in the rows with `targets` 0 not more than 200 nearer. With `iEscapeStay` 2 a man on his
+     way to his home passes when his home lies at least `fEscapeAway` from the player;
+   - (b) new: no row has the goal 12, 13 or 14 (FindTarget, FlushTarget, KillTarget) later than 2 s after the
+     state's first row when he stood at least `fAwayFar` out at that row, and later than 5 s after it when he stood
+     nearer.
+
+5. needs-on keeps the second build until the third is installed; nothing goes back to version 40 and the backup
+   stays (item 5 of "After the stopped first run, decided"). Arca may play meanwhile. Known for that time: far
+   out, on ground where the away point does not hold, a man who got away may search toward the player or fire
+   from far.
+
+6. How the run goes on (Claude). The scripted lab run is closed as it stands. Its verdict part passed in every
+   fight. "Told" passed in the stopped first run and its code has not changed since. The return is not run in the
+   lab: its code is F7's, the stub case (11i) holds what version 41 adds, and Arca's play check reports the returns
+   (its item 4). After the third build there is one short sitting in the copy with the lab's character, with Arca
+   at the keys (Arca's wish of 2026-12-21): the middle lane sets the stage by the console, then Arca walks to the
+   man, watches him and shoots him. After it "Version 41's play check" in needs-on, Arca's own play.
+   Why not the play check at once: whether a Flee goal holds on the man's own position is answered in the
+   sitting's first five minutes, and a play session can pass without a man who stays out, far, on bad ground.
+
+7. The number stays 41 (Claude; item 7 of "After the stopped first run, decided"). The third build is told apart
+   by the log's first line and the DLL's SHA-256. The release is 0.41.0.
+
+8. What comes back to the heavy lane: in the sitting neither `iEscapeStay` 1 nor 2 keeps a far man without the
+   goals of item 4 (b); Arca sees him shoot at the character later than the first seconds of a fight; a verdict
+   against item 4 of "After the stopped first run, decided"; a fault.
+
+9. Open as before, not part of this decision: the crouching Fiend or Viper (Arca's answer 1) and F12. The man who
+   stays out and stands is one more crouching man; the play check's report keeps him apart by his `f10` 3 rows.
+
+##### Version 41, the third build: the place of the man who stays out (middle lane, Opus 5.5; from "After the second stopped run, decided")
+
+With no man who stays out the third build does what the second does. With `[F10] iEscapeStay` 0 it does what the
+second does in every case. No hook site is added or changed.
+
+1. `plugin/src/f10_math.h`: item 2 as pure functions. The place: from whether he stays out or his escape runs, a
+   door found, indoors, the player in his space, the home check's answer, his home's and his own distance from the
+   player, `fEscapeAway`, `fAwayFar`, his try (0 to 3) and `iEscapeStay`, it gives the engine's door, his home, the
+   away point at turn 0, 1 or 2, where he stands, or the refusal as built. The try: at a planner's ask, when an
+   away point was given to him earlier in this fight and he has no Flee goal now, the next try, up to 3; with a
+   Flee goal the try is kept; `ManNewFight` sets it to 0. With `iEscapeStay` 2: wherever 1 gives "where he stands"
+   outdoors with the player in his space, his home instead when the home check answers `kHomeOk` or
+   `kHomeNotFarther` and his home lies at least `fEscapeAway` from the player.
+   Check: host tests of each row of item 2 for the man who stays out; the tries 0 to 3 and "stays at 3"; the man
+   whose escape runs gets version 40's answers in the same inputs; `iEscapeStay` 0, 1 and 2.
+2. `plugin/src/main.cpp`, `FleePlaceAt` and `FleeAfter` (the block from `escFind`, line 3855 as read today): the
+   man who stays out is told apart from the man whose escape runs (`F10View.staysOut`), and his place comes from
+   step 1. "Where he stands" is written as the away point is (3890): the place as it came in, its point his
+   position, its space his space. The Flee goal is read as `F10Judge` reads it (`MemberGoal(controller) ==
+   kGoalFlee`), before the lock. His record keeps the try and whether an away point was given in this fight.
+   `squad_math.h`: a flight branch "where he stands" beside `kFleeAway` (the CSV's `fplace` 10). The turn's rule
+   in `F10Judge` (`escRuns`) is not changed.
+   Check, stub cases beside (11h2) and (11h3), the staying original in a new fight with the player as target:
+   (a) outdoors, 7,000 units out, his home refused: his own position at the first call and at each later one,
+   `fplace` 10; (b) 2,000 units out: straight; asked again without a Flee goal: +40, then -40, then his own
+   position, which stays; asked again with a Flee goal: the try is kept; (c) a new fight: straight again;
+   (d) indoors without a door: his own position, and the call answers that a place was found; (e) his home passing
+   the check, 4,000 from the player: his home, as before; (f) the man whose escape runs: version 40's cases pass
+   unchanged (indoors refused, the turn's rule at verdicts, the call-off); (g) `iEscapeStay` 0: the second
+   build's answers in (a), (b) and (d); (h) `iEscapeStay` 2 in (a): his home when it lies 7,000 from the player
+   and the check's refusal is "not farther", his own position when the refusal is another.
+3. `plugin/src/config.h` and `plugin/NVCombat.ini`: `[F10] iEscapeStay` (1; 0 to 2), with a comment in plain
+   words on what a man who got away does when the player comes near him or a new fight starts far from him. The
+   settings line names it. Check: the stub test of the INI's reading; the key at its default, cut, and read.
+4. The log, under `[F10] bLog` or `[Rival] bLog`. The place line names the new place and why: "where he stands
+   (N units from the player, fAwayFar F)", "where he stands (three away points gave no Flee goal)", "where he
+   stands (indoors without a door)", "where he stands (the player is not in his space)". A new line, counted
+   toward the escape lines' limit, when a try is given up: "f10 escape place: <ref> at frame F: the away point at
+   turn k gave no Flee goal; the next is <the away point at turn k+1 | where he stands>". The "squad flight"
+   line's "the place he gets" names the new place.
+5. `plugin/README.md`, "Version 41, the third build", in the section's form. `kVersion` stays 41. The second
+   build's DLL (SHA-256 starts ADA257F929FB408A) is kept in `plugin/build/prev/` under a name that says so.
+   `plugin\build.cmd` from PowerShell, both PASSED lines read. `plugin/release/` is not changed before the publish
+   step.
+6. The install, with Arca's yes, MO2 and the game closed: as step 5 of "Version 41, the second build". No new
+   backup. The three logs 1 for the sitting; after it the logs and the debug keys are 0 again, and `iEscapeStay`
+   holds the value that passed.
+7. The sitting: one, short, in the copy with the lab's character, Arca at the keys. Before it Arca gets the steps
+   in plain Turkish, one line each: what will happen and what Arca does (no letter or code names).
+   - The stage (middle lane, by the console, no move): `V40a` loaded, `tgm`, 000F104C killed. Wait for
+     0010A72F's got-away line that names the enable parent; in the stopped run his group decided by itself and
+     he got away at 229.8 s. With no such line 300 s after the load: `iDebugMake` 3 as before.
+   - Far (middle lane, about a minute, Arca stands still): two new fights with him made as in the stopped run
+     (`StopCombat` on him, `StartCombat player`). Read while the game runs: the place lines say "where he
+     stands", and the rows pass item 4 (a) and (b) of "decided". If (b) fails in both fights: `iEscapeStay` 2 in
+     the INI (the game started again if the key is not read while it runs), the stage again, two fights again,
+     read by item 4 with its sentence for 2.
+   - The walk (Arca): Arca walks to the man, north of the lab spot, does not shoot first, and watches him for
+     about a minute from near: does he run, crouch, or shoot. Then Arca shoots him dead. Written down: what
+     Arca saw, in Arca's words; the tries' lines; the rows with the goals 12 to 14 under `f10` 3 and their
+     seconds; how near Arca came. Passes by item 4 (b) with the 5 s for a man nearer than `fAwayFar`.
+   - Told: after the kill the log has the "found dead before his return" line and `rival message: "The Powder
+     Ganger who got away from you is dead."`, and Arca saw the message.
+   - The exit line has 0 faults; no "SQUAD FAULT"; no new crash file.
+   A line fails: once more, from a new load of `V40a`. It fails again: stop and hand to the heavy lane with the
+   log. The value of `iEscapeStay` that passed is the release's: if it is 2, the default in `config.h` and the INI
+   becomes 2 and the plugin is built again (both PASSED lines read), with no new sitting. The result goes under
+   "Version 41's play check" as "The sitting of the third build, done"; the logs to
+   `reference/wildcard/f11/v41-third-build/`.
+8. Then step 8 of "Version 41, to build" (the play check's commands and texts), with item 4 of "decided" among
+   the pass lines.
+
+Not to be touched: what "Version 41, to build" and "Version 41, the second build" list; the man whose escape
+runs (version 40's place, the turn's rule at verdicts, `fEscapeTry`, the call-off); `RatioTestAt` (no verdict to
+give way for a controller without a target); `KeepsAway` and the first verdict's rule; the planner's goals; the
+values of `fEscapeRun`, `fEscapeAway` and `fAwayFar`; the record's end and the messages; the version 40 backup;
+Arca's saves. If a step needs a change to a check above or to a rule of "decided": stop and hand back to the
+heavy lane.
+
+Steps 1 to 5 of the third build, done (2026-12-21, middle lane): `plugin/README.md`, "Version 41, the third build";
+2,479 checks (1,213 host, 1,266 stub), 0 failures, no compiler warning (`plugin/build/build41-third.log`); DLL 477,184
+bytes, SHA-256 starts EC9ACAEB308B340D; the second build in `plugin/build/prev/NVCombat.v41-second-build.dll`. Two
+readings, both Claude's: the try moves on only when the last place given to him in this fight was an away point (step
+1's "an away point was given to him earlier in this fight"), so a far man who stands does not run through tries he
+never had; when the engine's function gives no answer his place is refused as built (the list of item 2 does not name
+that case, and the hook answers 0 then anyway). The stub's (11h4) holds cases (a) to (h); (f) is (11h), unchanged.
+Steps 6 and 7 are open: the install waits for Arca's yes.
+
+##### The sitting of the third build, stopped (2026-12-21, middle lane; step 7 of "Version 41, the third build")
+
+The pass lines passed; what Arca saw near the man is new and not on item 8's list: to the heavy lane. Logs and console
+lines: `reference/wildcard/f11/v41-third-build/`.
+
+- Step 6, done with Arca's yes: `install_mo2.py --no-tweaks`, `--status` "same" for the DLL (EC9ACAEB308B340D) and
+  both tables; the log's first line "NVCombat 41, built Dec 21 2026 13:08:06". The three logs (`[Squad]`, `[F10]`,
+  `[Rival] bLog`) 1 for the sitting and 0 after it; `iDebugMake` and `fDebugReturnSeconds` 0; `iEscapeStay` not in
+  the MO2 INI, so 1. The MO2 INI is LF, not CRLF. The sitting ran in the copy profile `[NoDelete] MU Hardcore
+  Performance` (V40a is only in its saves), which uses the same mod folder.
+- The stage. `V40a`, `tgm`, 000F104C killed. No escape of his own in 418 s after the load. `iDebugMake` 3 took
+  000F1050 (melee, 114 units from the player, no enable parent: the stopped run's case); he was killed by the console
+  too, and `iDebugMake` 3 again took 0010A72F, 143 units out (1012.0). He got away at 1027.1 (3,701 units; Dobbs;
+  "has the enable parent 0010A726; it is not put away and stays in the world") and walked to his home (7,383 out).
+- Far, Arca still, two fights by `StopCombat` and `StartCombat player`:
+  - 1104.9: his home passed the check (7,374 from the player), so his home (unchanged rule). Rows: Flee from 1109.3,
+    7,051 -> 7,335; the group dropped its target at 1110.8. No goal 12 to 14. Passed (a) and (b).
+  - 1179.0: "where he stands (7388 units from the player, fAwayFar 6000)"; home refused "not farther". Flee goal held
+    on his own position (`fplace` 10, goal 2 in every row) until the group dropped its target at 1184.9. No goal 12
+    to 14. Passed. The first open question of item 3 of "decided" is answered: the engine holds Flee on his own
+    position. Both fights lasted about 2 s (the group lost its target), as in the stopped run's tails.
+  - `iEscapeStay` 2 was not needed.
+- The walk (Arca). The cue boxes were sent from PowerShell 5.1, which dropped the inner quotes: each word was typed
+  as its own console line, so Arca saw a one-word box ("Stand", "Your") and a run of "invalid command" lines; the
+  walk's steps went by chat. A new fight at 1464.6 when Arca
+  was 2,075 units out. The away point at turn 0, 1 and 2 were each "no Flee goal" within 3 frames (38062 to 38068,
+  0.1 s): the planner asks again at once, not "about 1 s a try" as item 2 of "decided" expected, so the far tries
+  never get a chance. From then "where he stands (three away points gave no Flee goal)" at every ask, 67 lines, one
+  every 1.05 s, until his death. Rows 1464.6 to 1545.4: goal 2 (Flee) in 150 of 151, never 12 to 14; `proc2`
+  01091A64 (Hide) in 146, 01091BB4 in 4; nearest 40 units. Passes item 4 (b).
+  What Arca saw, in Arca's words (Turkish, translated): "I went up to him, he is crouching; he says 'this is
+  hopeless', goes into the flee action, then a split second later crouches again; in this loop he crouches and
+  gets up hundreds of times, saying 'this is hopeless'." Arca did not report a shot from him. Reading: each place
+  answer (once a second) starts the Flee procedure again (its voice line and the stand-up), and at once he is at his
+  place, so Hide crouches him. Not seen far out, where nobody watches him.
+- Told: "found dead before his return (life state 1); the record ends" and `rival message: "The Powder Ganger who
+  got away from you is dead."` at 1545.9, one line; Arca saw the message.
+- The exit line: "42914 camera frames, 0 faults"; "rival: 2 candidates, 1 escapes, 0 returns, 0 deaths ... 0
+  FAILED"; no "SQUAD FAULT"; `CrashLogger.log` empty (written at the game's start, 13:55).
+- For the heavy lane: the stand-and-crouch loop with the voice line, once a second, beside the player, for a man
+  who "stands" (item 3's "crouches where he is ... does not fight back" did not foresee it); and the tries spent
+  in 0.1 s. Whether the place for a man already at "where he stands" should be given once per fight (or the
+  engine's own answer kept while his Flee goal holds), and whether the tries need a time between them, changes what
+  is built. Not decided here; nothing built.
+
+##### After the stopped sitting, decided (2026-12-21, heavy lane, Fable 5.2; read in the sitting's log and squad CSV, "After the second stopped run, decided", F3's "After step 7b" (item 3) and "Version 27, built", `plugin/src/main.cpp` (`FleeAfter`, `FleePlaceAt`, `F10Of`, `F10Judge`, `RatioTestAt`), `f10_math.h` (`EscapePlace`, `EscapeTryNext`, `Decide`, `RepoRefused`) and `engine.h`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word; Arca's play and word overrule them.
+
+1. What the log shows.
+   - The stand holds while the player is not near. "Where he stands" was given at 1464.79 (frame 38068, the player
+     1,927 units out). The planner did not ask again until 1471.23: 6.4 s, 13 rows with the goal Flee and the Hide
+     procedure, the man at one point, while the player walked from 1,946 to 398 units. Far out the same at 1183.0:
+     one answer, Flee until the group dropped its target.
+   - The loop starts when the player is near. The next ask came at 1471.23 with the player 376 units from him (530
+     units in the row 0.6 s before, 398 in the row 0.1 s before). From then 67 asks until his death, 1.05 s apart
+     (63 frames) apart from the first gap of 1.8 s and one pause of the game, with the player 40 to 376 units from
+     him the whole time. The planner's passes are few: the "f10 test" line counts 16 calls of the planner's ratio
+     test for all men in the 10 s from 1464.6, and 7 asks of this man lie in them.
+   - Every such pass made a Flee plan again from the same answer, and the Flee action started anew: the voice line,
+     the move to his place (the rows with `fst` 1 and the procedure 01091BB4, 4 of 151), then the crouch of Hide.
+     That is the loop Arca saw. The middle lane's reading holds.
+   - What ends the plan near the player was not read in the engine. Known from F3: within 512 units of his target
+     (`fCombatFleeBoostConfidenceTargetRadius`) a fleeing man gets one confidence level more (0x9A1280). His rows
+     show it from 1472.1: confidence 3 to 4, the engine's threshold 0.66 to 0. By the engine's own test such a man
+     is no longer outmatched and turns to fight; version 41's verdict holds him at "give way". From the rows the
+     distance of the first ask lies between 376 and about 650 units if the engine looks once in 1.05 s, and under
+     870 by the first gap of 1.8 s. The decision needs no more than that.
+   - The same is to be expected for a man who waits at his home when the player walks up to it: the home check
+     then fails ("too near his target"), the tries follow, and he stands. No log has it yet.
+   - The tries. The away points were asked for at frames 38062, 38064, 38066 and 38068: when a place gives no plan
+     and no other goal gives one (his controller had no target yet), the planner asks again two frames later.
+     "About 1 s a try" in item 2 of "After the second stopped run, decided" came from the place lines, which are
+     written at most once a second for each man; the asks themselves were not counted there. Each try was refused
+     by the engine in the pass that asked for it. A wait between tries would need an answer in between, and that
+     can only be the stand or a refusal.
+
+2. Decided: a man who stays out and would have to stand near the player is cornered, and a cornered man fights.
+   - The rule. At FindCombatLocation's call, when the place of the man who stays out comes out as "where he
+     stands", the player is in his space and nearer to him than `[F10] fCornerNear` (Claude: 1000 units, about
+     14 m), he is cornered. The call gets no place in this pass (as built for the running man indoors without a
+     door). His verdict becomes "fight" at once, with a reason of its own ("a rival's escape: cornered"). For the
+     rest of that fight he neither keeps away nor stays out: every later verdict of that fight is "fight", whatever
+     the odds and whatever `bNoGiveWay` says. A new fight starts as before: he keeps away, the straight point
+     first.
+   - Why he fights, and does not crouch more calmly. Arca's wish behind F11 is that no enemy waits terrified, and a
+     man who crouches beside the player and lets himself be shot is that picture. It is also the engine's own rule
+     for a fleeing man whose target comes near (more confidence). And the crouch cannot be made calm without
+     reading what ends the plan and hooking it; this rule needs neither. The line in item 3 of "After the second
+     stopped run, decided" ("crouches where he is ... and does not fight back") is replaced by this.
+   - Why 1000. The rule acts only when the engine asks, so the value must lie above the distance at which the
+     engine starts to ask again (under 870 by this log). Between that distance and 1000 it changes nothing for a
+     stand that already holds; it only decides what the last answer of a new fight is.
+   - Where he still stands: farther than `fCornerNear` after three away points without a plan, at `fAwayFar` and
+     beyond, indoors without a door, and with the player in another space. He hides there as built. When the
+     player then walks up to him, the engine's next ask finds him cornered: he gets up once and fights.
+   - The home of `iEscapeStay` 2 comes before the cornered test: he is cornered only where the answer would be
+     "where he stands". `fCornerNear` 0 turns the rule off (the third build's answers). With `iEscapeStay` 0 there
+     is no stand and so no cornered man.
+   - The man whose escape runs is not changed and is never cornered by this rule: his place moves off as he runs,
+     and `fEscapeTry` calls his escape off when no place holds.
+
+3. The tries stay as built (Claude). Spending the three away points in 0.1 s is the engine's speed, not a fault of
+   the rule: the engine refused each point in its own pass. No time between tries and no second round of tries in
+   this build. If Arca's play shows men who stand or fight where they could plainly run, a second round of tries
+   at a later ask is the next thing to try; that comes back to the heavy lane as a wish, not as a fault.
+
+4. Known and accepted (Claude).
+   - A man who got away attacks the player again when the player comes within `fCornerNear` of him and he cannot
+     run. Item 9 of "After version 40's take, decided" ("a man who got away attacks the player while his record is
+     away") and item 8 of "After the second stopped run, decided" ("Arca sees him shoot at the character") count
+     from now only when that man has no "cornered" line in that fight before the attack.
+   - He fights until that fight ends, also when the player then runs from him.
+   - Farther than `fCornerNear` the stand may still start anew now and then: the Flee action waits at its place for
+     `fCombatFleeWaitTime` (30 s in the copy; F3, "After step 7b", item 3), and what follows the wait was not
+     read. If the planner asks again then, he says his line and gets up once every 30 s or so, 14 m or more from
+     the player. Not changed; the place lines of the play check show whether it happens.
+   - A man who stands between 1,000 and 6,000 units from the player still crouches in view of a player who looks
+     for him. That is the hiding of a man who got away, as decided on 2026-12-20, and it stays.
+
+5. The pass lines this adds, read off the log and the squad CSV, for the sitting and for the play check:
+   - (c1) no loop: no two place lines "where he stands" of one man in one fight less than 3 s apart;
+   - (c2) each "cornered" line names a distance under `fCornerNear`; after it that man has no place line with
+     "where he stands" in that fight, his verdict lines of that fight say "fight (a rival's escape: cornered)",
+     and his rows have `f10` 0 and no goal 2 (Flee) later than 2 s after the line;
+   - (c3) where the log has a later fight of his with the player: its first verdict is "give way (a rival's
+     escape)" again. Not staged.
+   Items 4 (a) and (b) of "After the second stopped run, decided" stand as they are for the rows with `f10` 3.
+
+6. The sitting after the build (Claude): one, short, the walk only, Arca at the keys. The far part passed in the
+   third build's sitting and its answers do not change. "Told" is read again at the kill, because the man is shot
+   anyway. Then "Version 41's play check" in needs-on.
+
+7. The number stays 41. The fourth build is told apart by the log's first line and the DLL's SHA-256. The release
+   is 0.41.0.
+
+8. What comes back to the heavy lane: (c1) fails at a distance above 2,000 units (a `fCornerNear` that large would
+   have men who got away attack from range); a cornered man does not fight (he stands idle, or the loop goes on
+   under another goal); Arca says the cornered man looks wrong; a fault. Not back: (c1) failing at a distance d of
+   at most 2,000 units. Then the middle lane sets `fCornerNear` to d plus 300, rounded up to the next 100, in the
+   INI of the profile and as the default (a build with both PASSED lines read), and the walk is done once more.
+
+9. Open as before, not part of this decision: the crouching Fiend or Viper (Arca's answer 1), F12, and the read of
+   the engine's Hide after the release ("After version 40's take, decided", item 1), which now has a second
+   question: what ends a Flee plan when the target comes near.
+
+##### Version 41, the fourth build: the cornered man (middle lane, Opus 5.5; from "After the stopped sitting, decided")
+
+With no man who stays out the fourth build does what the third does. With `[F10] fCornerNear` 0 it does what the
+third does in every case. No hook site is added or changed.
+
+1. `plugin/src/f10_math.h`.
+   - `EscapePlace`: a new input, the value of `fCornerNear`, and a new answer "cornered" (a refusal with a reason
+     of its own beside `kEscWhyIndoors` and its kin). It is given wherever the answer for the man who stays out
+     would be `kEscPlaceStands`, the player is in his space, his distance from the player is known and under the
+     value, and the value is above 0. The home of `iEscapeStay` 2 is tried first, as built.
+   - The man's record: a flag "cornered in this fight". A new function sets it together with the verdict 0, a new
+     reason (`WhyName`: "a rival's escape: cornered") and `gaveWay` false, in the way `RepoRefused` sets a verdict
+     at the flight place's call. `ManNewFight` clears it. `StaysOut` answers false for a cornered man, so
+     `EscapeHolds` and `F10View.staysOut` are false for him.
+   - `Decide`: a new override "cornered": verdict 0 with the new reason; after the script's 0 and the last stand,
+     before the escape.
+   Check, host tests: for the man who stays out with `fCornerNear` 1000: tries spent at 2,000 units: stands; at
+   999: cornered; at `fAwayFar` and beyond: stands; indoors without a door at 300: cornered; indoors or outdoors
+   with the player in another space: stands; a try still open at 300: the away point, not cornered; a door or a
+   usable home at 300: the door, the home. `iEscapeStay` 2 with a home that may stand in: the home; without one:
+   cornered. `fCornerNear` 0: the third build's answer in each row. `iEscapeStay` 0 and the man whose escape runs:
+   the answers as built in each row. The override's place in the order; `ManNewFight` clears the flag.
+2. `plugin/src/main.cpp`.
+   - `FleeAfter`, the block from `escFind`: the key's value goes into the place's input. On "cornered", behind the
+     lock and only when his record's state is this state, the new function is called; the call answers 0 as for
+     `escRefused` (the place left as the engine wrote it, `fplace` 8); his try is not moved.
+   - `F10Judge`: the override is read from his record's flag for this state. A cornered man gets no "keeps away"
+     line and no "judged as his gang" line. He is still not ranked, is no candidate and may not leave.
+   - The CSV's `f10` is 0 for him from the cornered ask on (it follows from `EscapeHolds`).
+   Check, stub cases beside (11h4), the staying original in a new fight with the player as target: (a) 2,000
+   units out: straight, +40, -40, his own position; the player set 400 units from him and the place asked again:
+   the call answers 0, his record's verdict is "fight" with the new reason, `fplace` 8, the ratio test's hook
+   answers 0 for him; his next verdict from `F10Judge` is "fight" with the new reason and the CSV's `f10` is 0;
+   (b) a new combat state after (a): "give way (a rival's escape)" and the straight point again; (c) the cornered
+   man is not ranked, starts no second escape and gets no second "got away" message; found dead, the `gone`
+   message as built; (d) a fight that starts 300 units from the player with three points refused: cornered at the
+   fourth ask; (e) `fCornerNear` 0: (11h4)'s answers in (a) and (d); (f) the man whose escape runs: (11h)
+   unchanged; (g) (11h4)'s cases (a) to (h) pass, with distances at or above 1,000 where they expect a stand.
+3. `plugin/src/config.h` and `plugin/NVCombat.ini`: `[F10] fCornerNear` (1000; 0 to 3000; 0 off), after
+   `iEscapeStay`, with a comment in plain words: a man who got away and cannot run fights when you come nearer to
+   him than this. The settings line names it. Check: the stub test of the INI's reading; the key at its default,
+   cut, and read.
+4. The log, under `[F10] bLog` or `[Rival] bLog`. One line per cornered man and fight, counted toward the escape
+   lines' limit: "f10 escape cornered: <ref> at frame F: where he would stand the player is N units from him
+   (fCornerNear C); he fights for the rest of this fight". The place line of that ask says "refused, cornered: no
+   place in this pass, he fights on". The verdict line names the new reason. The "f10 test" line ends with the
+   count "cornered N".
+5. `plugin/README.md`, "Version 41, the fourth build", in the section's form. `kVersion` stays 41. The third
+   build's DLL (SHA-256 starts EC9ACAEB308B340D) is kept as `plugin/build/prev/NVCombat.v41-third-build.dll`.
+   `plugin\build.cmd` from PowerShell, both PASSED lines read. `plugin/release/` is not changed before the publish
+   step.
+6. The install, MO2 and the game closed: as step 6 of "Version 41, the third build" (`install_mo2.py --no-tweaks`,
+   `--status` "same" for the DLL and both tables; no `--ini`, so `fCornerNear` is absent in the MO2 INI and reads
+   1000). No new backup. The three logs 1 for the sitting and 0 after it; the debug keys 0.
+7. The sitting: one, short, in the copy profile with the lab's character, Arca at the keys. Before it Arca gets
+   the steps in plain Turkish, one line each (no letter or code names); cue boxes go through Bash or a file.
+   - The stage (middle lane, by the console, no move): as it went in the third build's sitting: `V40a`, `tgm`,
+     000F104C killed, 0010A72F made to leave with `iDebugMake` 3 (000F1050 killed by the console first if it is
+     taken), then the wait for his got-away line that names the enable parent. After that line the console's
+     `save V41away`, so that a second try need not repeat the stage. Whether a load of `V41away` brings him back
+     as the man who keeps away is read at its first use (his "keeps away" line in the first new fight); if not,
+     the stage is repeated from `V40a`.
+   - The walk (Arca): Arca walks slowly and straight to the man without shooting and stops about five steps from
+     him; watches for 20 s; walks back about thirty steps and watches for 10 s; then shoots him dead. Written
+     down: what Arca saw, in Arca's words (does he get up once and attack, or crouch and get up again and again;
+     does he follow); the distance in the "cornered" line; the distance of the first ask after the stand; the
+     goals of his rows after the line.
+   - Passes when (c1) and (c2) of item 5 of "decided" hold, the log has the "found dead before his return" line
+     and the `gone` message, Arca saw the message, the exit line has 0 faults, there is no "SQUAD FAULT" and no
+     new crash file. If he ran and no stand was asked for near Arca (an away point held), the walk says nothing
+     about the rule: once more from `V41away`, Arca coming from another side.
+   A line fails: item 8 of "decided" says which lane; otherwise once more, then stop and hand to the heavy lane
+   with the log. The result goes after this section as "The sitting of the fourth build, done" (or "stopped"); the
+   logs to `reference/wildcard/f11/v41-fourth-build/`.
+8. Then step 8 of "Version 41, to build" (the play check's commands and texts), with item 4 of "After the second
+   stopped run, decided" and item 5 of "After the stopped sitting, decided" among the pass lines.
+
+Not to be touched: what "Version 41, to build", "Version 41, the second build" and "Version 41, the third build"
+list; the tries and their order; the places of a man who stands farther than `fCornerNear`; the man whose escape
+runs; `RatioTestAt`; `KeepsAway` and the first verdict's rule; the planner's goals; the values of `fEscapeRun`,
+`fEscapeAway`, `fAwayFar` and `iEscapeStay`; the record's end and the messages; the version 40 backup; Arca's
+saves other than the new `V41away`. If a step needs a change to a check above or to a rule of "decided": stop and
+hand back to the heavy lane.
+
+##### The sitting of the fourth build, done (2026-12-21, middle lane; step 7 of "Version 41, the fourth build")
+
+Passed: (c1) and (c2) of item 5 of "After the stopped sitting, decided" hold, the death is told, and Arca saw the man
+get up once and fight. Logs: `reference/wildcard/f11/v41-fourth-build/` (`NVCombat.log`, `NVCombat_squad.csv`, the
+console records of each step).
+
+- The build: the log's first line "NVCombat 41, built Dec 21 2026 15:22:31"; copy profile `[NoDelete] MU Hardcore
+  Performance`, started by `fnv_drive.py start`; `fCornerNear` absent in the MO2 INI, so 1000.
+- The stage, no move. `V40a` by the console (`wc_f3.py load`). The load ended with a box "Powder Ganger has died."
+  that held the game; the console could not open until Enter closed it. Then `tgm`, 000F104C killed. `iDebugMake` 3
+  at its second try took 0010A72F at once, 886 units out (327.7); 000F1050 was not taken and not killed. He got away
+  at 339.7 (3,584 units; Dobbs; "has the enable parent 0010A726; it is not put away and stays in the world") and went
+  home. Then `save V41away`. Before the walk the player was turned toward him (`wc_f3.py face`, about 7,270 units)
+  and the cue box came whole through Bash (one `MessageBoxEx` line, no "invalid command").
+- The walk (Arca). The new fight started at 520.9 with Arca 4,262 units out: the straight away point, then turns 0,
+  1 and 2 each "no Flee goal" within 0.1 s (frames 12176 to 12182, as in the third build), then "where he stands".
+  His rows from then: goal 2 (Flee). The next ask came at 541.5 with Arca 381 units from him: "f10 escape cornered:
+  0010A72F at frame 13410: where he would stand the player is 381 units from him (fCornerNear 1000)", the place line
+  "refused, cornered", the squad line "his home ... 360 from his target: too near his target ... (a rival's escape:
+  cornered)". The verdict at 541.95: "fight -> fight (a rival's escape: cornered)".
+  - (c1): one "where he stands" line in the fight; none after it. Passed.
+  - (c2): the distance 381 is under 1000; no "where he stands" line after the cornered line; his one verdict line of
+    that fight after it names the cornered reason; his 31 rows after it (541.5 to his death) have `f10` 0 and goal 14
+    in every row, no goal 2. Passed. The "f10 test" line ends with "cornered 1".
+  - The distance of the first ask after the stand: 381 units, the same ask as the cornered line (the third build's
+    first ask near Arca: 376).
+  - His distance from Arca in the rows after the line: 136 to 699 units (he followed as Arca backed off).
+  - (c3): no later fight of his. Not staged, as planned.
+- What Arca saw, in Arca's words (Turkish, translated): "I went up to him; he was crouching there again, but this
+  time when I came a bit nearer he attacked me with the knife in his hand. As you said, I ran back for a while; he
+  kept coming at me, followed me and kept attacking. Then I took him down with one shot to the leg."
+- Told: "found dead before his return (life state 1); the record ends" and `rival message: "The Powder Ganger who
+  got away from you is dead."` at 557.96, one line. Whether Arca saw the message on screen: asked after the
+  sitting, no answer yet.
+- The exit (Arca closed the game): "14710 camera frames, 0 faults"; "rival: 1 candidates, 1 escapes, 0 returns, 0
+  deaths ... 0 FAILED"; no "SQUAD FAULT"; no new file in `Crash Logs` (the newest is from 2026-12-14).
+- Another group's escape decision at 491.9 answered "no (fEscapeGap)": the gap after 0010A72F's escape, as built.
+- After the sitting: the three logs 0 with `nvc_ini.py`; `iDebugMake` and `fDebugReturnSeconds` 0. The copy's saves
+  now also hold `V41away` (a lab save, throwaway). Nothing committed.
+- Not on item 8's list, so nothing goes back to the heavy lane. Next: step 8 (below).
+
+##### The play check's commands (written by the middle lane on 2026-12-21, after the fourth build's sitting; step 8 of "Version 41, to build")
+
+The names, the rules and B1 to B8, E1, E3 and S1 to S6 are those of `docs/video-take-order.md`, with these
+changes. `<k>` is `v41` (folders `$D/ini/sitv41`, `$D/logs/sitv41-start<j>`); `L="$D/logs/sitv41-start<j>"`. No
+take is recorded, so `takes.md` gets no row; the crash folders' names (B7) go into the report. The report is
+`docs/v41-play-check-report.md`, in the form of `docs/v40-take-report.md`.
+
+The new pass lines are read by `tools/v41_play_check.py` (its test: `python tools/test_v41_play_check.py` prints
+`PASSED: 0 failed`; it reproduces the third build's loop as a (c1) failure and passes the fourth build's sitting).
+How it reads them, written down because the plugin has no line at every new combat state: a staying original is a
+man named by an "f10 escape keeps away" or "f10 escape judged as his gang" line, away from that line until his
+record ends or the game is loaded; his combat state starts with the keeps-away line, a verdict line "none -> ...",
+or a "judged as his gang" line after his cornered line; the CSV's rows are no guide (a group's rows can pause for
+tens of seconds in one fight). For item 4 (a) of "After the second stopped run, decided" the player moves in play:
+where the plain distance fails, the tool reads his own move (the distance from the player's place at the later row
+to his place at the first row, less his distance at the later row) and fails the line only when his own move
+brought him more than 200 units nearer (Claude: the line was written for a player who stands; the player's walk
+toward him is not the man's fault).
+
+- T1. B1, B2, B3. B4: the `DIFFERENCE` lines may name only `Death Counter.ini`; these files under
+  `\[NoDelete] MU NVCombat\NVSE\Plugins\`: `NVCombat.dll` (-> 95a3ee5a6c6904f9), `NVCombat.ini`
+  (-> b72d65c44aa1d4f7), `NVCombat_F10.txt` (-> 89087eb73dc28aa0), `NVCombat_Rivals.txt` (-> 80def7185a4737ee);
+  `profiles\[NoDelete] MU Hardcore Performance\modlist.txt` (-> cc2b1ee7c907bc8d); and the line that starts
+  `DIFFERENCE: needs_on_vs_copy:`. So 7 differences (the tweaks fragment is the frozen b0ae991b and not listed). On
+  2026-12-21 a line for `$P\archives.txt` was there too (MO2 filled it at 02:38): S3 first, then B4 again. Any other:
+  stop and hand up. B5 without the `vfs_winners.py` line; expected `b72d65c44aa1d4f7...`, `73e6df216a1d8681...`,
+  `df7b1395d7ea1b92...`. B7: the first command may print "No such file or directory" (Root Builder moves the game's
+  `Crash Logs` to `overwrite\Root` at the game's exit); the second printed `CrashLogger.2026-12-14-11-40-47.log` on
+  2026-12-21.
+- T2. In place of B6: `python tools/nvc_ini.py --mo2 "$M" set F10.bLog=1 Squad.bLog=1 Rival.bLog=1`; no other key
+  changes, so the play runs at the release's values. Then
+  `python tools/nvc_ini.py --mo2 "$M" show Squad | grep -E "^(bEnable|bFlank|bLog) "` prints `bEnable = 1`,
+  `bFlank = 1`, `bLog = 1`;
+  `python tools/nvc_ini.py --mo2 "$M" show F10 | grep -E "^(bNoGiveWay|bLog|sGiveWayKinds|fEscape|iEscape|fCorner)"`
+  prints `bLog = 1`, `bNoGiveWay = 1`, `sGiveWayKinds = civilian,brahmin,critter`, `fEscapeChance = 1`,
+  `fEscapeGap = 300`, `fEscapeTime = 60`, `iEscapeGroup = 3`, `fEscapeLosses = 0.33`, `fEscapeAway = 3500`,
+  `fEscapeRun = 3000`, `fEscapeTry = 6`, and no line for `iEscapeStay` or `fCornerNear` (absent: the defaults 1 and
+  1000, as the settings line of T4 shows);
+  `python tools/nvc_ini.py --mo2 "$M" show Rival | grep -E "^(bOn|bLog|iMax|fAwayFar|fDebugReturnSeconds|iDebugMake) "`
+  prints `bOn = 1`, `bLog = 1`, `iMax = 3`, `fAwayFar = 6000`, `fDebugReturnSeconds = 0`, `iDebugMake = 0`. Another
+  value: stop and report. B7. B8 is replaced by T3's text.
+- T3. Arca reads, then plays:
+
+  > Bu oturum senin her zamanki oyunun: yeni sürümü normal oynayışında deniyoruz. Kayıt (video) yok.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat ve istediğin
+  > kaydı yükle.
+  >
+  > En az 30 dakika oyna, içinde çete kavgaları olsun (Fiend'ler, Powder Ganger'lar, Great Khan'lar, Jackal'lar,
+  > Viper'lar gibi). Nereye gideceğin, ne yapacağın sana kalmış. Konsolda bir şey yazma (ölümsüzlük yok, ışınlanma
+  > yok), çünkü gerçek kavgaları görmek istiyoruz.
+  >
+  > Bilmen gereken tek şey: adam kaybeden bir gruptan bir adam kaçabilir; kaçıp kurtulduğunda ya da sonra
+  > öldüğünde ekranda bir mesaj çıkar.
+  >
+  > Oyunu kapatıp yeniden başlatmak istersen, yeniden başlatmadan önce bana söyle: her başlangıç, oyunun yazdığı
+  > günlük dosyalarını siler; önce onları kopyalıyorum.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma;
+  > Alt-Tab yapıp bana söyle.
+
+  A load screen that does not end: "The load that does not end" of the take order. Arca says a new start is
+  wanted: E1 with the start's `<j>` first, then Arca starts the game again.
+- T4. On "bitti" (and before each new start): E1 with `<j>` 1, 2 and so on, then for each start in the copy
+  `$L/NVCombat.log`:
+  - `head -1` starts with `NVCombat 41, built Dec 21 2026 15:22:31` (the fourth build). Another: stop and report;
+  - `grep -c -F "settings: F10 no flight (version 40): bNoGiveWay 1 (a full-mode man of confidence 1 to 3 never
+    gives way on the odds; only a rival's escape), sGiveWayKinds \"civilian,brahmin,critter\"; the weak man's
+    escape: iEscapeGroup 3, fEscapeLosses 0.33, fEscapeChance 1.00, fEscapeGap 300 s, fEscapeTime 60 s, fEscapeAway
+    3500 units, fEscapeRun 3000 units, fEscapeTry 6 s; iEscapeStay 1 (the man who stays out: where he stands when
+    far or after three away points); fCornerNear 1000 units (where he would stand nearer to the player, he is
+    cornered and fights)" "$L/NVCombat.log"` (one line, without the line breaks here) is 1 or more;
+  - `grep -c "rival: ready"` is 1 or more; `grep "exit message"` prints "exit message 1: N camera frames, 0
+    faults, player FOV field ..." (F above 0: into the report, as E2);
+  - gang men were fought: `grep -oE "\] f10: [0-9A-F]+ \([a-z_]+" "$L/NVCombat.log" | sed -E 's/.*\(//' | sort | uniq -c | sort -rn | head -8`
+    names at least one gang kind (fiend, powder_ganger, khan, jackal, viper, raider and the like). If no start
+    has one: the play check does not count yet; Arca is told so and plays another time.
+  E3.
+- T5. The pass lines of item 3, for each start, with
+  `T=$(grep "state reset (game loaded)" "$L/NVCombat.log" | head -1 | sed -E 's/^\[ *([0-9.]+)\].*/\1/')`:
+  - `grep -E -- "-> give way \(the odds\)" "$L/NVCombat.log" | grep -v -E "\] f10: [0-9A-F]+ \((civilian|brahmin|critter), " | grep -v -E "; confidence 0[ ,]" | wc -l`
+    prints 0. Above 0: the first three such lines go into the report; it fails.
+  - `python tools/v40_first_run.py "$L/NVCombat.log" "$L/NVCombat_squad.csv" --since $T --take` (the whole output
+    into the report; its line "the first run's line (step 9)" is not a pass line here). It passes when it prints
+    `yes lines against the rules: 0` and `overlaps 0; escapes without an end line 0`. One escape without an end
+    line passes only when the exit message comes less than 60 s after the last start (the report says so). Its
+    `decisions N` lines over all starts: with N under 3 in all, the check does not count yet, Arca is told so and
+    plays on another time.
+  - `python tools/v41_play_check.py "$L/NVCombat.log" "$L/NVCombat_squad.csv" --since $T` (the whole output into
+    the report). It passes when its last line is `version 41's new lines: PASS`. Its lines, for the report:
+    `verdicts: ... against the rule: 0` is the first new line of item 3; `(a) ...` and `(b) ...` are item 4 of
+    "After the second stopped run, decided"; `(c1)`, `(c2)` and `(c3)` are item 5 of "After the stopped sitting,
+    decided". With `staying originals: none` in every start the new lines were not read (no man got away and
+    stayed in the world, or none was met again): the report says "not read", never "passed", and Arca is asked
+    whether to play on another time; it does not stop the check. Its first line names a limit (600 verdict lines,
+    400 escape lines): the lines are read only to the time it names; the report says so.
+  - `grep -c -E "rival FAILED|SQUAD FAULT" "$L/NVCombat.log"` prints 0. Above 0: stop and report the lines.
+  - E3 found no new crash file.
+- T6. The numbers for the report, without a pass line:
+  - T5's output of `tools/v40_first_run.py` (the decisions by answer and reason, the escapes by end, each escape's
+    seconds and distances);
+  - T5's output of `tools/v41_play_check.py` after the pass lines: each staying original's rows with `f10` 3 and
+    their seconds, his nearest and last distance and his place lines by kind; the records' ends; the rival
+    messages; the HideFromTarget rows under "fight" as a share of the fight rows;
+  - `python tools/f10_flee_count.py "$L/NVCombat_squad.csv" $T --actors` (the whole output, beside version 40's take
+    in `docs/v40-take-report.md`: Flee 548 rows, 2.7 %; HideFromTarget under "fight" 1,925 rows of 47 actors,
+    10.8 % of the fight rows; version 39's 12.9 %, version 38's 11.6 %);
+  - `grep "rivals' escapes started" "$L/NVCombat.log" | tail -1 | sed -E 's/.*(rivals. escapes started)/\1/'`
+    (it ends with `cornered N`);
+  - `grep -E "f10 escape cornered|returns \(|found dead before|is forgotten" "$L/NVCombat.log"`.
+- T7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. Bir adamın senden kaçıp kurtulduğunu söyleyen bir mesaj geldi mi? Geldiyse ardından ne oldu: o adamı
+  >    yeniden gördün mü, sana yeniden saldırdı mı, öldüğünü söyleyen bir mesaj geldi mi, geri döndü mü? (Bu sürüm
+  >    kaçan adamın sonrasını değiştirdi: uzak duruyor, ölünce haber veriliyor.)
+  > 2. Gözünün önünde kaçan bir adam oldu mu; koşuşu ve gözden kayboluşu doğal göründü mü? (Kaçışın kendisi
+  >    değişmedi; ama oyunda gözle görülmesini istiyoruz.)
+  > 3. Kaçmış bir adamın yanına gittin mi? Gittiysen ne yaptı: kaçtı mı, çömeldi mi, sana saldırdı mı; doğru
+  >    göründü mü? (Geçen denemede yakınına gelince ayağa kalkıp saldırmasını sağladık.)
+  > 4. Bir yerde çömelip bekleyen bir düşman gördün mü? Gördüysen yakında mıydı uzakta mı, kavganın başında mı
+  >    ortasında mı? (Kaçan adam saklanırken çömelir; başka çömelen düşmanları ondan ayırmak istiyorum.)
+  > 5. Kaçışlar sana çok sık mı geldi, çok seyrek mi, yoksa yerinde mi? (Sıklığı senin hissine göre ayarlıyoruz.)
+  > 6. Saçma gelen, garip duran bir şey oldu mu?
+  > 7. Bu sürüm kalsın ve yayınlayalım mı? (Evet dersen yeni sürümü hazırlarım; hayır dersen bir önceki sürüme
+  >    dönerim.)
+
+- T8. S1. S2 (B5's copy of the INI has the three logs at 0 and is the release's INI, so putting it back ends the
+  check's keys). S3, S4 (T1's expected answer), S5, S6.
+- T9. The verdict.
+  - T5 passed (or its new lines "not read"), and Arca's yes to question 7: the report goes to the middle lane for
+    the new freeze and release 0.41.0 (`docs/publish-order.md`, `docs/release-plan.md`). Arca's word in question 5
+    is set by item 5 of "After version 40's take, decided" at the release (too often: `fEscapeChance` 0.5 and
+    `fEscapeGap` 600; too rare: `iEscapeGroup` 2).
+  - To the heavy lane (item 9 of "After version 40's take, decided", item 8 of "After the stopped sitting,
+    decided"): Arca saw a man who got away attack while his record was away, and the log has no "cornered" line
+    of his in that fight before it; Arca says the messages, the far crouch or the cornered man look wrong; the
+    tool's (c1) fails at a distance above 2,000 units; a cornered man did not fight ((c2) fails on a row or a
+    verdict). (c1) failing at 2,000 units or less goes to the middle lane (`fCornerNear` by item 8 of that
+    section).
+  - Any other failed pass line, a crash or freeze, a "FAILED" or "SQUAD FAULT" line: stop and report to the middle
+    lane (item 7 of the play check).
+  - Without Arca's yes: MO2 and the game closed,
+    `B="C:/Modlists/_backup/20261221-nvcombat-v40-needs-on"; cp -p "$B/NVSE/Plugins/NVCombat.dll" "$B/NVSE/Plugins/NVCombat.ini" "$B/NVSE/Plugins/NVCombat_F10.txt" "$B/NVSE/Plugins/NVCombat_Rivals.txt" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/" && cp -p "$B/NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini" "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/tweaks/inis/"`,
+    then `(cd "$M/mods/[NoDelete] MU NVCombat" && sha256sum NVSE/Plugins/NVCombat.dll NVSE/Plugins/NVCombat.ini NVSE/Plugins/NVCombat_F10.txt NVSE/Plugins/NVCombat_Rivals.txt NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini)`
+    prints the values of `C:/Modlists/_backup/20261221-nvcombat-v40-needs-on.sha256.txt` for those five files
+    (61f3d4d6..., dd75c682..., 89087eb7..., 8c82a7a0..., b0ae991b...), and the report goes to the heavy lane.
+
+#### Version 42, to build: the wider rivals (middle lane, Opus 5.5; called version 40 until the morning of 2026-12-20 and version 41 until that evening; after the release that holds version 41; from "Decided", item 4)
+
+Version 42 with the table of version 41 and `[Rival] bOnSight` 0 does what version 41 does, except the record's
+version and the escort rule of step 4. Defaults: `bOnSight` 0 as built, 1 in needs-on and the release;
+`iEscorts1` to `iEscorts3` 2, 3, 3; `iEscortsFaction1` to `iEscortsFaction3` 4, 5, 5.
+
+1. The read, before any build, in the copy profile with the lab's tools and the console only. Three men: a Fiend;
+   a member of a faction that is hostile to the lab's character; a member of a friendly faction after the player
+   has hit him. For each, with the man as the calling reference, before the fight and in it: `GetShouldAttack
+   player` and `GetFactionRelation player`. Both names are from memory (`GetShouldAttack` is named once in this
+   plan, in the aim assist's part, as not checked); they are looked up in the GECK's function list or xNVSE's
+   source first. How the lab makes a faction hostile is the middle lane's (the reputation's console commands, or
+   a copy of a save in which one is). Wanted: one function that says yes for the first two men and no for the
+   third, in the fight as well as before it. None does: stop and hand back to the heavy lane; the bands with a
+   reputation then stay out of the table.
+2. The on-sight test, `[Rival] bOnSight`. A third compiled script function (as the spawn and the count are): the
+   man in, step 1's answer out. `RivalTick` asks it on the main thread once per man and fight for the men kept in
+   `g_judged`, and keeps the answer by reference and combat state in the copy behind the squad lock (F11,
+   "Decided", item 3, "Threads"). With `bOnSight` 1 an escape starts, and a candidate is noted, only for a man
+   with a yes for this fight; no answer yet counts as no. Check, stub tests: yes, no and no answer; a new fight
+   asks again; the function not compiled turns the wider bands off with one "rival: OFF" line and leaves the six
+   gang bands as in version 41.
+3. The party of six. `kPartyMax` 4 -> 6, `kLeftovers` 16 -> 24 (Claude). The co-save record is version 2; the
+   reader takes version 1 (four party references per slot, 16 leftovers) and version 2; the writer writes 2. A
+   save of version 42 read by version 41, 40, 39 or 38 loses its rivals and nothing else, as the reader there drops a
+   record of another version; the README says so. The table's `B` line gets a class, `g` or `f`; a table
+   without it reads every band as `g`. Escorts by rank: `iEscorts1` to `iEscorts3` for `g` bands,
+   `iEscortsFaction1` to `iEscortsFaction3` for `f` bands. The members take trail points from the rival's point
+   back, one each; when the points within `fSpawnMax` run out, the members left share the last point, each 120
+   units to the side of the one before. Nobody is placed beyond `fSpawnMax`. Check: host tests for both record
+   versions (a version 1 record read and written back as 2 keeps every field), the escort counts by class and
+   rank, the points for a trail with one, three and six points in range.
+4. From F7, "Open after 0.38.0", item 1, steps 1 and 2: the read of what the spawn returns for a base whose
+   traits come from a leveled list, then the rule (accept by the field that names the asked base, or leave such
+   bases out of the `E` lines). The NCR's and the Legion's bases use such templates often, so this step comes
+   before the table of step 5 is installed.
+5. The table. `reference/wildcard/f7/rivals_src.txt` gets the `G` lines of "Decided", item 4, one band per
+   faction (the kinds of one army or order share a band; Claude), each with its class and a word for the
+   messages whose article fits the text; `N` lines for each new band, at least 12 names for men and 8 for women
+   where the roster has bases in use of that sex, in the band's style (Latin for the Legion, tribal for Zion's
+   tribes); `tools/f7_table.py` takes a `G` line for every full name of a kind. Check: the tool's run lists the
+   `E` lines per band and the bases the guards kept out; a band without names for a sex it has bases of is an
+   error.
+6. `plugin/README.md`, "Version 42"; `kVersion` 42; the build with both PASSED lines; the install as in version
+   39's step 11, with the version 41 files copied first.
+7. The take, written by the middle lane after the build: in the copy, one forced return for a gang band and one
+   for a faction band (`fDebugReturnSeconds`), each with its party's size, "escorts N of N" and no FAILED line;
+   one man of a friendly faction hit by the player who gets no escape and no candidate line. Then Arca's play in
+   needs-on; the questions: did the parties' sizes feel right, did a rival of a faction come that should not
+   have.
+
+Not to be touched: as in version 41, without the co-save record's version, which this version changes as step 3
+says. The return's gates (F7, "The design", item 6) do not change here; they wait for the heavy lane (item 5 of
+"Decided").
+
+### F12. The shooter on the compass
+
+Asked for by Arca on 2026-12-20 (`docs/v40-take-report.md`, "New request from Arca"): an enemy who has seen the
+player and shoots should show as a red mark on the compass from that moment, because with the widened NPC sight
+Arca sometimes cannot find the shooter for a long time. Arca also asked whether a mod switches the marks off or
+whether marks go against the game's nature.
+
+#### Decided (2026-12-20, heavy lane, Fable 5.2; read in needs-on's mod list and its Stewie's Tweaks files, Stewie's readme, F8's sections, `plugin/README.md` "Version 29", `MODLOG.md` of 2026-12-08; nothing measured; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test.
+
+1. No mod switches the marks off in needs-on. The list does hide them (`bHideEnemyMarkers = 1` in `FNV Wild Card
+   Hardcore INI Tweaks` and in Sweet Config Prescriptions, whose author calls the ticks unimmersive), and our own
+   files have overruled that since 2026-12-08, on Arca's ask of that day: `[NoDelete] MU Settings`,
+   `SweetStewie.ini` with `bHideEnemyMarkers = 0`, and `MU_Compass.ini` with `bHostilesUseNeutralColorOnCompass =
+   0` and `[Compass] bShowFiringEnemies = 1`. Both files win in needs-on's list.
+2. `bShowFiringEnemies` most likely does nothing there. Stewie's readme lists it as an option of
+   `bHideEnemyMarkers` ("show enemies who are currently firing their weapon"), and that tweak is 0 in needs-on
+   (Claude's reading of the readme; not tried).
+3. The gap is our own. The game marks an enemy when the player's own detection of him passes
+   `fPlayerDetectActorValue` (-30); F8, "After measurement session 1", item 5, found that call (0x96C5B6), and
+   that it feeds the compass is from memory, 0x966F20 not read. `[Sight]` lets NPCs see 5 times farther by day
+   and 2 times at night, and leaves the player's own look as it was: `bPlayerLooks = 0`, set on 2026-12-03
+   because nobody had asked for more marks. So by day an enemy sees the player at up to about 115 m while the
+   player's character detects him at the old range (about 23 m for a looker of Perception 6 and a still, silent
+   target, by F8's measurement; the player's own range was not measured). It does not go against the game's
+   nature: the game's rule is the same sense both ways, and we widened one way.
+4. Three values of the list still act on the marks in needs-on: `bNoCompassPipsIfNotInDanger = 1` (marks only
+   in [DANGER]; it fits the ask), `bCompassNPCDistanceBasedAlpha = 1` (marks fade with distance by
+   `fSneakMaxDistance`, 3066 here, and `fSneakExteriorDistanceMult`; if the fade ends at 3066 times 2, a mark at
+   88 m or more is not seen and one at 60 m is faint; the fade's formula was not read) and
+   `iHUDMaxCompassNPCTicks = 0` (what 0 does was not read). Which compass needs-on draws, the engine's or
+   M.U.X.'s own strip from `GetCompassTargets`, was not checked; both start from the engine's list.
+5. Decided: no new code first. `[Sight] bPlayerLooks = 1` gives the player's own look the same multiplier, so
+   the character detects an enemy about as far as that enemy can see the player. With the list's [DANGER] rule
+   the marks then show while an enemy is on to the player, which is Arca's "from the moment he sees me". It is
+   wider than Arca's words: every enemy the character detects while in danger, not only the one who shoots
+   (Claude; Arca judges it in play).
+6. The measurement, before needs-on changes (middle lane; the copy, the lab's character, a lab save with gang
+   men outdoors by day; no build). It may share the sitting of version 41's first run, as game starts of its
+   own after that run has passed. `[Sight] bLog = 1`.
+   - M1, `bPlayerLooks = 0`: a hostile gun man fires at the character from 3,000 to 5,000 units. Read: the
+     sight log's rows with the player as the looker for that man, his value against -30; a still of the HUD.
+     Expected: the value under -30 and no mark.
+   - M2, `bPlayerLooks = 1`: the same. Expected: the value above -30 and a red mark.
+   - M3, only when M2 has the value above -30 and a mark that is missing or faint: M2 again with
+     `bCompassNPCDistanceBasedAlpha = 0` in the copy's `MU_Compass.ini`.
+   - Also written down in M2, without a pass line: anything else that changes with the wider look (the sneak
+     label, V.A.T.S., a companion's behaviour).
+   - Passes when in M2 or M3 the shooter at 3,000 units or more has a red mark that is plain in the still.
+     Then needs-on gets `Sight.bPlayerLooks=1` (and M3's key in `MU_Compass.ini` only with Arca's yes, because
+     it is a value of the list; a comment as the 2026-12-08 change has), and Arca judges it in play.
+   - Fails (the value is above -30 and no mark shows with the fade off): back to the heavy lane with the rows
+     and stills. The candidates then: Stewie's `bHideEnemyMarkers = 1` with `bShowFiringEnemies = 1`, which
+     shows only enemies who fire and hides every other mark, so it needs Arca's word; or a mark made by the
+     plugin, which needs 0x966F20 read first.
+7. Order: after version 41's first run. It does not hold up release 0.41.0; whether the release's INI carries
+   `bPlayerLooks = 1` is decided after Arca's play.
 
 ## L1. Far objects that vanish and come back when the camera turns
 

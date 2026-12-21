@@ -88,6 +88,13 @@ const UInt32 kRefPos = 0x30;                       // float[3]
 const UInt32 kRefScale = 0x3C;                     // float: the reference's own scale; SetScale writes it
 const UInt32 kActorProcess = 0x68;                 // BaseProcess*
 const UInt32 kActorLifeState = 0x108;              // UInt32, 0 = alive
+// Version 39 (F7, "Open after 0.38.0", item 2, step 1): the killer Actor::Kill (0x89D900) stores, its first argument
+// (Actor*, or the commander 0x8D8520 gives for it), at 0x89E79F (also 0x89DAAC on the queued path, 0x89F33E for the
+// player). Read in the game's image, 2026-12-19. An actor of the base: its TESFullName is at +0xD0 in TESNPC and in
+// TESCreature (the classes' RTTI base descriptors; ActorValueOwner at +0x100 there is kBaseAvComponent), the name a
+// BSString at its +4 (char* first).
+const UInt32 kActorKiller = 0xC0;
+const UInt32 kBaseFullName = 0xD0 + 4;
 const UInt32 kPcThird = 0x64A;                     // byte: third person
 const UInt32 kPc64B = 0x64B;
 const UInt32 kPcWantThird = 0x64C;                 // byte: the view the engine is moving to

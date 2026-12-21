@@ -294,6 +294,13 @@ def main():
         check("needs-on differs" not in txt and f"{NL} lines differ" in txt
               and f"not counted: copy line 2 -{MS}" in txt,
               f"the copy's disabled MU Modern Settings line is named, not counted: {txt.strip()[-300:]}")
+        # 2026-12-20: MO2 wrote the shop fix's disabled line into the copy's file too
+        w(cm, keep_c.replace(hdr, hdr + "-" + ff.SHOP_FIX + "\n"))
+        rc, txt = run(["make", "--out", str(d / "freeze_m6")] + common)
+        check("needs-on differs" not in txt and f"{NL} lines differ" in txt
+              and f"not counted: copy line 2 -{ff.SHOP_FIX}" in txt
+              and f"(no line in the copy) -> +{ff.SHOP_FIX}" in txt,
+              f"the copy's disabled shop fix line is named, not counted: {txt.strip()[-300:]}")
         w(cm, keep_c)
         # Part 3 item 3: without the enabled line, or with a step's line as in the copy
         w(qm, keep_q.replace(f"+{MS}\n", ""))

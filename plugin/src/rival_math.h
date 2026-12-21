@@ -31,11 +31,13 @@ const double kTravelEvery = 10.0, kEngageEvery = 5.0, kHuntLogEvery = 10.0, kLin
 
 // ---- the table
 
+// Version 41: kTxtGone, the original who stayed in the world is found dead before the return (F11, "After version 40's take,
+// decided", item 4).
 enum TextKey { kTxtEscape = 0, kTxtReturn, kTxtReturnParty, kTxtReturnAgain, kTxtReturnAgainParty, kTxtAgain, kTxtDead,
-	kTextCount };
+	kTxtGone, kTextCount };
 inline const char* TextKeyName(int k) {
 	static const char* const names[] = { "escape", "return", "return_party", "return_again", "return_again_party", "again",
-		"dead" };
+		"dead", "gone" };
 	return k >= 0 && k < kTextCount ? names[k] : "?";
 }
 inline int TextKeyOf(const char* s) {
@@ -370,11 +372,15 @@ inline bool OutOfView(const float* eye, float lookHeading, const float* p, float
 	return std::fabs(off) > angleDeg * 3.14159265f / 180.f;
 }
 
-enum Away { kStay = 0, kAwayGone = 1, kAwaySpace = 2, kAwayFar = 3, kAwayQuiet = 4, kAwayDead = 5, kAwayDebug = 6 };
+// Version 40: kAwayEscape, the fourth way, only for the man whose rival's escape runs (f10_math.h, EscapeGotAway); AwayCheck
+// keeps its three ways for every candidate.
+enum Away { kStay = 0, kAwayGone = 1, kAwaySpace = 2, kAwayFar = 3, kAwayQuiet = 4, kAwayDead = 5, kAwayDebug = 6,
+	kAwayEscape = 7 };
 inline const char* AwayName(int a) {
 	static const char* const names[] = { "not yet", "not in memory", "in another space than the player",
-		"farther than fAwayFar", "out of view, beyond fAwayNear, the fight quiet", "dead", "debug" };
-	return a >= 0 && a <= 6 ? names[a] : "?";
+		"farther than fAwayFar", "out of view, beyond fAwayNear, the fight quiet", "dead", "debug",
+		"out of view, beyond fEscapeAway (a rival's escape)" };
+	return a >= 0 && a <= 7 ? names[a] : "?";
 }
 struct AwayIn { bool inMemory, dead, sameSpace, quiet, outOfView; float dist; };
 // The candidate got away (kAwayGone to kAwayQuiet), is dead (kAwayDead: the candidate ends), or not yet (kStay).

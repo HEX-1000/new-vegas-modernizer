@@ -95,7 +95,10 @@ MODERN_OFF = tuple("-" + m for m in MODERN_MODS)
 # taken out of both files and named, as the Modern mods' lines are (original_vs_backup counts it as a disabled MU
 # line, and list_touched leaves out every MU folder).
 MODERN_SETTINGS = "[NoDelete] MU Modern Settings"
-MO2_ADDED_OFF = MODERN_OFF + ("-" + MODERN_SETTINGS,)
+# The shop fix's disabled line: MO2 wrote it into the copy's modlist.txt when the copy was opened on 2026-12-20
+# (MODLOG.md, version 40's first run). Taken out and named the same way; the needs-on file's enabled line stays a row
+# with no copy line.
+MO2_ADDED_OFF = MODERN_OFF + ("-" + MODERN_SETTINGS, "-" + SHOP_FIX)
 # docs/modern-into-needs-on.md, Part 3 item 3: the steps that passed in the trial (t1, t3 and t4, the user's choice of
 # 2026-12-15) stand in the needs-on profile, applied by tools/trial_profile.py, whose STEPS name their lines. Each
 # "on" mod is '-' in the copy and '+' in needs-on, each "off" mod the other way round; t1's line of MU Modern Settings

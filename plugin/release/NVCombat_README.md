@@ -1,9 +1,9 @@
-# NVCombat 0.38.0
+# NVCombat 0.41.0
 
 An xNVSE plugin (one DLL) for Fallout: New Vegas 1.4.0.525. It adds an over-the-shoulder third-person camera with
-an aim camera, movement with weight and turning, NPC group tactics and a flight decision, NPC sight by light,
-rivals who come back, a rumble filter for the pad, and a guard against one load crash. Every part has its own
-switch in `NVCombat.ini`.
+an aim camera, movement with weight and turning, NPC group tactics, fighters who fight to the end, NPC sight by
+light, rivals who come back, a rumble filter for the pad, and a guard against one load crash. Every part has its
+own switch in `NVCombat.ini`.
 
 Source, designs and the full work log: https://github.com/HEX-1000/new-vegas-modernizer (the `plugin` folder).
 
@@ -14,14 +14,33 @@ has not been run without that list. By its source it needs only the game at 1.4.
 that also use another mod say so. If you run it in another setup, `NVCombat.log` (below) shows what it found and
 what it patched; a report with that log helps.
 
-## Changes in 0.38.0
+## Changes in 0.41.0
 
-- Rivals no longer depend on Stewie's Tweaks. Version 37 (0.37.0) started the rival part only when the first 16
-  bytes of the game's function at 0x4839C0 were the code that Stewie's Tweaks writes there with `[Inlines] bMisc =
-  1`, as in the author's list. In any other game the rivals stayed off and `NVCombat.log` said "rival: OFF (the
-  game's form lookup (0x4839C0) does not start as read)". NVCombat never calls that function, so version 38 only
-  logs which code it found ("rival: the form lookup's bytes are ... (not called, not a condition)").
-- Nothing else changed. The INI, both tables and the Stewie's Tweaks fragment are the files of 0.37.0.
+The DLL is version 41 (versions 39 and 40 were not released on their own). The changes are in `[F10]` and
+`[Rival]`; the other sections are as in 0.38.0.
+
+- Fighters no longer run from a fight because the odds are against them (`[F10] bNoGiveWay = 1`). In 0.38.0 many
+  enemies broke off and fled before they had been hit. Now a fighting man fights to the end; badly hurt, he moves to
+  cover or to an ally near him and fights on from there. Civilians, brahmin and critters (`sGiveWayKinds`) and
+  Cowardly men still run, as does a man whose script tells him to.
+- The weak man's escape. When a gang that had at least three men has lost a third of them and still has two or
+  more, its weakest man (the poorest weapon, armour and health) may break off. He runs through a door, to his home
+  if it is far from you, or to a point 3000 units beyond him. Once he is out of your view and 3500 units away he
+  got away: "A {kind} got away from you. This is not over." and he becomes a rival who comes back. One escape at a
+  time, at least 300 seconds apart (`fEscapeChance`, `fEscapeGap` and the keys after them).
+- A man who got away but stays in the world (a placed man the game will not remove alone) keeps away from you
+  until his rival returns: in every fight with you or your companions he goes to his place and waits there. If you
+  come within 1000 units of him and he has nowhere to run, he fights (`iEscapeStay`, `fCornerNear`).
+- If such a man dies before his return, a message says so: "The {kind} who got away from you is dead."
+  (`NVCombat_Rivals.txt`, the `gone` line).
+- Rivals return sooner: a quarter of a game day to three game days after the escape (two to four before), and half
+  a game day between two returns (one before).
+- Fixed: an escort of a returning rival whose placement the plugin refused stayed in the world; it is now disabled
+  and removed.
+- The save's rival record is unchanged, so saves made with 0.38.0 load as before.
+
+0.38.0 made the rivals independent of Stewie's Tweaks: version 37 started them only when the game's function at
+0x4839C0 held the code Stewie's Tweaks writes there with `[Inlines] bMisc = 1`.
 
 ## Players of FNV Wild Card 5.8
 
@@ -69,20 +88,22 @@ most values can be tuned while the game runs. Set a section's `bEnable` (or `bOn
   knockdown the view stays where it was.
 - `[Squad]`: the game has group tactics (fall back, advance, flank) that it never runs; this lets them run. A
   group flanks before it advances; you may get a message when a flank starts (Perception 7, Survival 50 or
-  Intelligence 8). Outnumbered men flee home, remember a lost fight, and take up the fight again from where
-  they fled. A fight a quest script starts is left to the game until the first hit.
+  Intelligence 8). Men who flee go home, remember a lost fight, and take up the fight again from where they
+  fled. A fight a quest script starts is left to the game until the first hit.
 - `[F10]`: the flight decision. Each NPC weighs his side against the enemies he knows, with an error set by his
-  Perception, Intelligence and level, and a nerve set by his kind and confidence; he gives way when the odds are
-  too poor. Robots and turrets always fight. The kinds come from `NVCombat_F10.txt`.
+  Perception, Intelligence and level, and a nerve set by his kind and confidence. With `bNoGiveWay` 1 only
+  civilians, brahmin, critters and Cowardly men give way when the odds are too poor; fighters fight on, and badly
+  hurt they move to cover or an ally. The weak man's escape (see "Changes in 0.41.0") is the one way a fighter
+  breaks off. Robots and turrets always fight. The kinds come from `NVCombat_F10.txt`.
 - `[Sight]`: an NPC outdoors who has you in his line of sight sees you from further away: 5 times the game's
   range in full daylight, 2 times in the dark, a straight line between. Hearing and interiors stay as the game
   has them.
 - `[Rumble]`: pad rumble by kind. Hits, blocks, explosions, melee and lock picking rumble at 1.5 times the
   game's strength; the rumble of each shot, of scripts and of other plugins is dropped; your death rumbles. The
   game's own Rumble setting must be on.
-- `[Rival]`: a nameless gang man who gave way to you and got away comes back two to four game days later along
-  your trail, with a name, a better weapon and one to three men; at his third return he does not run. Names,
-  weapons and texts come from `NVCombat_Rivals.txt`. Needs `[Squad]` and `[F10]`.
+- `[Rival]`: a nameless gang man who got away from you in his escape comes back a quarter of a game day to three
+  game days later along your trail, with a name, a better weapon and one to three men; at his third return he
+  does not run. Names, weapons and texts come from `NVCombat_Rivals.txt`. Needs `[Squad]` and `[F10]`.
 - `[Fix] bSet3DGuard`: a guard against a crash at a save's load that the author's list met (the game wrote a
   reference's address past the end of a plain node).
 

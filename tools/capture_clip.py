@@ -221,13 +221,29 @@ def cmd_check(a):
     print("probe", json.dumps(s))
     ff = ffmpeg_win()
     w, h = 160, 90
-    raw = subprocess.run([ff, "-v", "error", "-i", a.video, "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
-                         capture_output=True, check=True).stdout
-    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, h, w).astype(np.int16)
-    diff = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
-    # A frame the capture did not get is filled in by the fps filter as an exact copy, which decodes
-    # identical. A still scene still differs a little from frame to frame, so only diff == 0 counts.
-    repeat = diff == 0
+    # Read in blocks of frames: a whole 15-minute take at once took several GB and was killed for low memory
+    # (sitting 1, 2026-12-17).
+    proc = subprocess.Popen([ff, "-v", "error", "-i", a.video, "-vf", f"scale={w}:{h},format=gray",
+                             "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    fsize, block = w * h, 600
+    parts, prev, n = [], None, 0
+    while True:
+        raw = proc.stdout.read(fsize * block)
+        if not raw:
+            break
+        frames = np.frombuffer(raw[:len(raw) // fsize * fsize], dtype=np.uint8).reshape(-1, h, w).astype(np.int16)
+        n += len(frames)
+        if prev is not None:
+            frames = np.concatenate([prev, frames])
+        # A frame the capture did not get is filled in by the fps filter as an exact copy, which decodes
+        # identical. A still scene still differs a little from frame to frame, so only diff == 0 counts.
+        if len(frames) > 1:
+            parts.append(np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2)) == 0)
+        prev = frames[-1:]
+    if proc.wait() != 0:
+        raise subprocess.CalledProcessError(proc.returncode, ff)
+    repeat = np.concatenate(parts) if parts else np.zeros(0, dtype=bool)
+    frames = range(n)
     run = longest = 0
     for r in repeat:
         run = run + 1 if r else 0
