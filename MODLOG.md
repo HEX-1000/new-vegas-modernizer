@@ -13179,4 +13179,27 @@ After Arca's yes on the zip's file list and the texts (publish-order D 3), and A
   carried over to the new file; the six changelog lines; summary and description edited to the draft's changed parts.
 - Checked on the page (logged in): version 0.41.0, summary, the changelog on the Logs tab. The virus scan was still
   running, so "Safe to use" is not checked yet. Not checked logged out.
+- Later the same day: Arca saw "Safe to use" on the page. The 14 deleted files under `docs/` were restored from the
+  repository (`git restore`): release texts name some of them as sources.
 - Next: the heavy lane (`.claude/handoffs/20261221-middle-to-heavy-after-041-prep.md`).
+
+### 2026-12-21, after release 0.41.0: F13 opened and the order decided (heavy lane, Fable 5.2)
+
+- Read: the handoff, `docs/behaviour-package-idea.md`, the play check's report, log and squad CSV, the squad CSVs of
+  the seven play starts since 2026-12-17, F3's, F10's, F11's and F12's sections. Nothing built or installed, the game
+  not started. Scripts and outputs: `reference/wildcard/f13/decided/`.
+- Found: in Arca's plays with versions 40 and 41, 32 of 41 melee Fiends who went for the player never came within
+  300 units of him, and 33 ended their rows at full health on the way. In seven play starts the flank role had a
+  Flank plan in 100 of 7,859 rows (0 of 1,074 in the play check). No log of versions 39 to 41 has a rival's return
+  (eight logs).
+- Decided (`docs/feature-plan.md`, F13, "Decided"): behaviour by weapon and role is F13, built as rules through the
+  engine's planner, with no model in the game. Three parts: the charge and the far shot; roles that are carried
+  out; values by kind. First a study by the middle lane (three counts on the logs, six reads in the exe), then
+  the heavy lane's design. F13's first build is version 42; the wider rivals come after it and get their number
+  then.
+- F12: the lab measurement is replaced by one play of Arca's in needs-on with `Sight.bPlayerLooks=1`, which also
+  reads the first return since version 39 (F12, "The measurement, moved into Arca's play").
+- The play check stands at 20 minutes: 11 decisions, and no return was due before minute 46. The Fiend who
+  crouched before his death is Rot's original at "where he stands", 1,052 to 1,778 units from Arca at the engine's
+  asks, beyond `fCornerNear`: as built, nothing changes.
+- Next: the middle lane (`.claude/handoffs/20261221-heavy-to-middle-f13-study.md`). Nothing committed.
