@@ -13164,3 +13164,19 @@ committed or uploaded.
 - Trial zip `plugin/dist/NVCombat-0.41.0.zip`, 298,661 bytes, sha256 2097120db9b3421b...; tables read with 0 lines not understood. Byte check against `[NoDelete] MU NVCombat`: DLL and both tables equal; the INI differs only as the check allows; the Tweaks fragment only in line ends and blank lines (as at 0.38.0).
 - Not done: nothing committed, tagged, pushed or uploaded. Next: Arca's yes on the texts (publish-order D 3), then the light lane (D 4).
 - Arca's yes on the texts and the zip, for GitHub and Nexus, the same evening. Next: the light lane, publish-order D 4 (handoff `.claude/handoffs/20261221-middle-to-light-publish-041.md`).
+
+### 2026-12-21 (light lane, Sonnet 5.6): NVCombat 0.41.0 published on GitHub and Nexus
+
+After Arca's yes on the zip's file list and the texts (publish-order D 3), and Arca's word to commit, push and finish.
+- Commit `e5e4bdb` (44 files), pushed to `main`. Left out of it: 14 files under `docs/` that are deleted in the
+  working folder (they are still in the repository; not restored, not removed).
+- `tools/make_release.py --copy-ini <the copy's NVCombat.ini>`: `release_ini_check` passed (0 problems), DLL sha256
+  `95a3ee5a...`, zip 298661 bytes, sha256 `2097120db9b3421b...`. Byte check against `mods\[NoDelete] MU NVCombat`:
+  DLL and both tables equal; the Tweaks fragment differs only in line ends and blank lines.
+- Tag `v0.41.0` pushed; GitHub Release "NVCombat 0.41.0" with the zip; the downloaded zip has the same sha256.
+- Nexus (mod 100983), in Arca's logged-in browser, by `docs/nexus-page.md` "Update to 0.41.0": the zip as an update
+  of "NVCombat 0.38.0" with "Archive existing file"; mod version updated; the xNVSE file requirement (min 6.3.10b)
+  carried over to the new file; the six changelog lines; summary and description edited to the draft's changed parts.
+- Checked on the page (logged in): version 0.41.0, summary, the changelog on the Logs tab. The virus scan was still
+  running, so "Safe to use" is not checked yet. Not checked logged out.
+- Next: the heavy lane (`.claude/handoffs/20261221-middle-to-heavy-after-041-prep.md`).
