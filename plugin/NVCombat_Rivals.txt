@@ -1,13 +1,289 @@
-; NVCombat F7 rivals table (docs/feature-plan.md, F7, "The design", item 11). Written by tools/f7_table.py on 2026-12-05
+; NVCombat F7 rivals table (docs/feature-plan.md, F7, "The design", item 11). Written by tools/f7_table.py on 2026-12-23
 ; from D:/Projects/New Vegas Mods/mash-ups/reference/wildcard/f7/rivals_src.txt, D:/Projects/New Vegas Mods/mash-ups/reference/wildcard/f10/roster and the profile [NoDelete] MU Hardcore Performance. Do not edit: change the source and run the tool again.
-; V version | B band word | E plugin formid band | N band sex name | W class rank plugin formid listplugin listformid | T key text | Q rank condition text
+; V version | B band word class | E plugin formid band | N band sex name | W class rank plugin formid listplugin listformid | T key text | Q rank condition text
 V	1
-B	pg	Powder Ganger
-B	fiend	Fiend
-B	jackal	Jackal
-B	viper	Viper
-B	raider	raider
-B	scorpion	Scorpion
+B	pg	Powder Ganger	g
+B	fiend	Fiend	g
+B	jackal	Jackal	g
+B	viper	Viper	g
+B	raider	raider	g
+B	scorpion	Scorpion	g
+B	ncr	soldier of the NCR	f
+B	bos	Brotherhood soldier	f
+B	remnant	Remnant of the Enclave	f
+B	khan	Great Khan	f
+B	kings	member of the Kings	f
+B	thug	Freeside thug	g
+B	omerta	member of the Omertas	f
+B	security	security guard	f
+B	caravan	caravan guard	f
+B	merc	mercenary	f
+B	boomer	Boomer	f
+B	slaver	slaver	g
+B	wanderer	wanderer	g
+B	addict	crazed addict	g
+; MojaveCivilianCrazedAddictAAMTemplate Crazed Chem Addict
+E	FalloutNV.esm	160846	addict
+; MojaveCivilianCrazedAddictCF Crazed Chem Addict
+E	FalloutNV.esm	162C09	addict
+; MojaveCivilianCrazedAddictCM Crazed Chem Addict
+E	FalloutNV.esm	162C0A	addict
+; MojaveCivilianCrazedAddictAAF Crazed Chem Addict
+E	FalloutNV.esm	162C0B	addict
+; MojaveCivilianCrazedAddictHM Crazed Chem Addict
+E	FalloutNV.esm	162C0C	addict
+; Boomer02M Boomer
+E	FalloutNV.esm	0FF5C7	boomer
+; Boomer03M Boomer
+E	FalloutNV.esm	0FF5CF	boomer
+; Boomer01F Boomer
+E	FalloutNV.esm	0FF5D0	boomer
+; Boomer06M Boomer
+E	FalloutNV.esm	0FF5D1	boomer
+; Boomer07M Boomer
+E	FalloutNV.esm	0FF5D2	boomer
+; Boomer04F Boomer
+E	FalloutNV.esm	0FF5D3	boomer
+; Boomer05F Boomer
+E	FalloutNV.esm	0FF5D4	boomer
+; Boomer08M Boomer
+E	FalloutNV.esm	0FF5D5	boomer
+; Boomer09F Boomer
+E	FalloutNV.esm	0FF5D6	boomer
+; Boomer10M Boomer
+E	FalloutNV.esm	0FF5D7	boomer
+; Boomer11M Boomer
+E	FalloutNV.esm	0FF5D8	boomer
+; Boomer12M Boomer
+E	FalloutNV.esm	0FF5D9	boomer
+; Boomer13M Boomer
+E	FalloutNV.esm	0FF5DA	boomer
+; Boomer14M Boomer
+E	FalloutNV.esm	0FF5DB	boomer
+; Boomer15F Boomer
+E	FalloutNV.esm	0FF5DC	boomer
+; Boomer16M Boomer
+E	FalloutNV.esm	0FF5DD	boomer
+; Boomer15M Boomer
+E	FalloutNV.esm	106624	boomer
+; Boomer09M Boomer
+E	FalloutNV.esm	106625	boomer
+; Boomer05M Boomer
+E	FalloutNV.esm	106626	boomer
+; Boomer04M Boomer
+E	FalloutNV.esm	106627	boomer
+; Boomer01M Boomer
+E	FalloutNV.esm	106629	boomer
+; Boomer10F Boomer
+E	FalloutNV.esm	10662A	boomer
+; Boomer08F Boomer
+E	FalloutNV.esm	10662B	boomer
+; Boomer07F Boomer
+E	FalloutNV.esm	10662C	boomer
+; Boomer06F Boomer
+E	FalloutNV.esm	10662D	boomer
+; Boomer03F Boomer
+E	FalloutNV.esm	10662E	boomer
+; Boomer02F Boomer
+E	FalloutNV.esm	10662F	boomer
+; Boomer02FFarmer Boomer
+E	FalloutNV.esm	1095BC	boomer
+; Boomer01FFarmer Boomer
+E	FalloutNV.esm	1095BD	boomer
+; Boomer03MFarmer Boomer
+E	FalloutNV.esm	1095BE	boomer
+; Boomer02MFarmer Boomer
+E	FalloutNV.esm	1095BF	boomer
+; Boomer01MFarmer Boomer
+E	FalloutNV.esm	1095C0	boomer
+; Boomer00FFarmer Boomer
+E	FalloutNV.esm	1095C1	boomer
+; Boomer00MFarmer Boomer
+E	FalloutNV.esm	1095C2	boomer
+; Boomer01Fb29Welder Boomer
+E	FalloutNV.esm	10A0D1	boomer
+; Boomer02Fb29Welder Boomer
+E	FalloutNV.esm	10A0D2	boomer
+; Boomer01Mb29Welder Boomer
+E	FalloutNV.esm	10A0D3	boomer
+; Boomer02Mb29Welder Boomer
+E	FalloutNV.esm	10A0D4	boomer
+; VHDBrotherhoodOfSteelPaladinCM Brotherhood of Steel Paladin
+E	Better Brotherhood.esm	007F7D	bos
+; VHDBrotherhoodOfSteelPaladinAF Brotherhood of Steel Paladin
+E	Better Brotherhood.esm	007F7E	bos
+; VHDBrotherhoodOfSteelPaladinAAM Brotherhood of Steel Paladin
+E	Better Brotherhood.esm	007F7F	bos
+; BrotherhoodOfSteel1GunAAFTEMPLATE Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181D2	bos
+; BrotherhoodOfSteel1GunAAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181DA	bos
+; BrotherhoodOfSteel1GunAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181DB	bos
+; BrotherhoodOfSteel1GunAF Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181DC	bos
+; BrotherhoodOfSteel1GunCM Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181E3	bos
+; BrotherhoodOfSteel1GunCF Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181EE	bos
+; BrotherhoodOfSteel1GunHM Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181EF	bos
+; BrotherhoodOfSteel1GunHF Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181FB	bos
+; BrotherhoodOfSteel1MeleeAAFTEMPLATE Brotherhood of Steel Initiate
+E	FalloutNV.esm	0181FC	bos
+; BrotherhoodOfSteel1MeleeAAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018202	bos
+; BrotherhoodOfSteel1MeleeAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018208	bos
+; BrotherhoodOfSteel1MeleeAF Brotherhood of Steel Initiate
+E	FalloutNV.esm	018209	bos
+; BrotherhoodOfSteel1MeleeCM Brotherhood of Steel Initiate
+E	FalloutNV.esm	01820F	bos
+; BrotherhoodOfSteel1MeleeCF Brotherhood of Steel Initiate
+E	FalloutNV.esm	018210	bos
+; BrotherhoodOfSteel1MeleeHM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018211	bos
+; BrotherhoodOfSteel1MeleeHF Brotherhood of Steel Initiate
+E	FalloutNV.esm	018212	bos
+; BrotherhoodOfSteel1FlamerAAFTEMPLATE Brotherhood of Steel Initiate
+E	FalloutNV.esm	018213	bos
+; BrotherhoodOfSteel1FlamerAAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018216	bos
+; BrotherhoodOfSteel1FlamerAM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018217	bos
+; BrotherhoodOfSteel1FlamerAF Brotherhood of Steel Initiate
+E	FalloutNV.esm	018218	bos
+; BrotherhoodOfSteel1FlamerCM Brotherhood of Steel Initiate
+E	FalloutNV.esm	01821A	bos
+; BrotherhoodOfSteel1FlamerHM Brotherhood of Steel Initiate
+E	FalloutNV.esm	018224	bos
+; BrotherhoodOfSteel1FlamerHF Brotherhood of Steel Initiate
+E	FalloutNV.esm	018225	bos
+; BrotherhoodOfSteel2GunAAFTEMPLATE Brotherhood of Steel Knight
+E	FalloutNV.esm	018226	bos
+; BrotherhoodOfSteel2GunAAM Brotherhood of Steel Knight
+E	FalloutNV.esm	018227	bos
+; BrotherhoodOfSteel2GunAM Brotherhood of Steel Knight
+E	FalloutNV.esm	018228	bos
+; BrotherhoodOfSteel2GunAF Brotherhood of Steel Knight
+E	FalloutNV.esm	018229	bos
+; BrotherhoodOfSteel2GunCM Brotherhood of Steel Knight
+E	FalloutNV.esm	01822A	bos
+; BrotherhoodOfSteel2GunCF Brotherhood of Steel Knight
+E	FalloutNV.esm	01822B	bos
+; BrotherhoodOfSteel2GunHM Brotherhood of Steel Knight
+E	FalloutNV.esm	01822C	bos
+; BrotherhoodOfSteel2GunHF Brotherhood of Steel Knight
+E	FalloutNV.esm	01822D	bos
+; BrotherhoodOfSteel2MeleeAAFTEMPLATE Brotherhood of Steel Knight
+E	FalloutNV.esm	01822E	bos
+; BrotherhoodOfSteel2MeleeAAM Brotherhood of Steel Knight
+E	FalloutNV.esm	01822F	bos
+; BrotherhoodOfSteel2MeleeAM Brotherhood of Steel Knight
+E	FalloutNV.esm	018230	bos
+; BrotherhoodOfSteel2MeleeAF Brotherhood of Steel Knight
+E	FalloutNV.esm	018231	bos
+; BrotherhoodOfSteel2MeleeCM Brotherhood of Steel Knight
+E	FalloutNV.esm	018232	bos
+; BrotherhoodOfSteel2MeleeCF Brotherhood of Steel Knight
+E	FalloutNV.esm	018233	bos
+; BrotherhoodOfSteel2MeleeHM Brotherhood of Steel Knight
+E	FalloutNV.esm	018234	bos
+; BrotherhoodOfSteel2MeleeHF Brotherhood of Steel Knight
+E	FalloutNV.esm	018235	bos
+; BrotherhoodOfSteel3MeleeAAFTEMPLATE Brotherhood of Steel Paladin
+E	FalloutNV.esm	018246	bos
+; BrotherhoodOfSteel3MissileAAFTEMPLATE Brotherhood of Steel Paladin
+E	FalloutNV.esm	018247	bos
+; BrotherhoodOfSteel3MeleeAAM Brotherhood of Steel Paladin
+E	FalloutNV.esm	018248	bos
+; BrotherhoodOfSteel3MeleeAM Brotherhood of Steel Paladin
+E	FalloutNV.esm	018249	bos
+; BrotherhoodOfSteel3MeleeAF Brotherhood of Steel Paladin
+E	FalloutNV.esm	01824A	bos
+; BrotherhoodOfSteel3MeleeCM Brotherhood of Steel Paladin
+E	FalloutNV.esm	01824B	bos
+; BrotherhoodOfSteel3MeleeCF Brotherhood of Steel Paladin
+E	FalloutNV.esm	01824C	bos
+; BrotherhoodOfSteel3MeleeHM Brotherhood of Steel Paladin
+E	FalloutNV.esm	01824D	bos
+; BrotherhoodOfSteel3MeleeHF Brotherhood of Steel Paladin
+E	FalloutNV.esm	018251	bos
+; BrotherhoodOfSteel3MissileAAM Brotherhood of Steel Paladin
+E	FalloutNV.esm	018255	bos
+; BrotherhoodOfSteel3MissileAM Brotherhood of Steel Paladin
+E	FalloutNV.esm	018258	bos
+; BrotherhoodOfSteel3MissileAF Brotherhood of Steel Paladin
+E	FalloutNV.esm	018275	bos
+; BrotherhoodOfSteel3MissileCM Brotherhood of Steel Paladin
+E	FalloutNV.esm	01828C	bos
+; BrotherhoodOfSteel3MissileCF Brotherhood of Steel Paladin
+E	FalloutNV.esm	01828E	bos
+; BrotherhoodOfSteel3MissileHM Brotherhood of Steel Paladin
+E	FalloutNV.esm	018291	bos
+; BrotherhoodOfSteel3MissileHF Brotherhood of Steel Paladin
+E	FalloutNV.esm	018292	bos
+; VHDBrotherhoodPaladin1 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF3	bos
+; VHDBrotherhoodPaladin1a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF4	bos
+; VHDBrotherhoodPaladin2 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF5	bos
+; VHDBrotherhoodPaladin2a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF6	bos
+; VHDBrotherhoodPaladin3 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF7	bos
+; VHDBrotherhoodPaladin3a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF8	bos
+; VHDBrotherhoodPaladin4 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BF9	bos
+; VHDBrotherhoodPaladin4a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFA	bos
+; VHDBrotherhoodPaladin5 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFB	bos
+; VHDBrotherhoodPaladin5a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFC	bos
+; VHDBrotherhoodPaladin6 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFD	bos
+; VHDBrotherhoodPaladin6a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFE	bos
+; VHDBrotherhoodPaladin7 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130BFF	bos
+; VHDBrotherhoodPaladin7a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130C00	bos
+; VHDBrotherhoodPaladin8 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130C01	bos
+; VHDBrotherhoodPaladin8a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130C02	bos
+; VHDBrotherhoodPaladin9 Brotherhood of Steel Paladin
+E	FalloutNV.esm	130C03	bos
+; VHDBrotherhoodPaladin9a Brotherhood of Steel Paladin
+E	FalloutNV.esm	130C04	bos
+; CrimsonCaravanGuardAAMTemplate Crimson Caravan Guard
+E	FalloutNV.esm	0ED4D1	caravan
+; CrimsonCaravanGuardCM Crimson Caravan Guard
+E	FalloutNV.esm	0ED4D2	caravan
+; CrimsonCaravanGuardHM Crimson Caravan Guard
+E	FalloutNV.esm	1543C2	caravan
+; CrimsonCaravanTraderGuardAAMTemplate Crimson Caravan Guard
+E	FalloutNV.esm	1543C6	caravan
+; CrimsonCaravanTraderGuardHM Crimson Caravan Guard
+E	FalloutNV.esm	1543C7	caravan
+; CrimsonCaravanTraderGuardCM Crimson Caravan Guard
+E	FalloutNV.esm	1543C8	caravan
+; CrimsonCaravanTraderGuardAAF Crimson Caravan Guard
+E	FalloutNV.esm	1543D3	caravan
+; CrimsonCaravanTraderGuardCF Crimson Caravan Guard
+E	FalloutNV.esm	1543D4	caravan
+; CrimsonCaravanTraderGuardHF Crimson Caravan Guard
+E	FalloutNV.esm	1543D5	caravan
+; CrimsonCaravanGuardAAF Crimson Caravan Guard
+E	FalloutNV.esm	15E48F	caravan
+; CrimsonCaravanGuardCF Crimson Caravan Guard
+E	FalloutNV.esm	15E490	caravan
+; CrimsonCaravanGuardHF Crimson Caravan Guard
+E	FalloutNV.esm	15E491	caravan
 ; Fiend3GunHFNV Fiend
 E	FalloutNV.esm	0EE6C7	fiend
 ; 1EFiendRangedCM Fiend
@@ -190,60 +466,14 @@ E	FalloutNV.esm	0F1C74	fiend
 E	FalloutNV.esm	0F1C78	fiend
 ; FiendVault3Female Fiend
 E	FalloutNV.esm	0F512E	fiend
-; Fiend3RifleAADead Fiend
-E	FalloutNV.esm	0F5130	fiend
-; Fiend3MeleeAMNVDead Fiend
-E	FalloutNV.esm	0F52B4	fiend
-; TCFiend01DEAD Fiend
-E	FalloutNV.esm	157384	fiend
-; TCFiend02DEAD Fiend
-E	FalloutNV.esm	157385	fiend
-; TCFiend03DEAD Fiend
-E	FalloutNV.esm	157386	fiend
 ; NorthVegasFiendAAMTemplate Fiend
 E	FalloutNV.esm	17252F	fiend
 ; NorthVegasFiendCF Fiend
 E	FalloutNV.esm	172531	fiend
-; AEndingFiendDead01 Fiend
-E	Functional Post Game Ending.esm	08B648	fiend
-; AEndingFiendDead02 Fiend
-E	Functional Post Game Ending.esm	08B649	fiend
-; AEndingFiendDead03 Fiend
-E	Functional Post Game Ending.esm	08B64A	fiend
-; AEndingFiendDead04 Fiend
-E	Functional Post Game Ending.esm	08B64B	fiend
-; AEndingFiendDead05 Fiend
-E	Functional Post Game Ending.esm	08B64C	fiend
-; AEndingFiendDead06 Fiend
-E	Functional Post Game Ending.esm	08B64D	fiend
-; TLDFiendAmbusherGun Fiend
-E	TLD_Travelers.esm	016E0E	fiend
-; TLDFiendAmbusherMelee Fiend
-E	TLD_Travelers.esm	016E0F	fiend
-; TLDFiendShootCorpses Fiend
-E	TLD_Travelers.esm	020054	fiend
-; TLDFiendPatrolFollower Fiend
-E	TLD_Travelers.esm	022F60	fiend
-; TLDFiendGunsNoLoNR Fiend
-E	TLD_Travelers.esm	05A66A	fiend
-; TLDFiendMeleeNoLoNR Fiend
-E	TLD_Travelers.esm	05A66E	fiend
 ; VJackalGangFemale Jackal Gang Member
 E	FalloutNV.esm	167DCF	jackal
 ; VJackalGangMale Jackal Gang Member
 E	FalloutNV.esm	167DD5	jackal
-; VSpawnJackalAll Jackal Gang Member
-E	FalloutNV.esm	167DD9	jackal
-; VSpawnJackalFemale01 Jackal Gang Member
-E	FalloutNV.esm	167DDA	jackal
-; VSpawnJackalMale01 Jackal Gang Member
-E	FalloutNV.esm	167DDB	jackal
-; VSpawnJackalAllNRPers Jackal Gang Member
-E	FalloutNV.esm	167DDF	jackal
-; VSpawnJackalMale01Pers Jackal Gang Member
-E	FalloutNV.esm	167DE2	jackal
-; VSpawnJackalFemale01Pers Jackal Gang Member
-E	FalloutNV.esm	167DE3	jackal
 ; VJackalGangMaleNR Jackal Gang Member
 E	FalloutNV.esm	167DE4	jackal
 ; VJackalGangMaleNRPers Jackal Gang Member
@@ -330,20 +560,800 @@ E	FalloutNV.esm	1689C5	jackal
 E	FalloutNV.esm	1689CE	jackal
 ; VJackalGangBossMalePersA Jackal Gang Leader
 E	FalloutNV.esm	1689CF	jackal
-; VSpawnSpecialJackalFemale01NiptonLair02 Jackal Gang Member
-E	FalloutNV.esm	1689D2	jackal
-; VSpawnSpecialJackalMale01NiptonLair02 Jackal Gang Member
-E	FalloutNV.esm	1689D3	jackal
-; VJackalGangNRPersFemaleFDEADRubyMine Jackal Gang Member
-E	FalloutNV.esm	171600	jackal
-; VJackalGangFemaleDEADTier2 Jackal Gang Member
-E	FalloutNV.esm	17AFDD	jackal
-; TLDJackalGangMember Jackal Gang Member
-E	TLD_Travelers.esm	0028E2	jackal
 ; TLDJackalLeader Jackal Gang Leader
 E	TLD_Travelers.esm	0028EA	jackal
-; TLDJackalAmbusher Jackal Gang Member
-E	TLD_Travelers.esm	0053B2	jackal
+; VHDGreatKhan1a Great Khan Warrior
+E	FalloutNV.esm	130C06	khan
+; VHDGreatKhan2 Great Khan Warrior
+E	FalloutNV.esm	130C07	khan
+; VHDGreatKhan2a Great Khan Warrior
+E	FalloutNV.esm	130C08	khan
+; VHDGreatKhan3 Great Khan Warrior
+E	FalloutNV.esm	130C09	khan
+; VHDGreatKhan3a Great Khan Warrior
+E	FalloutNV.esm	130C0A	khan
+; VHDGreatKhan4 Great Khan Warrior
+E	FalloutNV.esm	130C0B	khan
+; VHDGreatKhan4a Great Khan Warrior
+E	FalloutNV.esm	130C0C	khan
+; VHDGreatKhan5 Great Khan Warrior
+E	FalloutNV.esm	130C0D	khan
+; VHDGreatKhan5a Great Khan Warrior
+E	FalloutNV.esm	130C0E	khan
+; VHDGreatKhan6 Great Khan Warrior
+E	FalloutNV.esm	130C0F	khan
+; VHDGreatKhan6a Great Khan Warrior
+E	FalloutNV.esm	130C3C	khan
+; VHDGreatKhan7 Great Khan Warrior
+E	FalloutNV.esm	130C3D	khan
+; VHDGreatKhan7a Great Khan Warrior
+E	FalloutNV.esm	130C3E	khan
+; VHDGreatKhan8 Great Khan Warrior
+E	FalloutNV.esm	130C3F	khan
+; VHDGreatKhan8a Great Khan Warrior
+E	FalloutNV.esm	130C40	khan
+; VHDGreatKhan9 Great Khan Warrior
+E	FalloutNV.esm	130C41	khan
+; VHDGreatKhan9a Great Khan Warrior
+E	FalloutNV.esm	130C42	khan
+; TLDKhanDad Great Khan
+E	TLD_Travelers.esm	061FD9	khan
+; VFSKingGangMemberCM01 Kings Gang Member
+E	FalloutNV.esm	10E038	kings
+; VFSKingGangMemberHM01 Kings Gang Member
+E	FalloutNV.esm	10E039	kings
+; VFSKingGangMemberCM02 Kings Gang Member
+E	FalloutNV.esm	118376	kings
+; VFSKingGangMemberCM03 Kings Gang Member
+E	FalloutNV.esm	118377	kings
+; VFSKingGangMemberHM02 Kings Gang Member
+E	FalloutNV.esm	11837F	kings
+; VFSKingGangMemberHM03 Kings Gang Member
+E	FalloutNV.esm	118380	kings
+; VFSKingGangMemberAAM01 Kings Gang Member
+E	FalloutNV.esm	118388	kings
+; VFSKingGangMemberAAM02 Kings Gang Member
+E	FalloutNV.esm	118389	kings
+; VFSKingGangMemberAAM03 Kings Gang Member
+E	FalloutNV.esm	11838A	kings
+; VFSKingGangMemberAM01 Kings Gang Member
+E	FalloutNV.esm	118392	kings
+; VFSKingGangMemberAM02 Kings Gang Member
+E	FalloutNV.esm	118393	kings
+; VFSKingGangMemberAM03 Kings Gang Member
+E	FalloutNV.esm	118394	kings
+; VFSKingTemplate Kings Gang Member
+E	FalloutNV.esm	12966D	kings
+; VFSExteriorKing03 Kings Gang Member
+E	FalloutNV.esm	12966F	kings
+; VMS18GundersonBodyguard2 Gunderson Hired Hand
+E	FalloutNV.esm	12925A	merc
+; VMS18GundersonBodyguardBase Gunderson Hired Hand
+E	FalloutNV.esm	12925B	merc
+; NVMercenaryNCRMaleH NCR Mercenary
+E	FalloutNV.esm	16503E	merc
+; NVMercenaryNCRMaleG NCR Mercenary
+E	FalloutNV.esm	16503F	merc
+; NVMercenaryNCRMaleF NCR Mercenary
+E	FalloutNV.esm	165040	merc
+; NVMercenaryNCRMaleE NCR Mercenary
+E	FalloutNV.esm	165041	merc
+; NVMercenaryNCRMaleD NCR Mercenary
+E	FalloutNV.esm	165042	merc
+; NVMercenaryNCRMaleC NCR Mercenary
+E	FalloutNV.esm	165043	merc
+; NVMercenaryNCRMaleB NCR Mercenary
+E	FalloutNV.esm	165044	merc
+; NVMercenaryNCRMaleA NCR Mercenary
+E	FalloutNV.esm	165045	merc
+; NVMercenaryNCRMale NCR Mercenary
+E	FalloutNV.esm	165046	merc
+; NVMercenaryNCRFemaleH NCR Mercenary
+E	FalloutNV.esm	165047	merc
+; NVMercenaryNCRFemaleG NCR Mercenary
+E	FalloutNV.esm	165048	merc
+; NVMercenaryNCRFemaleF NCR Mercenary
+E	FalloutNV.esm	165049	merc
+; NVMercenaryNCRFemaleE NCR Mercenary
+E	FalloutNV.esm	16504A	merc
+; NVMercenaryNCRFemaleD NCR Mercenary
+E	FalloutNV.esm	16504B	merc
+; NVMercenaryNCRFemaleC NCR Mercenary
+E	FalloutNV.esm	16504C	merc
+; NVMercenaryNCRFemaleB NCR Mercenary
+E	FalloutNV.esm	16504D	merc
+; NVMercenaryNCRFemaleA NCR Mercenary
+E	FalloutNV.esm	16504E	merc
+; NVMercenaryNCRFemale NCR Mercenary
+E	FalloutNV.esm	16504F	merc
+; NVMercenaryFemaleA Mercenary
+E	FalloutNV.esm	165050	merc
+; NVMercenaryFemale Mercenary
+E	FalloutNV.esm	165051	merc
+; NVMercenaryMale Mercenary
+E	FalloutNV.esm	165052	merc
+; NVMercenaryMaleH Mercenary
+E	FalloutNV.esm	165067	merc
+; NVMercenaryMaleG Mercenary
+E	FalloutNV.esm	165068	merc
+; NVMercenaryMaleF Mercenary
+E	FalloutNV.esm	165069	merc
+; NVMercenaryMaleE Mercenary
+E	FalloutNV.esm	16506A	merc
+; NVMercenaryMaleD Mercenary
+E	FalloutNV.esm	16506B	merc
+; NVMercenaryMaleC Mercenary
+E	FalloutNV.esm	16506C	merc
+; NVMercenaryMaleB Mercenary
+E	FalloutNV.esm	16506D	merc
+; NVMercenaryMaleA Mercenary
+E	FalloutNV.esm	16506E	merc
+; NVMercenaryFemaleH Mercenary
+E	FalloutNV.esm	16506F	merc
+; NVMercenaryFemaleG Mercenary
+E	FalloutNV.esm	165070	merc
+; NVMercenaryFemaleF Mercenary
+E	FalloutNV.esm	165071	merc
+; NVMercenaryFemaleE Mercenary
+E	FalloutNV.esm	165072	merc
+; NVMercenaryFemaleD Mercenary
+E	FalloutNV.esm	165073	merc
+; NVMercenaryFemaleB Mercenary
+E	FalloutNV.esm	165074	merc
+; NVMercenaryFemaleC Mercenary
+E	FalloutNV.esm	165075	merc
+; TLDMercenaryRangedTemplate Mercenary
+E	TLD_Travelers.esm	01A6A5	merc
+; TLDNCRMercenaryGuns1 NCR Mercenary Gunslinger
+E	TLD_Travelers.esm	030422	merc
+; TLDNCRMercenaryEnergy NCR Mercenary Tech Expert
+E	TLD_Travelers.esm	038518	merc
+; TLDNCRMercenaryCloseCombat NCR Veteran Mercenary Brawler
+E	TLD_Travelers.esm	03910C	merc
+; TLDNCRMercenaryHeavy NCR Mercenary Heavy
+E	TLD_Travelers.esm	03970D	merc
+; TLDHarryVGMerc1 Von Graff Thug
+E	TLD_Travelers.esm	06012E	merc
+; TLDHarryVGMerc2 Von Graff Thug
+E	TLD_Travelers.esm	060134	merc
+; TLDHarryVGMerc3 Von Graff Thug
+E	TLD_Travelers.esm	060139	merc
+; NCRTrooperAAMTEMPLATE NCR Trooper
+E	FalloutNV.esm	08D423	ncr
+; NCRTrooperAAM2 NCR Trooper
+E	FalloutNV.esm	08D441	ncr
+; PrimmNCRTrooper2 NCR Trooper
+E	FalloutNV.esm	099D04	ncr
+; PrimmNCRTrooper3 NCR Trooper
+E	FalloutNV.esm	099D05	ncr
+; PrimmNCRTrooper4 NCR Trooper
+E	FalloutNV.esm	099D06	ncr
+; NCRTrooperCM NCR Trooper
+E	FalloutNV.esm	09A24F	ncr
+; NCRTrooperHM NCR Trooper
+E	FalloutNV.esm	09A250	ncr
+; NCRTrooperHF NCR Trooper
+E	FalloutNV.esm	09A251	ncr
+; NCRTrooperAAMMelee NCR Trooper
+E	FalloutNV.esm	0A46E8	ncr
+; NCRTrooperCF NCR Trooper
+E	FalloutNV.esm	0A46EA	ncr
+; NCRTrooperAAF NCR Trooper
+E	FalloutNV.esm	0A46EB	ncr
+; NCRTrooperCFGun2 NCR Trooper
+E	FalloutNV.esm	0A46EC	ncr
+; NCRTrooperAAFGun2 NCR Trooper
+E	FalloutNV.esm	0A46ED	ncr
+; NCRTrooperHFGun2 NCR Trooper
+E	FalloutNV.esm	0A46EE	ncr
+; NCRTrooperHMGun2 NCR Trooper
+E	FalloutNV.esm	0A46EF	ncr
+; NCRTrooperCMGun2 NCR Trooper
+E	FalloutNV.esm	0A46F0	ncr
+; PrimmTrooper01 NCR Trooper
+E	FalloutNV.esm	0E529B	ncr
+; PrimmTrooper02 NCR Trooper
+E	FalloutNV.esm	0E529C	ncr
+; PrimmTrooper03 NCR Trooper
+E	FalloutNV.esm	0E529D	ncr
+; PrimmTrooper04 NCR Trooper
+E	FalloutNV.esm	0E529E	ncr
+; 188NCRTrooperA NCR Trooper
+E	FalloutNV.esm	0E664F	ncr
+; NCRTrooperSentryCM NCR Trooper
+E	FalloutNV.esm	0FCEB0	ncr
+; NCRTrooperSentryAAMTEMPLATE NCR Trooper
+E	FalloutNV.esm	0FCEB2	ncr
+; NCRTrooperSentryHM NCR Trooper
+E	FalloutNV.esm	0FD156	ncr
+; NCRTrooperMcCarranCM NCR Trooper
+E	FalloutNV.esm	0FD161	ncr
+; NCRTrooperMcCarranAAM2 NCR Trooper
+E	FalloutNV.esm	0FD162	ncr
+; NCRTrooperMcCarranHM NCR Trooper
+E	FalloutNV.esm	0FD163	ncr
+; NCRTrooperMcCarranHF NCR Trooper
+E	FalloutNV.esm	0FD164	ncr
+; NCRTrooperMcCarranCF NCR Trooper
+E	FalloutNV.esm	0FD177	ncr
+; McCarranFieldTrooperAAMTEMPLATE NCR Trooper
+E	FalloutNV.esm	0FD1B6	ncr
+; McCarranFieldTrooperAAF NCR Trooper
+E	FalloutNV.esm	0FD1BA	ncr
+; McCarranFieldTrooperCM NCR Trooper
+E	FalloutNV.esm	0FD1BC	ncr
+; McCarranFieldTrooperCF NCR Trooper
+E	FalloutNV.esm	0FD1BE	ncr
+; McCarranFieldTrooperHF NCR Trooper
+E	FalloutNV.esm	0FD1C0	ncr
+; McCarranFieldTrooperHM NCR Trooper
+E	FalloutNV.esm	0FD1C2	ncr
+; NCRTrooperMcCarranInterior6 NCR Trooper
+E	FalloutNV.esm	0FD2CB	ncr
+; NCRTrooperMcCarranInterior5 NCR Trooper
+E	FalloutNV.esm	0FD2CC	ncr
+; NCRTrooperMcCarranInterior4 NCR Trooper
+E	FalloutNV.esm	0FD2CD	ncr
+; NCRTrooperMcCarranInterior NCR Trooper
+E	FalloutNV.esm	0FD2CE	ncr
+; NCRTrooperMcCarranInterior2 NCR Trooper
+E	FalloutNV.esm	0FD2CF	ncr
+; NCRTrooperMcCarranInterior1 NCR Trooper
+E	FalloutNV.esm	0FD2D0	ncr
+; NCRTrooperMcCarranInterior3 NCR Trooper
+E	FalloutNV.esm	0FDFCF	ncr
+; NCRTrooperMcCarranInterior7 NCR Trooper
+E	FalloutNV.esm	0FDFD0	ncr
+; NCRTrooperMcCarranInterior8 NCR Trooper
+E	FalloutNV.esm	0FDFD1	ncr
+; NCRTrooperMcCarranInterior9 NCR Trooper
+E	FalloutNV.esm	0FDFD2	ncr
+; NCRTrooperMcCarranInterior10 NCR Trooper
+E	FalloutNV.esm	0FDFD3	ncr
+; NCRTrooperMcCarranInterior11 NCR Trooper
+E	FalloutNV.esm	0FDFD4	ncr
+; NCRTrooperMcCarranInterior12 NCR Trooper
+E	FalloutNV.esm	0FDFD5	ncr
+; NCRTrooperAM NCR Trooper
+E	FalloutNV.esm	0FE239	ncr
+; NCRTrooperAF NCR Trooper
+E	FalloutNV.esm	0FE23A	ncr
+; McCarranFieldTrooperAAF2 NCR Trooper
+E	FalloutNV.esm	0FE9B7	ncr
+; NewVegasPatrolTrooperCM NCR Trooper
+E	FalloutNV.esm	103A57	ncr
+; CampGolfNCRTrooperCommandTentA NCR Trooper
+E	FalloutNV.esm	10B2F6	ncr
+; CampGolfNCRTrooperCommandTentB NCR Trooper
+E	FalloutNV.esm	10B2F7	ncr
+; CampGolfNCRTrooperCommandTentC NCR Trooper
+E	FalloutNV.esm	10B2F8	ncr
+; CampGolfNCRTrooperCommandTentD NCR Trooper
+E	FalloutNV.esm	10B2FC	ncr
+; CampGolfNCRTrooperTower1A NCR Trooper
+E	FalloutNV.esm	10B2FD	ncr
+; CampGolfNCRTrooperTower1B NCR Trooper
+E	FalloutNV.esm	10B2FE	ncr
+; CampGolfNCRTrooperTower2A NCR Trooper
+E	FalloutNV.esm	10B2FF	ncr
+; CampGolfNCRTrooperTower2B NCR Trooper
+E	FalloutNV.esm	10B300	ncr
+; CampGolfNCRTrooperTower3A NCR Trooper
+E	FalloutNV.esm	10B301	ncr
+; CampGolfNCRTrooperTower3B NCR Trooper
+E	FalloutNV.esm	10B302	ncr
+; CampGolfNCRTrooperTower4A NCR Trooper
+E	FalloutNV.esm	10B303	ncr
+; CampGolfNCRTrooperTower4B NCR Trooper
+E	FalloutNV.esm	10B304	ncr
+; CampGolfNCRTrooperTower5A NCR Trooper
+E	FalloutNV.esm	10B305	ncr
+; CampGolfNCRTrooperTower5B NCR Trooper
+E	FalloutNV.esm	10B306	ncr
+; CampGolfNCRTrooperCommandTentF NCR Trooper
+E	FalloutNV.esm	10B307	ncr
+; CampGolfNCRTrooperCommandTentG NCR Trooper
+E	FalloutNV.esm	10B308	ncr
+; CampGolfNCRTrooperCommandTentH NCR Trooper
+E	FalloutNV.esm	10B309	ncr
+; CampGolfRanger11 NCR Ranger
+E	FalloutNV.esm	10B314	ncr
+; CampGolfRanger12 NCR Ranger
+E	FalloutNV.esm	10B315	ncr
+; CampGolfNCRTrooperWanderA NCR Trooper
+E	FalloutNV.esm	10B318	ncr
+; CampGolfNCRTrooperWanderB NCR Trooper
+E	FalloutNV.esm	10B319	ncr
+; CampGolfNCRTrooperWanderC NCR Trooper
+E	FalloutNV.esm	10B31A	ncr
+; CampGolfNCRTrooperWanderD NCR Trooper
+E	FalloutNV.esm	10B31B	ncr
+; VStreetNCRTrooperAAMa NCR Trooper
+E	FalloutNV.esm	11263C	ncr
+; VStreetNCRTravelerCMa Traveler
+E	FalloutNV.esm	116815	ncr
+; VStreetNCRTrooperAAFa NCR Trooper
+E	FalloutNV.esm	116825	ncr
+; VStreetNCRTrooperAMa NCR Trooper
+E	FalloutNV.esm	116826	ncr
+; VStreetNCRTrooperAFa NCR Trooper
+E	FalloutNV.esm	116827	ncr
+; VStreetNCRTrooperHMa NCR Trooper
+E	FalloutNV.esm	11682A	ncr
+; VStreetNCRTrooperHFa NCR Trooper
+E	FalloutNV.esm	11682B	ncr
+; VVault21NCRGamblerAAMc Gambler
+E	FalloutNV.esm	11EB55	ncr
+; VVault21NCRGamblerAAFc Gambler
+E	FalloutNV.esm	11EB59	ncr
+; VVault21NCRGamblerAFc Gambler
+E	FalloutNV.esm	11EB5D	ncr
+; VGOMMP01 NCR Military Police
+E	FalloutNV.esm	120857	ncr
+; VGOMMP03 NCR Military Police
+E	FalloutNV.esm	120859	ncr
+; VStreetNCRTrooperAAFb NCR Trooper
+E	FalloutNV.esm	120BAE	ncr
+; VStreetNCRTrooperAAFc NCR Trooper
+E	FalloutNV.esm	120BAF	ncr
+; VStreetNCRTrooperAAFd NCR Trooper
+E	FalloutNV.esm	120BB0	ncr
+; VStreetNCRTrooperAAFe NCR Trooper
+E	FalloutNV.esm	120BB1	ncr
+; VStreetNCRTrooperAAMb NCR Trooper
+E	FalloutNV.esm	120BB2	ncr
+; VStreetNCRTrooperAAMd NCR Trooper
+E	FalloutNV.esm	120BB4	ncr
+; VStreetNCRTrooperAAMe NCR Trooper
+E	FalloutNV.esm	120BB5	ncr
+; VStreetNCRTrooperAFb NCR Trooper
+E	FalloutNV.esm	120BB6	ncr
+; VStreetNCRTrooperAFc NCR Trooper
+E	FalloutNV.esm	120BB7	ncr
+; VStreetNCRTrooperAMc NCR Trooper
+E	FalloutNV.esm	120BB9	ncr
+; VStreetNCRTrooperCFb NCR Trooper
+E	FalloutNV.esm	120BBA	ncr
+; VStreetNCRTrooperCFc NCR Trooper
+E	FalloutNV.esm	120BBB	ncr
+; VStreetNCRTrooperCFd NCR Trooper
+E	FalloutNV.esm	120BBC	ncr
+; VStreetNCRTrooperCFe NCR Trooper
+E	FalloutNV.esm	120BBD	ncr
+; VStreetNCRTrooperCMb NCR Trooper
+E	FalloutNV.esm	120BBE	ncr
+; VStreetNCRTrooperCMc NCR Trooper
+E	FalloutNV.esm	120BBF	ncr
+; VStreetNCRTrooperCMe NCR Trooper
+E	FalloutNV.esm	120BC1	ncr
+; VStreetNCRTrooperHFb NCR Trooper
+E	FalloutNV.esm	120BC7	ncr
+; VStreetNCRTrooperHFc NCR Trooper
+E	FalloutNV.esm	120BC8	ncr
+; VStreetNCRTrooperHMb NCR Trooper
+E	FalloutNV.esm	120BC9	ncr
+; VStreetNCRTrooperHMc NCR Trooper
+E	FalloutNV.esm	120BCA	ncr
+; VForlornHopeNCRTrooperAAMTEMPLATE NCR Trooper
+E	FalloutNV.esm	120FC7	ncr
+; VForlornHopeNCRTrooperAssaultTEMPLATE NCR Trooper
+E	FalloutNV.esm	125C1F	ncr
+; VNCRTrooperBoobyTrapTEMPLATE NCR Trooper
+E	FalloutNV.esm	127210	ncr
+; VNCRTrooperBoobyTrap01 NCR Trooper
+E	FalloutNV.esm	12987A	ncr
+; VNCRTrooperBoobyTrap02 NCR Trooper
+E	FalloutNV.esm	12987B	ncr
+; VForlornHopeNCRRangerPAssaultTEMPLATE NCR Ranger
+E	FalloutNV.esm	1298A3	ncr
+; vHDRangerKimballGuardTEMPLATE NCR Ranger
+E	FalloutNV.esm	1300A5	ncr
+; VHDNCRTrooper1 NCR Trooper
+E	FalloutNV.esm	130136	ncr
+; VHDNCRRanger1a NCR Ranger
+E	FalloutNV.esm	130138	ncr
+; VHDNCRRanger2 NCR Ranger
+E	FalloutNV.esm	130139	ncr
+; VHDNCRRanger2a NCR Ranger
+E	FalloutNV.esm	13013A	ncr
+; VHDNCRRanger3 NCR Ranger
+E	FalloutNV.esm	13013B	ncr
+; VHDNCRRanger3a NCR Ranger
+E	FalloutNV.esm	13013C	ncr
+; VHDNCRRanger4 NCR Ranger
+E	FalloutNV.esm	13013D	ncr
+; VHDNCRRanger4a NCR Ranger
+E	FalloutNV.esm	13013E	ncr
+; VHDNCRRanger5 NCR Ranger
+E	FalloutNV.esm	13013F	ncr
+; VHDNCRRanger5a NCR Ranger
+E	FalloutNV.esm	130140	ncr
+; VHDNCRRanger6 NCR Ranger
+E	FalloutNV.esm	130141	ncr
+; VHDNCRRanger6a NCR Ranger
+E	FalloutNV.esm	130142	ncr
+; VHDNCRRanger7 NCR Ranger
+E	FalloutNV.esm	130143	ncr
+; VHDNCRRanger7a NCR Ranger
+E	FalloutNV.esm	130144	ncr
+; VHDNCRRanger8 NCR Ranger
+E	FalloutNV.esm	130145	ncr
+; VHDNCRRanger8a NCR Ranger
+E	FalloutNV.esm	130146	ncr
+; VHDNCRRanger9 NCR Ranger
+E	FalloutNV.esm	130147	ncr
+; VHDNCRRanger9a NCR Ranger
+E	FalloutNV.esm	130148	ncr
+; VHDNCRTrooper1a NCR Trooper
+E	FalloutNV.esm	130BBE	ncr
+; VHDNCRTrooper2 NCR Trooper
+E	FalloutNV.esm	130BBF	ncr
+; VHDNCRTrooper2a NCR Trooper
+E	FalloutNV.esm	130BC0	ncr
+; VHDNCRTrooper3 NCR Trooper
+E	FalloutNV.esm	130BC1	ncr
+; VHDNCRTrooper3a NCR Trooper
+E	FalloutNV.esm	130BC2	ncr
+; VHDNCRTrooper4 NCR Trooper
+E	FalloutNV.esm	130BC3	ncr
+; VHDNCRTrooper4a NCR Trooper
+E	FalloutNV.esm	130BC4	ncr
+; VHDNCRTrooper5 NCR Trooper
+E	FalloutNV.esm	130BC5	ncr
+; VHDNCRTrooper5a NCR Trooper
+E	FalloutNV.esm	130BC6	ncr
+; VHDNCRTrooper6 NCR Trooper
+E	FalloutNV.esm	130BC7	ncr
+; VHDNCRTrooper6a NCR Trooper
+E	FalloutNV.esm	130BC8	ncr
+; VHDNCRTrooper7 NCR Trooper
+E	FalloutNV.esm	130BC9	ncr
+; VHDNCRTrooper7a NCR Trooper
+E	FalloutNV.esm	130BCA	ncr
+; VHDNCRTrooper8 NCR Trooper
+E	FalloutNV.esm	130BCB	ncr
+; VHDNCRTrooper8a NCR Trooper
+E	FalloutNV.esm	130BCC	ncr
+; VHDNCRTrooper9 NCR Trooper
+E	FalloutNV.esm	130BCD	ncr
+; VHDNCRTrooper9a NCR Trooper
+E	FalloutNV.esm	130BCE	ncr
+; VHDEngineerTemplate Engineer
+E	FalloutNV.esm	134B1F	ncr
+; VHDKimballTrooperTemplate NCR Trooper
+E	FalloutNV.esm	13D480	ncr
+; VHDNCREngineerTemplate Engineer
+E	FalloutNV.esm	140A55	ncr
+; VHDEngineer1 Engineer
+E	FalloutNV.esm	140A56	ncr
+; VHDEngineer2 Engineer
+E	FalloutNV.esm	140A57	ncr
+; VHDEngineer3 Engineer
+E	FalloutNV.esm	140A58	ncr
+; VHDEngineer4 Engineer
+E	FalloutNV.esm	140A59	ncr
+; VHDNCREngineer1 Engineer
+E	FalloutNV.esm	140A5A	ncr
+; VHDNCREngineer2 Engineer
+E	FalloutNV.esm	140A5B	ncr
+; VHDNCREngineer3 Engineer
+E	FalloutNV.esm	140A5C	ncr
+; VHDNCREngineer4 Engineer
+E	FalloutNV.esm	140A5D	ncr
+; NCRHeavyTrooperCMTemplate NCR Heavy Trooper
+E	FalloutNV.esm	14114F	ncr
+; VHDPreBattleNCRTrooperFem1 NCR Trooper
+E	FalloutNV.esm	144AA2	ncr
+; VHDPreBattleNCRTrooperFem2 NCR Trooper
+E	FalloutNV.esm	144AA9	ncr
+; VHDPreBattleNCRTrooperFem3 NCR Trooper
+E	FalloutNV.esm	144AAA	ncr
+; VHDPreBattleNCRTrooperFem4 NCR Trooper
+E	FalloutNV.esm	144AAB	ncr
+; VHDPreBattleNCRTrooperFem5 NCR Trooper
+E	FalloutNV.esm	144AAC	ncr
+; VHDPreBattleNCRTrooperFem6 NCR Trooper
+E	FalloutNV.esm	144AAD	ncr
+; VHDPreBattleNCRTrooperFem7 NCR Trooper
+E	FalloutNV.esm	144AAE	ncr
+; VHDPreBattleNCRTrooper1 NCR Trooper
+E	FalloutNV.esm	144AAF	ncr
+; VHDPreBattleNCRTrooper2 NCR Trooper
+E	FalloutNV.esm	144AB0	ncr
+; VHDPreBattleNCRTrooper3 NCR Trooper
+E	FalloutNV.esm	144AB1	ncr
+; VHDPreBattleNCRTrooper4 NCR Trooper
+E	FalloutNV.esm	144AB2	ncr
+; VHDPreBattleNCRTrooper5 NCR Trooper
+E	FalloutNV.esm	144AB3	ncr
+; VHDPreBattleNCRTrooper6 NCR Trooper
+E	FalloutNV.esm	144AB4	ncr
+; VHDPreBattleNCRTrooper7 NCR Trooper
+E	FalloutNV.esm	144AB5	ncr
+; VHDPreBattleNCREngineer1 Engineer
+E	FalloutNV.esm	145B6E	ncr
+; VHDPreBattleEngineer1 Engineer
+E	FalloutNV.esm	145B6F	ncr
+; VHDPreBattleEngineer2 Engineer
+E	FalloutNV.esm	145B70	ncr
+; VHDPreBattleEngineerFem1 Engineer
+E	FalloutNV.esm	145B71	ncr
+; VHDPreBattleEngineerFem2 Engineer
+E	FalloutNV.esm	145B72	ncr
+; VHDPreBattleEngineer3 Engineer
+E	FalloutNV.esm	145B73	ncr
+; VHDPreBattleEngineerFem3 Engineer
+E	FalloutNV.esm	145B74	ncr
+; VHDPreBattleNCREngineer2 Engineer
+E	FalloutNV.esm	145B75	ncr
+; VHDPreBattleNCREngineerFem1 Engineer
+E	FalloutNV.esm	145B76	ncr
+; VHDPreBattleNCREngineerFem2 Engineer
+E	FalloutNV.esm	145B77	ncr
+; VHDPreBattleNCREngineer3 Engineer
+E	FalloutNV.esm	145B78	ncr
+; VHDPreBattleNCREngineer4 Engineer
+E	FalloutNV.esm	145B79	ncr
+; VHDPreBattleNCREngineer5 Engineer
+E	FalloutNV.esm	145B7A	ncr
+; VHDPreBattleNCREngineer6 Engineer
+E	FalloutNV.esm	145B7B	ncr
+; VHDPreBattleNCREngineer7 Engineer
+E	FalloutNV.esm	145B7C	ncr
+; VHDPreBattleNCREngineer8 Engineer
+E	FalloutNV.esm	145B7D	ncr
+; VHDPreBattleNCREngineerFem3 Engineer
+E	FalloutNV.esm	145B7E	ncr
+; VHDPreBattleNCREngineerFem4 Engineer
+E	FalloutNV.esm	145B7F	ncr
+; VHDPreBattleNCREngineerFem5 Engineer
+E	FalloutNV.esm	145B80	ncr
+; VHDPreBattleNCREngineerFem6 Engineer
+E	FalloutNV.esm	145B81	ncr
+; VHDPreBattleNCREngineerFem7 Engineer
+E	FalloutNV.esm	145B82	ncr
+; VHDPreBattleNCREngineerFem8 Engineer
+E	FalloutNV.esm	145B83	ncr
+; VHDPreBattleEngineerFem4 Engineer
+E	FalloutNV.esm	145B84	ncr
+; VHDPreBattleEngineerFem5 Engineer
+E	FalloutNV.esm	145B85	ncr
+; VHDPreBattleEngineerFem6 Engineer
+E	FalloutNV.esm	145B86	ncr
+; VHDPreBattleEngineer4 Engineer
+E	FalloutNV.esm	145C0C	ncr
+; VHDPreBattleEngineer5 Engineer
+E	FalloutNV.esm	145C0D	ncr
+; VHDPreBattleEngineer6 Engineer
+E	FalloutNV.esm	145C0E	ncr
+; VHDPreBattleNCRTrooper8 NCR Trooper
+E	FalloutNV.esm	145C0F	ncr
+; VHDPreBattleNCRTrooperFem8 NCR Trooper
+E	FalloutNV.esm	145C10	ncr
+; VHDPreBattleNCRTrooper9 NCR Trooper
+E	FalloutNV.esm	14632E	ncr
+; VHDPreBattleNCRTrooperFem9 NCR Trooper
+E	FalloutNV.esm	14632F	ncr
+; VHDPreBattleNCRTrooperFem10 NCR Trooper
+E	FalloutNV.esm	146331	ncr
+; VHDPreBattleNCRTrooper10 NCR Trooper
+E	FalloutNV.esm	146332	ncr
+; NCRTrooperLeaderAAMTEMPLATE NCR Trooper
+E	FalloutNV.esm	1543E3	ncr
+; NCRTrooperLeaderAAF NCR Trooper
+E	FalloutNV.esm	1543E4	ncr
+; NCRTrooperLeaderCM NCR Trooper
+E	FalloutNV.esm	1543E5	ncr
+; NCRTrooperLeaderCF NCR Trooper
+E	FalloutNV.esm	1543E6	ncr
+; NCRTrooperLeaderHF NCR Trooper
+E	FalloutNV.esm	1543E7	ncr
+; NCRTrooperLeaderHM NCR Trooper
+E	FalloutNV.esm	1543E8	ncr
+; VForlornHopeNCRTrooperRefugee NCR Trooper
+E	FalloutNV.esm	1614A0	ncr
+; VESNCRTrooperCMa NCR Trooper
+E	FalloutNV.esm	163BE1	ncr
+; VESNCRTrooperCMb NCR Trooper
+E	FalloutNV.esm	163BE3	ncr
+; VESNCRTrooperCMc NCR Trooper
+E	FalloutNV.esm	163BE4	ncr
+; VESNCRTrooperCFa NCR Trooper
+E	FalloutNV.esm	163BE5	ncr
+; VESNCRTrooperCFb NCR Trooper
+E	FalloutNV.esm	163BE6	ncr
+; VESNCRTrooperCFc NCR Trooper
+E	FalloutNV.esm	163BE7	ncr
+; VNCRWastelandMaleTrooper NCR Trooper
+E	FalloutNV.esm	166CCE	ncr
+; VNCRWastelandMaleTrooperA NCR Trooper
+E	FalloutNV.esm	166CCF	ncr
+; VNCRWastelandMaleTrooperB NCR Trooper
+E	FalloutNV.esm	166CD0	ncr
+; VNCRWastelandFemaleTrooper NCR Trooper
+E	FalloutNV.esm	166CD1	ncr
+; VNCRWastelandFemaleTrooperA NCR Trooper
+E	FalloutNV.esm	166CD2	ncr
+; VNCRWastelandFemaleTrooperBDUPLICATE000 NCR Trooper
+E	FalloutNV.esm	166CD3	ncr
+; VNCRWastelandMaleTrooperE NCR Trooper
+E	FalloutNV.esm	166DE3	ncr
+; VNCRWastelandFemaleTrooperE NCR Trooper
+E	FalloutNV.esm	166DE4	ncr
+; VNCRWastelandFemaleTrooperF NCR Trooper
+E	FalloutNV.esm	166DE5	ncr
+; VNCRWastelandMaleTrooperF NCR Trooper
+E	FalloutNV.esm	166DE6	ncr
+; VNCRWastelandMaleTrooperG NCR Trooper
+E	FalloutNV.esm	166DE7	ncr
+; VNCRWastelandFemaleTrooperG NCR Trooper
+E	FalloutNV.esm	166DE8	ncr
+; VNCRWastelandFemaleTrooperH NCR Trooper
+E	FalloutNV.esm	166DE9	ncr
+; VNCRWastelandMaleTrooperH NCR Trooper
+E	FalloutNV.esm	166DEA	ncr
+; VNCRWastelandFemaleTrooperJ NCR Trooper
+E	FalloutNV.esm	166DEB	ncr
+; VNCRWastelandMaleTrooperJ NCR Trooper
+E	FalloutNV.esm	166DEC	ncr
+; VNCRWastelandMaleTrooperC NCR Trooper
+E	FalloutNV.esm	166DF3	ncr
+; VNCRWastelandFemaleTrooperC NCR Trooper
+E	FalloutNV.esm	166DF4	ncr
+; VNCRWastelandMaleTrooperD NCR Trooper
+E	FalloutNV.esm	166DF5	ncr
+; VNCRWastelandFemaleTrooperD NCR Trooper
+E	FalloutNV.esm	166DF6	ncr
+; NCRHeavyTrooperCF NCR Heavy Trooper
+E	FalloutNV.esm	179B05	ncr
+; NCRHeavyTrooperHF NCR Heavy Trooper
+E	FalloutNV.esm	179B06	ncr
+; NCRHeavyTrooperHM NCR Heavy Trooper
+E	FalloutNV.esm	179B07	ncr
+; NCRHeavyTrooperAAF NCR Heavy Trooper
+E	FalloutNV.esm	179B08	ncr
+; NCRHeavyTrooperAAM NCR Heavy Trooper
+E	FalloutNV.esm	179B09	ncr
+; NCRHeavyTrooperAF NCR Heavy Trooper
+E	FalloutNV.esm	179B0A	ncr
+; NCRHeavyTrooperAM NCR Heavy Trooper
+E	FalloutNV.esm	179B0B	ncr
+; VHDNCRTrooper1Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2CF	ncr
+; VHDNCRTrooper1aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D0	ncr
+; VHDNCRTrooper2Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D1	ncr
+; VHDNCRTrooper2aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D2	ncr
+; VHDNCRTrooper3Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D3	ncr
+; VHDNCRTrooper3aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D4	ncr
+; VHDNCRTrooper4Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D5	ncr
+; VHDNCRTrooper4aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D6	ncr
+; VHDNCRTrooper5Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D7	ncr
+; VHDNCRTrooper5aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D8	ncr
+; VHDNCRTrooper6Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2D9	ncr
+; VHDNCRTrooper6aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DA	ncr
+; VHDNCRTrooper7Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DB	ncr
+; VHDNCRTrooper7aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DC	ncr
+; VHDNCRTrooper8Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DD	ncr
+; VHDNCRTrooper8aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DE	ncr
+; VHDNCRTrooper9Heavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2DF	ncr
+; VHDNCRTrooper9aHeavy NCR Heavy Trooper
+E	FalloutNV.esm	17A2E0	ncr
+; VHDNCRRanger1aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2E5	ncr
+; VHDNCRRanger2Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2E6	ncr
+; VHDNCRRanger2aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2E7	ncr
+; VHDNCRRanger3Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2E8	ncr
+; VHDNCRRanger3aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2E9	ncr
+; VHDNCRRanger4Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2EA	ncr
+; VHDNCRRanger4aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2EB	ncr
+; VHDNCRRanger5Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2EC	ncr
+; VHDNCRRanger5aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2ED	ncr
+; VHDNCRRanger6Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2EE	ncr
+; VHDNCRRanger6aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2EF	ncr
+; VHDNCRRanger7Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F0	ncr
+; VHDNCRRanger7aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F1	ncr
+; VHDNCRRanger8Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F2	ncr
+; VHDNCRRanger8aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F3	ncr
+; VHDNCRRanger9Veteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F4	ncr
+; VHDNCRRanger9aVeteran NCR Veteran Ranger
+E	FalloutNV.esm	17A2F5	ncr
+; NVDLC04AudioLogTrooper01 NCR Trooper
+E	LonesomeRoad.esm	00BD35	ncr
+; TLDNCRPatrolLeaderTier1 NCR Sergeant
+E	TLD_Travelers.esm	008187	ncr
+; TLDNCRPatrolFollowTier1a NCR Recruit
+E	TLD_Travelers.esm	008188	ncr
+; TLDNCRPatrolFollowTier2 NCR Trooper
+E	TLD_Travelers.esm	00818A	ncr
+; TLDNCRPatrolFollowTier3a NCR Trooper
+E	TLD_Travelers.esm	00818B	ncr
+; TLDNCRPatrolFollowTier4a NCR Recon Unit
+E	TLD_Travelers.esm	00818D	ncr
+; TLDNCRPatrolLeaderTier2 NCR Lieutenant
+E	TLD_Travelers.esm	00818E	ncr
+; TLDNCRPatrolLeaderTier3 NCR Captain
+E	TLD_Travelers.esm	00818F	ncr
+; TLDNCRPatrolLeaderTier4 NCR Recon Lieutenant
+E	TLD_Travelers.esm	008A4B	ncr
+; TLDNCRPatrolLeaderTier5 NCR Heavy Trooper Sergeant
+E	TLD_Travelers.esm	008A98	ncr
+; TLDNCRPatrolFollowTier3b NCR Trooper
+E	TLD_Travelers.esm	009C7D	ncr
+; TLDNCRPatrolFollowTier4b NCR Recon Unit
+E	TLD_Travelers.esm	009C80	ncr
+; TLDNCRPatrolFollowTier1b NCR Recruit
+E	TLD_Travelers.esm	032187	ncr
+; TLDNCRPatrolFollowTier2b NCR Trooper
+E	TLD_Travelers.esm	032188	ncr
+; TLDNCRPatrolFollowTier5a NCR Heavy Trooper
+E	TLD_Travelers.esm	032189	ncr
+; TLDNCRPatrolFollowTier5b NCR Heavy Trooper
+E	TLD_Travelers.esm	03218A	ncr
+; vGOMMuscle01 Omerta Thug
+E	FalloutNV.esm	10C723	omerta
+; vGOMMuscle02 Omerta Thug
+E	FalloutNV.esm	10C724	omerta
+; vGOMMuscle03 Omerta Thug
+E	FalloutNV.esm	10C725	omerta
+; vGOMMuscle04 Omerta Thug
+E	FalloutNV.esm	10C726	omerta
+; vGOMMuscle05 Omerta Thug
+E	FalloutNV.esm	10C727	omerta
+; vGOMMuscle06 Omerta Thug
+E	FalloutNV.esm	10C728	omerta
+; vGOMMuscle07 Omerta Thug
+E	FalloutNV.esm	10C729	omerta
+; vGOMMuscle08 Omerta Thug
+E	FalloutNV.esm	10C72A	omerta
+; vGOMMuscle09 Omerta Thug
+E	FalloutNV.esm	10C72B	omerta
+; vGOMMuscle10 Omerta Thug
+E	FalloutNV.esm	10C72C	omerta
+; vGOMMuscle11 Omerta Thug
+E	FalloutNV.esm	10C72D	omerta
+; vGOMMuscle12 Omerta Thug
+E	FalloutNV.esm	10C72E	omerta
+; vGOMMuscle13 Omerta Thug
+E	FalloutNV.esm	10C72F	omerta
+; vGOMMuscle14 Omerta Thug
+E	FalloutNV.esm	10C730	omerta
+; vGOMMuscle15 Omerta Thug
+E	FalloutNV.esm	10C731	omerta
+; vGOMMuscle16 Omerta Thug
+E	FalloutNV.esm	10C732	omerta
+; vGOMMuscle17 Omerta Thug
+E	FalloutNV.esm	10C733	omerta
 ; PowderGangerMeleeAAMTEMPLATE Powder Ganger
 E	FalloutNV.esm	08D371	pg
 ; PowderGangerGunAAMTEMPLATE Powder Ganger
@@ -384,22 +1394,6 @@ E	FalloutNV.esm	16BA6A	pg
 E	FalloutNV.esm	16BA6B	pg
 ; PowderGangerVault19TEMPLATE Powder Ganger
 E	FalloutNV.esm	17465E	pg
-; AEndingNCRCFPowderGanger Powder Ganger
-E	Functional Post Game Ending.esm	007388	pg
-; AEndingPowderGangerDead01 Powder Ganger
-E	Functional Post Game Ending.esm	08E798	pg
-; AEndingPowderGangerDead02 Powder Ganger
-E	Functional Post Game Ending.esm	08E799	pg
-; AEndingPowderGangerDead03 Powder Ganger
-E	Functional Post Game Ending.esm	08E79A	pg
-; TLDPowderGangerFollow Powder Ganger
-E	TLD_Travelers.esm	022F7A	pg
-; TLDPowderGangerPatrolGS Powder Ganger
-E	TLD_Travelers.esm	02353F	pg
-; TLDPowderGangerGSFollow Powder Ganger
-E	TLD_Travelers.esm	023541	pg
-; TLDPowderGangerMeleeNoRespawn Powder Ganger
-E	TLD_Travelers.esm	0235CC	pg
 ; Raider1MeleeHM Raider
 E	FalloutNV.esm	023597	raider
 ; Raider2GunHM Raider
@@ -608,6 +1602,150 @@ E	FalloutNV.esm	0CEAB1	raider
 E	FalloutNV.esm	0CEAB2	raider
 ; Raider3GunHMNV Raider
 E	FalloutNV.esm	0CEAB3	raider
+; Enclave1GunAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	02962B	remnant
+; Enclave1GunAF Enclave Soldier
+E	FalloutNV.esm	02962F	remnant
+; Enclave1GunCF Enclave Soldier
+E	FalloutNV.esm	029630	remnant
+; Enclave1GunHF Enclave Soldier
+E	FalloutNV.esm	029631	remnant
+; Enclave1GunAAM Enclave Soldier
+E	FalloutNV.esm	029632	remnant
+; Enclave1GunAM Enclave Soldier
+E	FalloutNV.esm	029633	remnant
+; Enclave1GunCM Enclave Soldier
+E	FalloutNV.esm	029634	remnant
+; Enclave1GunHM Enclave Soldier
+E	FalloutNV.esm	029635	remnant
+; Enclave2GunHM Enclave Soldier
+E	FalloutNV.esm	029636	remnant
+; Enclave2GunAAM Enclave Soldier
+E	FalloutNV.esm	02964C	remnant
+; Enclave2GunCM Enclave Soldier
+E	FalloutNV.esm	02964D	remnant
+; Enclave2GunAM Enclave Soldier
+E	FalloutNV.esm	02964E	remnant
+; Enclave2GunAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	02964F	remnant
+; Enclave2GunAF Enclave Soldier
+E	FalloutNV.esm	029650	remnant
+; Enclave2GunCF Enclave Soldier
+E	FalloutNV.esm	029651	remnant
+; Enclave2GunHF Enclave Soldier
+E	FalloutNV.esm	029652	remnant
+; Enclave1RipperHM Enclave Soldier
+E	FalloutNV.esm	02965F	remnant
+; Enclave1RipperAAM Enclave Soldier
+E	FalloutNV.esm	029661	remnant
+; Enclave1RipperAM Enclave Soldier
+E	FalloutNV.esm	029662	remnant
+; Enclave1RipperCM Enclave Soldier
+E	FalloutNV.esm	029663	remnant
+; Enclave2FlamerAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	029664	remnant
+; Enclave2FlamerAF Enclave Soldier
+E	FalloutNV.esm	029665	remnant
+; Enclave2FlamerCF Enclave Soldier
+E	FalloutNV.esm	029666	remnant
+; Enclave2FlamerHF Enclave Soldier
+E	FalloutNV.esm	029667	remnant
+; Enclave3MissileAAM Enclave Soldier
+E	FalloutNV.esm	029668	remnant
+; Enclave3MissileAM Enclave Soldier
+E	FalloutNV.esm	029669	remnant
+; Enclave3MissileCM Enclave Soldier
+E	FalloutNV.esm	02966A	remnant
+; Enclave3MissileHM Enclave Soldier
+E	FalloutNV.esm	02966B	remnant
+; Enclave2FlamerAAM Enclave Soldier
+E	FalloutNV.esm	02A7E1	remnant
+; Enclave2FlamerAM Enclave Soldier
+E	FalloutNV.esm	02A7E2	remnant
+; Enclave2FlamerCM Enclave Soldier
+E	FalloutNV.esm	02A7E3	remnant
+; Enclave2FlamerHM Enclave Soldier
+E	FalloutNV.esm	02A7E4	remnant
+; Enclave1RipperAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	02A7E5	remnant
+; Enclave1RipperAF Enclave Soldier
+E	FalloutNV.esm	02A7E6	remnant
+; Enclave1RipperCF Enclave Soldier
+E	FalloutNV.esm	02A7E7	remnant
+; Enclave1RipperHF Enclave Soldier
+E	FalloutNV.esm	02A7E8	remnant
+; Enclave3MissileAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	02A7E9	remnant
+; Enclave3MissileAF Enclave Soldier
+E	FalloutNV.esm	02A7EA	remnant
+; Enclave3MissileCF Enclave Soldier
+E	FalloutNV.esm	02A7EB	remnant
+; Enclave3MissileHF Enclave Soldier
+E	FalloutNV.esm	02A7EC	remnant
+; Enclave4OfficerAAFTEMPLATE Enclave Officer
+E	FalloutNV.esm	07D41F	remnant
+; Enclave4OfficerAAM Enclave Officer
+E	FalloutNV.esm	07D422	remnant
+; Enclave4OfficerAM Enclave Officer
+E	FalloutNV.esm	07D423	remnant
+; Enclave4OfficerAF Enclave Officer
+E	FalloutNV.esm	07D424	remnant
+; Enclave4OfficerCM Enclave Officer
+E	FalloutNV.esm	07D425	remnant
+; Enclave4OfficerCF Enclave Officer
+E	FalloutNV.esm	07D426	remnant
+; Enclave4OfficerHM Enclave Officer
+E	FalloutNV.esm	07D427	remnant
+; Enclave4OfficerHF Enclave Officer
+E	FalloutNV.esm	07D428	remnant
+; Enclave3GunAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	0A84E5	remnant
+; Enclave3GunAAM Enclave Soldier
+E	FalloutNV.esm	0A84E7	remnant
+; Enclave3GunAF Enclave Soldier
+E	FalloutNV.esm	0A84E8	remnant
+; Enclave3GunAM Enclave Soldier
+E	FalloutNV.esm	0A84E9	remnant
+; Enclave3GunCF Enclave Soldier
+E	FalloutNV.esm	0A84EA	remnant
+; Enclave3GunCM Enclave Soldier
+E	FalloutNV.esm	0A84EB	remnant
+; Enclave3GunHF Enclave Soldier
+E	FalloutNV.esm	0A84EC	remnant
+; Enclave3GunHM Enclave Soldier
+E	FalloutNV.esm	0A84ED	remnant
+; Enclave0GunAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	0ABEBD	remnant
+; Enclave0GunAAM Enclave Soldier
+E	FalloutNV.esm	0ABEBE	remnant
+; Enclave0GunAF Enclave Soldier
+E	FalloutNV.esm	0ABEBF	remnant
+; Enclave0GunAM Enclave Soldier
+E	FalloutNV.esm	0ABEC0	remnant
+; Enclave0GunCF Enclave Soldier
+E	FalloutNV.esm	0ABEC1	remnant
+; Enclave0GunCM Enclave Soldier
+E	FalloutNV.esm	0ABEC2	remnant
+; Enclave0GunHF Enclave Soldier
+E	FalloutNV.esm	0ABEC3	remnant
+; Enclave0GunHM Enclave Soldier
+E	FalloutNV.esm	0ABEC4	remnant
+; Enclave0RipperAAFTEMPLATE Enclave Soldier
+E	FalloutNV.esm	0ABECD	remnant
+; Enclave0RipperAAM Enclave Soldier
+E	FalloutNV.esm	0ABECE	remnant
+; Enclave0RipperAF Enclave Soldier
+E	FalloutNV.esm	0ABECF	remnant
+; Enclave0RipperAM Enclave Soldier
+E	FalloutNV.esm	0ABED0	remnant
+; Enclave0RipperCF Enclave Soldier
+E	FalloutNV.esm	0ABED1	remnant
+; Enclave0RipperCM Enclave Soldier
+E	FalloutNV.esm	0ABED2	remnant
+; Enclave0RipperHF Enclave Soldier
+E	FalloutNV.esm	0ABED3	remnant
+; Enclave0RipperHM Enclave Soldier
+E	FalloutNV.esm	0ABED4	remnant
 ; ScorpionsGangMemberHM Scorpions Gang Member
 E	FalloutNV.esm	0EDB26	scorpion
 ; ScorpionsGangMemberAAMTemplate Scorpions Gang Member
@@ -622,8 +1760,100 @@ E	FalloutNV.esm	0EDB2F	scorpion
 E	FalloutNV.esm	0F7B1E	scorpion
 ; ScorpionsGangMemberHM2 Scorpions Gang Member
 E	FalloutNV.esm	0F7B20	scorpion
-; DEADRaider1MeleeCF Viper Gunslinger
-E	FalloutNV.esm	0C393A	viper
+; VFSFollowersGuardCF Followers Guard
+E	FalloutNV.esm	124AF2	security
+; VFSFollowersGuardCF2 Followers Guard
+E	FalloutNV.esm	124AF4	security
+; VFSFollowersGuardAAF2 Followers Guard
+E	FalloutNV.esm	124AF5	security
+; VFSFollowersGuardAF2 Followers Guard
+E	FalloutNV.esm	124AF6	security
+; VFSFollowersGuardHF2 Followers Guard
+E	FalloutNV.esm	124AF7	security
+; VFSFollowersGuardGM2 Followers Guard
+E	FalloutNV.esm	124AFA	security
+; VFSFollowersGuardHM2 Followers Guard
+E	FalloutNV.esm	124AFB	security
+; VFSFollowersGuardAM2 Followers Guard
+E	FalloutNV.esm	124AFC	security
+; VFSFollowersGuardAAM2 Followers Guard
+E	FalloutNV.esm	124AFD	security
+; VFSFollowersGuardAAM Followers Guard
+E	FalloutNV.esm	124AFF	security
+; VFSFollowersGuardAM Followers Guard
+E	FalloutNV.esm	124B00	security
+; VFSFollowersGuardHM Followers Guard
+E	FalloutNV.esm	124B01	security
+; VFSFollowersGuardGM Followers Guard
+E	FalloutNV.esm	124B02	security
+; VFSFollowersGuardCM Followers Guard
+E	FalloutNV.esm	124B03	security
+; VFSFollowersGuardGF Followers Guard
+E	FalloutNV.esm	124B04	security
+; VFSFollowersGuardHF Followers Guard
+E	FalloutNV.esm	124B05	security
+; VFSFollowersGuardAF Followers Guard
+E	FalloutNV.esm	124B06	security
+; VFSFollowersGuardAAF Followers Guard
+E	FalloutNV.esm	124B07	security
+; VFSFollowersGuard4 Followers Guard
+E	FalloutNV.esm	12975D	security
+; VFSFollowersGuard3 Followers Guard
+E	FalloutNV.esm	129762	security
+; VFSFollowersGuard2 Followers Guard
+E	FalloutNV.esm	129763	security
+; VFSFollowersGuard1 Followers Guard
+E	FalloutNV.esm	129764	security
+; VFSAtomicWranglerGuard6 Atomic Wrangler Guard
+E	FalloutNV.esm	159969	security
+; VFSAtomicWranglerGuard5 Atomic Wrangler Guard
+E	FalloutNV.esm	15996B	security
+; VFSAtomicWranglerGuard4 Atomic Wrangler Guard
+E	FalloutNV.esm	159970	security
+; VFSAtomicWranglerGuard3 Atomic Wrangler Guard
+E	FalloutNV.esm	159971	security
+; VFSAtomicWranglerGuard2 Atomic Wrangler Guard
+E	FalloutNV.esm	159972	security
+; VFSAtomicWranglerGuard Atomic Wrangler Guard
+E	FalloutNV.esm	159973	security
+; SlaverAAFTemplate Slaver
+E	FalloutNV.esm	0A5C76	slaver
+; SlaverAAM Slaver
+E	FalloutNV.esm	0A5C77	slaver
+; SlaverAM Slaver
+E	FalloutNV.esm	0A5C78	slaver
+; SlaverAF Slaver
+E	FalloutNV.esm	0A5C79	slaver
+; SlaverCF Slaver
+E	FalloutNV.esm	0A5C7A	slaver
+; SlaverCM Slaver
+E	FalloutNV.esm	0A5C85	slaver
+; SlaverHF Slaver
+E	FalloutNV.esm	0A5C86	slaver
+; SlaverHM Slaver
+E	FalloutNV.esm	0A5C87	slaver
+; VFSFreesideThugTemplate Freeside Thug
+E	FalloutNV.esm	118A81	thug
+; VFSFreesideThugCM01 Freeside Thug
+E	FalloutNV.esm	118A82	thug
+; VFSFreesideThugCM02 Freeside Thug
+E	FalloutNV.esm	118A83	thug
+; VFSFreesideThugCM03 Freeside Thug
+E	FalloutNV.esm	118A84	thug
+; VFSFreesideThugCM04 Freeside Thug
+E	FalloutNV.esm	118A89	thug
+; VFSFreesideThugCM05 Freeside Thug
+E	FalloutNV.esm	118A8A	thug
+; VFSFreesideThugAAM01 Freeside Thug
+E	FalloutNV.esm	118A8B	thug
+; VFSFreesideThugAM01 Freeside Thug
+E	FalloutNV.esm	118A8C	thug
+; VFSFreesideThugHM01 Freeside Thug
+E	FalloutNV.esm	118A8D	thug
+; VFSTextureTest01 Freeside Thug
+E	FalloutNV.esm	12CF27	thug
+; VFSTextureTest02 Freeside Thug
+E	FalloutNV.esm	12CF28	thug
 ; VViperGangGunAAFb Viper Gunslinger
 E	FalloutNV.esm	15F924	viper
 ; VViperGangGunAAFc Viper Gunslinger
@@ -692,30 +1922,326 @@ E	FalloutNV.esm	15F947	viper
 E	FalloutNV.esm	167DF4	viper
 ; VViperGangLeaderMaleNRPers Viper Leader
 E	FalloutNV.esm	167DF5	viper
-; VViperGangSpawnNRGunA Viper Gunslinger
-E	FalloutNV.esm	167DF8	viper
-; VViperGangSpawnNRGunB Viper Gunslinger
-E	FalloutNV.esm	167DF9	viper
-; VViperGangSpawnNRGunC Viper Gunslinger
-E	FalloutNV.esm	167DFA	viper
-; VViperGangSpawnNRGunD Viper Gunslinger
-E	FalloutNV.esm	167DFB	viper
-; VViperGangSpawnNRGunE Viper Gunslinger
-E	FalloutNV.esm	167DFC	viper
-; VViperGangSpawnNRPersGunA Viper Gunslinger
-E	FalloutNV.esm	167DFD	viper
-; VViperGangSpawnNRPersGunB Viper Gunslinger
-E	FalloutNV.esm	167DFE	viper
-; VViperGangSpawnNRPersGunC Viper Gunslinger
-E	FalloutNV.esm	167DFF	viper
-; VViperGangSpawnNRPersGunD Viper Gunslinger
-E	FalloutNV.esm	167E00	viper
-; VViperGangSpawnNRPersGunE Viper Gunslinger
-E	FalloutNV.esm	167E01	viper
-; TLDViperReinforcementRunner Viper Gunslinger
-E	TLD_Travelers.esm	00479C	viper
-; TLDViperFollow Viper Gunslinger
-E	TLD_Travelers.esm	021240	viper
+; WastelanderAAFTEMPLATE Wastelander
+E	FalloutNV.esm	02E29B	wanderer
+; WastelanderAAM Wastelander
+E	FalloutNV.esm	02E29C	wanderer
+; WastelanderAM Wastelander
+E	FalloutNV.esm	02E29D	wanderer
+; WastelanderAF Wastelander
+E	FalloutNV.esm	02E29E	wanderer
+; WastelanderCM Wastelander
+E	FalloutNV.esm	02E29F	wanderer
+; WastelanderCF Wastelander
+E	FalloutNV.esm	02E2A0	wanderer
+; WastelanderHM Wastelander
+E	FalloutNV.esm	02E2A1	wanderer
+; WastelanderHF Wastelander
+E	FalloutNV.esm	02E2A2	wanderer
+; WastelanderGhoulM1TEMPLATE Wastelander
+E	FalloutNV.esm	0942C6	wanderer
+; WastelanderGhoulM2 Wastelander
+E	FalloutNV.esm	0942C7	wanderer
+; WastelanderGhoulM3 Wastelander
+E	FalloutNV.esm	0942C8	wanderer
+; WastelanderAAF2 Wastelander
+E	FalloutNV.esm	0A86E2	wanderer
+; WastelanderAAM2 Wastelander
+E	FalloutNV.esm	0A86E3	wanderer
+; WastelanderAF2 Wastelander
+E	FalloutNV.esm	0A86E4	wanderer
+; WastelanderAM2 Wastelander
+E	FalloutNV.esm	0A86E5	wanderer
+; WastelanderCF2 Wastelander
+E	FalloutNV.esm	0A86E6	wanderer
+; WastelanderCM2 Wastelander
+E	FalloutNV.esm	0A86E7	wanderer
+; WastelanderHF2 Wastelander
+E	FalloutNV.esm	0A86E8	wanderer
+; WastelanderHM2 Wastelander
+E	FalloutNV.esm	0A86E9	wanderer
+; WastelanderHM3 Wastelander
+E	FalloutNV.esm	0CA98B	wanderer
+; WastelanderAAF3 Wastelander
+E	FalloutNV.esm	0CA98C	wanderer
+; WastelanderAAM3 Wastelander
+E	FalloutNV.esm	0CA98D	wanderer
+; WastelanderAF3 Wastelander
+E	FalloutNV.esm	0CA98E	wanderer
+; WastelanderAM3 Wastelander
+E	FalloutNV.esm	0CA98F	wanderer
+; WastelanderCF3 Wastelander
+E	FalloutNV.esm	0CA990	wanderer
+; WastelanderCM3 Wastelander
+E	FalloutNV.esm	0CA991	wanderer
+; WastelanderCM4 Wastelander
+E	FalloutNV.esm	0CA992	wanderer
+; WastelanderCM5 Wastelander
+E	FalloutNV.esm	0CA993	wanderer
+; WastelanderHF3 Wastelander
+E	FalloutNV.esm	0CA994	wanderer
+; WastelanderAAFTEMPLATENV Wastelander
+E	FalloutNV.esm	0CEAB6	wanderer
+; CrimsonCaravanTraderCF Crimson Caravan Trader
+E	FalloutNV.esm	0FA235	wanderer
+; CrimsonCaravanTraderHM Crimson Caravan Trader
+E	FalloutNV.esm	0FA292	wanderer
+; RancherAAMTemplate Rancher
+E	FalloutNV.esm	0FEB85	wanderer
+; UnderpassCitizen01 Underpass Citizen
+E	FalloutNV.esm	105A71	wanderer
+; UnderpassCitizen02 Underpass Citizen
+E	FalloutNV.esm	105A73	wanderer
+; UnderpassCitizen03 Underpass Citizen
+E	FalloutNV.esm	105A75	wanderer
+; UnderpassCitizen04 Underpass Citizen
+E	FalloutNV.esm	105A77	wanderer
+; UnderpassCitizen05 Underpass Citizen
+E	FalloutNV.esm	105A79	wanderer
+; UnderpassCitizen06 Underpass Citizen
+E	FalloutNV.esm	106277	wanderer
+; VOVNorthDwellerCFa New Vegas Citizen
+E	FalloutNV.esm	12D4F4	wanderer
+; VOVNorthDwellerCMa New Vegas Citizen
+E	FalloutNV.esm	12D4F5	wanderer
+; VOVNorthDwellerCFb New Vegas Citizen
+E	FalloutNV.esm	12D4F6	wanderer
+; VOVNorthDwellerCMb New Vegas Citizen
+E	FalloutNV.esm	12D4F7	wanderer
+; VOVNorthDwellerCMc New Vegas Citizen
+E	FalloutNV.esm	12D4F8	wanderer
+; VOVNorthDwellerCFc New Vegas Citizen
+E	FalloutNV.esm	12D4F9	wanderer
+; VOVNorthDwellerCFd New Vegas Citizen
+E	FalloutNV.esm	12D4FD	wanderer
+; VOVNorthDwellerCMd New Vegas Citizen
+E	FalloutNV.esm	12D4FE	wanderer
+; VOVNorthDwellerCFeOld New Vegas Citizen
+E	FalloutNV.esm	12D4FF	wanderer
+; VOVNorthDwellerCMeOld New Vegas Citizen
+E	FalloutNV.esm	12D500	wanderer
+; VOVNorthDwellerCFf New Vegas Citizen
+E	FalloutNV.esm	132E8E	wanderer
+; VOVNorthDwellerCMf New Vegas Citizen
+E	FalloutNV.esm	132E8F	wanderer
+; VOVNorthDwellerCFg New Vegas Citizen
+E	FalloutNV.esm	132E90	wanderer
+; VOVNorthDwellerCMg New Vegas Citizen
+E	FalloutNV.esm	132E91	wanderer
+; VOVNorthDwellerCFhOld New Vegas Citizen
+E	FalloutNV.esm	132E92	wanderer
+; VOVNorthDwellerCMhOld New Vegas Citizen
+E	FalloutNV.esm	132E93	wanderer
+; VOVNorthDwellerCFi New Vegas Citizen
+E	FalloutNV.esm	132E94	wanderer
+; VOVNorthDwellerCMi New Vegas Citizen
+E	FalloutNV.esm	132E95	wanderer
+; VOVNorthDwellerCFj New Vegas Citizen
+E	FalloutNV.esm	132E9E	wanderer
+; VOVNorthDwellerCMj New Vegas Citizen
+E	FalloutNV.esm	132E9F	wanderer
+; VOVNorthDwellerCFk New Vegas Citizen
+E	FalloutNV.esm	132EF1	wanderer
+; VOVNorthDwellerCMk New Vegas Citizen
+E	FalloutNV.esm	132EF2	wanderer
+; VOVNorthDwellerCFlAged New Vegas Citizen
+E	FalloutNV.esm	132EF3	wanderer
+; VOVNorthDwellerCMlAged New Vegas Citizen
+E	FalloutNV.esm	132EF4	wanderer
+; VOVNorthDwellerCFm New Vegas Citizen
+E	FalloutNV.esm	132EF5	wanderer
+; VOVNorthDwellerCMm New Vegas Citizen
+E	FalloutNV.esm	132EF6	wanderer
+; VOVNorthDwellerCFo New Vegas Citizen
+E	FalloutNV.esm	132EF9	wanderer
+; VOVNorthDwellerCMo New Vegas Citizen
+E	FalloutNV.esm	132EFA	wanderer
+; VOVNorthDwellerCFp New Vegas Citizen
+E	FalloutNV.esm	132EFB	wanderer
+; VOVNorthDwellerCMp New Vegas Citizen
+E	FalloutNV.esm	132EFC	wanderer
+; VOVNorthDwellerCFr New Vegas Citizen
+E	FalloutNV.esm	132EFF	wanderer
+; VOVNorthDwellerCMr New Vegas Citizen
+E	FalloutNV.esm	132F00	wanderer
+; VOVNorthDwellerCFsAged New Vegas Citizen
+E	FalloutNV.esm	132F01	wanderer
+; VOVNorthDwellerCMsAged New Vegas Citizen
+E	FalloutNV.esm	132F02	wanderer
+; VOVNorthDwellerCFt New Vegas Citizen
+E	FalloutNV.esm	132F03	wanderer
+; VOVNorthDwellerCMt New Vegas Citizen
+E	FalloutNV.esm	132F04	wanderer
+; VOVNorthDwellerCMu New Vegas Citizen
+E	FalloutNV.esm	1393A6	wanderer
+; VOVNorthDwellerCFu New Vegas Citizen
+E	FalloutNV.esm	1393A7	wanderer
+; VOVNorthDwellerCFv New Vegas Citizen
+E	FalloutNV.esm	1393A8	wanderer
+; VOVNorthDwellerCFz New Vegas Citizen
+E	FalloutNV.esm	1393A9	wanderer
+; VOVNorthDwellerCMv New Vegas Citizen
+E	FalloutNV.esm	1393AA	wanderer
+; VOVNorthDwellerCMz New Vegas Citizen
+E	FalloutNV.esm	1393AB	wanderer
+; VOVNorthDwellerCMx New Vegas Citizen
+E	FalloutNV.esm	1393AC	wanderer
+; VOVNorthDwellerCMw New Vegas Citizen
+E	FalloutNV.esm	1393AD	wanderer
+; VOVNorthDwellerCFw New Vegas Citizen
+E	FalloutNV.esm	1393AE	wanderer
+; VOVNorthDwellerCFx New Vegas Citizen
+E	FalloutNV.esm	1393AF	wanderer
+; VOVNorthDwellerCFy New Vegas Citizen
+E	FalloutNV.esm	1393B0	wanderer
+; VOVNorthDwellerCMy New Vegas Citizen
+E	FalloutNV.esm	1393B1	wanderer
+; NVProspectorMale Prospector
+E	FalloutNV.esm	1532FD	wanderer
+; NVProspectorFemale Prospector
+E	FalloutNV.esm	1536D3	wanderer
+; CrimsonCaravanTraderAAMTemplate Crimson Caravan Trader
+E	FalloutNV.esm	1543B9	wanderer
+; CrimsonCaravanTraderCM Crimson Caravan Trader
+E	FalloutNV.esm	1543BA	wanderer
+; NVProspectorFemaleA Prospector
+E	FalloutNV.esm	1629B9	wanderer
+; NVProspectorFemaleE Prospector
+E	FalloutNV.esm	1629BA	wanderer
+; NVProspectorFemaleB Prospector
+E	FalloutNV.esm	1629BB	wanderer
+; NVProspectorFemaleC Prospector
+E	FalloutNV.esm	1629BC	wanderer
+; NVProspectorFemaleD Prospector
+E	FalloutNV.esm	1629BD	wanderer
+; NVProspectorFemaleF Prospector
+E	FalloutNV.esm	1629BE	wanderer
+; NVProspectorFemaleG Prospector
+E	FalloutNV.esm	162B24	wanderer
+; NVProspectorFemaleZ Prospector
+E	FalloutNV.esm	162B25	wanderer
+; NVProspectorFemaleH Prospector
+E	FalloutNV.esm	162B26	wanderer
+; NVProspectorMaleA Prospector
+E	FalloutNV.esm	162B27	wanderer
+; NVProspectorMaleB Prospector
+E	FalloutNV.esm	162B28	wanderer
+; NVProspectorMaleC Prospector
+E	FalloutNV.esm	162B29	wanderer
+; NVProspectorMaleD Prospector
+E	FalloutNV.esm	162B2A	wanderer
+; NVProspectorMaleE Prospector
+E	FalloutNV.esm	162B2B	wanderer
+; NVProspectorMaleF Prospector
+E	FalloutNV.esm	162B2C	wanderer
+; NVProspectorMaleG Prospector
+E	FalloutNV.esm	162B2D	wanderer
+; NVProspectorMaleH Prospector
+E	FalloutNV.esm	162B2E	wanderer
+; NVProspectorMaleZ Prospector
+E	FalloutNV.esm	16343D	wanderer
+; VESMojaveDwellerCMa Mojave Inhabitant
+E	FalloutNV.esm	163BE9	wanderer
+; VESMojaveDwellerCMb Mojave Inhabitant
+E	FalloutNV.esm	163BEA	wanderer
+; VESMojaveDwellerFMa Mojave Inhabitant
+E	FalloutNV.esm	163CB7	wanderer
+; VESMojaveDwellerFMb Mojave Inhabitant
+E	FalloutNV.esm	163CB8	wanderer
+; VES09Merchant02 Traveling Merchant
+E	FalloutNV.esm	163CB9	wanderer
+; VES09Merchant03 Traveling Merchant
+E	FalloutNV.esm	163CBA	wanderer
+; VES09Merchant04 Traveling Merchant
+E	FalloutNV.esm	163CBB	wanderer
+; VES09MerchantFem01 Traveling Merchant
+E	FalloutNV.esm	163CBC	wanderer
+; VES09MerchantFem02 Traveling Merchant
+E	FalloutNV.esm	163CBD	wanderer
+; VES09MerchantFem03 Traveling Merchant
+E	FalloutNV.esm	163CBE	wanderer
+; VES09MerchantFem04 Traveling Merchant
+E	FalloutNV.esm	163CBF	wanderer
+; NVProspectorNCRFemaleH NCR Prospector
+E	FalloutNV.esm	16502C	wanderer
+; NVProspectorNCRFemaleG NCR Prospector
+E	FalloutNV.esm	16502D	wanderer
+; NVProspectorNCRFemaleF NCR Prospector
+E	FalloutNV.esm	16502E	wanderer
+; NVProspectorNCRFemaleE NCR Prospector
+E	FalloutNV.esm	16502F	wanderer
+; NVProspectorNCRFemaleD NCR Prospector
+E	FalloutNV.esm	165030	wanderer
+; NVProspectorNCRFemaleC NCR Prospector
+E	FalloutNV.esm	165031	wanderer
+; NVProspectorNCRFemaleB NCR Prospector
+E	FalloutNV.esm	165032	wanderer
+; NVProspectorNCRFemaleA NCR Prospector
+E	FalloutNV.esm	165033	wanderer
+; NVProspectorNCRFemale NCR Prospector
+E	FalloutNV.esm	165034	wanderer
+; NVProspectorNCRMaleH NCR Prospector
+E	FalloutNV.esm	165035	wanderer
+; NVProspectorNCRMaleG NCR Prospector
+E	FalloutNV.esm	165036	wanderer
+; NVProspectorNCRMaleF NCR Prospector
+E	FalloutNV.esm	165037	wanderer
+; NVProspectorNCRMaleE NCR Prospector
+E	FalloutNV.esm	165038	wanderer
+; NVProspectorNCRMaleD NCR Prospector
+E	FalloutNV.esm	165039	wanderer
+; NVProspectorNCRMaleC NCR Prospector
+E	FalloutNV.esm	16503A	wanderer
+; NVProspectorNCRMaleB NCR Prospector
+E	FalloutNV.esm	16503B	wanderer
+; NVProspectorNCRMaleA NCR Prospector
+E	FalloutNV.esm	16503C	wanderer
+; NVProspectorNCRMale NCR Prospector
+E	FalloutNV.esm	16503D	wanderer
+; NVMerchantFemaleC Traveling Merchant
+E	FalloutNV.esm	16505B	wanderer
+; NVProspectorMaleW Prospector
+E	FalloutNV.esm	16573D	wanderer
+; NVProspectorMaleV Prospector
+E	FalloutNV.esm	16573E	wanderer
+; NVProspectorFemaleW Prospector
+E	FalloutNV.esm	166CD4	wanderer
+; NVProspectorMaleU Prospector
+E	FalloutNV.esm	16B093	wanderer
+; NVProspectorFemaleU Prospector
+E	FalloutNV.esm	171622	wanderer
+; TLDHunterGS2 Hunter
+E	TLD_Travelers.esm	000DC6	wanderer
+; TLDHunterGS1 Hunter
+E	TLD_Travelers.esm	001E2E	wanderer
+; TLDUnderpassClone01 Underpass Citizen
+E	TLD_Travelers.esm	03AF0E	wanderer
+; TLDUnderpassClone02 Underpass Citizen
+E	TLD_Travelers.esm	03AF10	wanderer
+; TLDUnderpassClone03 Underpass Citizen
+E	TLD_Travelers.esm	03AF11	wanderer
+; TLDUnderpassClone04 Underpass Citizen
+E	TLD_Travelers.esm	03AF12	wanderer
+; TLDUnderpassClone05 Underpass Citizen
+E	TLD_Travelers.esm	03AF13	wanderer
+; TLDUnderpassClone06 Underpass Citizen
+E	TLD_Travelers.esm	03AF14	wanderer
+; TLDProspectorCloneF1 Prospector Merchant
+E	TLD_Travelers.esm	05DC87	wanderer
+; TLDProspectorCloneF2 Prospector Merchant
+E	TLD_Travelers.esm	05DC88	wanderer
+; TLDProspectorCloneF3 Prospector Merchant
+E	TLD_Travelers.esm	05DC89	wanderer
+; TLDProspectorCloneF4 Prospector Merchant
+E	TLD_Travelers.esm	05DC8A	wanderer
+; TLDProspectorCloneM1 Prospector Merchant
+E	TLD_Travelers.esm	05E283	wanderer
+; TLDProspectorCloneM2 Prospector Merchant
+E	TLD_Travelers.esm	05E284	wanderer
+; TLDProspectorCloneM3 Prospector Merchant
+E	TLD_Travelers.esm	05E285	wanderer
+; TLDProspectorCloneM4 Prospector Merchant
+E	TLD_Travelers.esm	05E286	wanderer
 N	pg	m	Dutch
 N	pg	m	Lefty
 N	pg	m	Hatch
@@ -827,6 +2353,380 @@ N	scorpion	f	Nettle
 N	scorpion	f	Venom
 N	scorpion	f	Shell
 N	scorpion	f	Amber
+N	ncr	m	Alvarez
+N	ncr	m	Bowman
+N	ncr	m	Castillo
+N	ncr	m	Delgado
+N	ncr	m	Esposito
+N	ncr	m	Farrow
+N	ncr	m	Garrity
+N	ncr	m	Hendricks
+N	ncr	m	Ibarra
+N	ncr	m	Jarvis
+N	ncr	m	Lindqvist
+N	ncr	m	Maddox
+N	ncr	m	Navarro
+N	ncr	m	Okafor
+N	ncr	m	Pruitt
+N	ncr	m	Quintero
+N	ncr	m	Stroud
+N	ncr	m	Tolliver
+N	ncr	f	Abbott
+N	ncr	f	Brandt
+N	ncr	f	Calloway
+N	ncr	f	Duarte
+N	ncr	f	Eastman
+N	ncr	f	Fairchild
+N	ncr	f	Gallegos
+N	ncr	f	Holloway
+N	ncr	f	Iverson
+N	ncr	f	Mercer
+N	ncr	f	Sandoval
+N	ncr	f	Whitlock
+N	bos	m	Hargrave
+N	bos	m	Sterling
+N	bos	m	Brandis
+N	bos	m	Coburn
+N	bos	m	Lockhart
+N	bos	m	Mathis
+N	bos	m	Renner
+N	bos	m	Voss
+N	bos	m	Whitaker
+N	bos	m	Stahl
+N	bos	m	Draper
+N	bos	m	Kincaid
+N	bos	m	Halloran
+N	bos	m	Ostrander
+N	bos	m	Prescott
+N	bos	m	Thorne
+N	bos	f	Ainsley
+N	bos	f	Beckett
+N	bos	f	Corwin
+N	bos	f	Dresden
+N	bos	f	Hale
+N	bos	f	Lindell
+N	bos	f	Maren
+N	bos	f	Rourke
+N	bos	f	Sinclair
+N	bos	f	Tanner
+N	bos	f	Wexler
+N	remnant	m	Autry
+N	remnant	m	Braddock
+N	remnant	m	Calhoun
+N	remnant	m	Dietrich
+N	remnant	m	Ellery
+N	remnant	m	Forsythe
+N	remnant	m	Granger
+N	remnant	m	Hollis
+N	remnant	m	Jennings
+N	remnant	m	Kemper
+N	remnant	m	Langley
+N	remnant	m	Merrick
+N	remnant	m	Norcross
+N	remnant	m	Radcliffe
+N	remnant	m	Stanton
+N	remnant	m	Thurmond
+N	remnant	f	Adair
+N	remnant	f	Blackwood
+N	remnant	f	Carmichael
+N	remnant	f	Delacroix
+N	remnant	f	Everly
+N	remnant	f	Harcourt
+N	remnant	f	Lockwood
+N	remnant	f	Marlowe
+N	remnant	f	Pemberton
+N	remnant	f	Sheffield
+N	remnant	f	Winslow
+N	khan	m	Altan
+N	khan	m	Batu
+N	khan	m	Berke
+N	khan	m	Chagan
+N	khan	m	Dorji
+N	khan	m	Erden
+N	khan	m	Ganbold
+N	khan	m	Jochi
+N	khan	m	Kublai
+N	khan	m	Mongke
+N	khan	m	Nogai
+N	khan	m	Ogedei
+N	khan	m	Subotai
+N	khan	m	Temur
+N	khan	m	Tolui
+N	khan	m	Ulagan
+N	khan	f	Alagh
+N	khan	f	Borte
+N	khan	f	Checheg
+N	khan	f	Khulan
+N	khan	f	Mandukhai
+N	khan	f	Naran
+N	khan	f	Oyuun
+N	khan	f	Sarnai
+N	khan	f	Solongo
+N	khan	f	Toregene
+N	khan	f	Yesugen
+N	kings	m	Blue
+N	kings	m	Buck
+N	kings	m	Cadillac
+N	kings	m	Crooner
+N	kings	m	Dell
+N	kings	m	Frankie
+N	kings	m	Gene
+N	kings	m	Hound
+N	kings	m	Jesse
+N	kings	m	Lonnie
+N	kings	m	Memphis
+N	kings	m	Pompadour
+N	kings	m	Sonny
+N	kings	m	Tupelo
+N	kings	m	Vince
+N	kings	m	Velvet
+N	kings	f	Dixie
+N	kings	f	Lorraine
+N	kings	f	Loretta
+N	kings	f	Marlene
+N	kings	f	Peggy
+N	kings	f	Priss
+N	kings	f	Rhonda
+N	kings	f	Sherry
+N	kings	f	Trixie
+N	kings	f	Wanda
+N	thug	m	Bruiser
+N	thug	m	Dice
+N	thug	m	Fingers
+N	thug	m	Grubb
+N	thug	m	Knuckles
+N	thug	m	Lumpy
+N	thug	m	Mickey
+N	thug	m	Nick
+N	thug	m	Patch
+N	thug	m	Rocco
+N	thug	m	Spike
+N	thug	m	Stitch
+N	thug	m	Switch
+N	thug	m	Weasel
+N	thug	m	Boots
+N	thug	m	Lugs
+N	thug	f	Blondie
+N	thug	f	Brandy
+N	thug	f	Cinders
+N	thug	f	Dagger
+N	thug	f	Dolly
+N	thug	f	Lace
+N	thug	f	Misty
+N	thug	f	Rita
+N	thug	f	Scarlet
+N	thug	f	Toni
+N	omerta	m	Alfonso
+N	omerta	m	Carmine
+N	omerta	m	Dino
+N	omerta	m	Enzo
+N	omerta	m	Fabrizio
+N	omerta	m	Giancarlo
+N	omerta	m	Gino
+N	omerta	m	Luca
+N	omerta	m	Massimo
+N	omerta	m	Nunzio
+N	omerta	m	Paolo
+N	omerta	m	Renzo
+N	omerta	m	Salvatore
+N	omerta	m	Silvio
+N	omerta	m	Tommaso
+N	omerta	m	Vito
+N	omerta	f	Adriana
+N	omerta	f	Bianca
+N	omerta	f	Carmela
+N	omerta	f	Donatella
+N	omerta	f	Fiorella
+N	omerta	f	Gina
+N	omerta	f	Luisa
+N	omerta	f	Ornella
+N	omerta	f	Paola
+N	omerta	f	Rosanna
+N	omerta	f	Simona
+N	security	m	Baxter
+N	security	m	Bishop
+N	security	m	Conroy
+N	security	m	Decker
+N	security	m	Emmett
+N	security	m	Foley
+N	security	m	Graves
+N	security	m	Hobbs
+N	security	m	Kilroy
+N	security	m	Latham
+N	security	m	Murdock
+N	security	m	Nolan
+N	security	m	Parrish
+N	security	m	Rollins
+N	security	m	Shaw
+N	security	m	Tucker
+N	security	f	Audrey
+N	security	f	Bernice
+N	security	f	Colleen
+N	security	f	Darlene
+N	security	f	Estelle
+N	security	f	Gwen
+N	security	f	Harriet
+N	security	f	Joanne
+N	security	f	Maxine
+N	security	f	Noreen
+N	security	f	Ramona
+N	caravan	m	Amos
+N	caravan	m	Barlow
+N	caravan	m	Clem
+N	caravan	m	Dawson
+N	caravan	m	Ezra
+N	caravan	m	Gideon
+N	caravan	m	Horace
+N	caravan	m	Jebediah
+N	caravan	m	Luther
+N	caravan	m	Morgan
+N	caravan	m	Obadiah
+N	caravan	m	Rawley
+N	caravan	m	Thaddeus
+N	caravan	m	Wyatt
+N	caravan	f	Abigail
+N	caravan	f	Bonnie
+N	caravan	f	Clara
+N	caravan	f	Della
+N	caravan	f	Edith
+N	caravan	f	Hattie
+N	caravan	f	Josephine
+N	caravan	f	Lorna
+N	caravan	f	Millie
+N	caravan	f	Nell
+N	caravan	f	Opal
+N	merc	m	Axel
+N	merc	m	Brock
+N	merc	m	Cain
+N	merc	m	Dallas
+N	merc	m	Drake
+N	merc	m	Falco
+N	merc	m	Gunnar
+N	merc	m	Hawk
+N	merc	m	Jericho
+N	merc	m	Kane
+N	merc	m	Lynch
+N	merc	m	Magnus
+N	merc	m	Nash
+N	merc	m	Ryker
+N	merc	m	Stone
+N	merc	m	Viktor
+N	merc	f	Alexa
+N	merc	f	Blaze
+N	merc	f	Carmen
+N	merc	f	Dakota
+N	merc	f	Echo
+N	merc	f	Irina
+N	merc	f	Katya
+N	merc	f	Nyx
+N	merc	f	Sasha
+N	merc	f	Tamsin
+N	boomer	m	Ballard
+N	boomer	m	Chuck
+N	boomer	m	Dwight
+N	boomer	m	Earl
+N	boomer	m	Garrett
+N	boomer	m	Howard
+N	boomer	m	Kirk
+N	boomer	m	Lester
+N	boomer	m	Milton
+N	boomer	m	Norman
+N	boomer	m	Orville
+N	boomer	m	Percy
+N	boomer	m	Roscoe
+N	boomer	m	Wilbur
+N	boomer	m	Curtis
+N	boomer	f	Amelia
+N	boomer	f	Beatrice
+N	boomer	f	Dinah
+N	boomer	f	Eleanor
+N	boomer	f	Fay
+N	boomer	f	Greta
+N	boomer	f	Hazel
+N	boomer	f	Ingrid
+N	boomer	f	June
+N	boomer	f	Mabel
+N	boomer	f	Winona
+N	slaver	m	Brand
+N	slaver	m	Cage
+N	slaver	m	Chains
+N	slaver	m	Collar
+N	slaver	m	Drover
+N	slaver	m	Fetter
+N	slaver	m	Griff
+N	slaver	m	Hood
+N	slaver	m	Lock
+N	slaver	m	Manacle
+N	slaver	m	Muzzle
+N	slaver	m	Noose
+N	slaver	m	Shackle
+N	slaver	m	Stocks
+N	slaver	m	Whip
+N	slaver	m	Yoke
+N	slaver	f	Bitter
+N	slaver	f	Clasp
+N	slaver	f	Duchess
+N	slaver	f	Hemlock
+N	slaver	f	Jade
+N	slaver	f	Leash
+N	slaver	f	Madam
+N	slaver	f	Rope
+N	slaver	f	Thistle
+N	slaver	f	Tether
+N	slaver	f	Vixen
+N	wanderer	m	Abel
+N	wanderer	m	Barney
+N	wanderer	m	Cal
+N	wanderer	m	Desmond
+N	wanderer	m	Elias
+N	wanderer	m	Floyd
+N	wanderer	m	Gus
+N	wanderer	m	Hank
+N	wanderer	m	Irving
+N	wanderer	m	Jonah
+N	wanderer	m	Kip
+N	wanderer	m	Leon
+N	wanderer	m	Moses
+N	wanderer	m	Ned
+N	wanderer	m	Otis
+N	wanderer	m	Virgil
+N	wanderer	f	Agnes
+N	wanderer	f	Bessie
+N	wanderer	f	Cora
+N	wanderer	f	Daisy
+N	wanderer	f	Effie
+N	wanderer	f	Flora
+N	wanderer	f	Georgia
+N	wanderer	f	Ida
+N	wanderer	f	Juniper
+N	wanderer	f	Lottie
+N	wanderer	f	Martha
+N	addict	m	Blinky
+N	addict	m	Dope
+N	addict	m	Fidget
+N	addict	m	Fizz
+N	addict	m	Huff
+N	addict	m	Jolt
+N	addict	m	Loopy
+N	addict	m	Mumbles
+N	addict	m	Quiver
+N	addict	m	Slack
+N	addict	m	Sniffles
+N	addict	m	Squint
+N	addict	m	Tremor
+N	addict	m	Wired
+N	addict	m	Zonk
+N	addict	f	Dizzy
+N	addict	f	Flicker
+N	addict	f	Foxy
+N	addict	f	Giggles
+N	addict	f	Haze
+N	addict	f	Lullaby
+N	addict	f	Pixie
+N	addict	f	Sparkle
+N	addict	f	Starry
+N	addict	f	Tingle
+N	addict	f	Whisper
 ; Weap10mmSubmachineGun, WithAmmo10mmSubmachineGunLoot
 W	g	1	FalloutNV.esm	004321	FalloutNV.esm	03029C
 ; WeapNVServiceRifle, WithAmmoNVServiceRifleLoot

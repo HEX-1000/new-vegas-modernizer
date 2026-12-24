@@ -216,8 +216,9 @@ register there. One step per session; the user judges each step before the next 
 | F9 | Flashlight as immersive as Fallout 4's (asked for by the user 2026-12-03; designed the same day, F9: a trial of an existing mod first, after F8's measurement; the trial's mod kept 2026-12-04; its reach in open ground decided 2026-12-06, F9, "The reach, decided": medium builds, light takes; built and installed 2026-12-06, F9, "The reach, built"; the take is next) | light tries the mod; heavy designs our own only if the trial falls short | one download; a verdict | low to medium: a JIP script mod, perhaps with an ESP; one light more per cell |
 | F5 | Player cover proper (snap, peek, blind fire) (a trial of Take Cover first: proposed by the heavy lane and accepted by the user 2026-12-03, F5; the trial's steps written 2026-12-05, F5, "The trial, the steps": the page and the archive read against the pins, the install as one mod of the copy, Claude's checks of M3, the camera and the lean, the user's fight against four placed Powder Gangers without `tgm`, three verdicts; Take Cover dropped by the user 2026-12-05 after a short try by hand, everything it changed in the copy reverted, F5, "Take Cover dropped"; the user chose no cover the same day: F5 closed) | light tries; heavy designs only if the user wants more | one download; the user's verdict | not known before the design |
 | F7 | Rivals (our own reduced system on F3's flight memory, no trial of Hunted: proposed by the heavy lane and accepted by the user 2026-12-03, F7; designed 2026-12-05, F7, "The design": a raider without a name of his own who gave way to the player and got away comes back two to four game days later on the player's trail, named, with a better weapon and one to three men of his gang, up to three times; inside the NVCombat plugin as version 34, no ESP and no new hook in the game's code; next the medium lane builds it, F7, "Version 34, to build") | heavy designed; medium builds; light takes, the user plays | the play test; the user can overrule one default (death stays a reload, the design's item 15) | medium: no plugin slot and no new patch in the game's code; the plugin runs script commands (it disables a fled man and places up to four actors per return) and keeps a record in xNVSE's co-save |
-| F11 | No flight in general combat (asked for by Arca 2026-12-19 after sitting 3 of the episode's takes, where 76 of 215 actors gave way to Arca's character, 75 of them before any hit; decided the same day, F11: `[F10] bNoGiveWay`, a full-mode man is judged as reposition; flight stays for confidence 0, the kinds of `sGiveWayKinds` and one rival's escape per fight; plugin version 39, taken 2026-12-20. Version 40, decided 2026-12-20: the man who escapes is the weakest man of a group that has lost a third of its men, and he runs to a point away from the player; taken 2026-12-20. Version 41, decided 2026-12-20 after that take: a man who got away and stays in the world keeps away from the player while his record is away, and his death is told. Version 42: any people kind can be a rival when the game would have him attack the player on sight, and a returned party has 3 to 4 or 5 to 6 members) | heavy decides; middle builds; light takes | version 41's first run in the copy, then Arca's own play with the logs on and the verdict | none: the plugin's own mod folder only; its version 38 files are kept for a put-back |
-| F12 | The shooter on the compass (asked for by Arca 2026-12-20: an enemy who has seen the player and shoots shows as a red mark; decided the same day, F12: no mod hides the marks in needs-on, the gap comes from `[Sight]` widening the NPCs' look and not the player's; first a measurement of `[Sight] bPlayerLooks = 1`, no new code) | heavy decided; middle measures; Arca judges in play | three short game starts in the copy, after version 41's first run | none: one INI key of our own, and one value of the list only with Arca's yes |
+| F11 | No flight in general combat (asked for by Arca 2026-12-19 after sitting 3 of the episode's takes, where 76 of 215 actors gave way to Arca's character, 75 of them before any hit; decided the same day, F11: `[F10] bNoGiveWay`, a full-mode man is judged as reposition; flight stays for confidence 0, the kinds of `sGiveWayKinds` and one rival's escape per fight; plugin version 39, taken 2026-12-20. Version 40, decided 2026-12-20: the man who escapes is the weakest man of a group that has lost a third of its men, and he runs to a point away from the player; taken 2026-12-20. Version 41, decided 2026-12-20 after that take: a man who got away and stays in the world keeps away from the player while his record is away, and his death is told. Version 47 (called version 42, then 43, then 44, until 2026-12-22): any people kind can be a rival when the game would have him attack the player on sight, and a returned party has 3 to 4 or 5 to 6 members) | heavy decides; middle builds; light takes | version 41's first run in the copy, then Arca's own play with the logs on and the verdict | none: the plugin's own mod folder only; its version 38 files are kept for a put-back |
+| F12 | The shooter on the compass (asked for by Arca 2026-12-20: an enemy who has seen the player and shoots shows as a red mark; decided the same day, F12: no mod hides the marks in needs-on, the gap comes from `[Sight]` widening the NPCs' look and not the player's; first a measurement of `[Sight] bPlayerLooks = 1`, no new code) | heavy decided; middle writes the commands, light runs them, Arca plays | one ordinary play in needs-on with the key on, in place of three game starts in the copy (F12, "The measurement, moved into Arca's play", 2026-12-21) | none: one INI key of our own, and one value of the list only with Arca's yes |
+| F13 | Behaviour by weapon and role (asked for by Arca 2026-12-21: melee men who do not run across open ground into gunfire, a short-range gun man who closes in before he fires, roles by weapon, the NCR and the Legion more tactical than Fiends; decided the same day, F13: rules through the engine's planner and no model in the game; in Arca's two last plays 32 of 41 melee Fiends never came within 300 units of the player, and in seven play starts the flank role had a Flank plan in 100 of 7,859 rows; first a study of the logs and the exe, then the design; the wider rivals wait for F13's first build; studied 2026-12-21, F13, "The facts read"; the first build designed 2026-12-22, F13, "The first build, designed": version 42 holds a melee man back while a drawn gun points at him from beyond 26 m, gives him cover or a crouch as his hide place, and has a man fire and close in by the range of the weapon in his hands, both rules off as built; built 2026-12-22; first run the same day, liked by Arca, one row of the hold open; judged the same day, F13, "After the first run, decided": no second run, version 43 gives the aim test the line of sight and holds the throwers, then the ground and the shooter's place after a second study; version 43 built and run the same day, every pass line passed, F13, "Version 43's first run, done"; version 43 in needs-on and the second study done the same day; Arca's order the same day: everything still to be added is built first, then one long play; decided the same day, F13, "What goes in before the play, decided": the ground (version 44), the shooter's place (45), by kind (46) and the wider rivals (47), each rule with its own key, then a short start in the copy and the play) | heavy decided; middle studied; heavy designed; middle built and ran it; heavy judged; middle built and ran version 43 and studied again; heavy designed the four builds | the middle lane's four builds, the short start, then Arca's long play in needs-on | none before a build: counts and reads only |
 | L1 | Far objects that vanish and come back when the camera turns (recorded 2026-12-01; made the first item by the user on 2026-12-04; read the same day, L1: six candidate causes, take 1 written, done and read: the fault was in none of its 13 sweeps and its event counts were artifacts of the measure; a pop is a far LOD ridge that is not drawn for a while, in the record at fixed camera directions; take 2 written and done the same day: the fault on the clip at the user's view and repeated by direction; it stays with water off, occlusion query on, multibound check, first person and LOD Fixes' `bAllowForceUpdates=1`; with LOD Fixes' DLL off the ridge is never drawn; L1, "Take 2, done"; the cause found the same day with the game closed: in the object LOD files the box that decides whether a block is drawn holds only the block's first shape, LOD Fixes draws all shapes, so the others vanish when that box leaves the view; 388 of 1,088 files; the repair is a new mod of the copy with those files and a widened box; L1, "The cause and the repair"; repaired the same day: `[NoDelete] MU Object LOD Box Fix` ticked in the copy, no pop in X0 and X1; L1, "Take 3, done") | heavy read it, wrote both takes, found the cause and decided the repair; light took take 1; medium took take 2; medium built the patch and checked it | done; the user judges it in normal play | low: 24 bytes changed in each of 388 copied LOD files inside a new mod of the copy; the list's own files and the engine plugins are not touched; unticking the mod undoes it |
 
 The rows are in the order of the work; the labels F1 to F7 are kept from the first version of this plan, F8 and F9
@@ -8193,6 +8194,11 @@ timer ran and the rumble was sent.
   gets two changes in plugin version 41. The original that stays keeps the escape's verdict against the player
   in every fight while his record is away, and when he is found dead before the return the player gets the
   message `gone`. The wider rivals are version 42.
+- Changed 2026-12-23 (F13, "After the long play, decided", items 3 to 5 and 7): "A man with an enable parent,
+  decided" is changed after Arca's long play, in which the man who got away stayed at his camp. In plugin version
+  49 such a man is put away by the engine's own disable list and held away while his record lives (`[Rival]
+  bParentedAway`), a rival also returns in a parent of his worldspace (`bParentWorld`), and the Legion's band
+  leaves the table.
 
 #### Open after 0.38.0 (2026-12-19, heavy lane, Fable 5.2)
 
@@ -12976,7 +12982,10 @@ play check's commands", with `tools/v41_play_check.py`). Next now: the play chec
 episode's pair
 G08 and G10 (`docs/video-plan.md`, Decided 13), the read of the engine's Hide ("After version 40's take,
 decided", item 1), F12 and version 42 ("Version 42, to build: the wider rivals", called version 40 until the
-morning of 2026-12-20 and version 41 until that evening).
+morning of 2026-12-20 and version 41 until that evening). The play check passed on 2026-12-21
+(`docs/v41-play-check-report.md`) and release 0.41.0 was prepared the same day. The order after it was decided
+that day (F13, "Decided", items 8 and 9): Arca's play with `bPlayerLooks` (F12, "The measurement, moved into
+Arca's play"), F13's study and first build, then the wider rivals.
 
 #### Decided (2026-12-19, heavy lane, Fable 5.2; read in sitting 3's log and squad CSV, F7's and F10's sections, `plugin/src/f10_math.h`, `plugin/src/main.cpp`, the doctrine table and `rivals_src.txt`; nothing built; the game not started)
 
@@ -14852,31 +14861,50 @@ toward him is not the man's fault).
     prints the values of `C:/Modlists/_backup/20261221-nvcombat-v40-needs-on.sha256.txt` for those five files
     (61f3d4d6..., dd75c682..., 89087eb7..., 8c82a7a0..., b0ae991b...), and the report goes to the heavy lane.
 
-#### Version 42, to build: the wider rivals (middle lane, Opus 5.5; called version 40 until the morning of 2026-12-20 and version 41 until that evening; after the release that holds version 41; from "Decided", item 4)
+#### Version 47, to build: the wider rivals (middle lane; called version 40 until the morning of 2026-12-20, version 41 until that evening, version 42 until F13's first build took the number, version 43 until F13's second build took the number, and version 44 until F13's "What goes in before the play, decided" gave the numbers 44 to 46 to the ground, the shooter's place and by kind; from "Decided", item 4)
 
-Version 42 with the table of version 41 and `[Rival] bOnSight` 0 does what version 41 does, except the record's
+The order changed on 2026-12-22 (F13, "What goes in before the play, decided", items 1 and 8): this build comes
+after versions 44 to 46 and before Arca's long play. The same decision changed four things here, because no lab
+sitting is planned any more: step 0 is new, step 1 is a read in the code, step 4 takes its fallback without the
+read, and step 7 has no take in the copy.
+
+Version 47 with the table of version 41 and `[Rival] bOnSight` 0 does what version 46 does, except the record's
 version and the escort rule of step 4. Defaults: `bOnSight` 0 as built, 1 in needs-on and the release;
 `iEscorts1` to `iEscorts3` 2, 3, 3; `iEscortsFaction1` to `iEscortsFaction3` 4, 5, 5.
 
-1. The read, before any build, in the copy profile with the lab's tools and the console only. Three men: a Fiend;
-   a member of a faction that is hostile to the lab's character; a member of a friendly faction after the player
-   has hit him. For each, with the man as the calling reference, before the fight and in it: `GetShouldAttack
-   player` and `GetFactionRelation player`. Both names are from memory (`GetShouldAttack` is named once in this
-   plan, in the aim assist's part, as not checked); they are looked up in the GECK's function list or xNVSE's
-   source first. How the lab makes a faction hostile is the middle lane's (the reputation's console commands, or
-   a copy of a save in which one is). Wanted: one function that says yes for the first two men and no for the
-   third, in the fight as well as before it. None does: stop and hand back to the heavy lane; the bands with a
-   reputation then stay out of the table.
+0. The roster, made again. `doctrines.csv`, `assign.csv` and `roster.csv` are not on the disk (F13, "What goes in
+   before the play, decided", item 2), and `tools/f7_table.py` reads two of them. `tools/f10_roster.py` writes
+   `roster.csv` for the copy's profile. `doctrines.csv` is written again from the K lines of
+   `plugin/NVCombat_F10.txt` (kind, mode, judgement, nerve, recover; version 46's seven fields are left out) with
+   the three text columns from `reference/wildcard/f10/roster/doctrines.md`. `tools/f10_doctrines.py` then writes
+   `assign.csv` from `rules.txt`. `.gitignore` gets a line that lets the three files of that folder in, so that
+   the publish step commits them (Claude). Check: `tools/f10_table.py --out` to a scratch file gives the K lines'
+   first six fields and the D and T lines of `plugin/NVCombat_F10.txt`; the B and C lines that differ are listed
+   in `reference/wildcard/f7/roster-again.txt`, because the profile's plugins have changed since 2026-12-03. The
+   table in `plugin/` is not replaced in this build; the list goes to the heavy lane with the play's report.
+1. The read, before any build, in the code (changed on 2026-12-22; until then a read at the console in the
+   copy). Wanted: one test that says yes for a Fiend and for a member of a faction that is hostile to the player
+   through reputation, and no for a member of a friendly faction whom the player has hit, in the fight as well as
+   before it. The candidates are the script commands `GetShouldAttack` and `GetFactionRelation`, each with the
+   player as its argument. Both names are from memory; they are looked up in xNVSE's command table or the GECK's
+   function list first. For each: the command's execute function in the image of 2026-11-25, the engine function
+   it calls, and in that function two things: whether the reputation of the man's faction with the player
+   enters, and whether the man's present combat target or a grudge after a hit enters. A command with the first
+   and without the second is the test. None is: the test is the command without the second, and the bands of
+   factions with a reputation stay out of the table of step 5 (the fallback this step had from the start), so
+   that no party of a friendly faction can come. The notes go into `reference/wildcard/f7/onsight/`.
 2. The on-sight test, `[Rival] bOnSight`. A third compiled script function (as the spawn and the count are): the
    man in, step 1's answer out. `RivalTick` asks it on the main thread once per man and fight for the men kept in
    `g_judged`, and keeps the answer by reference and combat state in the copy behind the squad lock (F11,
    "Decided", item 3, "Threads"). With `bOnSight` 1 an escape starts, and a candidate is noted, only for a man
-   with a yes for this fight; no answer yet counts as no. Check, stub tests: yes, no and no answer; a new fight
-   asks again; the function not compiled turns the wider bands off with one "rival: OFF" line and leaves the six
-   gang bands as in version 41.
+   with a yes for this fight; no answer yet counts as no. With `[Rival] bLog` the same script function also gives
+   the other candidate command's answer, and one "rival on sight" line per man and fight names the man, his kind,
+   his band and both answers; this is the play's read of step 1's three cases. Check, stub tests: yes, no and no
+   answer; a new fight asks again; the line; the function not compiled turns the wider bands off with one
+   "rival: OFF" line and leaves the six gang bands as in version 41.
 3. The party of six. `kPartyMax` 4 -> 6, `kLeftovers` 16 -> 24 (Claude). The co-save record is version 2; the
    reader takes version 1 (four party references per slot, 16 leftovers) and version 2; the writer writes 2. A
-   save of version 42 read by version 41, 40, 39 or 38 loses its rivals and nothing else, as the reader there drops a
+   save of version 47 read by version 46 or an older one down to 38 loses its rivals and nothing else, as the reader there drops a
    record of another version; the README says so. The table's `B` line gets a class, `g` or `f`; a table
    without it reads every band as `g`. Escorts by rank: `iEscorts1` to `iEscorts3` for `g` bands,
    `iEscortsFaction1` to `iEscortsFaction3` for `f` bands. The members take trail points from the rival's point
@@ -14884,10 +14912,12 @@ version and the escort rule of step 4. Defaults: `bOnSight` 0 as built, 1 in nee
    units to the side of the one before. Nobody is placed beyond `fSpawnMax`. Check: host tests for both record
    versions (a version 1 record read and written back as 2 keeps every field), the escort counts by class and
    rank, the points for a trail with one, three and six points in range.
-4. From F7, "Open after 0.38.0", item 1, steps 1 and 2: the read of what the spawn returns for a base whose
-   traits come from a leveled list, then the rule (accept by the field that names the asked base, or leave such
-   bases out of the `E` lines). The NCR's and the Legion's bases use such templates often, so this step comes
-   before the table of step 5 is installed.
+4. From F7, "Open after 0.38.0", item 1 (changed on 2026-12-22): the read of what the spawn returns for a base
+   whose traits come from a leveled list needs a forced return in the game, so it is not made. The fallback that
+   item names is taken: `tools/f7_table.py` leaves such bases out of the `E` lines, by the rule of
+   `tools/rival_lvln_bases.py`. The NCR's and the Legion's bases use such templates often: a band that is left
+   with fewer than three `E` bases is listed by the tool and stays out of the table (Claude). Check: the tool's
+   run lists the bases left out and the bands dropped; its test has a band with two bases left.
 5. The table. `reference/wildcard/f7/rivals_src.txt` gets the `G` lines of "Decided", item 4, one band per
    faction (the kinds of one army or order share a band; Claude), each with its class and a word for the
    messages whose article fits the text; `N` lines for each new band, at least 12 names for men and 8 for women
@@ -14895,17 +14925,50 @@ version and the escort rule of step 4. Defaults: `bOnSight` 0 as built, 1 in nee
    tribes); `tools/f7_table.py` takes a `G` line for every full name of a kind. Check: the tool's run lists the
    `E` lines per band and the bases the guards kept out; a band without names for a sex it has bases of is an
    error.
-6. `plugin/README.md`, "Version 42"; `kVersion` 42; the build with both PASSED lines; the install as in version
-   39's step 11, with the version 41 files copied first.
-7. The take, written by the middle lane after the build: in the copy, one forced return for a gang band and one
-   for a faction band (`fDebugReturnSeconds`), each with its party's size, "escorts N of N" and no FAILED line;
-   one man of a friendly faction hit by the player who gets no escape and no candidate line. Then Arca's play in
-   needs-on; the questions: did the parties' sizes feel right, did a rival of a faction come that should not
-   have.
+6. `plugin/README.md`, "Version 47"; `kVersion` 47; the build with both PASSED lines. Nothing is installed here:
+   the install is the long play's (F13, "What goes in before the play, decided", item 10).
+7. No take in the copy (changed on 2026-12-22). The short start of that decision's item 9 shows that the build
+   loads. Arca's long play reads the rest: each return with its party's size, "escorts N of N" and the count of
+   FAILED lines, and the "rival on sight" lines by kind. The questions: did the parties' sizes feel right, did a
+   rival of a faction come that should not have. `fDebugReturnSeconds` stays 0.
 
 Not to be touched: as in version 41, without the co-save record's version, which this version changes as step 3
 says. The return's gates (F7, "The design", item 6) do not change here; they wait for the heavy lane (item 5 of
 "Decided").
+
+##### Version 47, steps 0 to 6, done (2026-12-22, middle lane)
+
+Built; details in `plugin/README.md`, "Version 47". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,696 checks
+(1,316 host, 1,380 stub); the DLL is 542,208 bytes, SHA-256 starts 6B2EA04BBE22518F. `tools/test_f7_table.py` and
+`tools/test_f13_play.py`: passed. Nothing installed or committed, the game not started.
+
+Step 0: the roster is made again (235 plugins, 7,136 bases). The check passed: the K lines' first six fields, the D and T lines and
+all 7,135 B and 48 C lines are the same as in `plugin/NVCombat_F10.txt`, 0 differences (`reference/wildcard/f7/roster-again.txt`).
+
+Steps 1 and 2 were built another way, by Arca's decision of 2026-12-22.
+- Neither command is the test (`reference/wildcard/f7/onsight/reads.md`). `GetShouldAttack` counts the player's crimes and the
+  present fight. `GetFactionRelation` counts the mark a hit sets on the faction, and says "neutral" for a Fiend, who attacks because
+  his aggression is 2. Step 1's fallback did not cover this case.
+- Arca chose, of the ways offered, that the plugin reads the game's rule itself: the man's aggression and his factions' entries for
+  the player's. So the bands of factions with a reputation are in the table. The known miss, accepted with it: a faction that quests
+  make hostile only by `SetPCEnemyofFaction` reads "no".
+- No script function is compiled, so the case "the function not compiled" is "the read faulted", with the same result.
+- With `bOnSight` 0 the bands beyond the six have no rivals, also with the new table (Claude): without the test a friendly faction's
+  party could come.
+
+Step 5's table: 21 bands, 1,128 bases, 502 names. It differs from the plan's list.
+- Seven planned bands are not in it, by step 4's rule of three bases: White Legs, Dead Horses, Sorrows, deserters and Chairmen have no
+  base left, Marked Men have one, Van Graffs two. The guards take most of them (their bases have scripts of their own, or a quest
+  names them).
+- Three more kinds of base are left out of every band (Claude), because escorts are spawned from the table: 164 corpses (bases made
+  to lie dead, most with 0 health), 6 children, and 19 single persons the "every full name" lines had taken in (The Father, Catty
+  Clara, Meg Reynolds). The released table has corpses too: 0.41.0's six bands hold 17 such bases, so an escort of a
+  Fiend, a Jackal, a Viper or a Powder Ganger can be one. What such a spawn does in the game was not looked at.
+- The Legion's band has 18 bases, all Centurions. A Legion rival can only be a Centurion, and his five men are Centurions too.
+- The six old bands have 304 bases instead of 354: 33 took their traits from a leveled list, 17 are corpses.
+
+Open, for the heavy lane, neither holds up the play: whether the Legion's all-Centurion party is wanted, and whether the seven bands
+should come in by a looser guard.
 
 ### F12. The shooter on the compass
 
@@ -14965,6 +15028,3210 @@ Lines marked (Claude) are choices without Arca's word or a test.
      plugin, which needs 0x966F20 read first.
 7. Order: after version 41's first run. It does not hold up release 0.41.0; whether the release's INI carries
    `bPlayerLooks = 1` is decided after Arca's play.
+
+#### The measurement, moved into Arca's play (2026-12-21, heavy lane, Fable 5.2; read in "Decided", `docs/v41-play-check-report.md`, the eight logs of versions 39 to 41 and `plugin/README.md`, "Version 28" and "Version 29"; nothing measured; the game not started)
+
+1. M1 to M3 of "Decided", item 6, were not run: version 41's first run stopped three times and its last sitting
+   was the walk only. Arca named the compass again after the play check (far gunfire, and a search for the
+   fight), with one limit: no mechanic of the game is to break.
+2. Decided: the lab measurement is replaced by one ordinary play of Arca's in needs-on with `[Sight]
+   bPlayerLooks = 1`, by Arca's wish of 2026-12-21 to try things in person. M1 is dropped: its expected answer
+   (no mark for a far shooter with the key at 0) is what Arca has reported twice, and the play of 2026-12-04 has
+   the player's rows unscaled (9,945 rows with `why` 8). The distance of a shooter, which a play cannot stage,
+   is read from the sight log afterwards.
+3. The same play reads two more things, so that Arca sits once.
+   - The first return of a rival since version 39. No log of version 39, 40 or 41 has a `returns (` line (eight
+     logs, `reference/wildcard/f13/decided/returns_since_v39.txt`). "After the second stopped run, decided" left
+     the return to Arca's play, and the play check had none: its two rivals were due about 46 and 78 minutes
+     into a play of 20 (due on days 28.06 and 28.67, against day 27.33 at 475 s and 27.50 at 1,008 s, so a game
+     day took about 52 minutes of that play). Release 0.41.0 goes out with the return last seen in the game
+     under version 38 (five returns). The return's code is F7's; what versions 39 to 41 add at a return is held
+     by the stub tests (case 11i).
+   - One more squad CSV for F13's baseline.
+4. The steps. The middle lane writes the commands, Arca's text and the reading tool into this section; the light
+   lane runs them with Arca.
+   - Before: as "The play check's commands", T1 and T2, with these keys in place of T2's three:
+     `Sight.bPlayerLooks=1 Sight.bLog=1 F10.bLog=1 Squad.bLog=1 Rival.bLog=1`. The INI before is copied as there.
+   - Arca's text, in plain Turkish: ordinary play of 40 minutes or more on gang ground, at least half of it by
+     day; nothing typed in the console; after a "got away" message, once that fight is over, a sleep or a wait
+     to the next game day if it fits the play, then on; a save before the exit when a rival is still out.
+   - The read: `tools/f12_looks.py` (new, with a test on made-up rows). From `NVCombat_sight.csv`, the rows with
+     `who` 1: how many have `why` 0, and for each target with such a row at `dist` 3,000 or more its highest `v`
+     and the distance there.
+   - Pass lines: the settings line names `bPlayerLooks 1`; no "SIGHT FAULT"; rows with `who` 1 and `why` 0 exist;
+     the play check's T4 and T5 as they are, with "not read" where no man got away.
+   - Reported without a pass line: the targets at 3,000 units or more with `v` above -30; every `returns (` line
+     with its escorts, the rival's first target and his killer (version 39's lines), and the count of "rival
+     FAILED"; where the squad CSV is kept.
+   - Arca's questions, one at a time, each with why: the far gunfire that made Arca search, was it aimed at Arca
+     or at others; in this play, did a red mark show for someone who shot from far, and was he found sooner;
+     were there marks Arca would rather not have; did anything else change (the sneak label, V.A.T.S.,
+     companions); should it stay on.
+   - The verdict. Rows at 3,000 units or more with `v` above -30, marks seen, and Arca's yes: the key stays 1 in
+     needs-on and goes into the next release's INI. Such rows and no mark, or a faint one: M3 of "Decided" (the
+     list's `bCompassNPCDistanceBasedAlpha = 0` in `MU_Compass.ini`, only with Arca's yes) and one more play. No
+     such row although far gun men fired at Arca, or Arca's no: the key back to 0 and the rows to the heavy lane
+     (the candidates of "Decided", item 6). A return came: its lines go to the heavy lane with F7's "Open after
+     0.38.0", item 2. No return came: the report says so, and the next play reads it again.
+5. Order: this play is Arca's next sitting. It holds up nothing, and nothing of F13 is built before it.
+
+##### The play's commands (written by the middle lane on 2026-12-21; item 4 of "The measurement, moved into Arca's play")
+
+The names, the rules and B1 to B7, E1, E3 and S1 to S6 are those of `docs/video-take-order.md`, with these changes.
+`<k>` is `f12` (folders `$D/ini/sitf12`, `$D/logs/sitf12-start<j>`); `L="$D/logs/sitf12-start<j>"`. No take is
+recorded, so `takes.md` gets no row; B7's names go into the report. The report is `docs/f12-play-report.md`, in the
+form of `docs/v41-play-check-report.md`. Every freeze check (B4, S4) is against `$R/freeze-20261221`, the newest one.
+
+The reading tool is `tools/f12_looks.py`; `python tools/test_f12_looks.py` prints `PASSED: 0 failed`. No sight log of a
+play is on the disk any more, so its test uses made-up rows in the plugin's form, and real logs for the settings line
+and a return's lines. With the squad CSV it also marks each far target: his kind, gun or melee, and "at the player"
+by the rule of `melee_run.py` (F13, "Decided", item 1). The verdict needs the mark ("although far gun men fired at
+Arca"). Neither log says who fired a shot.
+
+A return can be looked for from the last save (read on 2026-12-21). The play check's last saves (`Autosave - 5`, 21:49)
+hold one rival, Ripjaw, due on day 28.67; he got away on day 27.50. He returns only in the worldspace he got away in
+(`rival::kWaitWorld`), 00148C05, "WastelandNVmini", where the player's cell was 00148DD9 ("Vault3Mini"): the yard outside
+Vault 3 and the ground next to it. The return also needs a point on Arca's own trail 3,500 to 7,000 units away, and
+the trail is emptied at a change of space, so Arca has to walk there for a while; whether that ground is large enough
+was not tried (Claude). It is offered to Arca as a choice, not asked for.
+
+- T1. B1, B2, B3. B4 prints `frozen set unchanged` (so on 2026-12-21), or one `DIFFERENCE` line that names
+  `Death Counter.ini`. A line for `$P\archives.txt`: S3 first, then B4 again. Any other: stop and hand up. B5 without
+  the `vfs_winners.py` line; expected `b72d65c44aa1d4f7...`, `73e6df216a1d8681...`, `df7b1395d7ea1b92...`. B7: on
+  2026-12-21 the first two commands printed `CrashLogger.2026-12-14-11-40-47.log` (the first may print "No such file or
+  directory") and the third 0.
+- T2. In place of B6:
+  `python tools/nvc_ini.py --mo2 "$M" set Sight.bPlayerLooks=1 Sight.bLog=1 F10.bLog=1 Squad.bLog=1 Rival.bLog=1`; it
+  prints the path and the five keys. Then
+  `for x in Sight F10 Squad Rival; do echo "== $x"; python tools/nvc_ini.py --mo2 "$M" show $x | grep -E "^(bOn|bLog|bPlayerLooks|fDayMult|fNightMult|iLogEvery|bEnable|bFlank|fDebugReturnSeconds|iDebugMake) "; done`
+  prints, by section: Sight `bOn = 1`, `fDayMult = 5`, `fNightMult = 2`, `bPlayerLooks = 1`, `bLog = 1`, `iLogEvery = 20`;
+  F10 `bOn = 1`, `bLog = 1`; Squad `bEnable = 1`, `bFlank = 1`, `bLog = 1`; Rival `bOn = 1`, `bLog = 1`,
+  `fDebugReturnSeconds = 0`, `iDebugMake = 0`. Another value: stop and report.
+- T3. Arca reads, then plays:
+
+  > Bu oturum senin her zamanki oyunun. Tek bir şey değişti: karakterin artık uzaktaki düşmanları, onların seni gördüğü
+  > kadar uzaktan fark ediyor. Beklediğimiz sonuç: sana uzaktan ateş eden düşman pusulada kırmızı işaretle görünsün,
+  > sen de onu uzun uzun aramayasın. Kayıt (video) yok.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat ve istediğin kaydı
+  > yükle.
+  >
+  > En az 40 dakika oyna, en az yarısı gündüz ve açık havada olsun. Çetelerin olduğu yerlerde dolaş (Fiend'ler, Powder
+  > Ganger'lar, Great Khan'lar, Jackal'lar, Viper'lar gibi). Nereye gideceğin sana kalmış. Konsola bir şey yazma, çünkü
+  > gerçek kavgaları görmek istiyoruz.
+  >
+  > Bu oyunda bir şeye daha bakıyoruz: senden kaçan bir düşmanın geri dönüp dönmediğine. Bir adamın kaçtığını söyleyen
+  > mesaj gelirse kavgayı bitir; oyununa uyuyorsa ertesi güne kadar uyu ya da bekle, sonra aynı bölgede, dışarıda
+  > dolaşmaya devam et. Kaçan adam geri dönmeden oyunu bırakacaksan çıkmadan önce kaydet.
+  >
+  > İstersen kısa yolu da var, zorunlu değil: son kaydında (21 Aralık, 21:49) Vault 3'ün önünde senden kaçmış bir Fiend
+  > hâlâ bekliyor. O kaydı yüklersen iki gün uyu ya da bekle, sonra Vault 3'ün önündeki alana gidip birkaç dakika orada,
+  > dışarıda dolaş. Dönerse bir mesaj çıkar.
+  >
+  > Oyunu kapatıp yeniden başlatmak istersen, yeniden başlatmadan önce bana söyle: her başlangıç, oyunun yazdığı günlük
+  > dosyalarını siler; önce onları kopyalıyorum.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma; Alt-Tab
+  > yapıp bana söyle.
+
+  A load screen that does not end: "The load that does not end" of the take order. Arca says a new start is wanted: T4's
+  copy with the start's `<j>` first, then Arca starts the game again.
+- T4. On "bitti" (and before each new start): E1 with `<j>` 1, 2 and so on, then
+  `cp -p "$G/NVCombat_sight.csv" "$L/" && ls -l "$L"`. For each start the four checks of T4 of "The play check's commands"
+  (the first line, the F10 settings line, `rival: ready` with the exit message, the gang kinds) as written there. No
+  gang kind in any start: the play does not count yet; Arca is told so and plays another time. E3.
+- T5. The pass lines, for each start, with
+  `T=$(grep "state reset (game loaded)" "$L/NVCombat.log" | head -1 | sed -E 's/^\[ *([0-9.]+)\].*/\1/')`:
+  - `python tools/f12_looks.py "$L/NVCombat.log" "$L/NVCombat_sight.csv" --squad "$L/NVCombat_squad.csv" --since $T | tee "$L/f12_out.txt"`
+    (the whole output into the report). It passes when its last line is `F12's lines: PASS`. The settings line has the
+    key in words: "the player's own look too". Indoors nothing is scaled (`why` 4), so a start played only indoors has
+    no scaled row: the report says "not read" for that start.
+  - T5 of "The play check's commands" as it is, all its items, with `$L` and `$T` of this play. Two readings differ:
+    with no "got away" message in any start its escape lines are "not read", and fewer than three decisions do not make
+    this play invalid; the report gives the number.
+- T6. For the report, without a pass line:
+  - from `f12_looks.py`: the number of targets at 3,000 units or more, how many have a highest `v` above -30, the line "of
+    them gun men who fought the player", and the ten first targets of its list;
+  - every line under "returns" and "before a return", and `rival FAILED lines`. A return: its `returns (` line has the
+    escorts, "combat target at his first tick" his first target, "killer as the engine recorded it" his killer. No
+    return: the last "is due ... and waits for" line, if there is one, says what held it, and the report says "no
+    return";
+  - `ls -l "$L"/*.csv`: where the squad CSV for F13's baseline is kept, and the sight log's size.
+- T7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. Geçen sefer uzaktan silah sesi duyup kavgayı aradığını söylemiştin. O ateş sana mı ediliyordu, yoksa başkaları
+  >    birbiriyle mi çatışıyordu? (Pusula yalnız sana düşman olanları kırmızı gösterir; başkalarının kavgası ayrı bir
+  >    konu.)
+  > 2. Bu oyunda sana uzaktan ateş eden biri için pusulada kırmızı işaret çıktı mı? Çıktıysa rahat görünüyor muydu,
+  >    silik miydi; adamı eskisinden çabuk buldun mu? (Değişikliğin amacı buydu.)
+  > 3. Olmasa daha iyi dediğin işaretler var mıydı, pusula fazla mı doldu? (Yalnız ateş edenler değil, tehlike anında
+  >    fark ettiğin her düşman işaretleniyor.)
+  > 4. Başka bir şey değişmiş gibi geldi mi: gizlenirken çıkan yazı, V.A.T.S., yanındaki yoldaşın davranışı? (Bu ayar
+  >    onlara da dokunuyor olabilir; oyunun bir mekaniğini bozmak istemiyoruz.)
+  > 5. Kaçan bir adam geri döndü mü? Döndüyse nasıl göründü: nereden geldi, yanında kimler vardı, ne oldu? (Bu sürümde
+  >    dönüşü henüz oyunda görmedik.)
+  > 6. Bu ayar açık kalsın mı? (Evet dersen açık kalır ve sonraki sürüme girer; hayır dersen eski hâline döner.)
+
+  Question 5 is asked only when a "got away" message came or the last save's Fiend was looked for.
+- T8. S1. S2 (the INI goes back to `bPlayerLooks` 0 and the logs to the release's). S3, S4 (T1's expected answer), S5, S6.
+- T9. The verdict, after T8.
+  - T5 passed, targets at 3,000 units or more with `v` above -30, marks seen (question 2) and Arca's yes (question 6):
+    `python tools/nvc_ini.py --mo2 "$M" set Sight.bPlayerLooks=1`, then
+    `sha256sum "$M/mods/[NoDelete] MU NVCombat/NVSE/Plugins/NVCombat.ini"` prints `e6bf020889d11ee5...` (tried on a copy of the
+    INI). From then on `verify` names this file as one difference until the next freeze. The report goes to the middle
+    lane: the key in the next release's INI.
+  - Such rows, and no mark or a faint one: the key stays 0. The report goes to the middle lane, which asks Arca for
+    M3's key (`bCompassNPCDistanceBasedAlpha = 0`, a value of the list) and prepares one more play.
+  - No such row although `f12_looks.py` counts gun men who fought the player, or Arca's no: the key stays 0; the report
+    and the rows go to the heavy lane.
+  - No target at 3,000 units or more at all, or no far gun man and no mark seen: not judged. The key stays 0 and Arca
+    is asked whether to play once more by day in open ground.
+  - A return came: its lines go to the heavy lane as well, with F7's "Open after 0.38.0", item 2.
+  - A failed pass line, a crash or freeze, a "SIGHT FAULT", "rival FAILED" or "SQUAD FAULT" line: stop and report to the
+    middle lane.
+
+### F13. Behaviour by weapon and role
+
+Asked for by Arca on 2026-12-21 after version 41's play check (`docs/behaviour-package-idea.md`): enemies act by
+the weapon in their hands and by their role in the group. Arca's example is four Fiends in open ground, one with
+a flamer: today the flamer man fires from far away and misses, and the melee men run straight at the player and
+die on the way. Wanted: melee men who hide and wait or creep closer through cover and then rush together; the
+flamer man at mid range on a flank; the same against NPC targets (knife Fiends against NCR soldiers); the NCR and
+the Legion more tactical than Fiends; a fight that feels like an ambush; no mechanic of the game broken. Decided
+the same day (below). The study was done on 2026-12-21 ("The facts read") and the first build designed on
+2026-12-22 ("The first build, designed"). Version 42 was built the same day ("Version 42, steps 1 to 9 and 11, done").
+Its first run in the copy was played the same day and Arca liked it ("Version 42's first run, done"). Judged the same
+day ("After the first run, decided"): no second run; version 43 adds the line of sight to the aim test and takes the
+throwers into the hold; the ground and the shooter's place follow after a second study. Next: version 43's build and
+the second study, both the middle lane's; the install in needs-on waits for F12's play. Both are done (2026-12-22):
+"Version 43's first run, done" and "The facts read, second study". Version 43 is in needs-on since 2026-12-22 by Arca's decision ("Version 43 in needs-on").
+Arca plays it later: first the heavy lane designs all that is still to be added, then it is built, then one long play.
+Designed the same day ("What goes in before the play, decided"): four builds, the ground (version 44), the shooter's
+place (45), by kind (46) and the wider rivals (47), each rule behind its own key; then a short start in the copy
+and Arca's long play in needs-on. Versions 44 to 47 are built, not
+installed ("Version 44, steps 1 to 8, done", "Version 45, steps 1 to 7, done", "Version 46, steps 1 to 4, done"; F7,
+"Version 47, steps 0 to 6, done"). The short start in the copy passed the same day ("The short start, done"). The heavy
+lane answered its two open points ("After the short start, decided"); version 48 is built and ran in the
+copy ("Version 48's short start, done"). Arca's long play in needs-on was played on 2026-12-22 and 2026-12-23
+(`docs/f13-play-report.md`) and judged on 2026-12-23 ("After the long play, decided"): every rule stays on, the hold
+is too rare, the man who got away does not leave, and nothing is released yet. Version 49 (the man with an enable parent
+is put away, the parent worldspace) and version 50 (the hold by sight) are built, not installed ("Version 49, done",
+"Version 50, done"); the short start in the copy passed on 2026-12-23 ("Version 50's short start, done"). The second long play in
+needs-on was played on 2026-12-23 and 2026-12-24 (`docs/f13-play-report-2.md`) and judged on 2026-12-24 ("After the second long
+play, decided"): every rule but the high ground stays on, nothing more is built, and version 50 is released as 0.50.0. Next, the
+middle lane: "The two pass lines, to change", then `docs/publish-order.md`, E.
+
+#### Decided (2026-12-21, heavy lane, Fable 5.2; read in the idea file, the play check's report, log and squad CSV, the squad CSVs of the seven play starts since 2026-12-17, F3's, F10's, F11's and F12's sections and `plugin/src/engine.h`; scripts and outputs in `reference/wildcard/f13/decided/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them.
+
+1. Arca's picture is in the logs (`melee_run.py`, `melee_run_fiend.txt`; Arca's plays with versions 40 and 41).
+   The CSV has no target column, so a man is counted when the last seen point of his target lies at the player's
+   place in half or more of his rows.
+   - 41 Fiends whose longest reach is a melee weapon's went for the player. Their first row lies at a median of
+     about 6,000 units from the player (86 m; `[Sight]` lets them see that far by day). 26 of them have the goal
+     KillTarget in 83 % or more of their rows.
+   - Nearest to the player: 9 came within 300 units (4 m), 11 ended between 300 and 1,000, and 21 never came
+     nearer than 1,000 (14 m). 33 of the 41 have their last row at their nearest point, and 33 have it at full
+     health, a median of 16 s (version 40) and 21 s (version 41) after their first row. The CSV has no death
+     column; a series that ends at full health at the man's nearest point fits a man killed by one or two hits
+     on his run (Claude's reading).
+   - Of the 57 gun Fiends 3 came within 300 units and 41 never nearer than 1,000. Whether a short-range gun
+     fires from too far cannot be counted yet: the CSV has `gun`, `rall` and `rgun` and not the weapon.
+
+2. The engine's flank gives the role and almost never a plan (`role_goal_flank.py`, `role_by_goal.py`). In the
+   seven play starts 7,859 rows have the flank role, and 100 of them have the goal Flank; version 41's play has
+   1,074 and 0. A gun man with the role never has the goal in the plays of versions 40 and 41 (399 rows,
+   KillTarget in 384). Melee members with the role hide (HideFromTarget in 408 of 976 rows in version 41's
+   play, 392 of 1,527 in version 40's), attack, or have no plan. Advance does get its plan (455 of the 1,228
+   rows with the advance role and a gun in version 41's play). By F3, "After step 5b", item 3 (b), a goal that
+   holds and gets no plan is passed over, so in Arca's play the flank of the release is mostly a role that the
+   planner skips. Why the plan is not found was never read: the flanker's destination is (d) of that study,
+   left unread at F3's close. The lab's flanks of 2026-12-01 were seen before the log had a goal column. For the
+   episode (`docs/video-plan.md`, Decided 6): take27's start has the goal Flank in 2 of its 93 rows with the
+   role, so the script says of the flank only what the log lines and the tracks show.
+
+3. Rules first, and no model in the game. This answers Arca's question on the local model.
+   - The choice is not what is missing. A rule can say today "a melee man, open ground, a target with a gun: do
+     not run". Missing is a way to have the engine carry that out, and item 2 shows that the engine's own flank
+     order is mostly not carried out either. A model would pick among the same few orders and stop at the same
+     place.
+   - The cost, measured on this machine on 2026-12-02 with the game closed (F3, "After step 5b", item 2, and
+     "Version 24", item 3): `qwen3.5:4b` through Ollama took 1.05 to 1.10 s per plan on the GPU and held 3.4 GB of
+     the card's 8 GB, beside a game that used 3.79 of a 7.10 GiB budget; 13.9 to 14.2 s per plan on the CPU. It
+     was never measured with the game running.
+   - For players it would be a second program and a model file of gigabytes. The release is one DLL, one INI
+     and two tables.
+   - The door stays open. The plugin answers the engine's calls from a record per man (the verdict, the fire
+     hold, the flight place). Rules or a model only write that record, so a model can be put behind it later
+     without a new hook. If the rules feel mechanical in Arca's play, the form to try is the distilled student
+     of F3, "Version 24", item 4: a few KB inside the DLL, microseconds, no second program, trained on the states
+     the squad log already writes. Not before the rules have been played.
+
+4. The way it is built stays F3's: through the engine's own planner (roles, goals, the cost of an action, the
+   place calls), behind INI keys that are 0 as built. No package, no scripted move, no order from outside the
+   planner. This is how "no mechanic of the game broken" is kept (Claude's reading of Arca's limit).
+
+5. What the plugin has today.
+   - It reads: the man's kind and its doctrine values (`NVCombat_F10.txt`: mode, judgement, nerve, recover), the
+     weapon in his hands and its type (`kProcWeaponInfo`, `kWeapType`), his longest reach and his gun reach, his
+     group, its strategy and his role, his goal and procedures, his detection of the target, his health and
+     hits, and the enemies he knows with their strength and reach.
+   - It answers for the engine: the flee test (fight, reposition, give way), the place of a flight or a
+     reposition, the cost of the plain ranged attack and of the move with fire (the fire hold), flank's and
+     ambush's start tests, and advance held back for flank.
+   - Missing: a role given to one man by the plugin (named on 2026-12-01 as one more step, not built), a hold
+     on the melee approach, the firing range by weapon, a choice of cover, sneaking. Each needs a read of the
+     exe first (item 7).
+
+6. Scope. Three parts in this order; a part is built after the part before it has Arca's verdict in play.
+   - Part 1, the charge and the far shot (the first build). What Arca should see: a melee man does not run
+     across open ground at a target who has a gun and has seen him; he stays out of sight or behind cover until
+     the target is near or his group goes in together. A man with a short-range gun closes to his weapon's
+     range before he fires. It holds for any target, the player or an NPC, so the knife Fiends against the NCR
+     are the same rule. People kinds in full mode only.
+   - Part 2, roles that are carried out: a flank that walks (item 2), and the role by the weapon (the flamer man
+     on the flank at mid range).
+   - Part 3, by kind: doctrine values per kind for parts 1 and 2 (the gangs ambush; the NCR and the Legion with
+     more discipline: a longer fire hold, cover, the advance by turns). New columns in the F10 table, the values
+     Claude's, judged by Arca in play.
+   - If the study shows that part 1's melee hold and part 2's flank are one repair (a melee man with the flank
+     role who gets a Flank plan goes round and does not charge), the design joins them (Claude).
+   - Out of F13: creatures, machines and every kind in mode none; the player's teammates and group (left out of
+     the layer since version 23); the flight rules of 0.41.0, the rivals and `[Sight]`; damage and accuracy.
+   - The measure for each part: item 1's counts on Arca's play with the keys on, beside this baseline (9 of 41
+     melee Fiends within 300 units; 33 of 41 ended at full health on their way), and Arca's word.
+
+7. The study (middle lane; one session; nothing built or installed; the game not started). The result goes into
+   a section "The facts read" below this one, with the scripts and the notes on the exe in
+   `reference/wildcard/f13/study/`. No question is answered from memory. A question with two tries and no answer
+   is written down as not read, and the study goes on.
+   Counts on the logs (the seven play starts and the runs in `reference/wildcard/f11/`):
+   - a. Item 1's count for every people kind with ten or more men, split by `gun`; for the gun men also the
+     distance at which a ranged attack procedure runs, by `rgun` (`tools/wc_f3_squad.py` names the procedures'
+     vtables).
+   - b. The 100 rows with the goal Flank: who, where, in which group, and what differs from the 7,759 rows
+     without it (members, distances, interior or exterior, the target's detection).
+   - c. What a melee man with the flank role and no Flank plan runs: `proc1` and `proc2` by goal and distance.
+   Reads in the exe's image of 2026-11-25:
+   - d. `CombatGoalFlank`: its conditions, the actions that can satisfy it, where the flanker's destination
+     comes from, and what makes the planner drop it. The same for Ambush (role 3; no row in any log) and
+     FallBack (role 2).
+   - e. The role: where property 0x13 is filled for a man (0x9AAC45), and whether the plugin can give a man a
+     role there when his group runs no strategy (a group of one or two never does).
+   - f. The melee approach: which actions carry a melee man to his target (`CombatActionApproachTarget`,
+     `CombatActionMoveAndSwitchToMelee`, the melee attack), their cost functions and the call of 0x979E40 in
+     each, as the fire hold has for the two ranged actions (0x97AE5F, 0x97C392); and which plan is left when
+     that cost is FLT_MAX (HideFromTarget, FindTarget, none).
+   - g. The range: at what distance `CombatActionAttackRanged` and `CombatActionMoveAndAttackRanged` pass for a
+     weapon (0x9A9180, `fCombatAbsoluteMaxRangeMult`, `fCombatProjectileMaxRangeOptimalMult`), what JohnnyGuitar
+     5.16 changes at 0x9A91C1, and one call site where a factor per man could go.
+   - h. Hide: why KillTarget finds no plan for a melee creature far from its target (war dogs: HideFromTarget
+     in 167 of their 186 rows beyond 3,500 units in version 41's play, in groups with one target). This is
+     the read F11 left open ("After version 40's take, decided", item 1) and the same planner step as f.
+   - i. Sneaking: whether the engine's own sneak flag can be set on an actor in combat (the code behind the
+     script function `SetForceSneak`; the name is from memory and is looked up first), and whether F8's formula
+     counts it for an NPC as it does for the player.
+
+8. The order, and the wider rivals. F13 goes first and the wider rivals wait (Claude; Arca agreed on 2026-12-21,
+   after the study).
+   - After release 0.41.0: Arca's play with `bPlayerLooks` (F12, "The measurement, moved into Arca's play"); this
+     study; the heavy lane's design from it; F13's first build, its play and its release; then the wider rivals.
+   - Why. Since 2026-12-19 Arca has put the fight itself before the wider rivals three times (the weak man's
+     escape, the man who keeps away, and this). The wider rivals are judged in fights: Arca's party sizes (3 to
+     4, 5 to 6) and the returned rival's quick death (F7, "Open after 0.38.0", item 2) would be judged once with
+     men who charge and once more after F13. Item 2 touches every fight of the release, a returned party's too.
+     The wider rivals lose nothing by waiting: their steps stand as written.
+   - The limit. If the design session finds no lever for part 1 in what the study read (neither the melee hold
+     nor the range), the wider rivals go in front at that session and F13 goes on with a second study.
+   - The numbers. A build takes the next free number when it is built. F13's first build is version 42. "Version
+     42, to build: the wider rivals" keeps its steps and gets its number when it is built; the middle lane
+     changes that heading in the edit that starts F13's first build, not before.
+   - Steps 1 and 4 of the wider rivals (two reads in the copy, no build) may be done in any free sitting.
+
+9. The play check, judged (the handoff of 2026-12-21, item 3).
+   - About 20 minutes in place of 30: the check stands. Its counting rule is three group decisions, and the
+     play has 11. What 30 minutes could have added is a return, and they would not have: the two rivals were
+     due about 46 and 78 minutes into the play (F12, "The measurement, moved into Arca's play", item 3). The
+     return is read in Arca's next play.
+   - The Fiend who crouched before he died is 1B022F94 (Rot), and the log has him as built. He got away at
+     475.3 and stayed in the world. At 551.2 his three away points gave no Flee goal, with Arca 1,052 units from
+     him, and he got "where he stands"; the engine asked again at 553.6 (1,151 units) and 566.2 (1,778 units)
+     with the same answer. From 551.4 to his last row at 567.6 he is in the Hide procedure, apart from 1.5 s
+     with a Stimpak, 1,068 to 2,470 units from Arca. No ask found Arca nearer than `fCornerNear` (1,000), so no
+     "cornered" line was due. Arca's words, that he crouched because he had nowhere left to run, are the log's.
+     At 545.5 and 558.5 he was judged as his gang against other targets (1B0242D2, a mercenary by the table, and
+     24000AE6), most likely the men Arca took for an NCR unit, because both were his targets in those seconds.
+     Nothing changes.
+
+10. Back to the heavy lane: the study's facts, for the design; F12's play where its verdict says so; the lines
+    of a return.
+
+### The facts read (study of item 7, middle lane, 2026-12-21)
+
+Nothing built or installed, the game not started. Scripts, outputs and disassembly notes are in
+`reference/wildcard/f13/study/`. "Read" below means read in the exe's image of 2026-11-25 or in the plugins' files;
+"Counted" means counted on the logs; "Reading" is the middle lane's conclusion from them. Nothing here was tried in the
+game. Distances are in units; "target distance" is from the man to his target's last seen point.
+
+**In short, for the design.**
+- Flank is dropped because the engine only flanks to a cover point near the man. No role row beyond 2,048 units
+  from the target ever had a Flank plan.
+- The war dogs hide because their combat style has a combat radius of 4,000 and the target stands outside it.
+- The men fire from far because the AI Merge multiplies the weapon ranges by 20 and lifts the caps.
+- Each of the levers asked for (melee hold, range per man, role without a strategy, sneaking) has a place in the
+  code. The limits of each are below.
+
+**a. How the men go for the player** (`counts.py`, `counts.txt`; seven plays and the five runs in `f11/`; a man counts once per
+log, and again when he is in two logs).
+- Fiends: of 72 melee men after the player, 20 came within 300 units, 22 within 300 to 1,000, 30 stayed at 1,000 or
+  more; 53 have full health in their last row. Of 106 gun men, 11, 39 and 56.
+- Powder Gangers, melee: 9 of 14 within 300. Nightkin, melee: 9 of 12. Super mutants, melee: 2 of 7. Raiders: 9 of
+  10, but their first row is already at about 600 to 700.
+- NCR troopers, wanderers, Vipers, Great Khans, mercenaries, Jackals and the civilians' gun men have four or fewer
+  men after the player in each weapon group. Those counts say nothing.
+- The ranged attack procedure runs at a median target distance of about 4,600 to 5,600 and at up to 13,124. An
+  AttackRanged row means the procedure is in place, not that a shot was fired.
+- Correction: `rgun` and `rall` (state +0x5C and +0x58) are not reaches. The code fills them with the best rating of
+  the ranged weapons and of all weapons (0x9993C0, the result of 0x646060). So `gun` = 1 means "his best rated weapon
+  is a ranged one", and a split by `rgun` is not a split by range. The comments in `engine.h` and `main.cpp` and the
+  notes in F3, F10 and F13 that say "reach" are wrong on this; they were not changed.
+
+**b. The 100 Flank rows** (`counts.txt`).
+- Nine men in ten runs of 0.5 to 13 s: four Fiends (one with two runs), two wild dogs, a mercenary, a Nightkin and a
+  war dog. All have `gun` 0 and all are outdoors. Their groups have 2 to 8 members.
+- What differs is the distance. Every run starts at 516 to 1,576 from the target, and no Flank row lies beyond 2,048.
+  The 7,759 role rows without the goal have a median of 6,014; only 830 of them lie within 2,048.
+- Members, number of targets and detection do not separate the two sets. Indoors there are 22 role rows, too few to
+  say anything.
+
+**c. What a melee man with the role and no Flank plan runs** (6,476 rows).
+- Up to 2,048 units (783 rows): mostly KillTarget. Within 768 he attacks (37 of 57 KillTarget rows) or moves; from 768
+  to 2,048 he moves (323 of 388).
+- 2,048 to 4,384 (1,564 rows): KillTarget 871, of which 775 move (317 of them
+  with a grenade attack); HideFromTarget
+  210; ActivateCombatItem 202.
+- 4,384 to 10,000 (1,565 rows): HideFromTarget 661, KillTarget 339, no plan 142.
+- Beyond 10,000 (1,569 rows): no plan 1,053, HideFromTarget 342.
+- So near the target the role changes nothing: he charges like a man without it.
+
+**d. Flank, FallBack, Ambush** (`planner_dis.txt`, `find_location_dis.txt`, `cover_*_dis.txt`).
+- Read: Flank needs role property 0x13 = 1 and wants "at location 4". FallBack needs 2 and wants location 5. Five
+  actions give a location: Move, MoveAndAttackRanged, MoveAndAttackGrenade, MoveAndAttackRangedExplosive and
+  MoveAndSwitchToMelee. Each first asks `FindCombatLocation` (0x99AC20) for the place. When that fails, the
+  action is dropped and the goal has no plan.
+- Read: the places of Flank and FallBack come only from the cover search (0x99B8E0). It looks 2,048 units around
+  the man (4,096 for FallBack) for navmesh cover edges, at most 200. The point must be 512 or more from the target, no
+  enemy within 256 of it, and the target must not see it. For Flank its distance to the target also has a
+  maximum from the weapon's range.
+- Reading: a flag set only for Flank (+0xCE) turns the side test around, so the point must lie on the far side of the
+  target as seen from the man. The start point used in that test was not fully resolved.
+- Reading: this explains b. A man farther than about 2,048 from the target has no point beyond it in his search
+  radius. Nearer than that he still needs cover behind the target, which open ground rarely has.
+- Read: the role is cleared when an enemy is within 384 (0x990AC0) and when the role's plan is done (0x9891D0).
+- Read: Ambush needs 0x13 = 3 and is satisfied only by `CombatActionHide` (15 s). Its place is the hide place (type
+  10), which comes from the flee place search (0x99EBE0), not from an ambush point. No log has a row of role 3.
+
+**e. The role** (`role_dis.txt`, `worldstate_dis.txt`).
+- Read: in the world state (0x9AA4E0) the call at 0x9AAC30 asks the group for its running strategy (group +0x28). With
+  none, property 0x13 is not set. Otherwise 0x9AAC45 (0x98A310) reads the role from the man's member entry (+4), and
+  0x9AAD00 sets the property.
+- Reading: the plugin can give a role without a strategy, but writing the member entry is not enough, because it is
+  not read then. It would have to answer both calls, or set the property itself. It would also have to clear the role,
+  because 0x9891D0 does nothing without a strategy.
+- A group of one exists as an object (F3's log notes). That a role given to a lone man runs to its end was not tried.
+- A given Flank role still needs d's cover point. For a man far from his target the place would have to come from
+  the plugin too, at `FindCombatLocation`, as the flight does for types 10 and 12.
+
+**f. The melee approach** (`melee_dis.txt`, `move_action_dis.txt`).
+- Read: the attack itself is `CombatActionAttackMelee` (cost 0x97B4A0, call of 0x979E40 at 0x97B4B4) or
+  `CombatActionAttackHandToHand` (cost 0x97B5A0, call at 0x97B5F1). Both need "near the target", true only within
+  768 units with the target reachable.
+- Read: beyond 768 the way there is `CombatActionMove` or `CombatActionMoveAndSwitchToMelee`. They share one cost
+  function (0x97BCC0, call at 0x97BCD4) plus a cost by distance. A man with grenades or a gun may take
+  MoveAndAttackGrenade or MoveAndAttackRanged. `CombatActionApproachTarget` is not the charge: it gives "not
+  blocked" and "line of sight".
+- Reading: with FLT_MAX at 0x97B4B4 and 0x97B5F1 a purely melee man has no KillTarget plan, and HideFromTarget is next
+  (FindTarget only when the target is lost). A man with a gun or grenades can still get a KillTarget plan. The same
+  hold also stops the blow within 768 units, so it needs a distance condition. 0x97BCC0 serves every move, for
+  cover, flank and flight too, so a hold there needs the goal or the location type as a condition.
+- Correction: world state property 4 is "target detected in the last 10 s" (`fCombatDetectionBufferTime`), not "has
+  cover" as F10's note on `CombatActionAttackRangedFromCover` says.
+
+**g. The range** (`range_helpers_dis.txt`, `range_users_dis.txt`, `styles.txt`, `weapons.txt`).
+- Read: neither ranged action has a distance condition in the planner. Distance enters in the procedures.
+  `CombatProcedureAttackRanged` (0x9D0A30) fires only within the absolute maximum of 0x9A9180.
+  `CombatProcedureEngageTarget` (0x9D3B80) asks for a move when the man is outside the minimum and the maximum.
+- Read: maximum = weapon maximum × the style's factor, capped by the projectile's reach ×
+  `fCombatProjectileMaxRangeOptimalMult`. Absolute maximum = maximum before that cap × `fCombatAbsoluteMaxRangeMult`,
+  capped by the projectile's reach.
+- Read: JohnnyGuitar's function at 0x9A91C1 multiplies the maximum by its own setting
+  `fCombatRangedWeaponRangeBaseMult` (1 by default) for guns, launchers and thrown weapons (animation types 3 to 13),
+  unless the weapon has the fixed range flag.
+- Read in the profile's plugins: the AI Merge sets that factor to 20, the absolute factor to 100 (4 in the lab), the
+  projectile factor to 1 (0.85) and the style factor to 2 in the common gun styles. The 9 mm pistol has a maximum of
+  768, so 768 × 20 × 2 = 30,720 before the projectile's cap.
+- Reading: for most guns only the projectile's reach is left as a limit, so a man may fire from as far as he can see
+  and has no reason to come nearer. The value in the running game was not read.
+- A place for a factor per man: 0x9A9180 is cdecl and its first argument is the man's controller. It has five
+  callers: 0x9D0CA2 (firing), 0x9D3C88 (closing in), 0x999D3E (weapon choice), 0x9CB147 (grenades) and 0x99B9A3 (cover
+  search). Changing the results at 0x9D3C88 alone makes him come nearer while he may still fire; at 0x9D0CA2
+  alone it holds his fire. One place for all five is the function's entry. No other mod's jump was seen at these
+  calls or at the entry; the image is from the lab setup, not from the copy.
+
+**h. Why the war dogs hide** (`dest_dis.txt`, `dest2_dis.txt`, `area_centre.py`, `area_centre.txt`, `styles.txt`).
+- Read: a man without a guard, follow or cluster destination gets a combat area (0x9A0C50): a circle around
+  the place where he stands when it is made, with the combat radius of his combat style (+0x4C). It is made anew
+  when he changes worldspace and, as I read the two callers (0x89D6F0, 0x899CB0: an actor and an amount), when
+  he is hit more than 1 s after the last hit. The point of KillTarget's move
+  must lie within the radius + 384 (`fCombatGuardFollowBufferDistance`); else 0x9A02A0 refuses it and the goal has no
+  plan. The hide place is let off this test, so HideFromTarget is left.
+- Read in the profile's plugins: `CSDogVicious` and `CSDog` have 4,000, as have the Nightstalker and the Cazador
+  styles. The default, raider, ghoul, deathclaw and super mutant styles have 10,000.
+- Counted, with the man's first place in the fight as a stand-in for the centre. In version 41's play the war dogs have
+  30 KillTarget and 0 HideFromTarget rows with the target inside 4,384, and 0 and 358 with it outside. Over all logs:
+  war dogs 9 % hide inside and 94 % outside, wild dogs 8 % and 99 %. Deathclaws (10,000): 3 % and 64 %.
+- This answers the read F11 left open. Nightkin (38 %) and Nightstalkers (69 %) also hide with the target inside, so
+  they have another reason. Two more refusals exist in the code: the target marked unreachable by a failed path
+  (state +4, bits 1 and 2) and a place that failed in the last 10 s. Which one works there was not read, nor what sets
+  the two bits.
+- The same radius holds every man: a melee man whose style has 10,000 gives up his charge beyond 10,384 from
+  where the area was made.
+
+**i. Sneaking** (`sneak_dis.txt`).
+- Read: `SetForceSneak` exists (0x5CE910) and sets one byte in the actor (+0x125, through 0x5CE9D0). The actor's
+  update (0x888B50) reads it in every pass for everyone but the player and sets the movement flag 0x400. No test for
+  combat stands before it. It is skipped when the byte at +0x104 is set (meaning not read).
+- Read: combat has its own sneak byte too (controller +0xC7), which 0x9815F0 adds to each movement. The combat code
+  uses it for a follower whose leader sneaks (0x997CF0).
+- Read: the detection pair (0x8A0D10) asks the target himself whether he sneaks (0x8A11D8), so F8's formula
+  counts a sneaking NPC as it counts the player.
+- Reading: the flag can be set in combat and is counted. Several package procedures clear the byte (0x8EE3E0,
+  0x8F9180, 0x923C60 among them), so the plugin would have to set it again. How the men move and shoot while it is
+  set was not seen in the game.
+
+**Not read:** what sets the unreachable bits (h); why Nightkin and Nightstalkers hide inside their area (h); the start
+point of the Flank side test (d); the settings' values in the running copy (g).
+
+#### The first build, designed (2026-12-22, heavy lane, Fable 5.2; read in "Decided" and "The facts read", the study's notes on the two melee costs and on the range function's callers, `reference/wildcard/f3/step5b/heavy/range.txt`, F10's "The fight wishes, designed", `plugin/src/main.cpp`, `f10_math.h` and `engine.h`, the doctrine table and needs-on's INI; one count added in `reference/wildcard/f13/design/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them. Distances are in units;
+70 units are about 1 m.
+
+1. The limit of "Decided", item 8, is not met: both levers of part 1 have a place in the code, so F13 stays in
+   front of the wider rivals. The melee hold and the flank are not one repair: Flank needs a cover point beyond the
+   target within 2,048 units of the man (the study, d), so a far melee man gets no Flank plan without a place from
+   the plugin. That stays in part 2. Version 42 is two rules, each behind its own key in a new INI section
+   `[Tactics]`, both 0 as built: the melee hold (items 3 and 4) and the far shot (item 5). Both need `[F10] bOn`,
+   because they read the record F10 keeps per man.
+
+2. A count added for this design (`hide_places.py`, `hide_places.txt`): what the engine answers when a man asks
+   for a hide place (type 10 at FindCombatLocation), 860 log lines in the seven play starts. Nothing 423, an ally
+   225 (1,001 to 2,983 units from the man), cover 126 (a median of 774 units from him), his destination 86. With
+   `bFleeHome` 222 of the 423 became his home. So a man whom the planner sends to hide gets cover in about one
+   case of seven, and without a rule of the plugin's he walks home or to an ally. The hide place of a held man is
+   therefore the plugin's (item 4).
+
+3. The melee hold: a man does not run at a gun that points at him.
+   - Who. An NPC record (the Character class) of a kind whose mode in the doctrine table is not `none`, in high
+     process, with a fresh F10 record, whose weapon in hand is a melee type (0 to 2) or who holds none. Creatures
+     and the player's group stay out ("Decided", item 6). A man with a gun in hand is never held.
+   - Against whom. His controller's target, in his space, with a gun (weapon types 3 to 9) drawn. Against a target
+     with a melee weapon, bare hands or a holstered gun nothing changes.
+   - Held. While he is held, the cost of his blow is FLT_MAX at the two calls the study found (0x97B4B4 in
+     `CombatActionAttackMelee`'s cost, 0x97B5F1 in `CombatActionAttackHandToHand`'s). KillTarget then has no plan
+     for him, and the planner's next goal is HideFromTarget (the study, f): he goes to his hide place and crouches
+     there. A hold starts only beyond 1.5 × `fMeleeRush` from the target, and only while the gun points at him.
+   - "The gun points at him". The target is the player: the man's bearing from the player lies within
+     `fMeleeView` (50 degrees) of the look heading the camera stores each frame (`kLookHeading`); 50 is about half
+     the picture's width at FOV 90 on a 16:9 screen (Claude's estimate). The target is an NPC: that NPC's own
+     controller's target is the man. Walls and hills are not asked, so a man aimed at through a hill hides too
+     (Claude: it errs to the careful side, and the read of a line of sight is saved).
+   - He moves on. When the gun has not pointed at him for `fMeleeLookAway` (2 s) he is free: the engine's own
+     approach and blow, as today. At the next verdict at which it points at him again, and he is still beyond
+     1.5 × `fMeleeRush`, he is held again. So melee men close in while the player looks elsewhere or deals with
+     other men, and are down when he looks back.
+   - He rushes: free for 8 s after the last verdict at which one of these held, whatever points at him.
+     a. The target is within `fMeleeRush` (1,200 units, 17 m, about 4 s of running at the 300 units a second of
+        item 1's counts). Between 1,200 and 1,800 no hold starts, so a step back of the target does not stop a
+        man in his rush; a hold that is on goes on until 1,200.
+     b. A hit damaged him in the last 8 s. A man who is shot answers, as with the fire hold.
+     c. Another melee man of his group came within `fMeleeRush` of the target in the last 8 s, and he is within
+        `fMeleeJoin` (3,000) of the target: they go in together.
+   - He is free while a gun man of his group (not out, a gun in hand) stands within `fMeleeFireCover` (2,000) of
+     the target. With the far shot on, a pistol, shotgun or flamer man closes to about 1,200 to 1,500 units
+     (item 5), and that is the moment the melee men of his group come.
+   - Patience. His held seconds in this fight add up. At `fMeleeHoldTime` (40) × (0.5 + J) he is free for the rest
+     of the fight. J is F10's judgement, so the kinds already differ: by the table's values about 28 s for a Fiend
+     (0.2), 34 for a Powder Ganger, 36 for a Legion recruit, 42 for an NCR trooper, 46 to 52 for the Legion's line
+     and elite; a man's own Perception, Intelligence and level move it a little. No fight stalls on hidden men for
+     longer than that; F10's "The fight wishes, designed", item 6, named that risk.
+   - The order of the rules at a verdict, first match wins: not in the scope above (state none; the held seconds
+     are kept); patience over (free for good); a, b, c (rush); a rush kept for its 8 s; fire cover (free); within
+     1.5 × `fMeleeRush` and not held (free); pointed at (held; a second counts when he was held at the verdict
+     before); not pointed at (held until `fMeleeLookAway` has passed, then free).
+   - Where it is decided. At each F10 verdict (`fInterval`, 1 s), in his record. The two cost calls only read the
+     record, as the fire hold's calls do, and the distance now: within `fMeleeRush` the answer is the engine's
+     whatever the record says, so no blow in reach is ever refused. A record older than `fFresh`, a fault, or the
+     key at 0: the engine's cost.
+
+4. The hide place of a held man. At the type 10 ask of FindCombatLocation (the call at 0x99B1C9, which is the
+   plugin's since version 26) for a man whose record says held: the engine's cover when it lies within
+   `fMeleeCoverMax` (1,500) of him, otherwise where he stands, written as version 41 writes it for the man who
+   stays out. The engine's ally, destination and "nothing", and `bFleeHome`'s home, are not taken for him. He is
+   not noted as a man who fled and no rally starts (both read the goal Flee, which he does not have; the first run
+   checks it).
+   - In open ground without cover he crouches where he stands until the gun turns away, he is hit, the target
+     comes near or his patience ends. This is the weak case (Claude): a crouching man in the open can be shot,
+     and the hit sends him in (3 b), which is today's run. It is not worse than today, and part 2's covered
+     advance is the answer to it (item 8).
+
+5. The far shot: a man fires and stops closing in by the range of the weapon in his hands.
+   - Read for this design (`range.txt` of F3's step 5b; the study's `range_users_dis.txt`): 0x9A9180 is cdecl
+     (controller, weapon, float* minimum, float* maximum, float* absolute maximum), the caller removes 0x14 bytes.
+     The minimum is the weapon's own times the style's minimum factor (1 in every style read), then cut to the
+     maximum less a constant. JohnnyGuitar's call stands inside the function at 0x9A91C1, so the function's two
+     callers below are free. `CombatProcedureEngageTarget` keeps the three values in its own fields (+0x14, +0x18,
+     +0x1C) at 0x9D3C88 and asks for a move outside the minimum and the maximum; `CombatProcedureAttackRanged`
+     reads them at 0x9D0CA2 and fires only within the absolute maximum (the study, g).
+   - The rule. For a man in item 3's scope (with any weapon) whose weapon at the call is a gun (types 3 to 9) with
+     a record maximum R above 0, after the engine's function at those two calls: maximum = the lower of the
+     engine's and R × `fRangeClose` (2); absolute maximum = the lower of the engine's and R × `fRangeFire` (4);
+     minimum = the lower of the engine's and half the new maximum. Thrown weapons, mines and melee weapons are not
+     touched, nor a man without a fresh record.
+   - Why 2 and 4 (Claude). 4 is the game's own `fCombatAbsoluteMaxRangeMult` (the lab's value; the AI Merge has
+     100), and 2 is the style factor the AI Merge itself gives the gun styles, without JohnnyGuitar's 20. So a
+     short weapon gets the game's own rule back, and a long weapon is left alone in practice, because its two caps
+     lie at or beyond the about 6,000 units from which men first see the player by day ("Decided", item 1):
+
+     | Weapon (record maximum) | Closes in to | Fires within |
+     |---|---|---|
+     | Caravan shotgun (600) | 1,200, 17 m | 2,400, 34 m |
+     | Single shotgun (640) | 1,280, 18 m | 2,560, 37 m |
+     | Flamer (650) | 1,300, 19 m | 2,600, 37 m |
+     | 9 mm pistol, .357 revolver (768) | 1,536, 22 m | 3,072, 44 m |
+     | Laser rifle (1,750) | 3,500, 50 m | 7,000, 100 m |
+     | Varmint rifle (3,000) | 6,000, 86 m | 12,000, 171 m |
+     | Service rifle (3,548) | 7,096, 101 m | 14,192, 203 m |
+
+     The projectile's own reach still cuts these where it is shorter (the engine's function does that before the
+     rule).
+   - Not touched: the function's three other callers (the weapon choice 0x999D3E, grenades 0x9CB147, the cover
+     search 0x99B9A3), the game settings, JohnnyGuitar's factor, damage and accuracy.
+
+6. What Arca should see with both keys on.
+   - Melee men no longer cross open ground toward a drawn gun that is on them. They drop behind cover, or crouch
+     where they are, while the player looks at them, come closer while he looks elsewhere, and run in from about
+     17 m, together when more than one is near, or as soon as a gun man of their gang stands close to the player.
+   - A man with a pistol, a shotgun or a flamer does not fire from 60 m or more. He comes to about 20 m and may
+     fire on the way from about 35 to 45 m. Riflemen fight as before.
+   - Against NPC targets it is the same rule: a knife Fiend runs at an NCR trooper who is shooting at someone else,
+     and hides from the one who is shooting at him.
+   - A Fiend loses patience sooner than a trooper or a legionary.
+
+7. Not chosen.
+   - A hold without the aim test (he waits whenever the target is far): it delays the run by the patience and
+     gives nothing in its place, and with a long patience fights stall on men the player cannot find.
+   - The character's own detection of the man as "has seen him" (the value behind the compass mark): its range
+     hangs on `[Sight] bPlayerLooks`, whose verdict is open (F12), and Arca sees a running man with his own eyes
+     long before the character's Perception does.
+   - A cover point picked by the plugin, or sneaking on the approach (`SetForceSneak`): the first needs the cover
+     search's scoring read, the second was never seen in the game. Both are part 2's; the first run tries the
+     sneak flag by console (the build's step 10).
+   - The range rule at the function's entry, for all five callers: it would also change which weapon a man draws
+     and where he looks for cover. Wider than part 1's two sentences; a candidate after Arca's play if men who
+     carry a rifle close in with a pistol.
+   - A hold on the grenade attacks: a melee man with grenades can still come nearer under MoveAndAttackGrenade
+     (317 of the 775 move rows at 2,048 to 4,384 units in the study, c). The first run reports it; it is not held
+     in this build.
+
+8. For part 2, from this design (not built now). The role goals stand before KillTarget in the planner's order, so
+   a held man who has the advance role moves by the engine's covered advance (location type 6, the
+   `fCoveredAdvanceMinAdvanceDistance` settings at 0x99D0DA): from cover point to cover point toward the target.
+   A held melee man with role 4 from the plugin (the study, e) would be Arca's "creep closer through cover", and
+   the hold is what keeps him from leaving it for a straight run. The flamer man on the flank needs a Flank place
+   from the plugin (the study, d). Part 2 is designed after Arca's verdict on version 42.
+
+9. The log.
+   - The squad CSV gets eight columns at its end: `tref` (his controller's target, 0 for none) and `tdist` (his
+     distance to it, -1), which the study missed; `wtype` and `wmax` (the type and record maximum of the weapon
+     in his hand, -1 and 0 without one); `act` (his animation action, -1 for none; 2 to 6 are the attack actions);
+     `mh` (0 none, 1 held, 2 free, 3 rush) and `mhw` (the reason's number); `rcap` (the last absolute maximum the
+     range rule gave him, 0 for none).
+   - Under `[Tactics] bLog`, capped as the other parts' lines are: one "tactics melee" line per change of state
+     and man, with his kind, his target, the distance, the reason in words and his held seconds against his
+     patience; one "tactics hide place" line per place given to a held man (the engine's answer, what he gets);
+     one "tactics range" line per weapon form at each of the two calls, with the engine's three values and the
+     three given (this reads the running copy's values, which the study could not). The settings line names the
+     keys and whether each of the four calls is the plugin's; the exit line counts the blows refused, the hide
+     places given and the ranges cut.
+
+10. What only the game can show; the first run reads each (the build's step 10).
+    - That FLT_MAX at the two calls leaves HideFromTarget, and not a man who stands with no plan or another attack
+      (the study's reading, f).
+    - That the planner follows a change of the record within about 2 s, both ways. The war dogs' rows speak for
+      it: in version 41's play they change from KillTarget to HideFromTarget at their radius with no late row on
+      either side (the study, h).
+    - That a man beyond his absolute maximum does not fire and closes in, with both calls cut.
+    - If the first fails, the hold has no use as designed; if the second fails with a delay of many seconds, the
+      aim test has none. Either goes back to the heavy lane after the second try, with the log.
+
+11. The order with F12's play. F12, "The measurement, moved into Arca's play", item 5, says that nothing of F13 is
+    built before that play. What it protects is needs-on: the play's verdict on the compass and its squad CSV, the
+    baseline. So the build, its tests and the first run in the copy may start at once; the install in needs-on
+    (the build's step 12) waits until F12's play is done and its report written. Version 42's play in needs-on
+    then has the keys of F12's verdict as they stand.
+
+#### Version 42, to build: the charge and the far shot (middle lane, Opus 5.5; from "The first build, designed")
+
+Version 42 with the three `[Tactics]` keys at 0 does what version 41 does, apart from the squad CSV's eight new
+columns. Four call sites are added; no site of version 41 changes. New keys and their start values: `bMeleeHold` 0,
+`fMeleeRush` 1200 (800 to 4000), `fMeleeView` 50 (0 to 180), `fMeleeLookAway` 2 (0 to 30), `fMeleeHoldTime` 40 (0 to
+600), `fMeleeJoin` 3000, `fMeleeFireCover` 2000, `fMeleeCoverMax` 1500, `bRange` 0, `fRangeClose` 2 (0.5 to 40),
+`fRangeFire` 4 (not below `fRangeClose`), `bLog` 0. Fixed in the code, named: the hold's start factor 1.5 and the
+rush's 8 s.
+
+1. The edit that starts the build ("Decided", item 8): the heading "Version 42, to build: the wider rivals" becomes
+   version 43's, with "called version 42 until F13's first build took the number" in its bracket, and "Version 42"
+   in its own text and in the Order table's F11 row becomes 43. Older texts that name it are left, as at the
+   earlier renumberings.
+2. The four sites, read in the image of 2026-11-25 with the study's `st.py`: the bytes round the calls at
+   0x97B4B4, 0x97B5F1, 0x9D0CA2 and 0x9D3C88 go into `plugin/src/engine.h` in the form of "The fire hold", with
+   the range function's signature (item 5 of the design) and what each caller does with the three values. Check:
+   the tool's four byte runs are kept in `reference/wildcard/f13/build/sites.txt` and equal the header's; each call
+   is patched only while its bytes are as read, and the settings line says so per call.
+3. `plugin/src/tactics_math.h`, new, with no engine read in it: the melee rule of item 3 as one step function over
+   the inputs named there (scope, the target's drawn gun, the distance, pointed at, the seconds since a damaging
+   hit, the group's rush stamp, fire cover, J, the clock) and the man's state (state, reason, held seconds, the
+   time the gun turned away, the rush's last cause); the bearing test against a heading; the range rule of item 5.
+   Check, `plugin/test/test_math.cpp`: each rule of item 3's order with the rule before it not holding; the band
+   from 1,200 to 1,800 for a free man and for a held man; a held second counted only from a held verdict; the
+   patience at J 0, 0.2 and 1; a rush kept 8 s after its cause and not longer; the bearing test at 0, 49, 51 and
+   180 degrees and across north; the range rule for 600, 768 and 3,548 with the engine's values of the AI Merge
+   (the table of item 5), for types 2 and 10 (untouched), for R 0, and a minimum above half the new maximum.
+4. `plugin/src/config.h` and `plugin/NVCombat.ini`: the section `[Tactics]` with the keys above, each with a
+   comment in plain words (what the player sees, then the unit). Check: the settings line and the stub test of
+   the INI's reading, with a value outside each range.
+5. `plugin/src/main.cpp`, the record and the verdict. The man's F10 record gets the tactic state; a new fight
+   starts it again (where `ManNewFight` resets the fire hold). `F10Judge` reads the inputs before the lock (his
+   and the target's weapon in hand and whether the target's is drawn, by the reads `RivalCandidateOf` and the
+   camera already use; the look heading; an NPC target's own controller's target; the gun men of his group and
+   their distance to the target) and makes the step behind the lock. The group's rush stamp is kept in a small
+   table of its own by the engine's group pointer, because the escape's group records exist only with the rivals
+   on. The log lines of item 9. Check, stub tests: a melee man against a player with a drawn gun whose look heading
+   is on him is held; the heading turned away frees him after `fMeleeLookAway`; a holstered gun, a melee target, a
+   gun in his own hand, a creature, a kind of mode `none` and a man not in high process are not held; an NPC
+   target that targets him holds him and one that targets another man does not; rules a, b, c and the fire cover
+   each free him with the reason in the line; a new combat state starts the held seconds at 0.
+6. `plugin/src/main.cpp`, the two melee cost calls, in the form of `CostAt`. The engine's cost first; FLT_MAX only
+   for a man whose record is fresh for this combat state and says held, and whose distance to his controller's
+   target, read at the call, is above `fMeleeRush`. Check, stub tests: key 0, no record, a stale record, another
+   combat state, the distance within `fMeleeRush` and a fault each give the engine's value; a held man beyond it
+   gets FLT_MAX at both calls and the counter rises.
+7. `plugin/src/main.cpp`, `FleeAfter`: a branch for a held man at FindCombatLocation's call with type 10, beside
+   the escape's branch, by item 4. Check, stub tests: the engine's cover within `fMeleeCoverMax` is taken; cover
+   beyond it, an ally, a destination, nothing, and a home that passes the home check each give where he stands;
+   type 12 for the same man, and type 10 for a man who is not held, are as in version 41.
+8. `plugin/src/main.cpp`, the two range calls. The engine's function first (the next owner of the call), then
+   item 5's rule. Check, stub tests: key 0, a creature, a man without a fresh record and a weapon of type 2 or 10
+   leave the three values as the engine wrote them; a 9 mm pistol with the engine's 256, 30,720 and 3,072,000
+   gets 256, 1,536 and 3,072 at both calls; a service rifle with 141,920 and 14,192,000 gets 7,096 and 14,192; a
+   value the engine left below its cap (a projectile's reach of 1,000 for the pistol) stays as the engine wrote it.
+9. The CSV's eight columns (item 9), written after `fhold`. Check: the header and one stub row; the tests of the
+   tools that read the CSV by column name (`tools/test_f12_looks.py` and the others the repo has) still pass.
+   `plugin/README.md`, "Version 42", in the form of the earlier versions; `kVersion` 42; `plugin\build.cmd` from
+   PowerShell, both PASSED lines read. `plugin/release/` is not changed before the publish step.
+10. The first run, in the copy with the lab's character, by the rules of version 41's first run (Arca starts and
+    closes the game and plays the judged part; the console only sets the stage; no console move; short). A lab
+    save with gang men outdoors by day; before the fight the console gives two of them a melee weapon in hand and
+    one a 9 mm pistol or a shotgun, if the save's men do not have them. `[F10] bOn` and `bNoGiveWay` 1, the three
+    `[Tactics]` keys 1, the F10, squad and tactics logs on. The character holds a rifle, drawn, and is first seen
+    from 3,000 units or more.
+    - Arca's part, in plain words in the middle lane's text: look at the melee men for 10 s; turn away by more
+      than a quarter turn for 10 s; look at them again; then walk toward them.
+    - The hold. Passes when each of the two melee men has a "tactics melee" line that says held, and from 2 s
+      after it to his next line no row of his has the goal KillTarget with the Move or the melee procedure, and
+      his `tdist` does not fall by more than 300 units in that time.
+    - Moving on. Passes when each held man has a line that says he moves on within 4 s of the turn, and a row
+      with the goal KillTarget and a smaller `tdist` within 2 s of that line.
+    - The rush. Passes when the first man the character comes within 1,200 units of has a line that says he
+      rushes, a row with the melee attack's procedure follows, and no row of the run has `mh` 1 with `tdist` at
+      or under 1,200.
+    - The hide place. Passes when every "tactics hide place" line gives the engine's cover within 1,500 units or
+      where he stands, and no held man's row has a `fled` value or a rally line.
+    - The far shot. Passes when the pistol or shotgun man has a "tactics range" line at both calls, no row of his
+      has an attack action (`act` 2 to 6) with `tdist` above 1.1 times his weapon's record maximum times 4, and
+      he comes within 1.25 times the record maximum times 2 of his target in some row, unless he dies or the fight
+      ends first (then it is reported, and the fight is played once more).
+    - The settings line names version 42, the three keys and "installed" for all four calls; the exit line has 0
+      faults; no "SQUAD FAULT"; no new crash file.
+    - Read without a pass line: the seconds from each state line to the first row with the new goal; what a held
+      man without cover looks like, in Arca's words; whether a held man with grenades comes nearer (rows with a
+      grenade procedure); a "joins" or "fire cover" line if one came; the engine's three range values in the
+      copy. And one try for part 2, by console on one melee gang man in a fight: the sneak flag set and cleared
+      (`SetForceSneak`; the name is looked up first), with how he moves and whether he strikes while it is set.
+    A line fails: once more. It fails again: stop and hand to the heavy lane with the log (item 10 of the
+    design). The result goes under a section "Version 42's first run, done".
+11. `tools/f13_play.py`, new, with a test on made-up rows in the plugin's form and on version 41's play CSV (which
+    lacks the new columns and must still be read). From a play's squad CSV and log: item 1's counts of "Decided"
+    for every people kind with ten or more men, with `tref` in place of the last-seen rule where the column is
+    there (the three classes of nearest distance to the player; ended at full health at the nearest point); per
+    melee man the seconds held, free and in a rush, his holds and each rush's reason; per gun type the distance
+    at the rows with an attack action against the two caps; the hide places given. Check: its test prints
+    `PASSED: 0 failed`, and on the plays of versions 40 and 41 together it gives item 1's baseline (41 melee
+    Fiends after the player, 9 of them within 300 units, 33 with their last row at full health).
+12. The install in needs-on, after step 10 has passed and after F12's play is done and reported (item 11 of the
+    design), with MO2 and the game closed: the version 41 files of `C:\Modlists\FNV Wild Card\mods\[NoDelete] MU
+    NVCombat` copied with their sha256 to `C:\Modlists\_backup\<date>-nvcombat-v41-needs-on`;
+    `plugin/install_mo2.py` for needs-on, `--status` "same" for the DLL and both tables. needs-on's INI gets the
+    section with `bMeleeHold` 1, `bRange` 1 and `bLog` 1; nothing else in it changes.
+13. Arca's play, written by the middle lane under "Version 42's play" in the form of F12's T1 to T9 (plain
+    Turkish, no letter or code names in what Arca reads): an ordinary play of 30 minutes or more on gang ground,
+    most of it outdoors by day, with a gun drawn in the fights. The pass lines are step 10's last three items
+    for each start. The report (`docs/v42-play-report.md`) gives `f13_play.py`'s output beside the baseline.
+    Arca is asked, one question at a time, each with why: did melee men still run at you across open ground while
+    you were looking at them; did you see them drop, wait and come when you looked away, and did that feel like
+    an ambush or like a fault; did men with a pistol, a shotgun or a flamer come nearer before they fired; did a
+    fight drag on because of men you could not find; did anything else change; should each of the two rules stay
+    on.
+14. Back to the heavy lane with the report: the verdict and the values, the release (0.42.0 by
+    `docs/publish-order.md` if Arca keeps at least one rule), and part 2's design.
+
+Not to be touched: every hook site of version 41 and what its keys do with `[Tactics]` at 0; the flight rules,
+the escape and the man who stays out; the fire hold; the squad strategies and the role; `[Sight]`, the camera,
+movement and rumble; the range function's entry and its three other callers; the game settings and JohnnyGuitar's
+factor; damage and accuracy; the doctrine table and the rivals' table; the co-save record; needs-on before step
+12, and in step 12 everything but the plugin's own mod folder; Arca's saves; the published 0.41.0 files. If a step
+needs a change to a pass line above or to a rule of "The first build, designed": stop and hand back to the heavy
+lane.
+
+##### Version 42, steps 1 to 9 and 11, done (2026-12-22, middle lane)
+
+Built as "The first build, designed" says; details in `plugin/README.md`, "Version 42". Step 2's bytes:
+`reference/wildcard/f13/build/sites.txt` (all four equal to the header). Step 11: `python tools/test_f13_play.py` prints
+`PASSED: 0 failed, 0 skipped`, with 41 melee Fiends, 9 within 300 units and 33 at full health on the two plays.
+Readings of the middle lane's, where the text left room:
+- a held second is counted at most 3 s per verdict (`fFresh`), because a menu stops the verdicts and not the clock;
+- a hold ends 2 s after the first verdict that finds the gun turned away, so a free man waits up to one verdict more;
+- "his weapon's record" with R 0 (no maximum) is left to the engine, as a thrown weapon is;
+- the group's rush stamp needs the same target, and a man's own stamp never counts for him.
+`plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,548 checks (1,244 host, 1,304 stub), no compiler warning;
+the DLL is 490,496 bytes, SHA-256 starts 655BB5277D283EB6.
+Open: step 10 (below), then steps 12 to 14.
+
+##### Version 42's first run, the commands (written by the middle lane on 2026-12-22; step 10 of "Version 42, to build")
+
+The copy and needs-on use one NVCombat folder, and needs-on keeps version 41 until step 12. So version 42 goes into a
+mod folder of its own, `[NoDelete] MU NVCombat v42 lab`, above the other one in the copy's profile only, and leaves
+after the run (R6). R1 to R6 are done in one sitting: with the folder there F12's `verify` would name the copy's
+`modlist.txt`. In Git Bash: `M="C:\Modlists\FNV Wild Card"`; `P="[NoDelete] MU Hardcore Performance"`;
+`L="[NoDelete] MU NVCombat v42 lab"`; `O=reference/wildcard/f13/v42-first-run`; PYTHONPATH as `tools/wc_f3.py` says.
+
+- R1. The game and MO2 closed, F12's play not running. sha256 of the copy's and needs-on's `modlist.txt` and of
+  the five files of `[NoDelete] MU NVCombat` written to `$O/before.sha256.txt`; the copy's `modlist.txt` copied to `$O`.
+- R2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --mod "$L" --no-tweaks`; then the INI of
+  `[NoDelete] MU NVCombat` copied over the one in the lab folder, and
+  `python tools/nvc_ini.py --mo2 "$M" --mod "$L" set Tactics.bMeleeHold=1 Tactics.bRange=1 Tactics.bLog=1 F10.bLog=1
+  Squad.bLog=1`. `show F10` of the lab folder has `bOn = 1` and `bNoGiveWay = 1`.
+- R3. Arca starts the game (the copy's profile). `tools/wc_f3.py --mo2 "$M" load "$O" V40a` (a box "... has died" is
+  closed with Enter), `tgm`. The log's first line names version 42, and the tactics settings line has "installed" four
+  times; otherwise stop. The save's Powder Gangers: 000F104C, 000F1050 and 0010A72F fight without a gun, 0010A72D and
+  1B022A87 with one. 0010A72D gets the pistol: `0010A72D.additem 000E3778 1`, `0010A72D.additem 0008ED03 60`,
+  `0010A72D.equipitem 000E3778`. In his later rows `wtype` is 3 and `wmax` the pistol's maximum; otherwise the
+  pistol is not in his hand and the far shot is read on whatever gun he holds.
+- R4. The character has a rifle drawn and faces the camp (`face "$O" 000F1050`). The cue box, then
+  `StartCombat player` on the five men. Arca plays the text below. Nothing is typed until Arca is done.
+- R5. Part 2's try, with one melee man left alive and in a fight: `SetForceSneak 1` on him for about 15 s, then
+  `SetForceSneak 0`. Arca says how he moves and whether he strikes. Arca closes the game.
+- R6. The logs, the CSV and the crash folder's newest name to `$O`. The lab folder is deleted, the copy's `modlist.txt` put
+  back from `$O`, and every sha256 of R1 compared (needs-on's `modlist.txt` too: MO2 may add a line for the lab
+  folder; such a line is taken out).
+- R7. `python tools/f13_play.py "$O" --min 1`, and step 10's pass lines one by one from the log and the CSV.
+
+Arca reads this before the start:
+
+> Bu kısa bir deneme, yaklaşık 5 dakika. Yeni sürümde iki şey değişti: elinde bıçak ya da sopa olan adamlar, silahın
+> onlara dönükken açık arazide üstüne koşmamalı; tabancalı adam da uzaktan ateş etmek yerine yaklaşmalı. Bunları
+> görmek istiyoruz. Ölümsüzsün, zarar görmezsin.
+>
+> Oyunu aç, ana menüde bırak. Kaydı ben yüklerim, sahneyi ben kurarım. Ekranda bir kutu çıkınca sıra sende:
+>
+> 1. Elinde tüfekle, uzaktaki adamlara 10 saniye bak. Ateş etme. Koşmayı bırakıp saklanmaları ya da çömelmeleri gerek.
+> 2. Arkanı dön ve 10 saniye öyle dur. Bu sırada sana doğru gelmeleri gerek.
+> 3. Yeniden onlara dön ve 10 saniye bak. Yine durmaları gerek.
+> 4. Onlara doğru yürü. Yaklaştığında (yaklaşık 17 metre) ilk adamın sana saldırması gerek.
+> 5. Bıçaklı ya da sopalı bir adamı sağ bırak ve bana "tamam" de. Onda son bir şey deneyeceğim; nasıl yürüdüğünü ve
+>    vurup vurmadığını söylersin.
+>
+> Bitince oyunu duraklatma menüsünden kapat. Sonra tek soru: açıkta çömelip bekleyen bir adam sana pusu gibi mi
+> göründü, bozuk gibi mi?
+
+##### Version 42's first run, done (2026-12-22, middle lane; step 10 of "Version 42, to build")
+
+Files: `reference/wildcard/f13/v42-first-run/` (`live/` the whole start; `fight3/` its rows and lines from 590 s, the fight
+that counts). The lab folder is out again, both `modlist.txt` and the shared NVCombat folder have R1's sha256.
+Arca played and liked it, and did not follow the written steps exactly (Arca's words). The third stage counts: in the
+first the "melee" men held dynamite (`wtype` 10), in the second the cue box did not show (its text had about 260
+characters; one of about 90 showed). In the third the console took the dynamite, put the pool cue (000F104C), the
+cleaver (000F1050) and a knife (0010A72F) in their hands, and took 0010A72F's single shotgun.
+
+The lines of step 10, read by hand and by `f13_play.py fight3 --min 1` (PASS):
+- The hold: passed but for one row. 000F104C: HideFromTarget, 223 units nearer in the first hold; 000F1050: farther away.
+  The row: 000F1050 at 617.638, 0.15 s before his "moves on" line, has KillTarget with AttackGrenade and Move. The grenade
+  attacks are not held in this build (item 7 of the design). By the letter the line fails on that row.
+- Moving on: passed. The heading left them at about 615; the lines at 616.8 and 617.8, KillTarget and a smaller
+  `tdist` in the rows within 1 s.
+- The rush: passed. 0010A72F's line at 932 units, AttackMelee 1.0 s after it; no row with `mh` 1 within 1,200.
+- The hide place: passed. In the fight 6 places, each "where he stands" (the engine offered an ally); no cover once.
+- The far shot: passed. Both pistols have a line at both calls; attack rows at most 3,065 units out (the limit 3,072),
+  both men came within 1,000.
+- The settings line names version 42 and four calls installed; 0 squad faults; no new crash file.
+
+What Arca saw, against the log:
+- "They did not fire until I turned my back": the pistol men were 5,300 to 7,800 units out then, over their limit. The far
+  shot kept them silent; no rule reads the player's back for a gun man.
+- "They came closer slyly": 0010A72F was never held (outside the 50 degrees) and came from 5,484 to 932 in 19 s; 000F104C went
+  from 5,690 to 1,700 in 13 s once the heading had left him. They ran; nothing in version 42 makes a man sneak.
+- 000F104C's long way round (630 to 713 s: bearing 11 to 154 degrees, out to 5,400 units and back to 350) had the goal
+  ActivateCombatItem in all 165 rows, not Flank, although his role was flank. The engine sent him to an item. Which one was
+  not read.
+
+Open:
+- The hold does not reach ActivateCombatItem: 000F104C walked with `mh` 1 (4,551 to 4,394 at 689 to 692).
+- 000F1050 had dynamite in hand again from 619 although the console had removed it; he had ActivateCombatItem before that, so
+  he most likely picked some up (not read).
+- R5, the sneak flag by console, was not done: the game was closed before it.
+- Whether the one grenade row asks for a second run is the heavy lane's to say.
+
+##### Arca's wish after the first run (2026-12-22; for the heavy lane, not decided)
+
+Arca's words: "bu mekaniği daha da geliştirelim, gerekirse davranış paterni varyasyonları koyalım, gerekirse
+cografyayı ve yüksekliği alçaklığı, pozisyon avantajını da gözetsinler". So: develop it further; variations of the
+behaviour pattern; men who weigh the terrain, high and low ground and the advantage of a position.
+"The first build, designed", item 8, has what part 2 stands on (the engine's covered advance for a held man, a Flank place
+from the plugin). New in the wish, for that design: ground out of the target's view (item 3 asks no walls or hills
+today), height, and more than one pattern per man or gang.
+
+#### After the first run, decided (2026-12-22, heavy lane, Fable 5.2; read in "Version 42's first run, done", Arca's wish, the run's log, squad CSV and sight CSV, the first study's notes, `plugin/src/engine.h`, `tactics_math.h` and the tactics part of `main.cpp`; two counts in `reference/wildcard/f13/after-first-run/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them. Distances are in units;
+70 units are about 1 m.
+
+1. The first run, judged. No second run of version 42 as built.
+   - The hold's line fails by its letter on one row and stands for what it was written to show. The row (000F1050
+     at 617.638) is KillTarget with the grenade attack, which item 7 of the design left unheld. The two blow costs
+     did what item 10 asked: 000F104C had HideFromTarget 1.5 s after his held line (611.30 after 609.78) and
+     KillTarget 0.35 s after the line that he moves on (617.14 after 616.79).
+   - Thin: the hide after a refused blow was seen on one man in one stretch of 5.8 s. 000F1050 never showed it,
+     because he had ActivateCombatItem and then the grenade attack. Version 43's first run reads the line again,
+     with the grenade procedure named in it ("Version 43, to build", step 9).
+   - Item 10's three questions are answered yes: FLT_MAX leaves HideFromTarget; the planner follows the record
+     within 1.5 s; a man beyond his absolute maximum holds his fire and closes in (attack rows at most 3,065 units
+     out, both pistol men within 1,000).
+
+2. What the run shows beyond its lines (`timeline.py`, `sight_counts.py` and their outputs). The sight CSV has the
+   engine's line of sight for each pair the detection update asks: about 3 rows a second from a man to the player
+   and one every 2 s from the player to a man.
+   a. The man who crouched was in full view. All 22 rows of 000F104C toward the player in his first hold have a
+      line of sight, at 5,700 to 6,100 units. The engine's answer to his six asks was an ally each time: the
+      flight place search takes an ally before it looks for cover (`engine.h`, the note on 0x99EBE0), so a held
+      man in a gang does not get the engine's cover.
+   b. The aim test held men the player could not see. 000F1050's hold has no line of sight in 12 of 12 rows, at
+      7,400 to 8,200 units, and in the 2 rows of the other direction. The two directions can differ: in 000F104C's
+      second hold his rows toward the player have a line of sight in 35 of 79, the player's rows of him in 12 of
+      13.
+   c. The engine's crouch is sneaking, and the sight formula counts it. The player's rows of 000F104C have the
+      sneak state 1 at 612.8, 614.7 and 616.6 s; the detection value falls from 24 to 2 and 4 and is 59 when he
+      runs again. This is the first study's reading (i), now seen in the game. How a man walks and strikes with
+      the sneak flag set stays open (R5).
+   d. A melee man becomes a thrower and leaves the rule. 000F1050 had dynamite in hand from 619 s (`wtype` 10,
+      state none) and ran from 8,079 to 1,411 units in 24 s with the grenade attack's move, then threw. That is
+      the run the hold was built against. In the seven plays the grenade attack with a move is 317 of the 871
+      KillTarget rows of melee men with the flank role at 2,048 to 4,384 units (the first study, c).
+   e. ActivateCombatItem. 000F104C had the goal in all 165 rows from 630 to 713 s. In his second hold (666.9 to
+      692.0 s) he stayed between 4,910 and 5,375 units from the player, so he did not close in while held; his
+      walk to 350 units came after his patience was over. 000F1050 had the goal from 609.8 to 617 s while he went
+      away from the player (7,397 to 8,588 units) and had dynamite in hand 2 s later. Reading (Claude): the goal
+      sends a man to pick up a weapon. Not read in the exe.
+   f. The far shot: the engine's three values in the copy for the 9 mm pistol are 256, 10,000 and 10,000 (the
+      projectile's cap), cut to 256, 1,536 and 3,072. The first study could not read these.
+
+3. The hold reaches the grenade attacks and the man with a grenade in his hand (the handoff's third question, its
+   first half).
+   - Scope: the weapon in hand is a melee type (0 to 2), none, a grenade (10) or a thrown weapon (13). Mines (11,
+     12) stay out: a man who lays a mine does not run at his target (Claude).
+   - Held: FLT_MAX also at the cost calls of the planner's grenade attacks, by the same record and the same
+     distance test as the blow. Within `fMeleeRush` the answer is the engine's, so a throw in reach is never
+     refused.
+   - One rush distance for all (1,200). The run's thrower threw at about 1,400 units, so a held thrower is let go
+     a little inside his throw. A distance of his own is the next step if Arca finds throwers too timid (Claude).
+   - Behind its own key `bHoldThrown`, 0 as built, so Arca's play can judge the throwers apart. With the key off a
+     man with dynamite runs as in version 42.
+
+4. The hold does not reach ActivateCombatItem (the third question, its second half).
+   - It is the engine's own way to give a man a weapon, which is behaviour by weapon, and nothing of the game is
+     broken by leaving it. In the run the held man did not close in under it (2 e). A hold there would stand on a
+     goal and not on an action's cost: a new kind of site.
+   - It is counted from now on: `f13_play.py` gets the rows with this goal by state, and per man the largest fall
+     of his distance to the target while he is held and has the goal. If Arca's play shows a held man walking at
+     the target under it, it comes back here.
+   - What the goal picks is read in the second study (item 8 e); the log names the item after that.
+
+5. The aim test asks the line of sight.
+   - "The gun points at him" now also needs a line of sight between the two in the last `fHoldSightTime` (3 s): a
+     row of the sight formula's call for the pair, in either direction, with the engine's line of sight at 1. The
+     plugin stands at that call since version 28 and gets the value as one of the formula's arguments; no new
+     site.
+   - No row for the pair in that time (the detection update does not ask every pair), the sight hook not
+     installed, or a fault: as in version 42, the heading alone.
+   - A man out of sight is not held. He comes nearer by the engine's own approach until the target can see him,
+     and is held there if the gun is on him. This is what Arca liked in the run ("they came closer without showing
+     themselves"), and with this rule it happens behind every hill and wall, not only behind the player's back.
+   - A held man who gets out of sight is free at that verdict, without the `fMeleeLookAway` wait: the 3 s are the
+     wait.
+   - Behind its own key `bHoldSight`, 0 as built.
+   - Not taken: the man's own detection of the target as a condition. In his second hold 000F104C had lost the
+     player (detection -34) and was held by the camera. A man who has lost his target gets FindTarget and not
+     KillTarget from the planner, so the blow's cost is not asked (Claude's reading; version 43's first run
+     reports the rows with `mh` 1 and a detection below 0).
+
+6. Arca's wish: what is built, and in which order. Three things are asked: ground (out of view, high and low), the
+   advantage of a position, and more than one pattern. They need different levers, so they are three builds, and
+   Arca plays each before the next is designed.
+   - Version 43, the hold closed (items 3 and 5; "Version 43, to build" below). It needs no study. It takes
+     version 42's place for the install in needs-on and Arca's play.
+   - The ground (the build after it). What Arca should see: a watched man goes to ground the target cannot see,
+     when some lies within about 1,500 units of him: behind a rise, a rock, a wall. From there his gang plays one
+     of four patterns in this fight.
+     - Wait: they stay hidden until the target comes within the rush distance or their patience ends. The ambush.
+     - Creep: from hidden ground to hidden ground toward the target, then the rush from the last one.
+     - Round: along hidden ground to the target's side, then the rush from there.
+     - Run: as today, straight in as soon as nobody watches.
+     The pattern is drawn once per gang and fight, so the men act together and two fights on the same ground
+     differ. The weights come from the kind's judgement and from the ground found: without hidden ground toward
+     the target nobody creeps.
+     The lever is one the plugin has: the hide place of a held man (type 10 at 0x99B1C9), which the engine asked
+     about once a second while he hid (the run's six asks from 610.8 to 616.1 s). The engine's crouch there is
+     sneaking (2 c), so the wait needs no forced flag. Not read yet: how the plugin learns that a point is out of
+     the target's view, and the cover search asked alone, without the ally in front of it. Both are in the second
+     study (item 8 a to c).
+   - The shooter's place (after the ground). What Arca should see: a man with a short gun (flamer, shotgun,
+     pistol) comes in from the side at his weapon's distance; a rifleman takes ground above the target when some
+     lies in his range and sees the target. Levers: a role and a Flank place from the plugin (the first study, d
+     and e), and the place a gun man's KillTarget move asks for, which nobody has read (item 8 g to i).
+   - By kind (part 3 of "Decided", item 6) stays last: the patterns' weights and the shooter's choices as columns
+     of the doctrine table. Until then they follow the judgement the table has.
+   - Height enters twice: as ground that hides (a rise between the two) in the ground build, and as ground that
+     gives the upper hand (the rifleman above his target) in the shooter's place. A melee man gains nothing by
+     height alone, so the ground build does not weigh it (Claude).
+
+7. The order (Claude).
+   - Now, in either order: version 43's build and the second study. Both are the middle lane's, each a session of
+     its own, neither starts the game.
+   - Then one short sitting with Arca in the copy: version 43's first run and the sneak flag's try (R5), which the
+     game's close cut off.
+   - Arca's play with `bPlayerLooks` (F12) is still Arca's next play in needs-on and holds up nothing here. After
+     it and after version 43's first run: version 43 into needs-on and Arca's ordinary play (steps 12 to 14 of
+     "Version 42, to build", with version 43; "Version 43, to build", step 10). A release takes the number of the
+     build that is kept.
+   - The heavy lane designs the ground from the second study and that first run. The wider rivals wait behind the
+     ground build: they are judged in fights, and the fight still changes (the reason of "Decided", item 8). They
+     take the next free number when they are built.
+   - If the second study finds no way to learn that a point is hidden (item 8 a and b both fail), the wider rivals
+     go in front at that session, as "Decided", item 8, says for part 1.
+
+8. The second study (middle lane; one session; nothing built or installed; the game not started). The result goes
+   into a section "The facts read, second study" below "Version 43, to build", with the scripts and the notes on
+   the exe in `reference/wildcard/f13/study2/`. No question is answered from memory. A question with two tries and
+   no answer is written down as not read, and the study goes on.
+   For the ground:
+   - a. A ray between two points. In JIP LN's source: what `GetP2PRayCastRange` and `NiVector4::RayCastCoords`
+     call in the engine (the function, its arguments, the layer argument, the result), then the same function in
+     the image of 2026-11-25. What stops the ray at layer 6 (the land, statics, actors). Which thread may call it.
+     G1's note on the command is in this file ("A ray between two points").
+   - b. The engine's own "the target must not see it" in the cover search (`cover_candidate_dis.txt` and
+     `cover_query_dis.txt` of the first study): the function, its arguments (two points, or an actor and a point),
+     and whether the plugin can call it for a point of its own.
+   - c. The cover search asked alone: the call of 0x99B8E0 inside 0x99EBE0 with its arguments for type 10, what it
+     writes into the place, how many edges it may look at, and whether a call from the plugin at 0x99B1C9, where
+     it has the state, the type, the place and the path object, is the same call.
+   - d. Counts on the sight and squad CSVs of the plays of versions 40 and 41 and of the first run, for men after
+     the player beyond 1,800 units: rows a second for the pair in each direction; the share with a line of sight;
+     how many men have a stretch of 3 s or more without one; the man's height over the player (`z` less `pz`) by
+     kind. This says how much hidden ground and height Arca's fights have had.
+   For the open points:
+   - e. ActivateCombatItem: the goal's conditions, its action and that action's cost, what it picks (the kind of
+     item, the search's radius), and where the picked item is kept, so that the log can name it.
+   - f. Where the Hide procedure switches the sneak state on (the controller's byte +0xC7 or another), so that a
+     man who creeps can get the same state from the combat code's own switch.
+   For the shooter's place:
+   - g. FindCombatLocation's types 2 to 12: for each one the goal and the action that ask for it and the function
+     its point comes from. Which type a gun man's KillTarget move asks (MoveAndAttackRanged, and EngageTarget's
+     move), and the call the plugin would stand at.
+   - h. The Flank side test's start point (left unread in d of the first study). The role given by the plugin (e
+     of the first study): the two calls and the property's write with their bytes, and where a role given without
+     a strategy has to be cleared.
+   - i. The covered advance (type 6, 0x99D0DA): how its next point is picked.
+
+9. Back to the heavy lane: the second study's facts and version 43's first run, for the ground's design.
+
+#### Version 43, to build: the hold closed (middle lane; from "After the first run, decided", items 3 to 5)
+
+Version 43 with `bHoldSight` and `bHoldThrown` at 0 does what version 42 does, apart from two new columns at the
+squad CSV's end. New keys in `[Tactics]` and their start values: `bHoldSight` 0, `fHoldSightTime` 3 (0.5 to 30),
+`bHoldThrown` 0. Both rules need `bMeleeHold`. No site of version 42 changes; the grenade cost calls are new, and
+the sight formula's call gets a note.
+
+1. The edit that starts the build: the heading "Version 43, to build: the wider rivals" becomes version 44's, with
+   "and version 43 until F13's second build took the number" in its bracket, and "Version 43" in its own text and
+   in the Order table's F11 row becomes 44. Older texts that name it are left, as at the earlier renumberings.
+2. The grenade costs, read in the image of 2026-11-25 with the first study's `st.py`: the planner's actions whose
+   class name holds "Grenade" (found by the vtables' type information, as `melee_dis.txt` found the melee ones),
+   each one's cost function and its call of 0x979E40. The bytes round each call go into `plugin/src/engine.h` in
+   the form of "The melee hold" and into `reference/wildcard/f13/build43/sites.txt`. Check: the tool's byte runs
+   equal the header's; each call is patched only while its bytes are as read and `bHoldThrown` is 1; the settings
+   line says so per call. If the move with the grenade attack has no call of 0x979E40: stop and hand back to the
+   heavy lane with what its cost function does.
+3. `plugin/src/tactics_math.h`. `ThrownType` (10 and 13). `In` gets `aimed` (version 42's `pointed`) and `sight`;
+   the step's "pointed" is both. Reason 11, "the target cannot see him, he moves on": a man with `aimed` and no
+   `sight` is free, at once when he was held (no `fMeleeLookAway` wait). One function for the window: from the
+   seconds since the pair's last sight row and since its last row with a line of sight, `sight` is true when no
+   row came in the window or one with a line of sight did. Check, `plugin/test/test_math.cpp`: every check of
+   version 42 passes unchanged with `sight` true; `aimed` without `sight` leaves a man free from none and frees a
+   held man at that verdict with reason 11, and the next verdict with `sight` holds him again; the window at 2.9
+   and 3.1 s; no row at all gives `sight` true; `ThrownType` for 9 to 13.
+4. `plugin/src/config.h` and `plugin/NVCombat.ini`: the three keys, each with a comment in plain words (what the
+   player sees, then the unit). Check: the settings line and the stub test of the INI's reading, with a value
+   outside the range.
+5. `plugin/src/main.cpp`, the sight rows. The man's tactic record gets his target at the last verdict, the time
+   of the pair's last sight row and the time of its last row with a line of sight; a new fight starts them again.
+   At the sight formula's call, with `bMeleeHold` and `bHoldSight` at 1: a row whose looker is a man with a record
+   and whose target is that record's target, or the other way round, writes the two times. The formula's answer
+   and everything `[Sight]` does stay as they are; with `[Sight] bOn` 0 and its log off the hook only notes. A
+   pair that is in no man's record costs a look into a small table of pairs and no lock. Check, stub tests: a row
+   from him to his target with a line of sight sets both times, without one only the row's time; the same for the
+   other direction; a row of another pair or of a man without a record changes nothing; `[Sight] bOn` 0 with the
+   two tactics keys at 1 gives the engine's answer and the times; with `bHoldSight` 0 nothing is noted.
+6. `plugin/src/main.cpp`, `TacticsRead` and the verdict. With `bHoldThrown` the scope takes a weapon of type 10 or
+   13 in hand. `aimed` is version 42's test; `sight` comes from the record's two times and `fHoldSightTime`, and
+   is true with `bHoldSight` 0 or without the sight hook. A thrower counts as a melee man for the group's rush
+   stamp. The "tactics melee" line names the new reason and gives the seconds since the last line of sight.
+   Check, stub tests: a man with dynamite in hand against a drawn gun that is on him is held with the key at 1 and
+   has state none with it at 0; a mine in hand gives none; a melee man with the heading on him and no line of
+   sight for 3 s is free with reason 11, and held with `bHoldSight` 0; a sight row with a line of sight holds him
+   again at the next verdict.
+7. `plugin/src/main.cpp`, the grenade cost calls, in the form of the two blow calls. The engine's cost first;
+   FLT_MAX only with `bHoldThrown` at 1, for a man whose record is fresh for this combat state and says held, and
+   whose distance to his controller's target, read at the call, is above `fMeleeRush`. Check, stub tests: each
+   case of step 6 of "Version 42, to build" for each new call; a held man with a cleaver in hand and dynamite in
+   his pack gets the engine's cost at the grenade calls with the key at 0 and FLT_MAX with it at 1.
+8. The log and the tool. The squad CSV gets `tlook` (seconds since the pair's last sight row, -1 for none in this
+   fight) and `tsee` (since its last row with a line of sight, -1) after `rcap`. `tools/f13_play.py` reads them
+   and gets three things: the hold's line by rule (from 2 s after a held line to the man's next line no row has
+   the goal KillTarget with Move, AttackMelee or AttackGrenade as a procedure); a line that no row has `mh` 1
+   with a sight row in the window and none with a line of sight in the window plus 1.5 s; and item 4's count for
+   ActivateCombatItem. Check: its test on made-up rows; on the first run's CSV, which lacks the two columns and
+   must still be read, the hold's line names the row at 617.638 and nothing else. `plugin/README.md`, "Version
+   43", in the form of the earlier versions; `kVersion` 43; `plugin\build.cmd` from PowerShell, both PASSED lines
+   read. `plugin/release/` is not changed before the publish step.
+9. The first run, in the copy, by "Version 42's first run, the commands" (R1 to R7) with these changes. The lab
+   folder is `[NoDelete] MU NVCombat v43 lab`. The keys at 1: `bMeleeHold`, `bRange`, `bHoldSight`, `bHoldThrown`,
+   `bLog`, and the sight log as in the first run. The console leaves 000F104C and 000F1050 their dynamite and gives
+   0010A72F the knife. A cue box's text has 90 characters at most. Arca's part, in plain words in the middle
+   lane's text, in any order: look at the far men for 10 s; stand for 10 s where a rise or a wall is between them
+   and you, still facing where they are; step out and look at them again; walk toward them. The game stays open
+   after the fight.
+   - The hold. Passes when `f13_play.py`'s line holds for every held man and one of them had a grenade procedure
+     in a row before his hold. Without such a man it is reported and the fight is played once more.
+   - The sight (changed on 2026-12-22 by "The sight's pass line, decided", item 3, which has the terms). Passes
+     when no run of unseen rows is longer than 1.5 s, no long hold on the player within 8,000 units is by the
+     direction alone, and at least one long hold is in sight; without a long hold in sight it is reported and the
+     fight is played once more. Reported, not judged: the shorter runs and the wait rows; whether a line with
+     reason 11 came and a row with KillTarget and a smaller `tdist` within 2 s of it (Arca's ground decides
+     whether a man was ever aimed at and out of sight).
+   - Moving on, the rush, the hide place, the far shot: as in step 10 of "Version 42, to build".
+   - The settings line names version 43 and "installed" for version 42's four calls and each grenade call; the
+     exit line has 0 faults; no "SQUAD FAULT"; no new crash file.
+   - Read without a pass line: the rows with `mh` 1 and a detection below 0; the ActivateCombatItem count; the
+     seconds from each state line to the first row with the new goal; whether the throwers hang back too long, in
+     Arca's words.
+   - Then R5, in a second fight of the same start (the save loaded again): the console sets `SetForceSneak 1` on
+     two melee men before the fight and clears it after about 20 s. Arca says how they move and whether they
+     strike. No line is judged.
+   A line fails: once more. It fails again: stop and hand to the heavy lane with the log. The result goes under a
+   section "Version 43's first run, done".
+10. Steps 12 to 14 of "Version 42, to build" with version 43, after step 9 has passed and after F12's play is done
+    and reported. needs-on still holds version 41, so the backup is the same. needs-on's INI gets `[Tactics]` with
+    `bMeleeHold`, `bRange`, `bHoldSight`, `bHoldThrown` and `bLog` at 1. Arca's questions get one more: did men
+    with dynamite or grenades hang back for too long.
+
+Not to be touched: the list at the end of "Version 42, to build", and with it version 42's four call sites and its
+hide place rule; the sight formula's answer and everything `[Sight]` does; ActivateCombatItem; the rush distance
+and the other values of version 42. If a step needs a change to a pass line above or to a rule of "After the first
+run, decided": stop and hand back to the heavy lane.
+
+##### Version 43, steps 1 to 8, done (2026-12-22, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 43". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED,
+2,570 checks (1,251 host, 1,319 stub); the DLL is 494,080 bytes, SHA-256 starts E48ACB84C952426C. Nothing installed or
+committed, the game not started.
+- Step 2: four action classes have "Grenade" in their name, with three cost functions, each with one call of 0x979E40:
+  0x97BBA4 (the grenade attack and the one from cover), 0x97B9BF (the one that flushes a target), 0x97C6E7 (the move with
+  a grenade attack). `reference/wildcard/f13/build43/`: `classes.txt`, `grenade_dis.txt`, `sites.txt` (all equal).
+- Step 8: on the first run's CSV the hold's line names the row at 617.638 and nothing else.
+Readings of the middle lane's, where the text left room:
+- the settings have a second line for the new keys and calls, because one log line holds 1,023 characters;
+- the hold's line also stops at the first row without `mh` 1, because a new fight starts the hold again without a line;
+- ActivateCombatItem's count also says how much of the fall the man's own way made: in the first run 000F104C's largest
+  fall is 610 units, 18 of them his own, because the player walked toward him.
+
+Open before step 9, for the heavy lane: the pass line "The sight" fails on rows that the rule itself allows. A verdict comes
+about once a second.
+- a. First rows. A pair has no sight row before the man's first verdict, so the gun's direction alone holds him (item 5).
+  Out of sight, his first rows then come without a line of sight, and he stays `mh` 1 until the next verdict. His CSV rows
+  in between have `tlook` in the window and `tsee` -1. A man behind a rise at the start of the fight should give this.
+- b. The wait. A man whose gun turned away waits `fMeleeLookAway` (2 s) whatever the line of sight (step 3), so `tsee`
+  can pass 4.5 s while he is held with `mhw` 9.
+`f13_play.py` keeps the line by its letter and counts these rows apart ("first rows", "waits"). Proposed: both are reported
+and do not fail the line; a row of the third class ("held") fails it. Not changed, because a pass line is the heavy lane's.
+
+##### The sight's pass line, decided (2026-12-22, heavy lane, Fable 5.2; read in "Version 43, steps 1 to 8, done", `plugin/src/tactics_math.h` (`Step`, `SightWindow`), the verdict and the sight notes in `plugin/src/main.cpp`, `tools/f13_play.py` and its test, F8's "How the game computes sight", and the first run's log, squad CSV and sight CSV; one script with its output in `reference/wildcard/f13/v43-pass-line/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test. The window is `fHoldSightTime` (3 s).
+
+1. The plugin stays as built, and there is no rebuild. Both classes of rows are the rule at work; the line was
+   wrong. The proposal is taken, with the first class drawn by its length and two conditions added (item 3).
+
+2. What the line has to allow, and why (`rows.py`, `rows.txt`).
+   - The rule is asked at the verdict and not at the row. A man's verdicts are 1.000 to 1.016 s apart (`fInterval`
+     1; the pairs of "tactics melee" lines one verdict apart), his CSV rows 0.5 s (`fLogInterval`; 0.575 at most).
+     What starts between two verdicts acts at the second.
+   - Class a is wider than the pair's first rows. A man is held by the gun's direction alone whenever no sight row
+     came in the window, and the sight rows that come then act at his next verdict. That happens at the first
+     verdict of a fight or of a new target, and at two more places.
+     - After a stop of the game that is longer than the window. The squad rows and the sight rows stop together
+       and the plugin's clock goes on: 14 of the squad CSV's 15 gaps of more than 1.5 s (5 to 65 s long) are in
+       the sight CSV at the same times. The stage's console steps, cue boxes and loads fall there (Claude's
+       reading; the gaps were not matched to the steps one by one). This run has a cue box at each hand-over.
+     - When a man comes back within 8,192 units of the player. The detection update asks nothing beyond that
+       distance (F8, "How the game computes sight", item 1), so there are no sight rows there: 000F1050's pair has
+       none from 613.37 to 618.86 s, his `tdist` is 8,217 to 8,624 in the squad rows of that time, and the largest
+       distance in any row of the pair is 8,189.
+     The tool's class "first rows" (never seen, and the pair's first sight row less than 1.5 s ago) names neither,
+     so the line would still fail on rows the rule allows.
+   - Accepted (Claude): in these cases a man who is aimed at and out of sight is held for one verdict. It is 1 s,
+     the planner took 1.5 s to follow a held line in the first run, and the target cannot see him.
+   - Beyond 8,192 units the aim test is the direction alone, as in version 42. Item 5 of "After the first run,
+     decided" has this case ("no row for the pair"); the distance was not named there. It stays (Claude): nothing
+     the plugin reads says whether the target sees a man that far out, and a watched man there waits as version
+     42's did.
+   - Class b. Item 5's sentence "a held man who gets out of sight is free at that verdict" is read as step 3
+     built it: with the gun on him. With the gun off him version 42's wait runs whatever the line of sight. It
+     ends after `fMeleeLookAway`, and a gun that comes back on him while he is out of sight frees him at once.
+     Freeing him one or two verdicts sooner would change nothing the player can see (Claude).
+   - The line as written also passes when no note arrives: with `tlook` at -1 in every row nothing can break it.
+     This run is the notes' first time in the game, so the line now asks for a hold that the notes reached.
+
+3. The sight's pass line, in place of the one in steps 8 and 9. Its terms, all from the squad CSV:
+   - an unseen row: `mh` 1, `tlook` from 0 to the window, `tsee` not from 0 to the window. The 1.5 s that step 8
+     added to `tsee` go; the run's length takes their place;
+   - a wait row: an unseen row with `mhw` 9;
+   - a run: one man's unseen rows that are not wait rows, one after the other. Any other row of his ends it, and
+     so does a gap of more than 1 s between two of his rows (a stop of the game);
+   - a hold: one man's rows with `mh` 1, one after the other, ended by such a gap too. A long hold is longer than
+     the window plus 1.5 s from its first row to its last. It is in sight when one of its rows has `tsee` from 0
+     to the window, else by the direction alone.
+   The line passes when all three are true:
+   - i. no run is longer than 1.5 s from its first row to its last, which is one verdict with its margin;
+   - ii. no long hold is by the direction alone, among those whose rows all have the player as the target and a
+     `tdist` under 8,000 (the 8,192 with a margin). With sight rows and no line of sight a man is free after the
+     window, so such a hold had no sight row for two verdicts or more: the notes did not reach his record, or the
+     detection update did not ask his pair. Within 8,192 units the three pairs of the first run's fight were never
+     1.5 s without a row;
+   - iii. at least one long hold is in sight. Without one the line is reported and the fight is played once more,
+     as for the hold's grenade man.
+   Reported, not judged: the runs of 1.5 s or less and the wait rows, with their numbers and men; the long holds
+   by the direction alone that ii leaves out; the lines with reason 11, as step 9 has them. The wait's length is
+   judged by "Moving on".
+
+4. The tool (middle lane; `tools/f13_play.py` and its test; the plugin and its tests are not touched).
+   - `unseen_holds` gives the unseen rows by item 3's terms in three classes: "one verdict" (a run of 1.5 s or
+     less), "waits", and "held" (a run of more than 1.5 s). Only "held" fails, with one NOT PASSED line per run:
+     the man, the run's first and last time, the number of its rows. The class "first rows" and its tracking go.
+   - New: the long holds, counted in sight and by the direction alone, with one NOT PASSED line per hold that ii
+     names. The output's line gives the three numbers of rows and the two of holds. Item iii is read from that
+     line by the middle lane; the tool does not fail on it, because Arca's play has starts without a hold.
+   - The docstring gets item 3's text.
+   - Check, on made-up rows 0.5 s apart: two unseen rows with `tsee` -1 are "one verdict" and pass; so are two
+     with `tsee` 9 (the rows after a stop); five unseen rows over 2 s fail with one line; unseen rows on both
+     sides of a gap of 5 s are two runs and pass; one row with `tlook` 0.2 and `tsee` 3.4 is unseen and passes as
+     a run of one (the test's row "one verdict late" is of this kind now); wait rows over 3 s pass and are
+     counted; a hold of 5 s with `tlook` -1 in every row fails with the player as the target and a `tdist` of
+     3,000, and is only reported with another target or a `tdist` of 8,100; a hold of 5 s with one row of `tsee` 1
+     is in sight; a hold of 4 s is not long. The test's other checks pass as they are, and on the first run's CSV
+     the output still says that the line is not judged.
+
+5. Arca's part in step 9 gets one clause: behind the rise or the wall Arca keeps facing where the men are. The aim
+   test is the direction of the look. With the look elsewhere the men go free by "the gun does not point at him",
+   and reason 11, which this part is there to show, does not come.
+
+6. Next, middle lane: item 4; the run's commands and Arca's text; the first run with Arca in the copy and R5 as
+   its second fight, by step 9. Then back to the heavy lane as item 9 of "After the first run, decided" says, with
+   that run and the second study.
+
+##### Version 43's first run, the commands (written by the middle lane on 2026-12-22; step 9 of "Version 43, to build")
+
+The tool is done by item 4 of "The sight's pass line, decided": `python tools/test_f13_play.py` prints `PASSED: 0 failed, 0 skipped`,
+and on the first run's CSV the output still says that the line is not judged.
+
+In Git Bash: `M="C:\Modlists\FNV Wild Card"`; `G="C:/Modlists/FNV Wild Card/[NoDelete] Stock New Vegas"`;
+`P="[NoDelete] MU Hardcore Performance"`; `L="[NoDelete] MU NVCombat v43 lab"`; `O=reference/wildcard/f13/v43-first-run`;
+`export PYTHONPATH="D:/Projects/universal-modder;D:/Projects/New Vegas Mods/mash-ups/tools"`. The game's lines go through Git
+Bash and never through PowerShell, which drops the inner quotes. `$O` has three small scripts: `cut.py` (one fight out of
+the start's files), `read.py` (what `f13_play.py` leaves to the reader) and `sneak.py` (R5's end).
+
+- R1. The game and MO2 closed, F12's play not running. sha256 of the same files as in `v42-first-run/before.sha256.txt` to
+  `$O/before.sha256.txt`; both `modlist.txt` copied to `$O`; the newest crash log's name noted. The game folder's
+  `NVCombat.log` and two CSVs copied to `$O/live-before/`: a start writes over them, and those of 2026-12-22 01:55 (a
+  play with version 41) were kept nowhere else.
+- R2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --mod "$L" --no-tweaks`; the INI of `[NoDelete] MU NVCombat` copied
+  over the lab folder's; `python tools/nvc_ini.py --mo2 "$M" --mod "$L" set Tactics.bMeleeHold=1 Tactics.bRange=1
+  Tactics.bHoldSight=1 Tactics.bHoldThrown=1 Tactics.bLog=1 F10.bLog=1 Squad.bLog=1 Sight.bLog=1`. `show F10` has `bOn = 1` and
+  `bNoGiveWay = 1`. The DLL's SHA-256 starts E48ACB84C952426C.
+- R3. Arca starts the game with the copy's profile (MO2 stands on needs-on) and stops at the main menu. The log's first
+  line names version 43, the tactics line has "installed" four times and the second line three times; otherwise stop.
+  `python tools/wc_f3.py --mo2 "$M" load "$O" V40a`, then the stage in one call of `console "$O"` (the console holds the game
+  still while it is typed), each man by `prid`:
+  - 000F104C and 000F1050: `StartCombat player` and nothing else, so both keep their dynamite;
+  - 0010A72F: `removeitem 000BA0F3 10` twice, `removeitem 000E393B 5`, `additem 00004334 1`, `equipitem 00004334`,
+    `StartCombat player` (the knife);
+  - 0010A72D: `removeitem 000BA0F3 10` twice, `additem 000E3778 1`, `additem 0008ED03 60`, `equipitem 000E3778`, `StartCombat player`
+    (the 9 mm pistol); 1B022A87: `StartCombat player`;
+  - `prid player`, then `MessageBoxEx "Look at them 10s. Behind the rock 10s, face them. Out, look 10s. Back 5s. Walk to them."`
+    and `still "$O" cue`.
+- R4. Arca plays the text below. Nothing is typed until Arca says "tamam". The game stays open.
+- R5. `cut.py "$G" "$O/fight1" <the load's time>`, `python tools/f13_play.py "$O/fight1" --min 1`, `read.py "$O/fight1"`. A line that
+  failed, or one that had no man to judge (a held man with a grenade procedure before his hold; a long hold in sight):
+  the save loaded again, the same stage and text, once.
+- R6. The sneak flag, in the second fight. The save loaded again; the two men are 000F104C (dynamite out as above, `equipitem
+  00004346`, the pool cue) and 0010A72F (the knife as in R3); each gets `SetForceSneak 1` before `StartCombat player`; nobody else
+  is set on the player. `MessageBoxEx "Gun away. Run to them, stop, watch the two. The console opens once: hands off."`,
+  then at once `python "$O/sneak.py" "$G" "$O" 000F104C 0010A72F`. Arca says what they did; then Arca closes the game.
+- R7. The log, both CSVs and the lab folder's INI to `$O/live`; the crash folders' newest name against R1. The lab folder
+  deleted, both `modlist.txt` put back from `$O` where they differ, every sha256 of R1 compared (`ModOrganizer.ini` may
+  differ). MO2's profile is needs-on again.
+
+Readings of the middle lane's, where the text left room:
+- "Moving on" is judged within 4 s "of the turn", and Arca's new part has no turn. So Arca turns the back for 5 s after
+  the second look. The turn's time is the man's first wait row (`mhw` 9) before his line.
+- R5 of step 9 (here R6) is played with the gun put away. A drawn gun on the two men would hold them, and their walk and
+  their blows could not be seen.
+- "About 20 s" counts from the moment the first of the two is within 1,200 units, 60 s at most. They start 6,700 and
+  8,200 units away, so after 20 s from the start neither could have struck.
+
+Arca reads this before the start:
+
+> Bu kısa bir deneme, iki dövüş, toplam yaklaşık 10 dakika. İlk denemede iki eksik çıkmıştı: elinde dinamit olan adam
+> kurala uymuyordu, bir de seni görmesine engel olan bir tepenin ardındaki adam boş yere bekliyordu. İkisi de değişti.
+> Ölümsüzsün, zarar görmezsin.
+>
+> Oyunu başlatmadan önce MO2'de profili "[NoDelete] MU Hardcore Performance" yap (sonunda "Needs On" yazmayanı). Oyunu aç,
+> ana menüde bırak ve bana "menüdeyim" de. Kaydı ben yüklerim, sahneyi ben kurarım. Kutu çıkınca sıra sende.
+>
+> Birinci dövüş. Silahın hep elinde olsun, yakına gelene kadar ateş etme.
+>
+> 1. Uzaktaki adamlara 10 saniye bak. Saklanmaları ya da çömelmeleri gerek, dinamitli olanların da.
+> 2. Sağ öndeki büyük kayanın arkasına geç (başka bir tümsek ya da duvar da olur). Adamlar kayanın öbür yanında kalsın.
+>    Yüzün yine onlara dönük olsun, kayanın içinden onlara bakıyormuş gibi, ve 10 saniye dur. Seni göremedikleri için
+>    yaklaşmaları gerek.
+> 3. Kayanın arkasından çık, 10 saniye yine onlara bak. Yine durmaları gerek.
+> 4. Arkanı dön, 5 saniye bekle. Yeniden gelmeleri gerek.
+> 5. Onlara doğru yürü. Biri yaklaşık 17 metreye gelince sana saldırması gerek. Sonra istediğin gibi dövüş.
+>
+> Dövüş bitince bana "tamam" de, oyunu kapatma. Kayıtlara bakarım. Bir şey ölçülememişse aynı dövüşü bir kez daha
+> isterim.
+>
+> İkinci dövüş. Burada kural değil, bir hareket deneniyor: iki adamı konsoldan zorla çömelterek yürüteceğim. İleride
+> sinsice yaklaşan adamlar yapıp yapamayacağımızı bu gösterecek.
+>
+> 1. Silahını kılıfına koy ve dövüş boyunca çıkarma. Silahın elindeyken sana gelmezler.
+> 2. Onlara doğru koş, yaklaşınca dur ve ikisini seyret: nasıl yürüyorlar, çömelmişken vurabiliyorlar mı?
+> 3. Bir süre sonra konsol kendiliğinden açılıp birkaç satır yazacak. O sırada tuşlara dokunma. Kapanınca adamlar
+>    ayağa kalkmalı. Biraz daha seyret, sonra bana ne gördüğünü yaz ve oyunu duraklatma menüsünden kapat.
+>
+> En sonda tek soru: dinamitli adamlar sence fazla mı çekingen kaldı?
+
+##### Version 43's first run, done (2026-12-22, middle lane; step 9 of "Version 43, to build")
+
+Files: `reference/wildcard/f13/v43-first-run/` (`live/` the whole start; `fight1/`, `fight2/` and `sneak/` its three fights, cut by
+`cut.py`; `live-before/` the version 41 play that the start wrote over). The lab folder is out again; both `modlist.txt` and
+the shared NVCombat folder have R1's sha256 (`ModOrganizer.ini` differs: MO2 stands on the copy's profile).
+Arca played one fight by the written text and one repeat (20 s look, back turned, look, back turned, no rock). The repeat
+was for "Moving on" alone. `f13_play.py` says PASS on both fights.
+
+The lines:
+- The hold: passed. 11 and 8 held lines, no row with KillTarget and Move, AttackMelee or AttackGrenade. Men with a
+  grenade procedure before their hold: 000F104C, 000F1050 and 1B022A87. The start's exit line: 308 blows and 221 grenade
+  attacks refused.
+- The sight: passed. No run longer than one verdict (5 and 2 rows), 12 and 2 wait rows; long holds in sight 3 and 2; one by
+  the direction alone (000F1050, more than 8,000 units away), not judged. The notes reach the records.
+- Reason 11 freed a held man 4 times in the first fight and 3 times in the second. A row with KillTarget and a smaller
+  `tdist` came within 2 s in 6 of the 7 (0.3 to 1.5 s); in the seventh Arca was walking away from the man.
+- Moving on: passed in the repeat. 000F104C and 000F1050 were free 1.99 s after the turn, with KillTarget and nearer 1.05 s
+  later. In the first fight the line was not clean: at the first turn the men had not noticed Arca yet (goal 12, coming
+  nearer), 0010A72F was never turned away from, and 000F1050 had ActivateCombatItem at the second turn.
+- The rush: passed. 000F104C at 962 units, AttackMelee 1.05 s after the line; no row with `mh` 1 within 1,200. In the
+  repeat the first man within 1,200 (000F1050) came with dynamite in hand and has no AttackMelee row up to his last, at 443.
+- The hide place: passed. 19 and 28 places, each "where he stands".
+- The far shot: passed. Attack rows at most 2,938 and 3,031 units out (the limit 3,072); 0010A72D has a line at both calls
+  and came within 1,648 and 897.
+- The settings lines name version 43 with four and three calls installed; 0 squad faults; no new crash file.
+
+Read without a pass line:
+- From a held line to HideFromTarget 0.1 to 1.1 s, except for a man with ActivateCombatItem; from a free line to KillTarget
+  0.1 to 1.1 s once the man had noticed the player.
+- ActivateCombatItem: 76 rows free and 13 held in the first fight, 83 free in the second. 000F1050 did not hide in the
+  held ones: he ran from 5,350 to 7,048 units, away from the player.
+- Held rows with a detection below 0: 45 of 94 and 6 of 75.
+
+The sneak flag (step 9's R5): `SetForceSneak 1` did not make a man move crouched. 000F104C and 0010A72F had it from before
+the fight until 1971 s. In the player's sight rows of them `sneaking` is 1 only while they stand in HideFromTarget; in
+every moving row it is 0, and they ran at 250 to 270 units a second, as without the flag. So nothing was seen of a strike from a
+crouch. The flag was taken off as the fight ended, so the time after it shows nothing. Why the game does not keep the
+flag was not read; the likely reader is the goal's own procedure, which sets the crouch in HideFromTarget (not checked).
+The rows also show both men held in that fight, so Arca's gun was out for part of it.
+
+The sneaking approach needs a way other than `SetForceSneak`.
+
+Arca's words (2026-12-22, after the second study; retold from Turkish). The tests told Arca nothing. In the first fight
+Arca ran behind the rock as asked and was already being shot at from behind. A pack of coyotes was right in front of
+Arca; the Powder Gangers fought them while Arca was behind the rock, and most of the gang died there. The men with
+dynamite could target Arca with success. In the later tries Arca killed the coyotes first so that they would not join in.
+- The log agrees (`v43-first-run/coyotes.py`, `coyotes.txt`; the table calls them `wild_dog`): in the first fight five of
+  them have rows from 40 s on, and 0010A72F, 1B022A87 and 0010A72D were their targets. 0010A72F's last row has 6 % of his
+  health and 1B022A87's 31 %. The stage was badly chosen: nobody looked for other packs near it.
+- Reading: the throwers were not too timid. The pass lines stay as counts of what the rule did; the first fight says
+  nothing about how the rule feels, and what the men did after 40 s is not the rule alone.
+- On the two crouched men Arca said nothing. The log answers that question (above).
+
+##### Version 43 in needs-on: the judged test is Arca's ordinary play (2026-12-22, middle lane; Arca's decision)
+
+Arca's decision: the real tests are long ordinary play in the needs-on profile, and what is missing is filled in after.
+So step 10 does not wait for F12's play any more, and both are read from the same play. No staged fight in the copy is
+planned from here on.
+- Installed: `plugin/install_mo2.py --no-tweaks` for needs-on, version 43 (DLL SHA-256 starts E48ACB84C952426C), `--status` "same"
+  for the DLL and both tables; the mod list unchanged. The INI got `[Tactics]` with `bMeleeHold`, `bRange`, `bHoldSight`,
+  `bHoldThrown` and `bLog` at 1; the numbers are the DLL's own, equal to `plugin/NVCombat.ini`. F12's keys were already set
+  (`bPlayerLooks` 1, the logs on). The copy uses the same mod folder, so it has version 43 too.
+- Back to version 41: `C:\Modlists\_backup\20261222-nvcombat-v41-needs-on` over the mod's folder. The rules alone: the four keys to 0.
+- What this costs: needs-on has no more plays with version 41, so F13's baseline is the plays already kept. F12's question
+  (the compass) does not depend on the rules of version 43, except that men with short guns fire from nearer.
+- F12's commands T1 to T9 expect version 41's sha256 and INI. For this play the DLL and the INI differ from the freeze, as
+  they should.
+- After each play: the log and both CSVs copied out of the game folder before the next start (a start writes over them);
+  `tools/f13_play.py` and `tools/f12_looks.py` on them; then Arca's questions, one at a time: step 13 of "Version 42, to
+  build", the thrower question of step 10, and T7 of F12.
+- The order, Arca's decision of the same day: Arca does not play now. The heavy lane first designs everything that is
+  still to be added, the middle lane builds it, and then Arca plays one long test in needs-on. This overrules "After the
+  first run, decided", item 6, where Arca plays each build before the next is designed.
+- Open for the heavy lane: what "everything" holds. In F13 the open builds are the ground, the shooter's place, the
+  differences by kind and the wider rivals. F12's question waits for the same play.
+- Reading: with several builds in one play it is harder to tell which rule caused what Arca sees. So each new rule keeps
+  a key of its own and its own log lines, as version 43's do. No build is tried in the game before that play unless
+  the design asks for a short start that only shows that it loads and does not crash.
+
+#### The facts read, second study (item 8 of "After the first run, decided", middle lane, 2026-12-22)
+
+Nothing built or installed, the game not started. Scripts, outputs and disassembly notes are in
+`reference/wildcard/f13/study2/`. "Read", "Counted" and "Reading" mean what they mean in "The facts read". The image is
+the lab's of 2026-11-25, so a hook in it is the lab's. JIP LN's source was read at commit 5a30ac4 (2024-05-25). Nothing
+here was tried in the game.
+
+**In short, for the design.**
+- The plugin can learn that a point is hidden: the engine has a function for it, 0x9A7940, and calls it itself inside
+  the cover search. a and b both have an answer, so the order in item 7 of "After the first run, decided" stands.
+- The engine's own cover never means a rise. It takes navmesh cover edges only, and "the target must not see it" is a
+  line over the navmesh. Ground behind a rise has to be found by the plugin with rays.
+- The cover search can be asked alone from 0x99B1C9 with the call the engine makes.
+- The men already have hidden stretches: 53 to 59 % of their looks at the player have a line of sight, and 16 of 29
+  men had 3 s or more without one. Height differences were small.
+- The crouch is a movement mode. Hide runs to its place and crouches on arrival.
+- A gun man's KillTarget asks for the target's place, for a spot with a line of sight or for cover. Once he sees the
+  target, EngageTarget walks him by itself and does not ask `FindCombatLocation`.
+
+**a. A ray between two points** (`sight_dis.txt`, `ray_dis.txt`, `ray2_dis.txt`, `layers.txt`).
+- Read in JIP LN: `GetP2PRayCastRange` (layer 6 by default) goes through `NiVector4::RayCastCoords`. It fills a pick
+  structure of 0xB0 bytes (start at +0, end at +0x10, both in units × 0.142875; +0x24 the player's collision group in
+  the high 16 bits and the layer in the low 7; the hit's fraction at +0x40, set to 1) and calls 0x458440 (thiscall
+  on TES; pick data, 1). The command gives the distance from the hit to the second point, so 0 means nothing was hit.
+- Read: 0x458440 takes the interior cell, or the grid's middle cell outdoors, and calls 0x553EE0 (thiscall on the
+  cell; pick data), which casts in the cell's Havok world. It returns the node that was hit, or 0. Ground gives the
+  land's node.
+- Read: the layer table is at 0x1267F20. Layer 6 (projectile) stops at the ground, terrain, statics, clutter, trees,
+  props, bodies, and also at water, triggers and invisible walls. Layer 37 (line of sight) stops at the first seven
+  and not at the last three. Neither stops at the transparent layer. Both stop at other actors' bodies, so an ally in
+  between can count as cover.
+- Read: the engine's own test is 0x9A7940, cdecl: (the looking actor, the target actor or 0, from point, to point, an
+  argument the listing does not use, layer or -1 for 37). It adds 0.75 × the looker's height to the from point. With a
+  target actor it adds 0.75 × his height to the to point; with 0 the to point is taken as given. It returns 1 when
+  nothing is hit or the target actor himself is hit. The looker's cell (+0x40) is used without a test for 0.
+- Reading: "does the player see point P" is the call (player, 0, the player's position, P raised by a crouched
+  man's height, 1, -1), and 0 means hidden. A crouched man's height is 0.57 × his height (0x8854D0).
+- Read: the engine calls it at 0x99C966, inside the cover search, which 0x99EBE0 calls. Reading: at 0x99B1C9 the
+  plugin stands on the thread that makes that call anyway. Which thread it is was not read, nor the inside of the
+  Havok call. No lock was seen in 0x9A7940 and 0x553EE0.
+
+**b. "The target must not see it"** (`cand2_dis.txt`, `los_short.txt`).
+- Correction of the first study's d: this is not a view test. It is 0x99CC60, cdecl (a path location, point, a byte
+  that skips the distance limit), which draws a straight line over the navmesh. It gives 1 when the line crosses no
+  border, and then the point is refused. With the byte at 0 it gives 0 beyond 2,048 units. 0x99CA00 asks the same
+  for the group's other targets.
+- Reading: open ground with whole navmesh counts as seen, a rise included. The function needs a path location object
+  (0x6DD0D0 makes one), so 0x9A7940 is the easier and the truer one for a point of the plugin's.
+- Read: a real ray (0x9A7940) is asked only for a cover to shoot from: the lean-out point must see the target. Types 4,
+  5, 10 and 12 skip it.
+- Read, the other refusals: failed in the last 3 s; the place failed in the last 10 s; the body does not fit; the
+  cover's side or height does not cover him (0x99CEC0); too far from or too near to the target; taken by another; an
+  enemy within 256; danger at the point; outside the combat area.
+
+**c. The cover search asked alone** (`fleeplace_dis.txt`, `places_short.txt`, `gmst.py`).
+- Read: at 0x99F338 the flight place search calls 0x99B8E0, thiscall on the state: (0 for the weapon, state + 0xEC,
+  path object, place, type), `ret 0x14`, only when the path object is not 0. At 0x99B1C9 the plugin has the state, the
+  type, the place and the path object, so it can make the same call and skip the ally in front.
+- Read, type 10: 2,048 around the man, or around his destination when he has one; at most 200 edges; 512 to 10,000
+  from the target; no lean-out. The target's point is the last seen one while it is fresh, then his real place. Type 12:
+  1,000 at least from the target, 2,000 around.
+- Read: on success it writes the place's point (0x99B8B0) and the cover into the path object (+4, +8, +0x14, +0x68 to
+  +0x70) and gives 1. On failure it gives 0 and leaves the place alone. `FindCombatLocation` still asks its path test
+  (0x9A02A0) afterwards.
+- Read in the played profile's plugins: the AI Merge sets `fCoverEvaluationLastSeenExpireTime` to 3 (5 in the lab) and the
+  flight's cover distances to 1,500 and 3,000 (1,000 and 2,000).
+
+**d. Counts** (`ground_counts.py`, `ground_counts.txt`; men after the player, more than 1,800 units out).
+- Only three starts have a sight CSV: the version 41 play of 12-22, 01:46, and the first runs of versions 42 and 43.
+  Version 40's play and version 41's of 12-21 kept the squad CSV alone.
+
+| | Version 41's play | Version 42's first run | Version 43's first run |
+|---|---|---|---|
+| Man looks at the player: rows a second | 2.78 | 3.19 | 3.56 |
+| with a line of sight | 53 % | 59 % | 53 % |
+| men with 3 s or more without one | 7 of 19 | 4 of 5 | 5 of 5 |
+| longest without one | 16 s | 13 s | 17 s |
+| Player looks at the man: rows a second | 0.70 | 0.54 | 0.60 |
+| with a line of sight | 63 % | 62 % | 53 % |
+| men with 3 s or more without one | 4 of 23 | 4 of 5 | 5 of 5 |
+
+- The two first runs are the same five Powder Gangers on the same ground. The play is mostly insects: 8 insects, 5
+  Fiends and 2 Vipers among its men.
+- Height, man less player, three plays, 5,750 rows of 177 men: the middle 80 % lies between -80 and 42, the median
+  is -12. 3 % of the rows are 200 or more above and under 3 % that far below; 12 men have a median of 200 or more above.
+- By kind: Fiends (107 men) 1 % of the rows 200 or more above; geckos 45 % (3 of 6 men); war dogs 24 % (6 of 12).
+  The first runs' Powder Gangers: 15 % above, 11 % below.
+- Reading: a man on his way is out of view often enough for Wait and Creep. High ground was rare in these plays; the
+  counts say where the men stood, not what ground lay near them.
+
+**e. ActivateCombatItem** (`planner_table.txt`, `item_dis_short.txt`, `item_find_short.txt`).
+- Read: the goal needs an item (property 0x16) and "not outmatched". Its action has the plain base cost (1.0) and
+  wants the man at the item, so the distance enters only through the move.
+- Read: the items are five slots at state + 0x190 + 4 × i, each pointing to a pair (reference, form). Slot 3 is ammo
+  on the ground, slot 4 a weapon, slot 2 an object of his package. No writer was found for 0 and 1 except the save
+  loader. The log can name the item from the first filled slot.
+- Read, how it picks (0x99F6D0): weapons on the ground and in containers that he can reach and may take. A weapon must
+  rate at least 1.5 × his best; a melee weapon counts half. Radius: with a gun in hand 512 to 2,048, bare hands 256
+  to 2,048, a melee weapon 256 to 1,024 (up to 2,048 for one whose rating is mostly ranged). The better the find, the
+  wider. × 2 for a man who lost his weapon (× 6 in the played profile), × 4 when the target cannot be reached. If he
+  has no ammo for it, he fetches the ammo first. The setting values are the lab's where no plugin of the profile
+  sets them.
+- In the lab the call at 0x998D50 goes to itr-nvse. No file of that name was found in the copy.
+
+**f. The crouch in Hide** (`hide_proc_dis.txt`, `modes.txt`, `actor_update_dis.txt`).
+- Read: a procedure gives a movement mode (0x996E20 → 0x981570 → 0x9815F0 → 0x8B39F0). The table at 0x11A4884 turns it
+  into flags: 0 and 1 walk (0x100), 2 sneak (0x400), 3 and 4 run (0x200).
+- Read: Hide (0x9D6140) asks for mode 3 before the way (0x9D6323) and all along it (0x9D644B), and for mode 2 on arrival
+  (0x9D642C, 0x9D64E4). So +0xC7 is not what makes him crouch.
+- Reading: this fits version 43's first run, where the men crouched only while they stood in HideFromTarget. For a
+  creeping man there are two levers: +0xC7, which 0x9815F0 adds to every mode (setter 0x981520; it does nothing while
+  +0xD4 is 0), or mode 2 at the calls 0x9D6323 and 0x9D644B. How fast and how he then moves was not seen.
+- Read: `SetForceSneak` adds 0x400 in the actor's update, while combat writes the flags without it. Why the flag did not
+  survive the running was not proved.
+
+**g. Who asks for which place** (`planner_table.txt`, `names.txt`, `places_short.txt`, `engage_dis.txt`). The names are the
+engine's own (0x11A5700).
+
+| Type | Name | Asked by | The point comes from |
+|---|---|---|---|
+| 0 | TARGET | ApproachTarget | the target, or his last known point |
+| 1 | NEAR_TARGET | the melee and hand to hand attacks | the same |
+| 2 | COVER | the "from cover" attacks (gun, explosive, grenade) | cover search 0x99B8E0 |
+| 3 | DODGE | Dodge | 0x99E190 |
+| 4 | FLANK | goal Flank | cover search, side turned around |
+| 5 | FALLBACK | goal FallBack | cover search |
+| 6 | ADVANCE | goal Advance | covered advance 0x99D030 |
+| 7, 8, 9 | DESTINATION, GUARD, CLUSTER | the goals ReachDestination, Guard, Cluster | the state's destination |
+| 10 | HIDE | Hide (goals HideFromTarget and Ambush) | flight place 0x99EBE0 |
+| 11 | GRENADE | AttackGrenadeFlushTarget (0x97B872) | 0x99B5A0 |
+| 12 | FLEE | Flee | flight place 0x99EBE0 |
+| 13 | LOS | AcquireLineOfSight | 0x99F480 |
+| 14 | SAFE | AvoidThreat | nothing (empty case) |
+
+- Read: `FindCombatLocation` has two callers, 0x97B872 for type 11 and 0x97BEC6 for every planned move.
+- Read: 0x99F480 (type 13) does not search ground. It looks for a member of the group who can see the target, the
+  nearest one the man can reach, and sends him there.
+- Read: `CombatActionAttackRanged` wants "line of sight" and "not blocked" and no place. ApproachTarget (type 0) and
+  AcquireLineOfSight (type 13) give the first, Dodge (type 3) and ApproachTarget the second. The move that brings him
+  there may be MoveAndAttackRanged.
+- Read: EngageTarget, which AttackRanged (0x97B1FC) and AttackGrenade (0x97B75C) start beside the attack, makes its own
+  ways. It calls the dodge search 0x99E190 at 0x9D419F and 0x9D465F, and sets a path to the target's reference
+  (0x9D4309) or to a point (0x9D446B). It never calls `FindCombatLocation`.
+- Reading, for the shooter's place there are two stands:
+  - 0x97BEC6 sees every planned move with its type. A place of the plugin's for types 0 and 13 moves a gun man who
+    does not see the target.
+  - For one who sees him, the path calls in EngageTarget (0x9D4309, 0x9D446B) would have to be taken, or the man given a
+    role with a place (h). Which conditions lead to each of these paths was not read to the end.
+
+**h. The Flank side test and the given role** (`../study/cover_query_dis.txt`, `lin.py`).
+- Read, the start point: it is the search's start (0x99BC62), the man's own place, or his destination when the search is
+  made around that. The query 0x6D62E0 takes the flat direction from the target to the start and keeps an edge only
+  when it lies on that side of the target. The flag +0xCE (type 4) turns the sign, so Flank keeps only edges beyond the
+  target. This confirms the first study's reading in d.
+- The same test holds for Hide: his cover lies on his own side of the target.
+- Read, the role's bytes: 0x9AAC30 `E8 2B 21 AB FF` (0x45CD60, the group's strategy); 0 jumps over the rest. 0x9AAC45
+  `E8 C6 F6 FD FF` (0x98A310, the man's role). 0x9AAC53 `E8 A8 00 00 00` (0x9AAD00; world state at [ebp - 0x9C],
+  property 0x13, value). The next call is 0x9AAC5B `E8 90 BF B6 FF` (0x516BF0).
+- Reading: one hook at 0x9AAC5B is enough. When [ebp - 0x48] is 0 the plugin sets property 0x13 there itself, for the
+  actor at [ebp - 4].
+- Reading: the world state is built anew at each planning, so such a role lives in the plugin and ends when the
+  plugin stops giving it. The engine's clearing (0x9891D0, called at 0x97DEAA) returns at once without a strategy. So the
+  plugin has to notice the plan's end, for which 0x97DEAA is a place, and has to end the role at 384 units itself.
+
+**i. The covered advance** (`advance_pick_dis.txt`, `places_short.txt`).
+- Read: 0x99D030 keeps the present cover while it is free. Otherwise 0x99D480 picks. Below, d is the least gain of a
+  hop: between `fCoveredAdvanceMinAdvanceDistanceMin` and `...Max` by a value of the combat style (256 and 512 in the
+  lab, 128 and 800 in the played profile).
+- Read: it gives up when the goal is nearer than d. It looks for cover edges, at most 200, in a circle whose middle
+  lies ahead of the man on the straight line to the goal: radius 2,048, or less (the way's length, half the straight
+  distance), the middle 0.9 × the radius ahead.
+- Read, an edge is refused when it is taken; when the body does not fit; when it is nearer to the man than d; when it
+  is not at least d / 2 nearer to the goal, straight and by path; when the way over it is longer than the direct way
+  + 3 × d; when a known threat stands within 128; when there is danger; when the goal or a target reaches it by an
+  unbroken navmesh line (0x99CC60).
+- Read: the query keeps its list in order of the distance from the man, and the first edge that passes is taken.
+  Reading: so he makes the shortest hop of at least d, not the best covered one.
+- Reading, for Creep: the engine already hops from cover to cover, but only over cover edges and only with role 4
+  (goal Advance). Its numbers (a least gain, a longest detour, first that passes) can serve the plugin's own
+  search over hidden ground.
+
+**Corrections.**
+- "The target must not see it" (first study, d) is a line over the navmesh, not a view test (b).
+- The last line on the sneak flag in "Version 43's first run, done" says the procedure most likely sets the crouch. It
+  does, through the movement mode (f).
+- The settings in the image are the lab's. The AI Merge sets seven settings of this code in the played
+  profile (`gmst.py`); none of the values was read in the running game.
+
+**Not read:** which thread plans the combat, and the inside of the Havok call (a); how the plugin gets the ground's height
+at an x and y of its own (not asked, needed for the ground's points); who fills item slots 0 and 1 (e); why the forced
+flag did not hold while the men ran (f); what leads EngageTarget to each of its paths (g);
+whether a role given without a strategy runs to its end (h).
+
+#### What goes in before the play, decided (2026-12-22, heavy lane, Fable 5.2; read in the second study, "Version 43's first run, done", "Version 43 in needs-on", the two earlier designs, the wider rivals' build section, F7's "Open after 0.38.0", F11's "Decided", item 4, `plugin/src/tactics_math.h`, the hide place and the verdict in `plugin/src/main.cpp`, `engine.h`, the first study's `find_location_dis.txt` and `weapons.txt`, `tools/f10_table.py`, `tools/f7_table.py`, and JIP LN's `nvse/GameData.h` on GitHub; one count in `reference/wildcard/f13/design2/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them. Distances are in units;
+70 units are about 1 m.
+
+1. What goes in, and the order. All four open builds go in before Arca's play, as Arca decided: the ground (version
+   44), the shooter's place (version 45), by kind (version 46), the wider rivals (version 47).
+   - Why this order (Claude). The play's subject is F13, so its three builds come first. The shooter's place uses
+     the two helpers the ground brings (the terrain's height, the view test). By kind sets numbers that the two
+     builds before it define. The wider rivals touch other code and start with two reads that can end in a
+     fallback; they must not hold F13 up.
+   - Each build is one middle lane session and ends with its unit tests. None is tried in the game. After the last
+     one comes a short start in the copy (item 9), then the play (item 10).
+   - If version 47 comes back to the heavy lane, the play is played with version 46 and version 41's rivals. It
+     does not wait.
+   - The numbers are given here. The wider rivals' section is "Version 47, to build: the wider rivals" from this
+     edit on.
+
+2. Two facts found in this session, both needed below.
+   - The ground's height, which the second study left open. JIP LN's source has it: `TES::GetTerrainHeight`,
+     thiscall 0x4572E0 on the TES object (its pointer at 0x11DEA10), with a pointer to x and y and a pointer to
+     the result, a bool back (`nvse/GameData.h` at `main`, read on GitHub on 2026-12-22; JIP's command
+     `GetTerrainHeight` calls it). It was not read in the image; that is the ground build's first step.
+   - The doctrine table's source is gone. `doctrines.csv`, `assign.csv` and `roster.csv` are not on the disk any
+     more (searched under `D:\Projects`), and `*.csv` is in `.gitignore`, so the repository never had them.
+     `tools/f10_table.py` and `tools/f7_table.py` cannot run without them. By kind therefore adds its fields to
+     the table's K lines as they are (item 7), and the wider rivals start by making the roster again (item 8).
+
+3. A count for this design (`held_rows.py`, `held_rows.txt`; version 43's first run, both fights): what a held man
+   does.
+   - With his target detected (118 rows): HideFromTarget 97, the grenade attack's move 17 (the rows before the
+     planner has followed a held line), a ranged attack 4.
+   - With his target lost (51 rows): HideFromTarget 25, ActivateCombatItem 13, FindTarget 9, no plan 3, KillTarget
+     1. In FindTarget he walks toward the last seen point at about 180 units a second.
+   - In HideFromTarget he stands: the median speed is 0.
+   - Reading: a man who hides out of view can lose his target and walk out to look for it. No rule below stops
+     that. It is counted in the play (item 10).
+
+4. What holds for the three F13 builds.
+   - One key per rule, 0 as built. Log lines per rule under `[Tactics] bLog`, new columns at the squad CSV's end,
+     and a block per rule in `tools/f13_play.py`. So one play can judge the rules apart.
+   - Where the engine is asked. The view test (0x9A7940), the terrain's height and the cover search asked alone
+     are called only inside the plugin's handlers of FindCombatLocation's inner calls: 0x99B1C9, and 0x99AF40
+     from version 45 on. The engine's own cover search makes the view test from that function (0x99C966), so the
+     handler is on a thread that makes this call anyway. The verdict only writes the man's record. No engine call
+     is made under the squad lock.
+   - Guards. Each new call site is patched only while its bytes are as read, each engine function is called only
+     while its first bytes are as read, and every such call runs under the plugin's fault guard. Three faults in
+     one rule's code turn that rule off for the session with one log line, as `[Sight]` does.
+   - A place the plugin gives stays the same point from ask to ask (the engine asks about once a second) until
+     the man has arrived, the place fails, or its reason ends. A point that changes at each ask was never seen in
+     the game.
+   - The self-check. No lever below was tried in the game, and by Arca's decision none is tried before the play.
+     So each rule checks its own effect and gives up for that man and fight when the engine does not follow. A
+     place is taken when his plan's goal is the expected one at a later ask or verdict within 3 s; otherwise it
+     failed, and that point is not offered again. After three failed places the man is left to version 43's rules
+     for the rest of the fight. A role that brings no Flank goal within 3 s ends; after the second time he gets
+     none in this fight. A lever that does not work then costs a few seconds per man, shows in the log, and the
+     fight goes on as in version 43.
+   - A budget: at most `iGroundRays` (24) view tests per ask and 200 per second over all men. Over it, the ask
+     gives what it gave before.
+   - Scope, as the hold's: an NPC record of a kind whose mode is not `none`, in high process, no teammate of the
+     player, with a fresh F10 record.
+
+5. The ground (version 44): a held man hides on ground his target cannot see, and a gang plays one of four
+   patterns.
+   a. Hidden. "Point P is hidden from target T" is the view test with T as the looker and no target actor, from
+      T's place to P raised by `fGroundHead` (75, about a crouched man's head; the engine takes 0.57 × his
+      height). The answer 0 means hidden. For a man who already stands at his place the test takes him as the
+      target actor, because the test without one stops at his own body.
+   b. Where the points come from (`iGroundSources`, bits 1, 2 and 4; 7 as built), in this order:
+      - Bit 1, unseen places: where he, or a man of his group with the same target, stood when a sight row of
+        the pair had no line of sight, in the last 20 s. They are noted at the sight formula's call, which
+        already notes the pair's two times. Such a point has a true height, and a man has stood there.
+      - Bit 4, the ring: 24 points around him at 0.25, 0.5 and 0.9 × the search's limit in eight directions,
+        each with the terrain's height. Outdoors only. A point more than 400 above or below him is left out.
+      - Bit 2, the engine's cover: the engine's own answer when it is cover, otherwise the cover search asked
+        alone (the call the engine makes at 0x99F338), only when the two sources above found nothing. It is
+        taken as the engine wrote it when it lies within `fGroundMax`, as version 42 takes the engine's cover,
+        and it is asked again at each ask. The plugin does not test it for view and does not keep it: the
+        search writes the cover into the path object, and how to take that back was not read.
+      - Nothing found: where he stands, as in version 43.
+   c. The first place of a hold is the nearest hidden point within `fGroundMax` (1,500), whatever the pattern.
+      The points are tested in the order of their distance from him and the first hidden one is taken.
+   d. The step changes in one place. A man who has a place of this rule that has not failed is not freed by "the
+      target cannot see him" (reason 11): he is out of view on purpose. He is freed as in version 42: the gun
+      turns away for `fMeleeLookAway`, a rush, fire cover, or his patience. Without such a place reason 11 stands.
+   e. A place ends when the target sees it (one view test a second while he is on his way; for a man who has
+      arrived, a sight row of the pair with a line of sight), when it fails (item 4), or when the hold ends. A
+      new search may then run, at most one per man in 3 s.
+   f. The patterns (`bPatterns`). One per group and target, drawn at the first verdict of a melee man of the rule
+      in that group and kept while the group fights that target (until 30 s after its last use). With the key at
+      0 every group has Run.
+      - Run. Items a to e and no more: he stays down while the gun is on him and comes when it turns away.
+      - Creep. A held man who has rested `fHopRest` (4 s) at his place hops: his next place is the nearest hidden
+        point within `fHopMax` (900) that is at least `fHopGain` (250) nearer to the target and not inside
+        `fMeleeRush`. The Hide procedure runs him there and he crouches on arrival. No such point: he stays.
+      - Round. The same with another gain: at least `fSideGain` (15 degrees) round the target toward his side,
+        and not more than 100 farther from it. His side, left or right, comes from his reference, so a gang
+        splits.
+      - Wait. Beyond `fWaitNear` (2,500) as Creep. Within it, and beyond 1.5 × `fMeleeRush`, a man is held
+        whatever the gun does (reason 12, "he waits in ambush"), at the nearest hidden point. If the search finds
+        none, this reason does not hold him for 10 s. The gang goes in together (reason 13): when one of its men
+        rushes because the target is near or because he was hit, or when one man's patience ends, every man of
+        the gang within `fMeleeJoin` rushes for 8 s, and the gang's pattern is Run for the rest of the fight.
+      - The draw (Claude): weights Run 1 - J, Creep 0.5 + 0.5 J, Round 0.25 + J, Wait 0.5, with J the judgement of
+        the man at whose verdict it is drawn. A Fiend's gang (0.2): 34, 26, 19 and 21 %. A Legion line's (0.65):
+        14, 32, 35 and 19 %. By kind replaces the formula where the table has fields (item 7).
+   g. What Arca should see. A watched melee man runs behind the nearest rise, rock or wall when one lies within
+      about 20 m, and no longer only crouches where he is. From there some gangs wait for the look to leave;
+      some come from cover to cover under the gun; some spread to both sides until one of them is out of the
+      picture and runs in; some come to about 35 m, lie low and rush together when Arca comes near or after about
+      half a minute. On flat open ground nothing changes from version 43.
+
+6. The shooter's place (version 45): the flank that walks, the short gun on the side, the rifle on high ground.
+   a. The lever is the Flank goal. It wants the man at a place of type 4, and the engine's search for that place
+      fails wherever no cover edge lies beyond the target (the first study, b and d). Inside FindCombatLocation
+      the cover search's call for types 2, 4 and 5 is 0x99AF40 (`find_location_dis.txt`). There the plugin gives
+      a place when the engine found none. The role comes from the engine's strategy, or from the plugin at
+      0x9AAC5B (the second study, h). EngageTarget's own paths are not touched, so its unread conditions are not
+      needed.
+   b. `bFlankPlace`. A man of the rule with a gun in hand and the flank role, whose type 4 ask the engine's
+      search answered with 0, gets a point on the target's side. Its distance D from the target is the lower of
+      his own distance and 0.8 × his weapon's record maximum × `fRangeClose`, not under 600: 960 for a shotgun,
+      1,040 for the flamer, 1,229 for a 9 mm pistol, his own distance for most rifles. The points: at D from the
+      target, turned from his own bearing by 70, 100 and 45 degrees toward his side, then the same three on the
+      other side, each with the terrain's height (indoors the target's height). The first point from which he
+      would see the target (the view test with him as the looker and the target as its actor) is his place.
+      None: the answer stays 0, as today. Melee men and throwers get no place here; their way round is the
+      ground's Round.
+   c. `bFlankShort`. A man with a short gun (record maximum at or under `fShortGun`, 1,024: the shotguns, the
+      flamer, most pistols) who has no role, stands beyond 1.3 × his closing distance (record maximum ×
+      `fRangeClose`) and has at least one more man of his group in the fight gets the flank role from the plugin.
+      One draw per man and fight against his kind's chance (0.3 + 0.5 J until by kind). Needs `bFlankPlace`.
+   d. `bHighGround`. A man with a rifle (types 5 to 7, record maximum at or above `fLongGun`, 1,500), outdoors
+      and without a role, gets the role by a draw against his kind's chance (0.2 + 0.6 J). At his type 4 ask the
+      place is high ground: of the 24 ring points within `fHighWalk` (1,500) of him, those at least `fHighMin`
+      (150) above the target's feet and 100 above his own, at least 1,500 from the target and within his closing
+      distance. The six highest are tested, highest first, and the first from which he would see the target is
+      his place. None: no place, the role ends, and he is not tried again for 30 s or until he has moved 500
+      units.
+   e. The plugin's role ends when he is within 200 units of his place, an enemy is within 384 (the engine's rule
+      for its own roles), `fRoleTime` (25 s) has passed, he no longer holds the gun he got it with, or the
+      self-check finds no Flank plan. The engine's role ends by the engine's rules.
+   f. What Arca should see. In a gang with pistol, shotgun or flamer men, some of them come in from the side at
+      about 15 m and not straight on. Riflemen near a slope go up it before they settle. Larger groups, to whom
+      the engine gives the flank role itself, send those men round more often than before (the role had a plan
+      in 100 of 7,859 rows).
+
+7. By kind (version 46).
+   - `bByKind`. A K line of the doctrine table may have seven more fields: the four pattern weights (run, creep,
+     round, wait), the flank chance, the high ground chance, and a factor on the hold's patience. A line without
+     them, or the key at 0: the formulas of items 5 and 6 and the factor 1.
+   - A new tool adds the fields to the K lines of `plugin/NVCombat_F10.txt` from a source file of its own and
+     leaves every other line as it is, byte for byte (item 2).
+   - The values (Claude; Arca judges them in play). Creep and Round together are 40 % for a Fiend gang, 75 % for
+     NCR troopers and 80 % for the Legion's line.
+
+     | Kind | Run | Creep | Round | Wait | Flank | High | Patience |
+     |---|---|---|---|---|---|---|---|
+     | fiend | 25 | 20 | 20 | 35 | 0.5 | 0.2 | 0.9 |
+     | crazed_addict | 60 | 15 | 10 | 15 | 0.2 | 0.1 | 0.6 |
+     | raider | 30 | 25 | 20 | 25 | 0.4 | 0.3 | 1 |
+     | jackal | 25 | 20 | 20 | 35 | 0.4 | 0.3 | 1 |
+     | viper | 25 | 25 | 20 | 30 | 0.5 | 0.3 | 1 |
+     | powder_ganger | 30 | 25 | 25 | 20 | 0.4 | 0.3 | 1 |
+     | freeside_thug | 45 | 20 | 25 | 10 | 0.3 | 0.1 | 0.8 |
+     | slaver | 25 | 25 | 30 | 20 | 0.5 | 0.4 | 1 |
+     | great_khan | 15 | 30 | 35 | 20 | 0.6 | 0.5 | 1.1 |
+     | white_legs | 20 | 30 | 30 | 20 | 0.6 | 0.5 | 1 |
+     | dead_horses, sorrows | 10 | 30 | 25 | 35 | 0.6 | 0.7 | 1.2 |
+     | marked_men | 20 | 35 | 35 | 10 | 0.7 | 0.5 | 1.1 |
+     | legion_recruit | 25 | 35 | 30 | 10 | 0.6 | 0.3 | 1 |
+     | legion_line | 10 | 40 | 40 | 10 | 0.7 | 0.4 | 1.2 |
+     | legion_elite | 5 | 35 | 45 | 15 | 0.8 | 0.5 | 1.3 |
+     | legion_scout | 5 | 30 | 30 | 35 | 0.8 | 0.8 | 1.4 |
+     | ncr_rear | 25 | 35 | 25 | 15 | 0.4 | 0.4 | 1 |
+     | ncr_trooper | 10 | 40 | 35 | 15 | 0.6 | 0.6 | 1.2 |
+     | ncr_heavy | 10 | 45 | 30 | 15 | 0.3 | 0.3 | 1.2 |
+     | ncr_recon | 5 | 30 | 35 | 30 | 0.8 | 0.9 | 1.4 |
+     | ncr_ranger | 5 | 25 | 35 | 35 | 0.8 | 0.9 | 1.5 |
+     | bos_knight, bos_paladin | 10 | 45 | 35 | 10 | 0.6 | 0.4 | 1.2 |
+     | enclave_remnant | 5 | 40 | 40 | 15 | 0.8 | 0.6 | 1.3 |
+     | mercenary, caravan_guard, security, deserter | 15 | 35 | 30 | 20 | 0.6 | 0.5 | 1.1 |
+
+     Every other kind keeps the formulas.
+
+8. The wider rivals (version 47). The section "Version 47, to build: the wider rivals" keeps its steps with four
+   changes, made in that section in this edit. All four come from Arca's decision that no lab sitting is planned.
+   - A step 0: the roster is made again (item 2).
+   - Step 1, which test says that a man attacks the player on sight, is read in the code and not at the console.
+     If the read does not give one test for the three cases, the fallback is the one that step already named:
+     the bands of factions with a reputation stay out of the table. In both cases the plugin logs what the
+     candidate commands answer for every man it judges, so the play gives the three cases as far as Arca meets
+     them.
+   - Step 4, what a spawn returns for a base whose traits come from a leveled list, is not read: it needs a
+     forced return. The step's own fallback is taken: such bases stay out of the escorts' lines.
+   - Step 7's take in the copy is dropped. The short start shows that the build loads; the play reads the
+     returns.
+
+9. The short start (after the last build; the copy's profile; about 5 minutes of Arca's time). It is the start
+   that "Version 43 in needs-on" allows: it shows that the build loads, that each new call is reached and that
+   nothing crashes. Nothing is judged and Arca plays nothing.
+   - The last version goes into a lab mod folder in the copy's profile, as in version 43's first run, with every
+     `[Tactics]` key of versions 42 to 46 at 1, `iDebugPattern` 1 (Creep) and `bDebugRoles` 1, and the logs on.
+     Arca starts the game, stops at the main menu and says so. The middle lane loads the lab save `V40a`, sets
+     `tgm`, gives one man the 9 mm pistol as in that run and sets the five men on the character. The character
+     stands with a rifle drawn, which the hold needs; if the stage's tools cannot draw it, Arca draws it once and
+     lets go of the keys. After 3 minutes Arca closes the game. The lab folder goes out again and the sha256
+     values are compared, as in that run.
+   - Passes when: the first line names the version; every settings line says "installed" for each of its calls
+     and "as read" for each engine function; the log has at least one "tactics pattern" line, one search line of
+     the ground, one "tactics role" line and one type 4 ask of the plugin's; the exit line has 0 faults; no "SQUAD
+     FAULT", "SIGHT FAULT" or "is OFF" line; no new crash file.
+   - Read without a pass line, as the levers' first reading: places given, taken, arrived and failed, by source;
+     view tests per search; whether a hop came; whether a man with the plugin's role had the goal Flank and came
+     nearer to his place; the squad rows a second against version 43's first run.
+   - A line fails: the middle lane repairs what is a fault of the build (a wrong argument, a wrong byte run)
+     and Arca starts once more. A crash that one key removes: that key is 0 in the play and the rule goes to the
+     heavy lane after the play. A crash that no key removes: stop and hand to the heavy lane.
+   - A lever that reads zero (no place taken, no Flank goal for any role) does not hold the play up: the
+     self-check carries it, the key stays 1, and the play's log gives more rows.
+
+10. The play: one long ordinary play of Arca's in needs-on, with the last version and every rule on. The middle
+    lane writes its commands and Arca's text under "The long play's commands" in the form of F12's T1 to T9, after
+    the short start.
+    - Before: MO2 and the game closed; the version 43 files of the mod's folder copied with their sha256 to
+      `C:\Modlists\_backup\<date>-nvcombat-v43-needs-on`; `plugin/install_mo2.py` for needs-on. The INI:
+      `[Tactics]` `bMeleeHold`, `bRange`, `bHoldSight`, `bHoldThrown`, `bGround`, `bPatterns`, `bFlankPlace`,
+      `bFlankShort`, `bHighGround`, `bByKind` and `bLog` at 1, `iDebugPattern` -1, `bDebugRoles` 0; `[Rival]
+      bOnSight` 1 and `bLog` 1; F12's keys as they are (`[Sight] bPlayerLooks` 1, the logs on).
+    - Arca's text, in plain Turkish: an ordinary play of an hour or more, most of it outdoors by day on gang
+      ground, with a gun drawn in the fights; if it fits the play, also a place where the NCR or the Legion
+      fights someone; after a "got away" message a sleep or a wait to the next game day; nothing typed in the
+      console; a word before each new start, because a start writes over the logs.
+    - Pass lines per start, all mechanical: the settings lines as in the short start; 0 faults and no "is OFF"
+      line; no new crash file; `f13_play.py` says PASS (the lines of versions 42 and 43 as they are, and per new
+      rule only its limits: no place given beyond its limit, no hop that ends inside `fMeleeRush`, no row with
+      reason 12 outside its band, no role of the plugin's longer than `fRoleTime` + 2 s, no role of the plugin's
+      on a man without a gun in hand).
+    - Reported per rule, without a pass line. The ground: searches and places by source, taken, arrived, failed,
+      given up; the share of held rows in which the target has a line of sight on the man, beside the same
+      share in version 43's first run; held rows by goal, with FindTarget and ActivateCombatItem named. The
+      patterns: per pattern the groups and men, the held seconds, the hops and their gain, the gang's go, the
+      seconds from the first held line to the first blow, and item 1's three classes of "Decided" beside its
+      baseline (9 of 41 melee Fiends within 300 units, 33 of 41 ended at full health on their way). The shooter's
+      place: roles given by reason, places given and refused, taken or without a plan, how each role ended, the
+      turn round the target in degrees from a role's start to its end, the height gained. By kind: the patterns
+      drawn per kind beside the table's weights. The far shot, the throwers, F12's lines and the rivals' lines
+      as their sections have them, with the on-sight answers by kind.
+    - Arca is asked afterwards, one question at a time, each with why. Did men with knives or clubs get out of
+      your sight when your gun was on them, and did it look right. Did the fights differ from one another: men
+      who waited, men who came from cover to cover, men who went round you; was one like an ambush; did one look
+      broken (men who jump in and out, men who stand). Did a fight drag on because of men you could not find.
+      Did a man with a pistol, a shotgun or a flamer come from the side; did riflemen go up on higher ground.
+      If the NCR or the Legion fought: did they fight differently from Fiends. Did men with dynamite hang back
+      too long. Did a rival come back, with how many, and was it a faction that should not have come. F12's
+      questions. Which of these should stay on.
+    - A crash in the play whose log names NVCombat, or an "is OFF" line: the play goes on with that rule's key
+      at 0 and the report says so. A second crash: the seven rule keys of versions 44 to 47 to 0 (`bGround`,
+      `bPatterns`, `bFlankPlace`, `bFlankShort`, `bHighGround`, `bByKind`, `[Rival] bOnSight`), and the logs to the
+      heavy lane.
+    - The report is `docs/f13-play-report.md`. It goes to the heavy lane, which judges each rule, sets the
+      values, and names the release (by `docs/publish-order.md`, with the number of the last build kept).
+
+11. Not chosen.
+    - A crouched walk on the hop (mode 2 at Hide's two calls, or the controller's +0xC7; the second study, f).
+      It was never seen in the game, it makes a man slow in the open, and no try is planned before the play. The
+      men run between hidden places and crouch at each one, which the engine does by itself. It comes back if
+      Arca misses the crouch.
+    - A place for types 0 and 13 (a gun man who does not see his target), and EngageTarget's own paths. The role
+      with a place moves a shooter without them, and the paths' conditions were not read.
+    - The flank role for melee men. Their lever is the hide place, the one that was seen in the game.
+    - A hold on FindTarget or ActivateCombatItem. Each needs a site of a new kind. Both are counted.
+    - A view test for every man at every verdict. The search at the ask is enough, and it runs where the engine
+      makes that call itself.
+    - One more staged run for the levers. Arca decided against it; the self-check and the short start stand in
+      its place.
+
+12. What only the game can show. Each is read in the short start and counted in the play.
+    - That the Hide procedure runs a man to a point of the plugin's that is not his own place, and that such a
+      point passes FindCombatLocation's path test.
+    - That a man out of view keeps the goal HideFromTarget for as long as the pattern needs (item 3).
+    - That the cover search asked alone answers as it does inside the flight place search.
+    - That a role set at 0x9AAC5B without a strategy gives the goal Flank, and that a type 4 place without a
+      cover in the path object is taken by Flank's move.
+    - What the view tests and the terrain reads cost in frame time.
+
+13. Back to the heavy lane: with the play's report; before that only when a read in a build's first step is not
+    as the studies have it, or when the short start crashes in a way no key removes.
+
+#### Version 44, to build: the ground (middle lane; from "What goes in before the play, decided", items 4 and 5)
+
+Version 44 with `bGround` and `bPatterns` at 0 does what version 43 does, apart from four new columns at the squad
+CSV's end. Three engine functions are called from the hide place's handler (the view test, the terrain's height,
+the cover search); no call site is added and no site of version 43 changes. New keys in `[Tactics]` and their start values: `bGround` 0, `fGroundMax` 1500 (300 to 3000),
+`iGroundSources` 7 (0 to 7), `iGroundRays` 24 (4 to 64), `fGroundHead` 75 (20 to 150), `bPatterns` 0, `fHopRest` 4
+(1 to 60), `fHopMax` 900 (200 to 3000), `fHopGain` 250 (50 to 1000), `fSideGain` 15 (5 to 90), `fWaitNear` 2500 (not
+below 1.5 × `fMeleeRush`; to 6000), `iDebugPattern` -1 (0 Run, 1 Creep, 2 Round, 3 Wait: every draw gives it; for
+the short start). `bGround` needs `bMeleeHold`, `bPatterns` needs `bGround`. With `bGround` at 1 `fGroundMax` takes
+`fMeleeCoverMax`'s place. Fixed in the code, named: the ring's three factors and eight directions, the climb limit
+400, the unseen places' age 20 s and their least distance apart 200, the search gap 3 s, the self-check's 3 s and
+three tries, the 150 units round a failed point, the arrival distance 120, the 200 view tests a second, the 10 s
+without ground, the pattern's 30 s.
+
+1. The reads, in the image of 2026-11-25 with the studies' `st.py`. The notes and byte runs go into
+   `reference/wildcard/f13/build44/`, the constants into `plugin/src/engine.h` in the form of "The melee hold".
+   - a. 0x9A7940 (the second study, a): its first bytes for the guard, the order of its six arguments, that the
+     caller removes them. Stop and hand back if they are not as the second study has them.
+   - b. 0x4572E0 and the pointer at 0x11DEA10: the first bytes; what the bool is for a point outside the loaded
+     cells and in an interior; whether the function writes anything but the result, takes a lock or allocates.
+     It only reads: it is used. Otherwise it is not called, and a point's height comes from the view test asked
+     straight down, from 600 above the man's height to 600 below it, halved six times; those tests count in the
+     budget.
+   - c. The cover search's call at 0x99F338 (the second study, c): the five arguments as the engine pushes them
+     for type 10, and what the fields it writes into the path object are (+4, +8, +0x14, +0x68 to +0x70).
+   - d. The plan's goal during an ask: whether `kControllerPlan` and `kPlanGoal` hold the last finished plan
+     while FindCombatLocation runs. If not, the self-check reads the goal at the verdict only.
+   Check: each byte run in `build44/sites.txt` equals the header's.
+2. `plugin/src/tactics_math.h`, with no engine read in it.
+   - The candidates: the ring's 24 points for a centre, a first bearing and a limit, with the directions in the
+     order 0, +45, -45, +90, -90, +135, -135 and 180 degrees from the first bearing (away from the target for a
+     first place, toward it for a Creep hop, toward it turned 90 degrees to his side for a Round hop); the side
+     of a reference; the three class tests (a first place: within the limit and the climb; a Creep hop: the gain,
+     not inside the rush distance; a Round hop: the angle's gain toward his side, not more than 100 farther, not
+     inside the rush distance); the order by distance from the man.
+   - The man's place: its source, point, the times it was given, taken and reached, the failed points (four),
+     the tries, the last search, the time of "no ground"; and its changes as functions (given, taken, arrived,
+     failed, seen, ended; a search due; a hop due).
+   - The pattern: the weights from J, the draw from a number in 0 to 1, and the groups' entries (group, target,
+     pattern, drawn, used, the go) in the form of the rush stamps.
+   - `Step`: `In` gets `ground`, `pattern`, `noGround` and `sinceGo`; reasons 12 and 13; the order is version 43's
+     with two changes. Reason 13 stands after "he joins" and before "he rushes on". Reason 12 stands after "too
+     near for a hold to start" and before reason 11, and reason 11 needs `ground` false. `Step` says when it asks
+     for the gang's go: a rush because the target is near or because of a hit, or a patience that ends, in a
+     Wait gang.
+   Check, `plugin/test/test_math.cpp`: every check of version 43 passes unchanged with `ground` false and the
+   pattern Run; with `ground` true an aimed man without a line of sight is held, and the look away frees him
+   after `fMeleeLookAway`; the ring's points for two first bearings; each class test at its limits (a gain of 249
+   and 251; 14 and 16 degrees; 1,199 and 1,201 from the target); the order; both sides over 100 references and the
+   same side for the same reference; the weights at J 0, 0.2, 0.65 and 1, and the draw at the three borders; a
+   Wait man at 2,400 who is not aimed at is held with reason 12, at 2,600 he is free, at 1,700 he is free as "too
+   near", with a "no ground" 5 s old he is free and 11 s old he is held; the gang's go rushes a man at 2,400 for
+   8 s and not a man beyond `fMeleeJoin`, and the gang has Run after it; a place not taken within 3 s fails, the
+   third failed place gives up, a point within 150 of a failed one is not offered; a hop is due only `fHopRest`
+   after the arrival; no search within 3 s of the last.
+3. `plugin/src/config.h` and `plugin/NVCombat.ini`: the keys above, each with a comment in plain words (what the
+   player sees, then the unit). Check: the settings line, and the stub test of the INI's reading with a value
+   outside each range.
+4. `plugin/src/main.cpp`, the unseen places. At the sight formula's call, for a pair that `SightNotePair` already
+   takes and a row without a line of sight: the man's place goes into his record (three places, the newest
+   first, none within 200 of another). Nothing else at that call changes. Check, stub tests: a row without a
+   line of sight notes his place, one with a line of sight does not; a fourth place pushes the oldest out; with
+   `bGround` 0 or bit 1 off nothing is noted.
+5. `plugin/src/main.cpp`, the search, in the hide place's handler (`FleePlaceAt` and `FleeAfter`, the branch for a
+   held man) with `bGround` at 1. Before the lock: the man's and the target's places, whether he is outdoors, the
+   engine's answer. Then, by item 5 of the decision:
+   - a place that stands: the view test for it when one is due; the same point written as version 41 writes
+     "where he stands";
+   - a search when one is due: the unseen places (his, then his group's with the same target), then the ring, in
+     the order of step 2, each tested by item 5 a until one is hidden or the budget ends;
+   - nothing: the engine's cover by item 5 b; then where he stands;
+   - a hop when one is due (Creep, Round, and Wait beyond `fWaitNear`): the same sources with the hop's class
+     test and `fHopMax`.
+   The record is read and written behind the lock, and every engine call is made outside it. Check, stub tests
+   with a stub view test that hides the points beyond a line and a stub height: the nearest hidden ring point is
+   taken; an unseen place within reach goes first; a place the target sees ends and the next ask searches; a
+   place whose plan is not HideFromTarget 3 s later fails and is not offered again; three failures give "where he
+   stands" until the fight ends; indoors the ring is not asked; bit 2 alone gives the cover search's answer when
+   it lies within `fGroundMax` and where he stands beyond it; the budget holds at 24 per ask and 200 a second; a
+   fault at the view test counts, and the third turns the rule off with its line; with `bGround` 0 every answer
+   is version 43's.
+6. `plugin/src/main.cpp`, the verdict. `TacticsRead` and `F10Judge` give the step `ground`, `noGround`, the
+   group's pattern and the seconds since its go. The pattern is drawn at the first verdict of a melee man of the
+   rule whose group has no entry for this target, from his J (and `iDebugPattern`). A go the step asks for is
+   written into the group's entry. Check, stub tests: two melee men of one group get one pattern, and a second
+   group may get another; with `bPatterns` 0 the pattern is Run; `iDebugPattern` 3 gives Wait to every group; a
+   Wait man in the band is held without the gun on him, and when one man of the gang comes within `fMeleeRush`
+   the other rushes with reason 13 at his next verdict; a held man with a place is not freed by reason 11, and
+   one without a place is.
+7. The log, the CSV and the tool. Under `[Tactics] bLog`, capped as the other lines are: "tactics pattern" (the
+   group, the first man's kind, the target, the pattern, the draw against the weights, and "formula" as their
+   source); "tactics ground" per search (the points tried by source, the view tests, what he gets with its
+   distance from him and from his target, or "nothing hidden within fGroundMax"), and per change of a place
+   (taken, arrived with the seconds, failed, seen, given up); "tactics hop" (from, to, the gain in units or
+   degrees). A settings line of its own names the keys, "as read" or not for each engine function, and the
+   height's way (the terrain function or the view test). The exit line counts searches, view tests, places by
+   source, taken, arrived, failed, given up, hops, patterns by kind and faults. The CSV gets `pat` (-1 none, 0
+   Run, 1 Creep, 2 Round, 3 Wait), `gsrc` (0 none or where he stands, 1 his unseen place, 2 a comrade's, 3 the
+   ring, 4 the engine's cover), `gdist` (to his place, -1) and `ghid` (the last view test: 1 hidden, 0 seen, -1
+   none) after `tsee`. `tools/f13_play.py` reads them and gets the ground's and the patterns' blocks of item 10
+   of the decision, with the two limits as pass lines. Check: its test on made-up rows; on version 43's first
+   run's CSV, which lacks the columns, the output is as before plus "not read" for the new blocks.
+8. `plugin/README.md`, "Version 44", in the form of the earlier versions; `kVersion` 44; `plugin\build.cmd` from
+   PowerShell, both PASSED lines read. Nothing is installed, and `plugin/release/` is not changed.
+
+Not to be touched: the lists at the ends of "Version 42, to build" and "Version 43, to build"; the hold's scope and
+the values of versions 42 and 43; the far shot; the sight formula's answer; the engine's answer for every man who
+is not held; needs-on and the copy. If a step needs a change to a rule of the decision's items 4 and 5: stop and
+hand back to the heavy lane.
+
+##### Version 44, steps 1 to 8, done (2026-12-22, middle lane)
+
+Built as planned with the exceptions below; details in `plugin/README.md`, "Version 44". `plugin\build.cmd`: ALL TESTS PASSED
+and STUB TEST PASSED, 2,613 checks (1,277 host, 1,336 stub); the DLL is 514,560 bytes, SHA-256 starts AEDCBB3295B00A0C. Nothing installed or
+committed, the game not started.
+- Step 1 (`reference/wildcard/f13/build44/`: `reads.md`, `sites.txt`, all equal). 0x9A7940, the cover search and the plan's goal
+  are as studied. New about the view test: with a target actor the ray passes that actor's body, without one it stops
+  at any body but the looker's. So for a point behind the man on the target's line the plugin gives him as the actor
+  (`tac::OwnBodyInWay`), else his own body would make the point "hidden".
+- The height function does not only read: 0x546FB0 makes a land record for an outdoor cell that has none. Arca decided
+  (2026-12-22) to use the function with a look first: the plugin calls it only for a point whose cell is in the grid,
+  outdoors, loaded and has its land's data. On that way it only reads. Other points are left out.
+- During an ask the controller's plan is always the one that asks, so its goal says nothing about an earlier place. The
+  self-check reads the goal at the verdict only, HideFromTarget or Ambush, from 0.5 s after the place was given.
+
+Readings of the middle lane's, where the text left room:
+- the cover search is asked alone only when the engine answered with an ally. For every other answer the flight place search
+  has just asked it itself;
+- an arrived man's place ends on a line of sight from 1 s after the arrival on, because he is still coming to rest there
+  when he is counted as arrived;
+- while a man has no place and no search is due, he gets where he stands;
+- the ambush's pass line in `tools/f13_play.py` allows one verdict (1.5 s) outside the band, as the sight's line does.
+
+Open, for the heavy lane; neither holds up versions 45 to 47:
+- a. Round hops from the ring only up to 2,710 units from the target. Farther off no ring point within `fHopMax` 900 turns
+  the man 15 degrees and stays within 100 units of his distance, so he stays at his first place until an unseen place fits
+  or his patience ends. The stub test shows both cases. Not changed, because the values are the decision's. A Round man
+  who hops as Creep beyond that distance would close it.
+- b. Reason 13 does not come when a gang man gets near the target: the others then have reason 4 (he joins), which the
+  decided order puts first and which has the same reach (`fMeleeJoin`) and the same 8 s. Reason 13 comes after a hit or a
+  patience that ends, and the stub test uses a hit. The gang's change to Run happens in all three cases.
+
+#### Version 45, to build: the shooter's place (middle lane; from "What goes in before the play, decided", item 6)
+
+Version 45 with `bFlankPlace`, `bFlankShort` and `bHighGround` at 0 does what version 44 does, apart from three
+new columns at the squad CSV's end. Two call sites are added: 0x99AF40 and 0x9AAC5B. New keys in `[Tactics]` and
+their start values: `bFlankPlace` 0, `bFlankShort` 0, `bHighGround` 0, `fShortGun` 1024 (300 to 3000), `fLongGun`
+1500 (not below `fShortGun`), `fHighMin` 150 (50 to 1000), `fHighWalk` 1500 (300 to 4000), `fRoleTime` 25 (5 to
+120), `bDebugRoles` 0 (every draw for a role passes; for the short start). `bFlankShort` needs `bFlankPlace`;
+`bHighGround` needs the ground's height (version 44's step 1 b) and does nothing indoors. Fixed in the code,
+named: the three angles 70, 100 and 45, the factor 0.8 and the least distance 600, the 1.3 of `bFlankShort`, the
+1,500 and the 100 of the high ground, its six tests, the 30 s and 500 units before a new try, the 200 of the
+arrival, the 384, the self-check's 3 s and two tries.
+
+1. The reads, as in version 44's step 1, into `reference/wildcard/f13/build45/` and `engine.h`.
+   - a. 0x99AF40 inside FindCombatLocation: the bytes round the call; the five arguments, with the type and the
+     place among them; where the answer goes (the byte at [ebp - 0x25]) and what FindCombatLocation does with a
+     place after it (the path test at 0x99B396).
+   - b. 0x9AAC5B (the second study, h): the bytes from 0x9AAC30 to the call; the locals the handler needs (the
+     world state at [ebp - 0x9C], the actor at [ebp - 4], the strategy's answer at [ebp - 0x48]) and the
+     setter's call form (0x9AAD00, property 0x13, the value). Whether the property is set to 0 or left alone
+     when the group runs no strategy.
+   - c. How the CSV's `role` column reads the engine's role today, so that the handler can tell the engine's
+     role from the plugin's.
+   Check: each byte run equals the header's. Stop and hand back if the property cannot be set at 0x9AAC5B with
+   what the handler has there.
+2. `plugin/src/tactics_math.h`: the short gun and the rifle by type and record maximum; D; the six side points in
+   their order; the high ground's filter and its order by height; the role's record per man (kind, given, the
+   place, taken, tries, the last end and where he stood) and its changes (given, place given, taken, no plan, no
+   place, ended and why); who may get a role (item 6 c and d of the decision), from inputs main.cpp gives. Check,
+   `plugin/test/test_math.cpp`: D for 600, 650, 768 and 3,548 at 5,000 from the target and for 768 at 900; the
+   six points for two bearings and both sides; a pistol man at 1.2 × his closing distance gets no role and at 1.4
+   × he may; no role for a lone man, a man with a role, a melee man, a thrower, a rifle indoors; the high
+   ground's filter at each limit and the order of the six; the role ends at each of item 6 e's reasons; after
+   two roles without a plan none is given; no new try within 30 s unless he has moved 500 units.
+3. `plugin/src/config.h` and `plugin/NVCombat.ini`: the keys, as in version 44's step 3.
+4. `plugin/src/main.cpp`, the role. At the verdict: whether he may get one, the draw (the man's fixed draw, as
+   the escape has one, against 0.3 + 0.5 J or 0.2 + 0.6 J), and the role's end. The record sits behind the lock;
+   a small table without a lock holds what the world state's handler reads (the man, the role), as the sight
+   pairs do. At 0x9AAC5B: when the engine set no role and the table has one for this actor, property 0x13
+   becomes 1. Check, stub tests: a pistol man of a group of three with no strategy gets the property at his next
+   planning; a man of a group with a strategy keeps the engine's value; with the keys at 0 the handler changes
+   nothing; the role ends at each reason and the property is no longer set; `bDebugRoles` passes every draw.
+5. `plugin/src/main.cpp`, the place, at 0x99AF40. The engine's search first. For type 4, an answer 0, and a man
+   of the rule with a gun in hand whose role is flank (the engine's or the plugin's): the place by item 6 b or d
+   of the decision, written as a plain point, the same point at each ask while the role lasts and the target is
+   within 600 units of where he stood at the search. Types 2 and 5, an answer 1, a melee man, a thrower and a
+   man not of the rule get the engine's answer. Check, stub tests: the first side point with a view of the target
+   is taken, his side first; no point with a view gives 0; a rifleman with the plugin's role gets the highest
+   point with a view, and none 150 above the target gives 0 and ends the role; an engine's flank role gets the
+   side point with `bFlankPlace` alone; types 2 and 5 are never changed; a place whose goal is not Flank 3 s
+   later counts as "no plan"; a fault counts and the third turns the three keys off.
+6. The log, the CSV and the tool. "tactics role" (the man, his kind, the weapon and its record maximum, the
+   reason, the draw against the chance and "formula"; and its end with the reason); "tactics flank place" (the
+   engine's answer; what he gets: the bearing's turn, D, the height over the target for high ground; or
+   "nothing"); a settings line and exit counts as in version 44. The CSV gets `prole` (0 none, 1 the flank by a
+   short gun, 2 the high ground), `fpsrc` (0 none, 1 a side point, 2 high ground) and `fpdist` after `ghid`.
+   `tools/f13_play.py` gets the shooter's block of item 10 of the decision with its two limits as pass lines.
+   Check: its test on made-up rows; version 44's checks still pass.
+7. `plugin/README.md`, "Version 45"; `kVersion` 45; the build with both PASSED lines. Nothing installed.
+
+Not to be touched: version 44's list, and with it the ground's rules; EngageTarget and the two range calls; the
+squad strategies, their start tests and the roles the engine gives; types 2 and 5 at 0x99AF40. If a step needs a
+change to a rule of the decision's item 6: stop and hand back to the heavy lane.
+
+##### Version 45, steps 1 to 7, done (2026-12-22, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 45". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED,
+2,652 checks (1,297 host, 1,355 stub); the DLL is 531,456 bytes, SHA-256 starts A65BB5B012B0F9AD. `python tools/test_f13_play.py`: 0 failed.
+Nothing installed or committed, the game not started.
+- Step 1 (`reference/wildcard/f13/build45/`: `reads.md`, `sites.txt`, all equal). The property can be set at 0x9AAC5B with what
+  the handler has there. It is 0 when the group runs no strategy, because the world state is cleared at the start of its build.
+- New about 0x99AF40: for type 4 an earlier flank location of the man is copied into the new place and its cover into the path
+  object before the search. When the search then answers 0 and the path object still names a cover edge (+0x68), the plugin
+  gives no point, because the engine would tie the old cover to it.
+
+Readings of the middle lane's, where the text left room:
+- a role needs a verdict to fight and a living target in the man's space, and it ends when either is gone. The decision's scope
+  names only a fresh record; a man who gives way would be sent round the flank otherwise;
+- "an enemy within 384" looks at his own target too, not only at his group's target list;
+- a role also ends when a strategy of the group's starts: from then on the engine's value stands;
+- an engine cover found for a man with a role of the plugin's is his place (`fpsrc` 3), for the arrival and the self-check;
+- "not tried again for 30 s or until he has moved 500 units" holds after every end of a role, not only after "no high ground";
+- when the budget is used up before the first test of a high ground search, the role goes on to the next ask;
+- a man's own body in the line: the same line is tested from the target with him as the target actor;
+- "no high ground" does not count toward the two roles without a plan;
+- the farthest ring point is 0.9 times `fHighWalk` from him (1,350 units), because the ring is version 44's;
+- the pass line "no role on a man without a gun in hand" allows one verdict (1.5 s), because his weapon can change between two
+  verdicts; the role's time in the tool counts a stop of the game as 3 s at most, as the plugin does.
+
+#### Version 46, to build: by kind (middle lane; from "What goes in before the play, decided", item 7)
+
+Version 46 with `bByKind` at 0 does what version 45 does. No call site is added. One key: `[Tactics] bByKind` 0.
+
+1. The table's form. A K line has six fields today (K, kind, mode, judgement, nerve, recover). The reader in
+   `plugin/src/f10_math.h` takes six or thirteen: after recover the weights run, creep, round and wait (0 or
+   more, their sum above 0), the flank chance and the high ground chance (0 to 1) and the patience factor (0.25
+   to 4). A line with another number of fields, or with a value outside its range, is an error of the table as
+   today. Check, `plugin/test/test_math.cpp`: a line of six fields reads as today and has no doctrine; a line of
+   thirteen reads its seven values; twelve fields, a negative weight, four weights of 0 and a chance of 1.2 are
+   errors; the release's table of version 41 reads without one.
+2. The use. With `bByKind` at 1 and a kind that has the fields: the pattern is drawn from its weights, the two
+   chances take the formulas' places, and the hold's patience is multiplied by its factor. Otherwise version
+   45's formulas and the factor 1. The "tactics pattern" and "tactics role" lines say "table" or "formula". Check,
+   stub tests: a Fiend gang's draw follows the table's weights with the key at 1 and the formula's with it at 0;
+   a kind without fields follows the formula with the key at 1; the patience of a kind with the factor 1.5 is
+   1.5 times the formula's.
+3. The values. `reference/wildcard/f13/bykind/doctrine_fields.txt`, new, tab separated, one line per kind of the
+   decision's table (a row with several kinds gives one line each), with the seven values. `tools/f13_bykind.py`,
+   new: it reads that file and `plugin/NVCombat_F10.txt`, writes the seven fields onto the K lines of the kinds
+   named, and leaves every other line as it is, byte for byte and with its line ends. A kind in the file that
+   the table lacks is an error. Run twice, it gives the same file. Check: its test on a small made-up table; on
+   the real table the K lines of the kinds named have thirteen fields, every other line is unchanged (a diff of
+   the two files shows the K lines only), and `plugin/test/release_tables.cpp` reads the new table.
+4. `plugin/README.md`, "Version 46", with the table of values and a note that an older table still reads;
+   `kVersion` 46; the build with both PASSED lines. Nothing installed; `plugin/release/` is not changed.
+
+Not to be touched: the table's B, C, D and T lines and the first six fields of every K line; `tools/f10_table.py`
+and the roster; the formulas of versions 44 and 45. A value of the decision's table is not changed here.
+
+##### Version 46, steps 1 to 4, done (2026-12-22, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 46". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED,
+2,666 checks (1,307 host, 1,359 stub); the DLL is 537,600 bytes, SHA-256 starts 502B18EFD3AF9F7E. `python tools/test_f13_bykind.py` and
+`python tools/test_f13_play.py`: 0 failed. Nothing installed or committed, the game not started.
+- `plugin/NVCombat_F10.txt`: the K lines of the 29 kinds named have thirteen fields; a diff with the table before shows these 29
+  lines and nothing else. Both tables read with 0 lines not understood (`plugin/test/release_tables.cpp`).
+- The first full run failed five checks. Four came from the new test scenes, mended. The fifth, "aim, 5 frames in", is an
+  old check that goes by the clock, while other commands ran beside it; it passed in the second run, which ran alone.
+
+Readings of the middle lane's, where the text left room:
+- the stub test's kind with fields is its Ranger and the one without its jackal; the Fiends' weights are tested on the host;
+- `tools/f13_play.py` got a block for by kind (item 10 of the decision asks for the patterns per kind beside the weights) and
+  takes "version 46" in the settings line, which its pass line would have refused;
+- `.gitignore` lets `doctrine_fields.txt` in, so that this source is not lost as `doctrines.csv` was.
+
+#### The short start, done (2026-12-22, middle lane; item 9 of "What goes in before the play, decided")
+
+Passed. Version 47 (DLL SHA-256 starts 6B2EA04BBE22518F) in the copy, in a lab mod folder of its own; Arca started and closed the
+game. Files: `reference/wildcard/f13/v47-short-start/` (`stage.sh` and `again.sh` the stage, `run.py` keeps the fight running,
+`check.py` the pass lines, `live/` the logs). The INI: item 9's keys, and `[Rival] bOnSight` 1 with `iEscorts` 2, 3, 3 (the middle
+lane's addition, so that version 47's own read runs too).
+
+The pass lines, by `check.py live`:
+- The first line names version 47. "installed" 4, 3 and 2 times; the ground's three engine functions and the setter "as read".
+- "tactics pattern" 2 lines (Creep, by `iDebugPattern`), searches of the ground 4, "tactics role" 1 role given (0010A72D, the
+  flank for a short gun), type 4 asks 1.
+- The exit lines: 18,517 camera frames, 0 faults; 0 squad, 0 ground and 0 shooter faults. No "is OFF" line, no new crash file.
+- The lab folder is out; both `modlist.txt` and the shared NVCombat folder have their sha256 from before (`ModOrganizer.ini` differs,
+  as after version 43's run).
+
+Read without a pass line:
+- The ground: 3 ring points and 1 unseen place given; 3 taken, 2 arrived (1.6 and 1.9 s after they were given), 1 failed.
+  1 view test a search. Of the held rows with a sight row the target had a line of sight in 28 of 104.
+- The shooter's place: a side point 70 degrees round the player was taken, and all 4 rows with the role have the goal Flank. The
+  man came from 6,985 to 6,447 units; the role ended after 2.0 s because his group began a strategy of the engine's.
+  High ground was given to nobody: no rifle was in the fight.
+- By kind: 29 of 94 kinds read. On sight: "yes" for all five Powder Gangers (aggression 1, enemy).
+- A rival came out of it: 0010A72F got away and became Dobbs (band pg). No return was waited for.
+- The cost: median 56 frames a second between log lines (46 in version 43's run; the stages differ, so this only shows that
+  there is no large loss). 9.7 squad rows a second with five men or more, 12.4 in version 43's first fight.
+
+Open, for the heavy lane, before the long play:
+- a. No hop came, and none can while a man stays hidden. A hop is looked for only when the engine asks for a hide place
+  (`tac::HopDue` in the answer to that ask). With a place of the plugin's the engine does not ask again as long as the Hide plan
+  holds: 0010A72F lay at his place from 551.8 to 576.6 s, 000F1050 from 587.9 to 594.8, both with Creep, and neither got
+  an ask after his arrival. In version 43's run, where the men crouched where they stood, the ask came about once a second (7 in
+  10.6 s, 9 in 8.6 s), and the design counted on that. So Creep, Round and Wait beyond `fWaitNear` play like Run until the gun
+  turns away. By item 9 this does not hold up the play. The middle lane advises to decide it first: Arca's question whether the
+  fights differ hangs on it, and the hop needs a way to make the man plan again, which is a new lever.
+- b. `tools/f13_play.py` says NOT PASSED: 4 runs of rows and 2 holds without a line of sight. In every one of those rows the man has
+  a place of the ground (`gsrc` 1 or 3), and item 4 keeps such a man held on purpose. The pass line is version 43's and item
+  10 keeps it "as it is", so the long play would fail it too. The likely repair: rows with `gsrc` above 0 are left out of the
+  line and counted beside it. Not changed, because it is a decided pass line.
+
+For item 10's commands: the needs-on INI has `iEscorts1` to `iEscorts3` written out as 1, 2, 3, so version 47's new defaults do not
+apply there without a `set`. The commands are not written yet; they need the answers to a and b (the version, its sha256, the
+pass lines).
+
+About the stage, for the next run with `V40a`:
+- The first load of a session from the main menu stops with the console open; one Right Ctrl goes on. In the first played
+  second the list saves and loads by itself ("Init_Saving", "Init_Loading"), which ends every fight. So the men are ordered to
+  fight after that second load.
+- Each load ends with a row of "<name> has died" boxes (5 to 15 Enter). The game stands still behind them.
+- The coyote pack was killed by the console before the fight and did not come into it.
+
+#### After the short start, decided (2026-12-22, heavy lane, Fable 5.2; read in "The short start, done", its log and squad CSV, `tools/f13_play.py`, "The sight's pass line, decided", item 5 of "After the first run, decided", `tac::Step` and `tac::HopDue` in `plugin/src/tactics_math.h`, the ground's answer and the verdict in `plugin/src/main.cpp`, the studies' `hide_proc_dis.txt`, `find_location_dis.txt`, `worldstate_dis.txt` and `planner_table.txt`, version 44's `controller_update_dis.txt` and `plan_steps_dis.txt`, and in the exe's image of 2026-11-25 the Hide action, the Move procedure's arrival and the state's kept place; listings, two scripts and one count in `reference/wildcard/f13/hop/`; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them.
+
+1. Both questions are answered with one more build, version 48, before the long play. After it comes one more short
+   start in the copy, then the play.
+   - Question a: the hop is repaired before the play. Without it Creep, Round and Wait beyond `fWaitNear` play like
+     Run, so the play could not answer "did the fights differ", and version 46's weights by kind could not be
+     judged. The cause is read (item 2) and the lever is one site (item 3).
+   - Question b: the pass line changes, but not by leaving out every row with a place. Among rows that are the
+     rule at work, the line caught a man who was held for 27 s without ever having been seen. That is repaired in
+     the plugin (item 5), and the line is changed for the rest (item 6).
+
+2. Why no ask comes (read in the image with `study2/st.py`; in `hop/`: `hide_execute_dis.txt`,
+   `hide_helpers_dis.txt`, `execute_refs.txt`, `kept_place.txt`, `kept_place_callers.txt`, `kept_place_set_dis.txt`,
+   `move_proc_dis.txt`, `replan_dis.txt`, `place_types.txt`).
+   - The controller plans again every second: after each planning it sets its timer +0xB4 to 1 s (0x97E025), and it
+     plans at once when a procedure has failed or the plan is finished. A new plan whose step is the running
+     action with the same value keeps the running procedure (0x9940EE to 0x994189). So the planner follows the
+     plugin's record within a second while a Hide runs: 0010A72F was free at 577.10 s and had another goal 1 s
+     later.
+   - A place is asked only for a planned move. The world state says "he is at a place of type T" while the state's
+     path object (+0xE4) has that type and he stands within 32 units of its point, or the Move to it still runs
+     (0x9AA5B3 to 0x9AA653). A man at his hide place therefore needs no move: his plan is Hide alone, and
+     `FindCombatLocation` is not called.
+   - On his way it is called and answers without a search. The state keeps the plan's place (+0x18C, set after
+     each planning at 0x980623). For a type whose byte at 0x11A5650 + 8 × type is 0, and type 10 is one, a kept
+     place of the asked type is taken as it is (0x99ADB4 to 0x99AE6F), so the call at 0x99B1C9 is not reached. The
+     Move's arrival clears the kept place (0x99AA10, called at 0x9D7A04). So the view test "once a second on his
+     way" runs only when some other ask comes.
+   - What gave version 43's run its ask each second is the Hide procedure's second exit (0x9D6538 to 0x9D6632):
+     from 1 s after the arrival, when the state's byte +0x71 is set, it drops the path object (0x9A03D0) and ends.
+     He is then at no place, the next plan has a move, and the place is asked. Those men crouched in the open.
+     Reading (Claude): the byte says that his target sees him; its writer was not read.
+   - The Hide's other exit is its timer (+0x18, its length at +0x14). The length is the plan step's value, 60 s for
+     HideFromTarget and 15 for Ambush (`planner_table.txt`): `CombatActionHide`'s execute function 0x97D2D0 gets
+     it as an int and makes the procedure at 0x97D330 with the path object, the time, 0 and 0. At the timer's end
+     the path object is dropped only when the procedure's byte +0x3D is set (0x9D6516). That byte is the fourth
+     argument: 0 here, 1 where Flee makes the same procedure (0x97CE03). So a hidden man is asked nothing, and
+     would not be after his 60 s either.
+   - Counted (`hidden_men.py`): 0010A72F had the Hide procedure within 120 units of his place in 45 rows, from
+     551.74 to 576.60 s, without an ask.
+   - 0x97D2D0 is named in one place, the vtable slot 0x108CDD8 (`CombatActionHide`'s vtable 0x108CDD4, +4). The
+     step runner calls it with the controller and the step's value (0x994098 to 0x9940C4, 0x9941B2 to 0x9941DE).
+     It stores the new procedure at the controller's +0x88 (0x9801B0).
+
+3. The lever (version 48, `[Tactics] bHops`, 0 as built, needs `bPatterns`): the Hide of a man whose gang hops lasts
+   `fHopRest` and gives its place up at the end.
+   - The plugin's handler stands in the slot 0x108CDD8. It calls the engine's function with its own arguments.
+     Then, for a man of the rule who was held at his last verdict and whose gang's pattern hops at his distance
+     (Creep; Round; Wait beyond `fWaitNear`), it writes two fields of the procedure that this call has just made:
+     the time (+0x14) becomes `fHopRest`, the byte +0x3D becomes 1. The procedure is taken from the controller's
+     +0x88 and is written only when its vtable is 0x1091A64 and its state (+0x10) is still 0.
+   - The rest is the engine's own. He runs to the place and crouches; the timer starts at his arrival; at its end
+     the path object is dropped and the procedure ends; the next plan needs a move; the place is asked at
+     0x99B1C9. That is the ask `HopDue` waits for.
+   - The plugin notes an arrival at a verdict or an ask, so up to one verdict late. `HopDue` therefore takes the
+     rest as over 1.5 s before `fHopRest` (`kRestSlack`). Without it the ask after a rest would often find the rest
+     "not over", and the hop would come one rest later.
+   - No hop place: he gets the same place again, a Move of no length and a new Hide of `fHopRest`. This is the
+     cycle version 43's men ran each second. A resting man costs one search each time the 3 s gap allows.
+   - Every other Hide keeps the engine's 60 s and its byte 0: a Run man's, a Wait man's inside the band, that of
+     a man who is not held or has no record.
+   - A key of its own, because the slot is a new site of a new kind (a data word, not a call), and one key must
+     remove it. Guards as in item 4 of "What goes in before the play, decided": the slot is written only while it
+     holds 0x0097D2D0 and the function's first bytes are as read; the handler's own code runs under the fault
+     guard and three faults turn the rule off with one line; the engine's function is called in every case.
+   - A side effect that is wanted: a hopping man is asked each `fHopRest`, so a place that his target has come to
+     see is left then. Until now such a man was asked nothing.
+   - Not chosen. The time alone: with the byte at 0 the path object stays, he is still "at his place", and no
+     ask comes. A write to the running procedure, or a call of 0x9A03D0, at the verdict: which thread plans was
+     never read, and the call frees an object. Freeing him for one verdict and holding him again: he would run
+     at his target in the open for a second. The 60 in the planner's table: it is every man's.
+
+4. What the sight's line caught (`f13_play.py` on the short start's files; `hop/hidden_men.txt`).
+   - 000F1050: seen, held, sent to a place, then out of sight at it (5 rows from 590.73 s; 22 of his held rows
+     have a line of sight in the window). This is item 5 d of "What goes in before the play, decided" at work,
+     and the line is wrong for such rows.
+   - 0010A72F: the player never had a line of sight on him (`tsee` -1 in all 48 held rows, 7,400 to 7,800 units
+     out), and he was held for 27 s, 25 of them at his place. He was held at his first verdict by the direction
+     alone, because no sight row of the pair had come yet (class a of "The sight's pass line, decided"). The next
+     ask gave him a place, and from then on reason 11 did not free him, because he had one.
+   - That is against item 5 of "After the first run, decided": a man out of sight is not held and comes nearer,
+     which Arca liked in that run. Item 5 d was written for a watched man who gets out of view on purpose; its
+     words "a man who has a place" also took the man who was never watched. In a play this would lay down every
+     melee man in the look's direction at a fight's start, seen or not, until his patience ends.
+   - Two more cases the line as written would fail on, neither in the short start. A Wait man in the band (reason
+     12) is held "whatever the gun does", so also out of sight. And a stop of the game (a menu, the Pip-Boy) cuts
+     a hold in two for the tool: the second part of a hidden man's hold has no row in sight and counts as "by the
+     direction alone". Arca's play has many such stops.
+
+5. The repair in the plugin (version 48, under `bGround`, no key of its own): the ground keeps only a man his
+   target has seen in this hold.
+   - A held man is "seen in this hold" from the first verdict at which he is held and a sight row of the pair had
+     a line of sight in the window. It ends with the hold.
+   - Reason 11 frees a man with a place unless he is seen in this hold. The man of class a is then free at his
+     next verdict, as in version 43; his place ends with the hold and he comes nearer by the engine's approach.
+   - A man who is held with the gun on him, has no line of sight in the window, has a place and is seen in this
+     hold gets reason 14, "hidden: the gun is on him and he is out of sight at his place", where he had reason
+     8. His state is the same. The reason is there for the CSV and the tool.
+   - Not changed: a pair with no sight row at all (the first verdict; beyond 8,192 units) is held by the direction
+     alone, as since version 42, and such a man may get a place. Without `bHoldSight` there is no reason 11 and
+     none of this applies.
+
+6. The sight's pass line, changed. Item 3 of "The sight's pass line, decided" stands with these changes.
+   - A hidden row is an unseen row with `mhw` 14, an ambush row one with `mhw` 12.
+   - A run is one man's unseen rows that are not wait rows, hidden rows or ambush rows, one after the other. i
+     stays: no run is longer than 1.5 s.
+   - A long hold that is not in sight is hidden when one of its rows has `mhw` 12 or 14, else it is by the
+     direction alone. ii stays: no long hold is by the direction alone among those it judges. iii stays.
+   - Reported, not judged: the hidden rows and the ambush rows with their numbers and men, beside the wait rows;
+     the hidden long holds.
+   - Why the reason and not "`gsrc` above 0": the tool then reads what the rule decided. A man who has a place
+     and is held unseen without having been seen keeps reason 8, and i fails on him. So every play checks item 5.
+   - On the files of version 47's short start the tool goes on saying NOT PASSED with the same six lines, because
+     that build has no reason 14. That is expected.
+
+7. A Round man beyond the Round's reach hops as Creep (version 48, under `bPatterns`; closes a of "Version 44,
+   steps 1 to 8, done") (Claude).
+   - Beyond about 2,710 units no ring point turns a man `fSideGain` round his target. A Round gang that meets its
+     target farther out would stay at its first places, like Run, while the other patterns now move.
+   - `HopDue` gives the Creep hop to a Round man whose distance is above the reach. The reach is computed once,
+     when the settings are read, with the ring's own functions: the largest distance from the target, in steps of
+     10 units from 6,000 down, at which one of the 24 hop points passes the Round class test on flat ground. The
+     "tactics hop" line says "Round, beyond its reach".
+
+8. The short start for version 48 (the copy; item 9's form and stage; about 5 minutes of Arca's time).
+   - As item 9, with `bHops` 1 and `iDebugPattern` 1. The lab INI may have `fHopRest` 2, so that a rest ends
+     sooner.
+   - Pass lines: item 9's; the settings line says "installed" for the slot and "as read" for the function; the
+     exit line counts at least one Hide that the plugin set; the log has at least one search line "for a Creep
+     hop".
+   - No such search line. If a held man of the Creep gang had the Hide procedure within 120 units of his place
+     for `fHopRest` + 3 s of rows and no search followed, the lever failed: stop, and the files go to the heavy
+     lane. If no man rested that long, the stage did not ask the question: one more start, with the look kept on
+     the men.
+   - Read without a pass line: the seconds from an arrival to the next ask; the hops given, taken, arrived and
+     failed, and their gain; a man of class a free at his second verdict; rows with reason 14; `f13_play.py`'s
+     verdict.
+   - A crash that `bHops` 0 removes: the key is 0 in the play, and the rule comes back to the heavy lane after
+     it. Everything else as item 9.
+
+9. Item 10 of "What goes in before the play, decided", with these changes.
+   - The version is 48. The backup's name keeps version 43, which is what needs-on has.
+   - The INI also gets `[Tactics] bHops` 1, and `[Rival] iEscorts1`, `iEscorts2` and `iEscorts3` 2, 3 and 3: version
+     47's values, which needs-on's INI has written out as 1, 2 and 3.
+   - "`f13_play.py` says PASS" means the sight's line as item 6 has it.
+   - Reported in addition: per pattern the rests (from an arrival to the next ask) and the hops a man; the Round
+     men who hopped as Creep; the rows with reason 14 and the longest time a man stayed hidden; the men freed by
+     reason 11 at their second verdict.
+   - The crash rule's list of keys gets `bHops`.
+
+10. Open, not holding up the play: the all-Centurion party, the seven bands, the gang's go as reason 4. New: on
+    his way to a place a man is asked nothing, so the place is not looked at again until he has arrived (item 2);
+    and a Run man or a Wait man in the band whose place comes into view is asked only when the engine's own exit
+    ends his Hide.
+
+11. Next, middle lane: "Version 48, to build" below; the short start by item 8; then "The long play's commands" by
+    item 10 as item 9 changes it. Back to the heavy lane: with the play's report; before that only by item 8's
+    stop, or when a read in the build's step 1 is not as item 2 has it.
+
+#### Version 48, to build: the hop's ask, the seen hold, the Round's reach (middle lane; from "After the short start, decided", items 3 and 5 to 7)
+
+Version 48 with `bHops` 0 does what version 47 does, apart from items 5 and 7 of the decision and reason 14. New key
+in `[Tactics]`: `bHops` 0 (needs `bPatterns`). Fixed in the code, named: `kRestSlack` 1.5 s. One site is added, the
+slot 0x108CDD8; no site of version 47 changes.
+
+1. The reads, in the image of 2026-11-25 with `study2/st.py`. The notes and byte runs go into
+   `reference/wildcard/f13/build48/`, the constants into `plugin/src/engine.h` in the form of the earlier builds.
+   - a. The slot 0x108CDD8 holds 0x0097D2D0. The function's first bytes for the guard; its two arguments and
+     `ret 8`; that it stores the new procedure at the controller's +0x88 before it returns (0x9801B0;
+     `hop/hide_execute_dis.txt`, `hop/hide_helpers_dis.txt`). How the slot's page is made writable and set back.
+   - b. The procedure's fields as the constructor 0x9D6030 writes them: +0x10 the state, +0x14 the time, +0x3C and
+     +0x3D the two bytes; and that the update 0x9D6140 reads +0x3D at 0x9D6516 only (`hop/hide_action_dis.txt`,
+     `study2/hide_proc_dis.txt`).
+   - c. The Move's arrival for a Hide plan: which state (+0x10) that Move procedure has when it arrives, so that
+     0x9D79ED is reached and the kept place of type 10 is cleared (`hop/move_proc_dis.txt`). The decision read the
+     branch, not which state a move of type 10 has.
+   - Stop and hand back when a, b or c is not as item 2 of the decision has it.
+   Check: each byte run in `build48/sites.txt` equals the header's.
+2. `plugin/src/tactics_math.h`, with no engine read in it.
+   - `Man` gets "seen in this hold", and `In` gets "a sight row with a line of sight in the window" beside `sight`.
+     `Step` sets the first at a verdict that ends held with the second true, and clears it at every verdict that
+     does not end held. Reason 11 needs `ground` false or the man not seen in this hold. `kWhyHidden` is 14 and
+     is given in place of reason 8 by item 5 of the decision; it gets its name where the reasons have theirs.
+   - `HopDue`: the rest is over at `fHopRest` less `kRestSlack`; a Round man above `RoundReach` gets the Creep
+     look. `RoundReach(c)` by item 7. One function says whether a pattern hops at a distance, for `HopDue` and
+     for the handler.
+   Check, `plugin/test/test_math.cpp`: a man held at his first verdict without a sight row, who has a place and
+   rows without a line of sight at his second, is free with reason 11; a man held with a line of sight, who has a
+   place and rows without one at his next verdict, is held with reason 14, has reason 8 again when a row with a
+   line of sight comes, reason 9 when the gun turns away, and is free after `fMeleeLookAway`; after that hold has
+   ended a new hold by the direction alone is not "seen"; without a place the second man is free with reason 11,
+   as in version 47; a Wait man in the band has reason 12 as before; with `fHopRest` 4 and the last search 3 s or
+   more back a hop is not due 2.4 s after the arrival and is due 2.6 s after it; a Round man at the reach less 10
+   gets the Round look and at the reach plus 10 the Creep look; a Creep man and a Wait man beyond `fWaitNear`
+   hop, a Run man and a Wait man within it do not. Version 47's checks pass unchanged except those that held an
+   unseen man by his place alone; the README lists them.
+   If `RoundReach` with the built values is not within 100 units of 2,710: stop and say what it is.
+3. `plugin/src/config.h` and `plugin/NVCombat.ini`: `bHops`, with a comment in plain words (what the player sees,
+   then what it needs). Check: the settings line; the stub test of the INI's reading; `bHops` 1 with `bPatterns` 0
+   is off and says so.
+4. `plugin/src/main.cpp`, the slot's handler, with `bHops` at 1. It calls the engine's function first, in every
+   case and once. Then: the controller's actor and target; behind the lock his record's state, his pattern and
+   whether he is of the rule; outside it his distance to the target; the test of step 2; the procedure at +0x88
+   with its two guards; the two writes. Check, stub tests: a held Creep man's new Hide has `fHopRest` and the byte
+   1; so has a held Round man's, and a Wait man's at 2,600 units, at 2,400 not; a Run man's, a free man's and
+   that of a man without a record keep 60 and 0; a procedure with another vtable, or with a state other than 0,
+   is not written; with `bHops` 0 the slot is not written; a slot that holds another address is not written and
+   the settings line says so; a fault in the handler's own code counts and the third turns the rule off with its
+   line, and the engine's function was still called.
+5. `plugin/src/main.cpp`, the verdict: `Step`'s two new inputs from the man's two sight times; reason 14 wherever
+   the reasons are named.
+6. The log, the CSV and the tool. The settings line names `bHops`, "installed" or not for the slot and "as read"
+   or not for the function. Under `[Tactics] bLog`, capped at 200: "tactics rest" per Hide the plugin set (the
+   man, his pattern, the time). The exit line counts them. No new CSV column: `mhw` carries 14.
+   `tools/f13_play.py`: item 6 of the decision in the sight's line and its docstring, and the additions of item 9
+   in the patterns' block. Check, `tools/test_f13_play.py`, on made-up rows 0.5 s apart: unseen rows with `mhw` 14
+   over 5 s pass and are counted as hidden; unseen rows with `mhw` 12 over 5 s pass and are counted as ambush
+   rows; unseen rows with `mhw` 8 and `gsrc` 3 over 2 s fail with one line; a long hold after a gap of 5 s whose
+   rows all have `mhw` 14 and no `tsee` in the window is hidden and passes; a long hold with `mhw` 8 and `tlook` -1
+   in every row fails as before. The test's other checks pass as they are. On version 47's short start the output
+   has the same six NOT PASSED lines as before, and on version 43's first run it is as before.
+7. `plugin/README.md`, "Version 48", in the form of the earlier versions; `kVersion` 48; `plugin\build.cmd` from
+   PowerShell, both PASSED lines read. Nothing is installed, and `plugin/release/` is not changed.
+
+Not to be touched: the lists at the ends of the earlier "to build" sections; the values of versions 42 to 47; the
+hold's scope; the shooter's place; by kind; the wider rivals; needs-on and the copy. If a step needs a change to a
+rule of the decision's items 3 and 5 to 7: stop and hand back to the heavy lane.
+
+##### Version 48, steps 1 to 7, done (2026-12-22, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 48". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,711
+checks (1,324 host, 1,387 stub); the DLL is 545,792 bytes, SHA-256 starts DDEF2EC131E27BBE. `python tools/test_f13_play.py`: 0
+failed. Nothing committed; `plugin/release/` is as it was.
+- Step 1: a, b and c are as item 2 of the decision has them (`reference/wildcard/f13/build48/reads.md`; `sites.txt` all equal). A
+  move of type 10 can go by a cover (states 2 and 3), but it ends in state 1 only, so the kept place is cleared at every arrival.
+- One new fact: in the image 0x9801B0 starts with a jump into `itr-nvse.dll`. The image is `lab`'s; no file of that name is in Wild
+  Card's folder.
+- `RoundReach` with the built values is 2,710 units.
+- `tools/f13_play.py` on version 47's short start: the same six NOT PASSED lines; on version 43's first run: PASS as before.
+- The first full run failed three checks, all of them looking for "NVCombat 47" in the first line; mended. The second run, whole,
+  passed.
+
+Readings of the middle lane's, where the text left room:
+- the rest's slack of 1.5 s counts only while `bHops` works, so that `bHops` 0 keeps version 47's times;
+- a change of target clears "seen in this hold", because the new target has not seen him;
+- the handler wants a fresh verdict of the present fight, by the rule every other answer of the plugin's goes by;
+- "freed by reason 11 at their second verdict" is read from the log: a held line and the free line with reason 11 at most 1.5 s apart;
+- a rest in the tool is the time from an "arrived" line to the man's next ask that wrote a line, so it is 0.1 to 1 s too long at times.
+
+##### Version 48's short start, the commands (middle lane, 2026-12-22; item 8 of "After the short start, decided")
+
+In Git Bash, from the repository's root: `M="C:\Modlists\FNV Wild Card"`; `G="C:/Modlists/FNV Wild Card/[NoDelete] Stock New Vegas"`;
+`P="[NoDelete] MU Hardcore Performance"`; `L="[NoDelete] MU NVCombat v48 lab"`; `O=reference/wildcard/f13/v48-short-start`. The scripts are
+in `$O`; `stage.sh`, `again.sh`, `run.py`, `draw.py` and `boxes.py` are version 47's.
+
+- S1. The game and MO2 closed. The sha256 values of version 47's list to `$O/before.sha256.txt`, both `modlist.txt` and the newest
+  crash file's name to `$O`.
+- S2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --mod "$L" --no-tweaks`; version 47's lab INI over the lab folder's; `tools/nvc_ini.py
+  ... set Tactics.bHops=1 Tactics.fHopRest=2`. The DLL's SHA-256 starts DDEF2EC131E27BBE.
+- S3. Arca starts the game with the copy's profile and stops at the main menu. `python $O/check.py "$G" --load`: every line PASS.
+- S4. `bash $O/stage.sh` (after the first load, with the console open: `stage.sh loaded`); `boxes.py`; after the list's own save and load
+  `again.sh`; `run.py 180 $O/end.png`. The gun is on the men the whole time.
+- S5. Arca closes the game. The log, both CSVs and the INI to `$O/live`; `check.py`, `rest.py` and `python tools/f13_play.py` on it.
+  `rest.py` says HOPS: passed. LEVER FAILED: stop, the files go to the heavy lane. NOT ASKED: one more start.
+- S6. The lab folder out, both `modlist.txt` back where they differ, the sha256 values compared.
+
+#### Version 48's short start, done (2026-12-22, middle lane; item 8 of "After the short start, decided")
+
+Passed: men hop. Version 48 (DLL SHA-256 starts DDEF2EC131E27BBE) in the copy, `bHops` 1, `fHopRest` 2, `iDebugPattern` 1. Files:
+`reference/wildcard/f13/v48-short-start/` (`check.py` the pass lines, `rest.py` item 8's question, `live/` the logs).
+
+The pass lines, by `check.py live`: all PASS. The slot "installed", the function "as read"; 3 searches for a Creep hop, 5 Hides set to
+`fHopRest`; 87,324 camera frames; 0 camera, squad, ground, shooter and hop faults; no "is OFF" line, no new crash file. The lab
+folder is out; every sha256 is as before (`ModOrganizer.ini` differs, as after every start).
+
+Read without a pass line:
+- Three rests led to a hop: 000F104C twice, 000F1050 once. Gains 461, 310 and 312 units nearer to the player. From an arrival to the
+  next ask 1.9 s in the median, 3.3 s at most. Of 8 places 6 were taken, 5 arrived and 2 failed.
+- Both men stopped after about 20 s in the fight because a gun man of their group stood near the player (fire cover, a rule of
+  version 42), so nobody hopped more than twice.
+- Reason 14: 24 rows of 2 men, the longest stretch 7.6 s. 000F1050 was held by the direction alone and free at his second verdict,
+  as item 5 of the decision wants it.
+- `tools/f13_play.py live --min 1` says PASS; version 47's short start failed there with six lines.
+- Not seen: a hop with `fHopRest` 4, the value of the play; a Round man's or a Wait man's hop; reason 12. The play reads them.
+
+About the stage: `stage.sh` stopped after the first load, because its check of the open console failed while the list made its own save
+and load. `order.sh` did the rest from there.
+
+##### The long play's commands (written by the middle lane on 2026-12-22; item 10 of "What goes in before the play, decided", as item 9 of "After the short start, decided" changes it)
+
+For the light lane, in Git Bash, from the repository's root. The names: `M="C:\Modlists\FNV Wild Card"`; `W="C:/Modlists/FNV Wild Card"`;
+`G="$W/[NoDelete] Stock New Vegas"`; `P="[NoDelete] MU Hardcore Performance Needs On"`; `X="$W/mods/[NoDelete] MU NVCombat"`;
+`B=/c/Modlists/_backup/$(date +%Y%m%d)-nvcombat-v43-needs-on`; `O=reference/wildcard/f13/long-play`. An output that differs from the one
+named here: stop and report to the middle lane. L1 and L2 were tried on a copy of the mod's folder on 2026-12-22.
+
+- L1. The game and MO2 closed: `tasklist | grep -i "falloutnv\|modorganizer"` prints nothing. Then
+  `[ -e "$B" ] || cp -rp "$X" "$B"; (cd "$B" && find . -type f -exec sha256sum {} +) | tee "$B.sha256.txt"`: eight files, `NVCombat.dll` with
+  `e48acb84c952426c...`, `NVCombat.ini` with `5a2f15eedaa9541e...`. The newest crash file:
+  `ls -t "$G/Crash Logs" | head -1; ls -t "$W/overwrite/Root/Crash Logs" | head -1; ls "$W/crashDumps" | wc -l` printed
+  `CrashLogger.2026-12-14-11-40-47.log` twice and 0 on 2026-12-22.
+- L2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --no-tweaks`: "copied" for the DLL and both tables, "kept" for the INI,
+  "modlist: +[NoDelete] MU NVCombat already"; the DLL `DDEF2EC131E27BBE`, `same`. Then
+  `python tools/nvc_ini.py --mo2 "$M" set Tactics.bMeleeHold=1 Tactics.bRange=1 Tactics.bHoldSight=1 Tactics.bHoldThrown=1 Tactics.bLog=1 Tactics.bGround=1 Tactics.bPatterns=1 Tactics.bFlankPlace=1 Tactics.bFlankShort=1 Tactics.bHighGround=1 Tactics.bByKind=1 Tactics.bHops=1 Tactics.iDebugPattern=-1 Tactics.bDebugRoles=0 Rival.bOn=1 Rival.bOnSight=1 Rival.bLog=1 Rival.iEscorts1=2 Rival.iEscorts2=3 Rival.iEscorts3=3 Sight.bPlayerLooks=1 Sight.bLog=1 F10.bLog=1 Squad.bLog=1`
+  and `sha256sum "$X/NVSE/Plugins/NVCombat.ini"` prints `f885199f68e43e0e...`. The copy's profile uses the same mod folder, so it has
+  version 48 too.
+- L3. Arca reads, then plays:
+
+  > Bu oturum senin her zamanki uzun oyunun. Kayıt (video) yok, sahnelenmiş kavga yok. Son günlerde yaptığımız bütün düşman
+  > davranışları açık: bıçaklı ve sopalı adamlar silahının önüne dümdüz koşmuyor, saklanıyor, yer değiştiriyor ya da pusuda
+  > bekliyor; tabancalı ve pompalı adamlar yandan geliyor; tüfekliler yükseğe çıkıyor; çeteler birbirinden farklı dövüşüyor;
+  > senden kaçan bir düşman yanında adamlarla geri dönebiliyor.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat ve istediğin kaydı yükle.
+  >
+  > Bir saat ya da daha uzun oyna. Çoğu gündüz ve açık havada, çetelerin olduğu yerlerde geçsin (Fiend'ler, Powder Ganger'lar,
+  > Jackal'lar, Viper'lar gibi). Kavgalarda silahın elinde olsun, çünkü bıçaklılar yalnız kendilerine dönük bir silahtan saklanıyor.
+  > Oyununa uyuyorsa NCR'nin ya da Legion'ın birileriyle çatıştığı bir yere de uğra. Konsola bir şey yazma, çünkü gerçek
+  > kavgaları görmek istiyoruz.
+  >
+  > Bir adamın kaçtığını söyleyen mesaj gelirse kavgayı bitir; oyununa uyuyorsa ertesi güne kadar uyu ya da bekle, sonra aynı
+  > bölgede dışarıda dolaşmaya devam et. Kaçan adamın dönüp dönmediğine bakıyoruz.
+  >
+  > Oyunu kapatıp yeniden başlatmak istersen, ya da oyun çökerse, yeniden başlatmadan önce bana söyle: her başlangıç günlük
+  > dosyalarının üstüne yazar, önce onları kopyalıyorum.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma; Alt-Tab yapıp bana
+  > söyle.
+
+- L4. On "bitti", and before each new start, with `<j>` 1, 2 and so on:
+  `L="$O/start<j>"; mkdir -p "$L" && cp -p "$G/NVCombat.log" "$G/NVCombat_squad.csv" "$G/NVCombat_sight.csv" "$X/NVSE/Plugins/NVCombat.ini" "$L/" && ls -l "$L"`,
+  then L1's three crash commands. For each start:
+  - `python $O/check.py "$L" | tee "$L/check.txt"`: `RESULT: PASS`;
+  - `python tools/f13_play.py "$L" | tee "$L/f13_play.txt"`: the last line `PASS`;
+  - `T=$(grep "state reset (game loaded)" "$L/NVCombat.log" | head -1 | sed -E 's/^\[ *([0-9.]+)\].*/\1/')` and
+    `python tools/f12_looks.py "$L/NVCombat.log" "$L/NVCombat_sight.csv" --squad "$L/NVCombat_squad.csv" --since $T | tee "$L/f12_out.txt"`: `F12's lines: PASS`.
+    A start played only indoors has no scaled row: the report says "not read".
+  A "NOT PASSED" of `f13_play.py` or a FAIL line without an OFF line and without a crash does not stop the play: it goes into the report.
+- L5. A crash or an OFF line, before the next start (the files first, L4):
+  - an OFF line: the key it names to 0 with `nvc_ini.py` (`Tactics.bGround`, `Tactics.bHops`, the three keys of the shooter's place, or
+    `Rival.bOnSight` for "rival: OFF for the bands"), and the play goes on. Any other OFF line ("rival: OFF (", `[Squad]`, `[Sight]`): stop
+    and report.
+  - a first crash whose crash log names NVCombat: the crash log to `$L`; stop and report, the middle lane names the key;
+  - a second one: `python tools/nvc_ini.py --mo2 "$M" set Tactics.bGround=0 Tactics.bPatterns=0 Tactics.bHops=0 Tactics.bFlankPlace=0 Tactics.bFlankShort=0 Tactics.bHighGround=0 Tactics.bByKind=0 Rival.bOnSight=0`,
+    and the logs to the heavy lane. The play goes on if Arca wants to.
+- L6. All starts together: `python tools/f13_play.py $O/start* | tee $O/f13_play.txt`. The report takes from it, without a judgement:
+  - the ground (block 6): searches and places by source, taken, arrived, failed, given up; the share of held rows with a line of sight, beside
+    version 43's first run; the held rows by goal;
+  - the patterns (block 7): gangs, men, held seconds, hops and gain, rests and hops a man, the Round men who hopped as Creep, the
+    gangs' go, the seconds to the first blow, the three classes of the run beside 9 of 41 and 33 of 41;
+  - the hold (block 5): the hidden and the ambush rows, the longest stretch, the men freed at their second verdict;
+  - the shooter's place (block 8), by kind (block 9), the far shot and the throwers (blocks 3 and 4);
+  - from every `check.txt` the "count" lines (the on-sight answers by kind); from every `f12_out.txt` the targets at 3,000 units or more,
+    those with a highest `v` above -30, and the lines on returns.
+- L7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. Bıçaklı ya da sopalı adamlar silahın üstlerindeyken gözden kayboldu mu, doğal göründü mü? (Açık alanda silaha dümdüz koşmasınlar
+  >    diye yaptık.)
+  > 2. Kavgalar birbirinden farklı mıydı: bekleyenler, bir siperden öbürüne geçerek yaklaşanlar, etrafından dolananlar oldu mu?
+  >    Pusu gibi hissettiren bir kavga oldu mu? (Her çete bir dövüş biçimi seçiyor; bunun oyunda fark edilip edilmediğini yalnız sen
+  >    görebilirsin.)
+  > 3. Bozuk görünen bir şey oldu mu: bir girip bir çıkan, olduğu yerde dikilen adamlar? (Yer değiştirme bugün eklendi, uzun oyunda ilk
+  >    kez denendi.)
+  > 4. Bulamadığın adamlar yüzünden uzayıp sıkan bir kavga oldu mu? (Saklanma süresi uzunsa kısaltabiliriz.)
+  > 5. Tabancalı, pompalı ya da alev silahlı bir adam yandan geldi mi? Tüfekliler yüksek bir yere çıktı mı? (Kısa menzilliler yandan,
+  >    uzun menzilliler yukarıdan gelsin istedik.)
+  > 6. NCR ya da Legion birileriyle çatıştıysa: Fiend'lerden farklı mı dövüştüler? (Askerler daha düzenli dövüşsün istedik.)
+  > 7. Dinamitli adamlar fazla mı geride kaldı? (Onlar da artık silahından saklanıyor.)
+  > 8. Kaçan biri geri döndü mü? Kaç kişiyle geldi, dönmemesi gereken bir gruptan mıydı? (Artık yalnız seni görünce saldıracak
+  >    gruplardan rakip çıkmalı.)
+  > 9. Sana uzaktan ateş eden biri için pusulada kırmızı işaret çıktı mı; rahat görünüyor muydu, adamı eskisinden çabuk buldun mu?
+  >    (Karakterin artık uzaktaki düşmanı daha erken fark ediyor.)
+  > 10. Olmasa daha iyi dediğin işaretler var mıydı, pusula fazla mı doldu? (Tehlike anında fark ettiğin her düşman işaretleniyor.)
+  > 11. Başka bir şey değişmiş gibi geldi mi: gizlenirken çıkan yazı, V.A.T.S., yanındaki yoldaşın davranışı? (Bu ayar onlara da
+  >     dokunuyor olabilir.)
+  > 12. Bunlardan hangileri açık kalsın: saklanma, yer değiştirme ve pusu, yandan gelme, yükseğe çıkma, gruplara göre farklar, geri dönen
+  >     rakipler, uzaktaki düşmanı fark etme? (Her birinin kendi anahtarı var, tek tek kapatabiliriz.)
+
+  Questions 6, 7 and 8 are asked only when it came up.
+- L8. The report `docs/f13-play-report.md`: per start L4's result lines, L5's events, L6's numbers, L7's answers. It goes to the heavy lane,
+  which judges each rule, sets the values and names the release. needs-on keeps version 48 and its keys until then.
+- Back to version 43, only on the middle or heavy lane's word: with the game and MO2 closed, `$B`'s files over `$X`. A save made with version
+  48 loses its rivals in version 43, and nothing else; Arca is told so first.
+
+#### After the long play, decided (2026-12-23, heavy lane, Fable 5.2; read in `docs/f13-play-report.md`, both starts' logs, squad CSVs and `f13_play.txt`, the crash log, F7's "A man with an enable parent, decided", F11's "After version 40's take, decided", F8's formula, `plugin/src/tactics_math.h` (`Step`), the put-away in `plugin/src/main.cpp` and `rival_math.h`; two counts in `reference/wildcard/f13/after-long-play/`; Arca answered four questions; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them. Distances are in units;
+70 units are about 1 m.
+
+1. Arca's answers of this session. They stand in place of L7's questions 2 to 12, which were not asked.
+   - Anything broken or changed, beside the escape and the hearing: Arca named only the escape. "bizim kaçma ve
+     encounter mekaniği sanki çalışmıyor gibi, fiend has escaped from you diyor, fiend bi köşeye gidip çömeliyor, ama
+     kaybolmuyor asla ya da gitmiyor... başka bir iç ortama girdim loading screen den geçtim 2 kez fakat döndüğümde
+     hala aynı noktada oluyor, kaçma bozuldu mu acaba? yoksa yeterince beklemedigim için mi çalışmadı". Nothing else
+     was named, so the rules below are taken as not looking broken (Claude's reading).
+   - The hiding of melee men, which the logs show as rare (item 2): "Daha sık olsun".
+   - The far enemy on the compass (F12): "Böyle kalsın".
+   - The release: "Önce onar, sonra yayınla". No release of version 48.
+
+2. The play, judged per rule. Both starts had 0 plugin faults, no OFF line, 0 rows that break the hold.
+
+   | Rule (key) | What the play shows | Verdict |
+   |---|---|---|
+   | The hold, its sight test, the throwers (`bMeleeHold`, `bHoldSight`, `bHoldThrown`) | 17 of 59 melee men of the rule were held, 11 of them longer than 5 s. Of the 11 melee Fiends after the player whose first row lies at 3,000 units or more, 5 came within 300 and 3 never within 1,000; the baseline is 9 and 21 of 41 (`start_dist.txt`). A small count, in the wanted direction. | Stays on. Too rare: item 6. |
+   | The far shot (`bRange`) | Pistol rows: 172 within `fRangeClose`, 121 up to `fRangeFire`, 29 beyond. | Stays on, values as they are. |
+   | The ground (`bGround`) | 35 searches, 50 of 51 hide places on hidden ground, 29 taken, 19 arrived, 1 failed. Hidden rows (reason 14): 34 of 5 men, the longest 7.5 s. | Stays on. It works and is seen rarely, because few men are held. |
+   | The patterns and the hop (`bPatterns`, `bHops`) | 80 gangs drawn, 3 hops (two of Creep, one of Wait; median gains 484 and 409), the gang's go 2 and 10 times in the two starts. | Stay on. Not judged in play: they act only on held men. Item 6. |
+   | The flank place (`bFlankPlace`) | A role's rows have the goal Flank in 153 of 196 and 119 of 181 (the engine's role in the seven older plays: 100 of 7,859). The engine's own flank role got a side point 22 times. | Stays on. |
+   | The short gun's flank (`bFlankShort`) | Median turn round the target 6 and 3 degrees; two roles turned 69 and 76. 19 of 30 roles ended within 1 to 10 s because the group took a strategy of the engine's; roles were drawn up to about 8,300 units out, where the one draw of the fight is spent for nothing. | Stays on, with `fFlankFar` (item 6). The end by a strategy is counted again. |
+   | High ground (`bHighGround`) | 47 searches, 47 times "no high ground with a view". | Does nothing as built. On in the next play with a count per test (item 6); 0 in the release unless that play finds places. |
+   | By kind (`bByKind`) | Fiends: 70 gangs, 18, 18, 17 and 17 against 17.5, 14, 14 and 24.5 expected, which a draw gives (chi-square 4.1 on 3 degrees). Every other kind has 4 gangs or fewer. | Stays on, the table as it is. Judged for Fiends only. |
+   | The wider rivals (`[Rival] bOnSight`, the escorts) | On sight: Fiends yes in 113 of 114, NCR no in 13 of 13. No return came, so no party of version 47 has run in the game yet. | Stays on. The return is read in the short start (item 8). |
+   | The far enemy on the compass (`[Sight] bPlayerLooks`) | F12's lines pass; Arca's word. | Stays on. F12 is closed. |
+
+   - Why the hold is rare (`far_rows.py`, `far_rows.txt`). Of the 1,042 rows of the hold's men beyond 1,800 units
+     with the player as target, 23 % are held. Free are: 35 % "the gun does not point at him" (the look is more than
+     `fMeleeView` off him), 16 % unseen (as designed: he comes nearer out of sight), 16 % fire cover (a gun man of
+     his gang stands near the target, as designed).
+   - `tools/f13_play.py` said NOT PASSED twice, and neither is a fault of a rule. 1B033327 (a wanderer with a pistol)
+     has three attack rows at 3,426 to 3,719 units, the last one 1.53 s after his first row with a new target; the
+     target before it stood at 2,537 units, so the action is the old target's. 1B03BB2F has one held row at 1,117 units, and his next verdict 0.5 s later
+     rushes; the row is one verdict old. The tool's two lines change in version 50 (item 6).
+   - The crash is not NVCombat's. Its stack runs from supNVSE (`f_Bars_BarSetBarValue`) into a script function;
+     ebx names the runtime script `nvseRuntimeScript49DIP_ProcessUDF`, and the stack also holds
+     `CPBLCCallbackSCRIPT` of `Configurable Pip-Boy Light Color.esm`. Which mod's script it is was not read. No
+     older crash log in the overwrite folder has this address or function. Nothing is done; a second one goes to
+     the list's makers with both logs.
+
+3. The escape is not broken. It did what "A man with an enable parent, decided" (2026-12-06) and version 41 say,
+   and that decision is changed here.
+   - Hex (000FF565) has the enable parent 16086754 (FPGE), so she was not put away. She ran to her home, 6,146
+     units from Arca, and hid there. 80 s later Arca stood 381 units from her. She was shot at 2,509 s, and after
+     the reload at 2,527 s she hid again, wherever Arca came back to. Waiting changes nothing: the original stays
+     for as long as the record lives. 311 of the 404 placed Fiend references have a parent, so on Fiend ground this
+     is the usual case.
+   - Her return was due from 3,728 s on and waited 170 times for "the worldspace". She got away in 00148C05,
+     "WastelandNVmini", the yard outside Vault 3, and a rival returns only in the worldspace he got away in. Ripjaw's
+     record of 2026-12-21 is bound to the same yard (F12, "The play's commands"). A return there needs a point of
+     Arca's trail 3,500 to 7,000 units away, in a walled yard.
+   - Two of start2's three escapes ended after 2 s with the man dead, 1,258 and 2,243 units from Arca. The log
+     does not say whose shot it was; Arca says his own. A man shot as he turns stays as it is.
+
+4. Decided: a man with an enable parent who got away is put away (version 49, `[Rival] bParentedAway`, 0 as built;
+   it needs `bParented` 1).
+   - How. Where `RivalSecond` sends the console line `Disable` for an original without a parent, it calls for one
+     with a parent the engine's function that the command itself calls after its parent check (0x5AA500, which
+     puts the reference on the list 0x11CAC98; the main update empties it with the real disable 0x574400). Same
+     thread, same tick, same conditions (he is in another space than the player, or beyond `fAwayFar`, or out of
+     view, and no dialogue menu is open). The disabled bit is read at the following ticks, as now.
+   - Why this is safe enough now, against 2026-12-06. The parent check is only in the command. The real disable
+     is the function the engine runs for every child when a parent is switched off, so the call is the engine's
+     own path for such a reference. A child that is disabled while its parent is enabled is the state every child
+     with the "opposite" flag has. The link is not cut, so FPGE's and TLD's switches still reach him.
+   - The hold. A new put state, `kPutHeld` (4): put away by the list and held away while the record lives (away
+     or with its party out). Each second the original is looked up. In memory, alive and not disabled: a load or
+     his parent has switched him on; one log line, and he is put away again when the conditions hold. Until then
+     version 41's rules hold for him (keeps away; found dead, the record ends with the `gone` message). More than
+     5 put-aways of one original in 600 s: the hold is given up with one line and the state is `kPutStays`.
+   - The bit not set 3 ticks after the call: `kPutStays` and version 41's rules, with the "rival FAILED" line of
+     today. So a lever that does not work leaves today's behaviour.
+   - When the record ends, nothing is done to the original. He is as the engine has him: disabled until a load or
+     his parent's next switch brings him back, like a new man at the camp. Whether a load switches him on again
+     was not traced (0x562660, 0x55F5F0); the hold covers both answers and the log says which one it is.
+   - Guards: the call only while the function's first bytes are as read, under the plugin's fault guard; three
+     faults turn the key's rule off for the session with one line. With the key at 0 everything is version 48's.
+   - The record: put state 4 in the field version 1 has. What version 48 does with such a record is read in step 1
+     and written into the README.
+   - Not chosen. `bParented` 0: no escape for three of four placed Fiends. Cutting the link (JIP LN's
+     `SetEnableParent`, if it exists): the parent's switch no longer reaches him, and the link has to be put back.
+     A move to a far place: his packages walk him home.
+   - What only the game can show: that the bit is set after the call for a child; what a load does; that nothing
+     of FPGE's breaks when its parent is switched while a child is held. The first two are read in the short
+     start, the third is not tried.
+
+5. Decided: a rival returns in the worldspace he got away in or in one of its parents (version 49, `[Rival]
+   bParentWorld`, 0 as built).
+   - `ReturnWait` passes the worldspace test when the player's worldspace is the rival's or is reached from it
+     by the worldspace record's parent, at most four steps up. A Fiend of the Vault 3 yard then also returns in the
+     Mojave. A Mojave rival does not return in a yard or a town: only parents count, not children.
+   - Step 1 reads the parent's offset in JIP LN's `TESWorldSpace` and the parent of 00148C05 in the plugins. If
+     that worldspace has no parent, this item is not built and comes back here; item 4 does not wait for it.
+
+6. Decided: the hold by sight, and three small changes (version 50).
+   - `[Tactics] bHoldSeen` (0 as built; needs `bGround` and `bPatterns`). A melee man of the rule whose gang's
+     pattern is Creep, Round or Wait is held when his target, gun drawn, has had a line of sight on him in the
+     window (`In.seen`), wherever the gun points. Reason 15, "his gang keeps to hidden ground: the target has a line
+     on him". In `Step` the rule stands after the Wait band's and before the aim's:
+     `holdSeen && pattern is Creep, Round or Wait && !(noGround >= 0 && noGround < kNoGroundWide) && (seen ||
+     (wasHeld && ground && seenInHold))`; the reason is 15 with `seen`, else 14. `kNoGroundWide` is 20 s.
+   - What follows from the rules there are. The line before it keeps a man within 1.5 × `fMeleeRush` free until
+     he is held. He gets the nearest hidden place at the next ask, hops by his pattern, and leaves the hold by a
+     rush (the target near, a hit, a comrade near the target, the gang's go), fire cover or his patience: about
+     22 to 25 s of held time for a Fiend (J 0.10 to 0.20, factor 0.9), at most 90 s for any kind (J 1, the table's
+     highest factor 1.5). So no man stays hidden longer than that.
+   - A man whom reason 15 held at his last verdict and whom no rule holds now is free at once, without the
+     `fMeleeLookAway` wait: `wasHeld && reason was 15 && !aimed` gives free, "he moves on". Without this a man
+     on open ground would crouch for 3 s after every search that found nothing.
+   - Run gangs keep the aim test, so they are the fights of today, and the patterns differ in play. On ground
+     with no hidden point nothing changes for anybody.
+   - What Arca should see: in three of four Fiend gangs the knife men drop out of sight when they have seen a
+     drawn gun, whether it points at them or not, come nearer from hidden place to hidden place, and run in
+     after about 20 s, when Arca is near, or when one of them is hit.
+   - `fFlankFar` (3,500): the short gun's flank role is drawn only when the man is within this of his target.
+     The draw waits until then; it stays one draw a man and fight.
+   - The high ground's search line names how many of the 24 points each test dropped (too low over the target,
+     too low over him, nearer than 1,500, beyond his closing distance, no view), so the next play says why nothing
+     is found.
+   - `tools/f13_play.py`: an attack row within 2 s after the man's first row with a new target is not held against
+     the far shot's line; a held row within `fMeleeRush` fails only when the man's row before it was within it too; reason
+     15 is read as a row in sight by the sight's line (i fails on a row with reason 15 and no line of sight in the
+     window); a new block prints `far_rows.py`'s count beside this play's (held 23 %, the gun not on him 35 %,
+     unseen 16 %, fire cover 16 %).
+
+7. The three small open points.
+   - The Legion's band leaves the table (Claude): its 18 bases are all Centurions, so a Legion rival would come
+     with five Centurions. It comes back when a looser guard gives it line troops. The table's tool takes the band
+     out; 20 bands.
+   - The seven bands that step 4's rule dropped stay out. Their bases carry scripts or are named by quests, and
+     that guard is what keeps the rivals away from quests.
+   - The gang's go that shows as reason 4: accepted. The men rush together in both cases, and the tool counts the
+     goes from the log.
+
+8. The order (Claude). Arca decided: no release before the repair.
+   - Version 49 (items 4, 5 and 7), then version 50 (item 6): two middle lane sessions, in this order, because
+     version 49 starts with reads that can come back here. Each ends with its unit tests; neither is tried in the
+     game alone.
+   - Then one short start in the copy, in the form of item 9 of "What goes in before the play, decided", with a
+     forced escape of a man who has an enable parent (the stage of version 41's first run) and
+     `fDebugReturnSeconds`. Pass lines: the settings line names the three new keys and "as read" for 0x5AA500;
+     one line that the original was put away by the list, with its bit read; after the list's own save and load
+     one line that says whether he was switched on again; the forced return comes with its party and no "rival
+     FAILED" line (the first return of version 47's code in the game); one held line with reason 15; the exit line
+     has 0 faults; no new crash file. A crash that one key removes: that key is 0 in the play.
+   - Then Arca's long play in needs-on with both builds and every key at 1, as "The long play's commands" with the
+     new keys. needs-on keeps version 48 and its keys until that install; the version 43 backup stays.
+   - Asked after the play, one question at a time: did the man who got away disappear; did a rival come back, with
+     how many, and where; did knife men hide more often, and did it look right or broken; did a fight drag on.
+   - The release is named after that play, by the last build kept: 0.50.0 if nothing more is built (Claude). There
+     is no 0.48.0. Nothing is committed before the publish step.
+
+9. The hearing wish (men in other rooms who did not come to a loud rifle). Nothing of ours touches it: the
+   hold's ambush reason has 34 rows in the whole play. The engine's formula gives a sound without a line of sight
+   a tenth of its weight (`fSneakSoundLosMult` 0.1; F8, "The formula"), and the list's Sweet Dynamic Detection
+   System adds detection events for shots. Decided (Claude): nothing is built for it before the release. After
+   the release, one read in the middle lane: Sweet's settings as installed, and whether the plugin's site at the
+   formula's call can raise the sound's weight for a shot without a line of sight. A build follows only if that
+   is one factor behind one key.
+
+10. Open, for after the play: the end of the plugin's flank role when the group takes a strategy; high ground, by
+    its new counts; `fEscapeLosses` and the escape's start distance, if Arca still shoots most men as they turn.
+
+11. Back to the heavy lane: with the next play's report; before that when step 1 of version 49 does not find
+    0x5AA500 as item 4 has it, when 00148C05 has no parent, or when the short start crashes in a way no key
+    removes.
+
+#### Version 49, to build: the man with a parent is put away, the parent worldspace, the Legion's band out (middle lane; from "After the long play, decided", items 4, 5 and 7)
+
+Not touched: `plugin/release/`, needs-on, the copy, `[Tactics]`, the F10 table's K lines. Nothing is installed or
+committed, the game is not started.
+
+1. Reads, before any code (notes and listings to `reference/wildcard/f13/v49/`). A read that is not as item 4 or 5
+   has it: stop that part and report to the heavy lane; the other parts go on.
+   - In the exe's image of 2026-11-25: `Cmd_Disable` (0x5C45E0) from its parent check to its return, with
+     everything it does besides the call at 0x5C47B6; 0x5AA500, its arguments and its first bytes. In xNVSE's
+     source: what its hook at 0x5C47B6 does, and whether a direct call of 0x5AA500 skips something xNVSE needs.
+   - In JIP LN's source: the parent field of `TESWorldSpace`. In the profile's plugins: the parent (WNAM) of
+     00148C05, and the worldspaces of the profile that have a parent, as a list.
+   - In `rival_math.h`: what the load does with a slot whose put state is 4 in version 48 (the check at the
+     record's read).
+2. `plugin/src/engine.h`: the function's address and bytes, the worldspace's parent offset.
+3. `plugin/src/rival_math.h`: `kPutHeld`; the slot's start state for a man with a parent (`kPutPending` with the
+   key at 1, `kPutStays` at 0); the staying original's three tests (the candidate who is a living record's
+   original, the death watch, the count) take `kPutHeld` as they take `kPutStays`; the count of put-aways for the
+   hold's limit; the record's read accepts 4; `ReturnWait` with the parents' list. Host tests for each.
+4. `plugin/src/main.cpp`: the call in the put-away block of `RivalSecond`, with its guard and fault count; the
+   hold and its lines; the got-away line says "is put away by the engine's list"; the worldspace's parents read
+   once per rival when his worldspace is set; the settings line with both keys. `plugin/src/config.h` and
+   `plugin/NVCombat.ini`: `bParentedAway` 0, `bParentWorld` 0, with their comments.
+5. The table: the Legion's band out of the source of `tools/f7_table.py`; `plugin/NVCombat_Rivals.txt` made again
+   and compared with the present one: only the Legion's lines differ. `tools/test_f7_table.py` passes.
+6. `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED; the DLL's size and SHA-256 into "Version 49, done"
+   below this section; `plugin/README.md`, "Version 49".
+
+##### Version 49, done (2026-12-23, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 49". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,740
+checks (1,332 host, 1,408 stub); the DLL is 551,936 bytes, SHA-256 starts C93C780727C2DD04. `python tools/test_f7_table.py`: ALL PASSED.
+Nothing installed or committed, the game not started; `plugin/release/` is as it was.
+- Step 1: every read is as items 4 and 5 of the decision have it (`reference/wildcard/f13/v49/reads.md`; `sites.txt` all equal).
+  0x5AA500 is cdecl with the reference and a fade flag. xNVSE's hook at the command's call only sends its event `OnDisable` and then
+  calls the same function; the direct call skips that event. JIP LN calls the function directly too.
+- 00148C05 has the parent 000DA726, the Mojave. 17 of the 33 worldspaces have a parent, none more than one step up; the two profiles
+  are the same.
+- Version 48 does not understand a record with put state 4 and reads no rival from such a save. Nothing else of the save is lost.
+- The table: 20 bands, 1,110 bases, 485 names. Beside the date in its first line only the Legion's lines differ.
+
+One place the plan did not name: the hunt called a party off when the player was not in the rival's own worldspace, so a man of the
+yard would have been withdrawn after `fLostTime` in the Mojave. The test now follows `bParentWorld` too.
+
+Readings of the middle lane's, where the text left room:
+- the count of put-aways starts anew at a load, so that loading a save again and again does not end the hold;
+- an original whom his parent has switched off before the call counts as held as well;
+- when a party is called off, the original stays held; when the returned rival gets away again, his own reference takes the record's
+  one place for an original, so the first original is no longer held and a load can bring him back while the rival lives;
+- `fTerritory` (0 as built) measures from a ground in the yard's coordinates when the rival returns in the parent; not looked at.
+
+For the short start, the lines of item 8 as the log writes them (with `bLog` 1):
+- "settings: rival (version 49): bParentedAway 1 (the engine's disable list, 0x005AA500, is as read; ...), bParentWorld 1 (...)";
+- "rival: <name>'s original <ID> is put away by the engine's list (... the bit read N tick(s) after the call ...)";
+- after the load "... is still switched off after the load" or "... is switched on again (found so after the load) ...";
+- at the exit "rival list: N put-aways by the engine's list, N times found switched on again; 0 faults".
+
+The stub test runs in three parts at the same time (`plugin/test/run_stub.ps1`) and takes 5 minutes instead of 10; every check of
+version 48 is still run.
+
+#### Version 50, to build: the hold by sight, the flank's distance, the high ground's counts (middle lane; from "After the long play, decided", item 6)
+
+Not touched: the rival code, `plugin/release/`, needs-on, the copy. Nothing is installed or committed, the game is
+not started.
+
+1. `plugin/src/tactics_math.h`: `Cfg` gets `holdSeen` and `flankFar`; reason 15 with its name, `kReasons` 16;
+   `kNoGroundWide`; the two rules of item 6 in `Step`. Host tests: a Creep man seen and not aimed at is held with
+   reason 15; the same man in a Run gang is free; with a search that found nothing less than 20 s ago he is free at
+   that verdict; hidden at his place he is held with reason 14; his patience frees him; `bHoldSeen` 0 gives version
+   48's answer in every one of these cases.
+2. `plugin/src/main.cpp`: the keys read and named in the settings line; the role's draw waits for `fFlankFar`; the
+   high ground's search line with the five counts. `plugin/src/config.h` and `plugin/NVCombat.ini`: `bHoldSeen` 0,
+   `fFlankFar` 3500.
+3. `tools/f13_play.py` and `tools/test_f13_play.py`: the four changes of item 6. On the long play's files the tool
+   then says PASS, and the new block prints the numbers of `far_rows.txt`.
+4. `plugin\build.cmd` as in version 49; "Version 50, done" below this section; `plugin/README.md`, "Version 50".
+5. The short start's commands and then the long play's, by item 8, written under this section in the form of
+   "Version 48's short start, the commands" and "The long play's commands".
+
+##### Version 50, done (2026-12-23, middle lane)
+
+Built as planned; details in `plugin/README.md`, "Version 50". `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,757
+checks (1,344 host, 1,413 stub); the DLL is 553,984 bytes, SHA-256 starts BB628A84BC5777A6. `python tools/test_f13_play.py`: PASSED.
+Nothing installed or committed, the game not started; `plugin/release/` is as it was.
+- `tools/f13_play.py` on the long play's two starts says PASS. Block 10 prints 1,042 far rows, held 23.3 %, the gun not on him 35.0 %,
+  unseen 16.0 %, fire cover 15.6 %: the numbers of `far_rows.txt`.
+
+Readings of the middle lane's, where the text left room:
+- the lines of sight are read for `bHoldSeen` also when `bHoldSight` is 0; the play has both at 1;
+- a point of the high ground's ring counts under the first test it did not pass, in the plugin's order: the height over the target,
+  the height over him, the near limit, the closing distance, the view. The line also names the points without a height, those near a
+  failed place and those not tested, so the numbers add up to 24;
+- line i of the sight's pass lines keeps its margin of one verdict (1.5 s) for rows with reason 15;
+- `fFlankFar` 3500 is in force as built wherever `bFlankShort` is 1; there is no key of its own to turn it off, 20000 does that.
+
+##### Version 50's short start, the commands (middle lane, 2026-12-23; item 8 of "After the long play, decided")
+
+In Git Bash, from the repository's root: `M="C:\Modlists\FNV Wild Card"`; `W="C:/Modlists/FNV Wild Card"`; `G="$W/[NoDelete] Stock New Vegas"`;
+`P="[NoDelete] MU Hardcore Performance"`; `L="[NoDelete] MU NVCombat v50 lab"`; `X="$W/mods/[NoDelete] MU NVCombat"`; `Y="$W/mods/$L"`;
+`O=reference/wildcard/f13/v50-short-start`. The scripts are in `$O`. They were not run against the game; `check.py` was tried on logs put
+together from version 48's start and the stub test. Arca starts and closes the game and plays nothing.
+
+- S1. The game and MO2 closed: `tasklist | grep -i "falloutnv\|modorganizer"` prints nothing. Then
+  `find "$X" -type f -exec sha256sum {} + > $O/before.sha256.txt; sha256sum "$W/profiles/$P/modlist.txt" "$W/profiles/$P Needs On/modlist.txt" "$W/ModOrganizer.ini" >> $O/before.sha256.txt`;
+  both `modlist.txt` to `$O` (`modlist.copy.before.txt`, `modlist.needs-on.before.txt`); the newest crash file:
+  `(ls -t "$G/Crash Logs" | head -1; ls -t "$W/overwrite/Root/Crash Logs" | head -1; ls "$W/crashDumps" | wc -l) | tee $O/newest-crash.txt`
+  printed `CrashLogger.2026-12-23-15-56-19.log`, `CrashLogger.2026-12-14-11-40-47.log` and 0 on 2026-12-23.
+- S2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --mod "$L" --no-tweaks`; the DLL's SHA-256 starts BB628A84BC5777A6. Then
+  `cp $O/NVCombat.lab.ini "$Y/NVSE/Plugins/NVCombat.ini"`. It is version 48's lab INI with `bHoldSeen` 1, `fFlankFar` 3500,
+  `bParentedAway` 1, `bParentWorld` 1, `fDebugReturnSeconds` 60, `fReturnDaysMin` and `fReturnDaysMax` 0, `fSpawnMin` 1500, `fSpawnMax` 4000,
+  `fClearRadius` 0.
+- S3. Arca starts the game with the copy's profile and stops at the main menu. `python $O/check.py "$G" --load`: `RESULT: PASS`.
+- S4. The stage, five parts, each only after the one before it said "ok":
+  - `bash $O/stage.sh load`: `V40a`, then the list's own save and load;
+  - `bash $O/stage.sh hold`: the coyotes and the two gun men killed, because a gun man near the character frees the knife men (fire
+    cover); the three knife men set on the character; the gun drawn and turned 90 degrees away from them. Ends at the first held
+    line with reason 15;
+  - `bash $O/stage.sh escape`: 000F104C killed, the forced escape by `escape.py`, which writes the lab folder's INI and not
+    needs-on's. It has to take 0010A72F; if it takes 000F1050 he is killed and it is asked once more. Ends when 0010A72F is put away
+    by the engine's list;
+  - `bash $O/stage.sh again`: `save V50away`, its load, and the line that says whether he was switched on again;
+  - `bash $O/stage.sh back`: 000F1050 killed, 25 s of running toward 0010A72F's home, the return with its party, 20 s more.
+  A "STOP" names what did not come: that part once more; it stops again: the logs are read before anything else is tried.
+- S5. Arca closes the game from the pause menu. `mkdir -p $O/live && cp -p "$G/NVCombat.log" "$G/NVCombat_squad.csv" "$G/NVCombat_sight.csv" "$Y/NVSE/Plugins/NVCombat.ini" $O/live/`;
+  `python $O/check.py $O/live | tee $O/check.txt`: `RESULT: PASS`; S1's crash commands print the same. Reported, not judged:
+  `python tools/f13_play.py $O/live --min 1`.
+- S6. The lab folder `$Y` out, both `modlist.txt` back where they differ, the sha256 values compared (`ModOrganizer.ini` may differ). The
+  save `V50away` stays, as `V41away` did: a lab save. The result goes below as "Version 50's short start, done".
+
+What decides what, by items 8 and 11: a crash that one key removes means that key is 0 in the play (`bHoldSeen`, `bParentedAway`,
+`bParentWorld`); a crash that no key removes, or a line of the engine's list that fails twice: to the heavy lane. "Switched on again"
+after the load is no failure: the plugin puts him away again, and the line is the answer the play needs.
+
+Readings of the middle lane's:
+- The clock of `fDebugReturnSeconds` is not saved, so after the load only the game day counts. The two day keys at 0 make him due at once
+  on the saved day. He cannot come back before the walk, because the return needs a trail and the character has not moved.
+  `fDebugReturnSeconds` stays 60: above 0 it also drops the gap between two returns.
+- The three spawn keys are those of F7's takes, so that 25 s of running is trail enough.
+- "The list's own save and load" follows only the first load of a session. The question is the same for any load, so the stage makes
+  its own save and load after the put-away.
+
+##### Version 50's short start, done (2026-12-23, middle lane; item 8 of "After the long play, decided")
+
+Passed: `check.py live` says RESULT: PASS, every line; no new crash file. Version 50 (DLL SHA-256 starts BB628A84BC5777A6) in the copy
+with the lab INI. No key has to be 0 in the play. Files: `reference/wildcard/f13/v50-short-start/` (`check.txt`, `f13_play.txt`,
+`live/` the logs). The lab folder is out, both `modlist.txt` are back, every sha256 is as before (`ModOrganizer.ini` differs, as after
+every start; the copy's profile is the one selected in it). The save `V50away` stays.
+
+What item 8 asked for, by the log's seconds:
+- The hold by sight: 5 held lines with reason 15. The stage's one is 0010A72F at 294.5 s, 3,157 units away, the gun turned away from
+  him; he then made two hops of 300 and 447 units toward the character. 3 hops in all, 0 ground and hop faults.
+- The put-away: he got away after 13.6 s (341.4 s) and was put away by the engine's list at 342.6 s, the bit read 1 tick after the call.
+- After the load of `V50away` he **was switched on again** (714.9 s, 3,601 units away) and was put away again 1.0 s later. So a load
+  brings the man back for about a second, and the plugin's hold is needed.
+- The return at 810.7 s as Dobbs, 1,517 units away, with 2 of 2 escorts; all three alive a tick after the spawn and in the fight. The
+  first return of version 47's code in the game. Not seen: a return in a parent worldspace.
+- The exit lines: 0 faults in all six; "2 put-aways by the engine's list, 1 times found switched on again".
+
+Open, for the heavy lane (no obstacle to the play): `tools/f13_play.py` says NOT PASSED with one line, "9 rows with mh 1 and a fled
+value". All nine are 0010A72F's while his escape ran (`f10` 3), with reasons 14 and 15. A man who escapes stays "held" in the record as
+long as the target sees him; before version 50 the aim's rule freed him, and the earlier logs with a `fled` value have no such row.
+He was not hindered: `FleeAfter` takes the escape before the hold, and he ran for his home from 2,903 to 3,596 units. The line is a
+pass line of version 42's first run ("The hide place"), so it was not changed here. Two ways: the tool leaves out rows with `f10` 3
+(the middle lane's advice, the build stays the tested one), or the hold's scope asks for a verdict to fight, as the shooter's role does
+(`rin.scope`), which is a new build.
+
+About the stage:
+- `stage.sh hold` got version 48's knife lines for 0010A72F before the start: he carries a rifle (000E393B) and would have freed the
+  others as a gun man near the character.
+- `load` stopped because the console stays open after a load from the main menu and pauses the game; one Right Ctrl closed it, and the
+  list's own save and load came.
+- `escape` stopped although its two lines were there: 0010A72F left by himself as the weakest man of his group when 000F104C died, before
+  the forced escape was asked for. The forced one then went to 000F1050, whom the script killed.
+
+##### The second long play's commands (written by the middle lane on 2026-12-23; item 8 of "After the long play, decided")
+
+For the light lane, after "Version 50's short start, done", in Git Bash, from the repository's root. A key that the short start turned
+off is 0 in L2, and its line in `check.py` then says FAIL: the middle lane changes both first. The names: `M="C:\Modlists\FNV Wild Card"`;
+`W="C:/Modlists/FNV Wild Card"`; `G="$W/[NoDelete] Stock New Vegas"`; `P="[NoDelete] MU Hardcore Performance Needs On"`;
+`X="$W/mods/[NoDelete] MU NVCombat"`; `B=/c/Modlists/_backup/$(date +%Y%m%d)-nvcombat-v48-needs-on`; `O=reference/wildcard/f13/long-play-2`;
+`C=reference/wildcard/f13/v50-short-start/check.py`. An output that differs from the one named here: stop and report to the middle lane.
+L2's `nvc_ini.py` line was tried on a copy of the INI on 2026-12-23.
+
+- L1. The game and MO2 closed: `tasklist | grep -i "falloutnv\|modorganizer"` prints nothing. Then
+  `[ -e "$B" ] || cp -rp "$X" "$B"; (cd "$B" && find . -type f -exec sha256sum {} +) | tee "$B.sha256.txt"`: eight files, `NVCombat.dll` with
+  `ddef2ec131e27bbe...`, `NVCombat.ini` with `f885199f68e43e0e...`. The newest crash file:
+  `ls -t "$G/Crash Logs" | head -1; ls -t "$W/overwrite/Root/Crash Logs" | head -1; ls "$W/crashDumps" | wc -l` prints what the short start's
+  S5 printed.
+- L2. `python plugin/install_mo2.py --mo2 "$M" --profile "$P" --no-tweaks`: "copied" for the DLL and both tables, "kept" for the INI,
+  "modlist: +[NoDelete] MU NVCombat already"; the DLL `BB628A84BC5777A6`, `same`. Then
+  `python tools/nvc_ini.py --mo2 "$M" set Tactics.bHoldSeen=1 Tactics.fFlankFar=3500 Rival.bParented=1 Rival.bParentedAway=1 Rival.bParentWorld=1 Tactics.bMeleeHold=1 Tactics.bRange=1 Tactics.bHoldSight=1 Tactics.bHoldThrown=1 Tactics.bLog=1 Tactics.bGround=1 Tactics.bPatterns=1 Tactics.bFlankPlace=1 Tactics.bFlankShort=1 Tactics.bHighGround=1 Tactics.bByKind=1 Tactics.bHops=1 Tactics.iDebugPattern=-1 Tactics.bDebugRoles=0 Rival.bOn=1 Rival.bOnSight=1 Rival.bLog=1 Rival.iDebugMake=0 Rival.fDebugReturnSeconds=0 Sight.bPlayerLooks=1 Sight.bLog=1 F10.bLog=1 Squad.bLog=1`
+  and `sha256sum "$X/NVSE/Plugins/NVCombat.ini"` prints `2ee45843be533a95...`. The copy's profile uses the same mod folder, so it has
+  version 50 too.
+- L3. Arca reads, then plays:
+
+  > Bu oturum yine senin her zamanki uzun oyunun. Kayıt (video) yok, sahnelenmiş kavga yok. Geçen uzun oyundan sonra üç şey
+  > değişti:
+  >
+  > - Bıçaklı ve sopalı adamların çoğu, elinde silah varken seni gördükleri anda saklanmaya başlıyor; silahını onlara çevirmen
+  >   gerekmiyor. Siperden sipere yaklaşıp sonunda üstüne koşuyorlar. Çevrede saklanacak yer yoksa eskisi gibi davranıyorlar.
+  > - "Kaçtı" mesajı gelen adam artık yerinde beklemiyor, gözden kaybolunca haritadan kalkıyor.
+  > - Vault 3'ün önü gibi ayrı bir bölgede kaçan adam, geniş haritada da karşına çıkabiliyor.
+  >
+  > MO2'yi her zamanki gibi aç; profil kutusunda Needs On profili seçili olsun. Oyunu MO2'den başlat ve istediğin kaydı yükle.
+  >
+  > Bir saat ya da daha uzun oyna. Çoğu gündüz ve açık havada, çetelerin olduğu yerlerde geçsin (Fiend'ler, Powder Ganger'lar,
+  > Jackal'lar, Viper'lar gibi). Kavgalarda silahın elinde olsun, çünkü bıçaklılar yalnız eldeki bir silahtan saklanıyor. Konsola bir
+  > şey yazma.
+  >
+  > Bir adamın kaçtığını söyleyen mesaj gelirse kavgayı bitir. Oyununa uyuyorsa adamın kaçtığı yere bir bak, hâlâ orada mı; sonra
+  > ertesi güne kadar uyu ya da bekle ve aynı bölgede dışarıda dolaşmaya devam et. Dönmesi üç oyun gününü bulabilir.
+  >
+  > Oyunu kapatıp yeniden başlatmak istersen, ya da oyun çökerse, yeniden başlatmadan önce bana söyle: her başlangıç günlük
+  > dosyalarının üstüne yazar, önce onları kopyalıyorum.
+  >
+  > Bitince oyundan duraklatma menüsünden çık ve bana "bitti" de. Bir yükleme ekranı bitmezse oyunu kapatma; Alt-Tab yapıp bana
+  > söyle.
+
+- L4. On "bitti", and before each new start, with `<j>` 1, 2 and so on:
+  `D="$O/start<j>"; mkdir -p "$D" && cp -p "$G/NVCombat.log" "$G/NVCombat_squad.csv" "$G/NVCombat_sight.csv" "$X/NVSE/Plugins/NVCombat.ini" "$D/" && ls -l "$D"`,
+  then L1's three crash commands. For each start:
+  - `python $C "$D" --play | tee "$D/check.txt"`: `RESULT: PASS`. A start that crashed has no exit lines, and those five FAIL;
+  - `python tools/f13_play.py "$D" | tee "$D/f13_play.txt"`: the last line `PASS`. The one line "NOT PASSED: ... rows with mh 1 and a fled
+    value" is expected when a knife man escaped ("Version 50's short start, done"): it goes into the report and is no reason to stop.
+  A FAIL line without an OFF line and without a crash does not stop the play: it goes into the report.
+- L5. A crash or an OFF line, before the next start (the files first, L4):
+  - an OFF line: the key it names to 0 with `nvc_ini.py` (`Tactics.bGround`, `Tactics.bHops`, the three keys of the shooter's place,
+    `Rival.bOnSight` for "rival: OFF for the bands", `Rival.bParentedAway` after the third "RIVAL LIST FAULT"), and the play goes on. Any
+    other OFF line ("rival: OFF (", `[Squad]`, `[Sight]`): stop and report;
+  - a "rival FAILED" line: the play goes on; the line goes into the report;
+  - a first crash whose crash log names NVCombat: the crash log to `$D`; stop and report, the middle lane names the key;
+  - a second one: `python tools/nvc_ini.py --mo2 "$M" set Tactics.bHoldSeen=0 Rival.bParentedAway=0 Rival.bParentWorld=0`, and the logs to
+    the heavy lane. The play goes on if Arca wants to.
+- L6. All starts together: `python tools/f13_play.py $O/start* | tee $O/f13_play.txt`. The report takes from it, without a judgement:
+  - the far rows (block 10) beside version 48's play: held 23 %, the gun not on him 35 %, unseen 16 %, fire cover 16 %;
+  - the hold (blocks 2 and 5), the ground (6) and the patterns (7): the seconds held, the reasons of the rushes, the share of held rows
+    with a line of sight, the hops, the seconds to the first blow, the three classes of the run beside 9 of 41 and 33 of 41;
+  - the shooter's place (block 8) with the high ground's points by test;
+  - from every `check.txt` the "count" and "read" lines: who got away, who was put away, who was switched on again after a load, who
+    came back, with how many and in which worldspace.
+- L7. Arca is asked, one question at a time, each answer written down in Arca's words:
+
+  > 1. "Kaçtı" mesajı gelen adam gerçekten ortadan kayboldu mu? Kaçtığı yere baktıysan orada duran biri var mıydı? (Geçen sefer kaçan
+  >    adam yerinde kalıyordu.)
+  > 2. Kaçan biri geri döndü mü? Kaç kişiyle geldi, nerede karşına çıktı? (Vault 3'ün önünde kaçanlar geçen sefer hiç dönemiyordu.)
+  > 3. Bıçaklı ve sopalı adamlar geçen seferkinden daha sık saklandı mı? Doğal mı göründü, bozuk mu: olduğu yerde dikilen, bir girip
+  >    bir çıkan oldu mu? (Artık silahını onlara çevirmesen de saklanıyorlar.)
+  > 4. Saklananlar yüzünden uzayıp sıkan bir kavga oldu mu? (Olduysa saklanma süresini kısaltabiliriz.)
+
+  Questions 1 and 2 are asked only when someone got away.
+- L8. The report `docs/f13-play-report-2.md`: per start L4's result lines, L5's events, L6's numbers, L7's answers. It goes to the heavy
+  lane, which sets the values and names the release. needs-on keeps version 50 and its keys until then.
+- Back to version 48, only on the middle or heavy lane's word: with the game and MO2 closed, `$B`'s files over `$X`. **A save made while
+  a man who got away is held away loses all its rivals in version 48, and nothing else.** After this play most saves with a rival
+  will be such saves; Arca is told so first. The version 43 backup stays as well.
+
+#### After the second long play, decided (2026-12-24, heavy lane, Fable 5.2; read in `docs/f13-play-report-2.md`, the play's log, squad CSV, `check.txt` and `f13_play.txt`, `tools/f13_play.py`, the hold's cost calls and the flight place's call in `plugin/src/main.cpp`, the source INI, release 0.41.0's and the play's, the times of the game's `falloutnv_error.log` and of the profile's saves; Arca answered two questions; nothing built; the game not started)
+
+Lines marked (Claude) are choices without Arca's word or a test; Arca's word overrules them. Distances are in units;
+70 units are about 1 m.
+
+1. Arca's answers of this session.
+   - How the game was closed: "Açık bıraktım". Arca left the game open and did not quit by the pause menu, so no exit
+     message could come. The files agree: the sight formula has no call from 02:15:50 on while the clock lines go on
+     until 02:21:30 (in the interior 0013E5D2, entered at 02:15:33; this fits a menu left open); the game's
+     `falloutnv_error.log` was written until 05:19:33 and ends in the middle of a line; the PC went off at 06:14. No hang
+     and no crash. The report's "Arca left by the pause menu" is wrong.
+   - The five FAIL lines of `check.py --play` are closed by this. Only the exit lines' totals are lost. A fault writes
+     its own line when it happens (`SquadFault`, read), and `check.txt` has PASS for "no fault, OFF, FAILED or NOT as
+     read line" over the whole log.
+   - The release, in Arca's words: "son versiyon güzel bence şimdilik bişeye dokunmayalım, sadece nexus ve github
+     sayfalarını güncelleyelim, çünkü oradaki versiyonlarda bence kaçamıyor çömelip kalıyor npc'ler ... güncelleyeceğiz
+     şuan çalışan halle". Decided by Arca: nothing more is built, and version 50 is published as it runs.
+   - Asked about the man who got away at 01:57 (item 2), Arca told of Hex: the crouching man of the first long play,
+     and in this play "dışarıda gezerken geldi kaçan rakip yanında 2 tane adamla". Whether Arca looked for the man of
+     01:57 is not known. It is not asked again.
+
+2. What the report has wrong or lacks, read in the rows.
+   - A man did get away. FF00249E, a Fiend with a gun, started his escape at 18,901.0 s, 2,709 units from Arca, had the
+     goal Flee after 1.0 s and got away at 18,917.7 s (01:57:33), out of view at 3,530 units. He is the rival Itch, due
+     on day 37.62 (the day was 35.46). He has no enable parent, so 0.41.0's path put him away: `Disable`, the bit read
+     one tick later, `MarkForDelete`. The 13 saves after it carry one rival. `check.txt`'s "men who got away: 1" counts
+     this line; Hex's return writes no line of that form. The report's "No new escape is seen" is wrong, and L7's
+     question 1 had a subject. What stays untried in play is narrower: the put-away of a man with an enable parent by
+     the engine's list (0 such men in this play).
+   - Three escapes started. 1B0028E3, a Jackal with a knife (4,294.0 s, 3,682 units): no Flee goal, the goal Guard as
+     before the start, 1,430 units from Arca at his nearest, dead after 5.0 s. FF00249E: above. 1B022F75, a Viper
+     (19,720.2 s, 1,700 units): dead after 1.6 s. With the first long play: 3 of 7 escapes got away, and 4 ended with
+     the man dead within 5 s of the start.
+   - "15 rows with mh 1 and a fled value" is not the short start's line. All 15 are the wanderer 00162207's. His verdict
+     was give way on the odds (`f10` 1) against Fiends 2,700 and 6,300 units off; he had the goal Flee and was held by
+     reason 15 for 3.0 and 5.0 s. The short start's rows had `f10` 3. Leaving out rows with `f10` 3, as the handoff
+     proposed, would have left the line failing.
+   - The short start's case is in this play too, and the line does not see it: 9 rows of 1B0028E3 with `mh` 1 and `f10`
+     3. They have no `fled` value, because he never had the goal Flee.
+   - The numbers FF00249E, FF00249F and FF0024A0 name Hex's party at 313 s (dead by 356 s) and three other Fiends first
+     seen at 18,876 s, after the loads at 3,517 and 14,163 s. Itch is the later FF00249E (base 000F1C2B), not Hex. Why
+     the game gave the numbers again was not read.
+
+3. The hold's pass line, decided as the middle lane proposed. A row whose `tdist` is from 0 to `fMeleeRush` is left out
+   of "KillTarget with Move, AttackMelee or AttackGrenade while held". Within `fMeleeRush` the cost calls give the
+   engine's cost whatever the record says (`HeldFar`; item 3 of "The first build, designed": no blow in reach is ever
+   refused), and the state follows at the next verdict. 000F9CE7's row is 1,173 units from his target, 0.15 s before
+   "held -> rush". The line on a man who stays held with the target near stands as it is. The plugin is not changed.
+
+4. The line on held men who flee, decided: the tool, and no build.
+   - What the line guards (item 4 of "The first build, designed"): a held man who hides at the hold's place must not
+     count as a man who fled, and no rally may start for him. Both read the goal Flee.
+   - The new line, in place of "no held row has a `fled` value": no row has `mh` 1, `f10` 0 and the goal Flee (2) when
+     the man's row before it had all three too. One such row alone is one verdict old, as in the line on the target
+     within `fMeleeRush`.
+   - Why not `fled`: it is the age since the plugin last saw the man with the goal Flee and is kept for the session, so
+     the old line also fails on a man who fled an hour ago and is held now. Why `f10` 0: with give way (1) or an
+     escape (3) the flight is F10's order and not the hold's doing.
+   - Reported and not judged, one line: the held rows whose `f10` is not 0, by its value (this play: 15 with give way,
+     9 with an escape).
+   - That a man who flees is called held does him no harm that the logs show. The hold acts in two places. Its cost
+     calls refuse a blow, which a man who flees does not ask for. Its place is given only at the type 10 ask and never
+     during an escape (`FleePlaceAt`): the wanderer asked with type 12, before each of his two holds, and got the
+     engine's place, and the short start's man ran from 2,903 to 3,596 units and got away. All 60 hide places of this
+     play went to men whose verdict was to fight. What it costs: the log says "held" of a man who runs, and his seconds
+     count as held (the wanderer's 8 s of this play's 266).
+   - Not shown either way: whether 1B0028E3's missing Flee goal has to do with the hold. He had the goal Guard before
+     the hold and before the escape, and kept it. Escapes without a Flee goal are known since version 40.
+   - Not chosen now: the hold's scope asks for the verdict to fight (`tin.scope && r.verdict == 0`, as the shooter's
+     role has it). It is the right record and one line of code. It is also a new build that would be released without
+     having been played, and Arca decided that nothing is built. It is the first item of the next build (item 8).
+
+5. The play, judged per rule. No OFF line, no fault line, no "rival FAILED" line, no new crash file. Version 48's long
+   play is in brackets.
+
+   | Rule (key) | What the play shows | Verdict, and the release's value |
+   |---|---|---|
+   | The hold, its sight test, the throwers, the hold by sight (`bMeleeHold`, `bHoldSight`, `bHoldThrown`, `bHoldSeen`) | 23 of 32 melee men of the rule were held (17 of 59). Of the far rows 34.4 % are held (23.3 %), 16.5 % by reason 15; 26.1 % are free because the patience is over (1.9 %): a gang man hides for about 22 to 28 s and then comes. Melee Fiends after Arca: 7 of 14 have their last row at their nearest point (33 of 41 in the baseline), 12 are at full health in it (33 of 41), 3 came within 300 units (9 of 41). Arca: "En azından açıktan koşa koşa üzerime gelmediler, bir kaç kez sneak up yapabildi hatta başarıyla bir kaç melee silahlı npc"; "Hayır, sıkan uzun bir kavga olmadı". | Stay on. 1, 1, 1, 1; `fMeleeHoldTime` 40 and every other value as built. |
+   | The far shot (`bRange`) | Pistol rows: 63 within `fRangeClose`, 81 up to `fRangeFire`, 6 beyond; no row fails the line. | Stays on. 1, values as built. |
+   | The ground (`bGround`) | 39 searches; 60 hide places, 47 on hidden ground and 13 where he stands; 24 taken, 20 arrived, 4 failed, 0 given up. Hidden rows: 106 of 6 men, the longest 15.1 s (34 of 5 men, 7.5 s). | Stays on. 1. |
+   | The patterns and the hops (`bPatterns`, `bHops`) | 32 gangs drawn, the gang's go 4 times; 5 hops in 6 searches, median gain 450 units; the first blow comes 55 s (Run, 1 man) and 40 s (Creep, 3 men) after the first held row. | Stay on. 1, 1. |
+   | The flank place (`bFlankPlace`) | The engine's flank role got a side point 18 times and nothing 8 times; 74 of 90 rows with a role have the goal Flank. | Stays on. 1. |
+   | The short gun's flank (`bFlankShort`, `fFlankFar`) | 8 roles given, 21 not drawn. Turn round the target: median 1 degree, most 6 (6 roles). Of 7 ends 4 are "he holds another weapon" and 1 is the group's strategy (19 of 30 in version 48's play). | Stays on: no fault, and no effect seen in this play (item 8). 1, 3500. |
+   | High ground (`bHighGround`) | 17 searches of 408 points: 404 too low over the target, 3 too low over him, 1 beyond his closing distance; none came to the view test. With version 48's play: 64 searches, no high ground found. | 0 in the release, as decided on 2026-12-23. needs-on keeps 1 (item 7). |
+   | By kind (`bByKind`) | Fiends, 14 gangs: Run 4, Creep 3, Round 1, Wait 6 (3.5, 2.8, 2.8 and 4.9 expected). No other kind has more than 4 gangs. | Stays on. 1, the table as it is. |
+   | The wider rivals (`[Rival] bOnSight`, the escorts) | On sight yes: Fiends 40, thugs 5, Jackals 5, Powder Gangers 4, Vipers 3; no: caravan guards 2, Kings 2, mercenaries 2, wanderers 3. Hex returned with 2 of 2 escorts 3,703 units from Arca and was dead 39 s later, her escorts 4 s after her. Arca: "2 kişi vardı yanında, doğaldı". | Stays on. 1; escorts 2, 3, 3 and a faction's band 4, 5, 5, as played. |
+   | The return in a parent worldspace (`[Rival] bParentWorld`) | Hex got away in the Vault 3 yard and returned in the Mojave: the first such return in the game. | Stays on. 1. |
+   | The man with an enable parent (`[Rival] bParentedAway`) | Not met in this play. In the short start of 2026-12-23: put away by the engine's list, switched on again by a load and put away 1.0 s later, 0 faults. | 1 (Claude; below). |
+   | The far enemy on the compass (`[Sight] bPlayerLooks`) | Closed on 2026-12-23. | 1. |
+
+   - `bParentedAway` is 1 in the release (Claude). For it: this is the repair Arca asked for before any release, and
+     Arca's reason for this release is the crouching man of the published versions; 311 of the 404 placed Fiend
+     references have a parent. Against it: one lab start is all the game has shown, and what a switch of FPGE's parent
+     does to a held child was not tried. The guards are item 4's of "After the long play, decided" (the function's
+     bytes as read, the fault guard, three faults turn the rule off, more than five put-aways in 600 s end the hold),
+     the men are gang men of the bands' table, and the key at 0 gives 0.41.0's rule. The README says what was tried and
+     what was not.
+   - The hold has no hand on a man whom the engine moves under the goals Guard and ActivateCombatItem: it refuses
+     blows, and these goals walk him. Of the 493 pairs of held rows one after the other, 17 with Guard (two Jackals,
+     4,914 units nearer in sum) and 34 with ActivateCombatItem (3,783 units; 1B022F94 came 3,238 units nearer in one
+     stretch) close on the target. Known for ActivateCombatItem since version 43, new for Guard. Not built; it goes into
+     the README's limits.
+
+6. The release: 0.50.0, tag `v0.50.0`. It is plugin version 50 as played, the DLL of 553,984 bytes whose SHA-256 starts
+   BB628A84BC5777A6. The DLL is not built again: the zip's is byte-equal to needs-on's. There is no 0.42.0 to 0.49.0.
+   - The release INI (`plugin/release/NVCombat.ini`, by decision 3 of `docs/release-plan.md`) has the play's values
+     (`reference/wildcard/f13/long-play-2/start1/NVCombat.ini`) with two differences: every `bLog` is 0, as in 0.41.0,
+     and `[Tactics] bHighGround` is 0.
+   - Against 0.41.0's INI it then differs in this and in nothing else: `[Rival] iEscorts1` 2 and `iEscorts2` 3 (1 and
+     2); `[Sight] bPlayerLooks` 1 (0); new, `[Rival] bOnSight`, `bParentedAway` and `bParentWorld` 1 and
+     `iEscortsFaction1` to `3` 4, 5, 5; new, the section `[Tactics]`: the eleven keys of item 5 at 1, `bHighGround` 0,
+     `fFlankFar` 3500, `bLog` 0, `iDebugPattern` -1, `bDebugRoles` 0, every other value as built.
+   - `tools/release_ini_check.py` takes `bHighGround` as the one allowed difference from needs-on's INI beside the logs.
+   - What the texts say, in plain words (the middle lane writes them). For the player: knife men hide from a drawn gun
+     and come from hidden place to hidden place; a short gun closes in before it fires; a man who got away leaves the
+     map also when the game ties him to a switch; a rival of a walled yard returns in the Mojave; rivals come with 2 or
+     3 men, a faction's band with 4 or 5; only a man who attacks on sight becomes a rival; the far enemy on the
+     compass. The limits: item 5's last line; ground without a hidden place changes nothing; high ground is off and
+     why. `bParentedAway`: tried in one lab start, and the key that turns it off. Going back to 0.41.0: what it does
+     with a save in which a man with a parent is held away is read in `git show v0.41.0:plugin/src/rival_math.h`
+     first; "Version 49, done" has the answer for version 48 only.
+
+7. needs-on keeps version 50 and its INI as they are, the logs on and `bHighGround` 1 (Arca: nothing is touched). The
+   backups of versions 43 and 48 stay until the release is out. From now on Arca's ordinary play is the test. One line
+   is looked for whenever its log is read for another reason: "is put away by the engine's list".
+
+8. Open, not built now. For the next build, whenever one is made for a reason of Arca's, in this order:
+   - a. The hold's scope asks for the verdict to fight (item 4).
+   - b. Guard and ActivateCombatItem under the hold (item 5): first a read of which action moves the man under each.
+   - c. High ground. By the counts the height over the target is what fails (`fHighMin` 150). One log line with the
+     ring points' heights over the target decides between a lower value and taking the rule out.
+   - d. The short gun's flank: if the next play that is read shows a turn of a few degrees again, the role's end by
+     another weapon in hand is read.
+   - e. Escapes that end with the man dead within 5 s of the start: 4 of 7 in two plays. `fEscapeLosses` and the start
+     distance stay; Arca's complaint was the crouching man.
+   - f. The hearing wish: the read of item 9 of "After the long play, decided", after the release.
+   - Closed: the end of the plugin's flank role by a strategy of the group's (1 of 7 ends).
+
+9. The order. No step needs a game start. The steps are "The two pass lines, to change" below and `docs/publish-order.md`, E.
+   - Middle lane, one session: the tool's two lines and their test; then the release INI, the texts and the trial zip.
+   - Arca's yes on the zip's file list and the texts.
+   - Light lane: the commit of everything pending since `ec48574`, the push, the tag, the GitHub Release, the Nexus form.
+
+10. Back to the heavy lane: when the release INI differs from 0.41.0's in a key that item 6 does not name; when one of
+    the two new lines says NOT PASSED on a kept file that the steps below expect to pass; when v0.41.0's read of a held
+    record is not version 48's and the sentence on going back cannot be written from the code.
+
+#### The two pass lines, to change (middle lane; from "After the second long play, decided", items 3 and 4)
+
+Not touched: `plugin/src`, the DLL, needs-on, the copy, `plugin/release/` (that is `docs/publish-order.md`, E). Nothing
+is installed or committed, the game is not started.
+
+1. `tools/f13_play.py`, `broken_holds`: a row whose `tdist` is from 0 to the start's `fMeleeRush` (`limits(log)`, as the
+   far shot's block reads it) is left out. A row with `tdist` -1 is judged as before.
+2. `tools/f13_play.py`, the far shot's block: `fled_held` goes. In its place, per man and row by row as `near_held` is
+   counted: a row with `mh` 1, `f10` 0 and `goal` 2 counts when his row before it had all three. The message: "N rows
+   with mh 1, the verdict to fight and the goal Flee, two in a row". One more printed line, no pass line: the held rows
+   whose `f10` is not 0, by its value. The docstring's two lines follow items 3 and 4.
+3. `tools/test_f13_play.py`, on made-up rows: held with KillTarget and Move at 1,100 units and `fMeleeRush` 1,200
+   passes, at 1,300 fails; held, `f10` 0, goal Flee in two rows one after the other fails, in one row alone passes;
+   held, `f10` 1 or 3, goal Flee in five rows passes and is in the printed line; held, `f10` 0, `fled` 500, goal
+   HideFromTarget passes.
+4. Checks. `python tools/test_f13_play.py`: 0 failed. `python tools/f13_play.py reference/wildcard/f13/long-play-2/start1`:
+   the last line PASS, "0 rows that break the hold", the printed line with 15 rows of give way and 9 of an escape. On
+   `reference/wildcard/f13/v50-short-start/live --min 1`: PASS, with 0010A72F's ten rows in the printed line (nine until 2026-12-24;
+   the tenth is the escape's first row, before his Flee goal; Arca accepted it). On the
+   first long play's two starts and on `v48-short-start/live --min 1`: PASS as before. Any other answer: stop, and the
+   rows go to the heavy lane.
+5. `reference/wildcard/f13/long-play-2/f13_play.txt` and `start1/f13_play.txt` are written again by step 4's command, as
+   L4 and L6 wrote them.
 
 ## L1. Far objects that vanish and come back when the camera turns
 

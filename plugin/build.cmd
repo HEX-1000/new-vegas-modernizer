@@ -29,7 +29,7 @@ if errorlevel 1 exit /b 1
 dumpbin /nologo /headers build\NVCombat.dll | findstr /c:"machine (" /c:"DLL"
 dumpbin /nologo /exports build\NVCombat.dll | findstr /c:"NVSEPlugin_"
 
-echo == stub test (the DLL in a fake game image; about 3 minutes)
+echo == stub test (the DLL in a fake game image; about 5 minutes)
 if not exist build\stub mkdir build\stub
 rem Since version 30 the test is two files: test_stub_body.dll holds the test (test\test_stub.cpp), and
 rem test_stub.exe (test\test_stub_host.cpp) holds only the fake image, linked at the game's base. Until version 29
@@ -43,8 +43,10 @@ cl /nologo /O1 /MD /EHsc /W3 /Fo"build\\" /Fe"build\stub\test_stub.exe" test\tes
 if errorlevel 1 exit /b 1
 rem /high since version 20: the test paces its frames by the clock, and another process that takes the CPU for
 rem a tenth of a second fails a check that catches a value on its way (four runs on 2026-11-30, each with other
-rem old camera checks failed, 1 to 4 of them). start /wait hands the test's exit code on.
-start "" /b /wait /high build\stub\test_stub.exe
+rem old camera checks failed, 1 to 4 of them).
+rem Since version 49 the test runs in three parts at the same time, each a process of its own at high priority
+rem (test\run_stub.ps1): one process took over 10 minutes. build\stub\test_stub.exe on its own still runs all of it.
+powershell -NoProfile -ExecutionPolicy Bypass -File test\run_stub.ps1 -Build build
 if not "%errorlevel%"=="0" exit /b 1
 
 echo == dist

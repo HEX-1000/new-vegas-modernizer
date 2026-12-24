@@ -25,41 +25,41 @@ K	nightkin	full	0.4	0.45	0.3
 K	alien	full	0.6	0.7	0.35
 K	critter	full	0.2	3	0.5
 K	creature_default	full	0.3	0.7	0.3
-K	ncr_ranger	full	0.85	0.45	0.4
-K	ncr_recon	full	0.8	0.55	0.4
-K	ncr_heavy	full	0.6	0.45	0.3
-K	ncr_trooper	full	0.55	0.65	0.35
-K	ncr_rear	full	0.5	0.9	0.4
-K	legion_recruit	full	0.4	0.45	0.3
-K	legion_line	full	0.65	0.3	0.3
-K	legion_elite	full	0.8	0.2	0.3
-K	legion_scout	full	0.75	0.7	0.4
-K	bos_paladin	full	0.75	0.4	0.35
-K	bos_knight	full	0.65	0.55	0.35
+K	ncr_ranger	full	0.85	0.45	0.4	5	25	35	35	0.8	0.9	1.5
+K	ncr_recon	full	0.8	0.55	0.4	5	30	35	30	0.8	0.9	1.4
+K	ncr_heavy	full	0.6	0.45	0.3	10	45	30	15	0.3	0.3	1.2
+K	ncr_trooper	full	0.55	0.65	0.35	10	40	35	15	0.6	0.6	1.2
+K	ncr_rear	full	0.5	0.9	0.4	25	35	25	15	0.4	0.4	1
+K	legion_recruit	full	0.4	0.45	0.3	25	35	30	10	0.6	0.3	1
+K	legion_line	full	0.65	0.3	0.3	10	40	40	10	0.7	0.4	1.2
+K	legion_elite	full	0.8	0.2	0.3	5	35	45	15	0.8	0.5	1.3
+K	legion_scout	full	0.75	0.7	0.4	5	30	30	35	0.8	0.8	1.4
+K	bos_paladin	full	0.75	0.4	0.35	10	45	35	10	0.6	0.4	1.2
+K	bos_knight	full	0.65	0.55	0.35	10	45	35	10	0.6	0.4	1.2
 K	bos_scribe	full	0.55	1.2	0.45
-K	enclave_remnant	full	0.85	0.35	0.35
-K	great_khan	full	0.4	0.55	0.3
-K	powder_ganger	full	0.35	0.85	0.35
-K	fiend	full	0.2	0.45	0.2
-K	jackal	full	0.25	0.9	0.35
-K	viper	full	0.3	0.75	0.35
-K	raider	full	0.3	0.8	0.35
-K	crazed_addict	full	0.1	0.4	0.2
+K	enclave_remnant	full	0.85	0.35	0.35	5	40	40	15	0.8	0.6	1.3
+K	great_khan	full	0.4	0.55	0.3	15	30	35	20	0.6	0.5	1.1
+K	powder_ganger	full	0.35	0.85	0.35	30	25	25	20	0.4	0.3	1
+K	fiend	full	0.2	0.45	0.2	25	20	20	35	0.5	0.2	0.9
+K	jackal	full	0.25	0.9	0.35	25	20	20	35	0.4	0.3	1
+K	viper	full	0.3	0.75	0.35	25	25	20	30	0.5	0.3	1
+K	raider	full	0.3	0.8	0.35	30	25	20	25	0.4	0.3	1
+K	crazed_addict	full	0.1	0.4	0.2	60	15	10	15	0.2	0.1	0.6
 K	kings	full	0.45	0.75	0.35
-K	freeside_thug	full	0.3	1	0.4
+K	freeside_thug	full	0.3	1	0.4	45	20	25	10	0.3	0.1	0.8
 K	omerta	full	0.45	0.75	0.35
 K	chairmen	full	0.5	0.8	0.35
 K	van_graff	full	0.5	0.6	0.35
-K	security	full	0.5	0.75	0.4
-K	caravan_guard	full	0.55	0.75	0.35
-K	mercenary	full	0.55	0.65	0.35
+K	security	full	0.5	0.75	0.4	15	35	30	20	0.6	0.5	1.1
+K	caravan_guard	full	0.55	0.75	0.35	15	35	30	20	0.6	0.5	1.1
+K	mercenary	full	0.55	0.65	0.35	15	35	30	20	0.6	0.5	1.1
 K	boomer	full	0.5	0.5	0.35
-K	white_legs	full	0.3	0.5	0.3
-K	dead_horses	full	0.45	0.4	0.3
-K	sorrows	full	0.5	0.9	0.4
-K	marked_men	full	0.6	0.35	0.3
-K	deserter	full	0.5	0.75	0.35
-K	slaver	full	0.4	0.8	0.35
+K	white_legs	full	0.3	0.5	0.3	20	30	30	20	0.6	0.5	1
+K	dead_horses	full	0.45	0.4	0.3	10	30	25	35	0.6	0.7	1.2
+K	sorrows	full	0.5	0.9	0.4	10	30	25	35	0.6	0.7	1.2
+K	marked_men	full	0.6	0.35	0.3	20	35	35	10	0.7	0.5	1.1
+K	deserter	full	0.5	0.75	0.35	15	35	30	20	0.6	0.5	1.1
+K	slaver	full	0.4	0.8	0.35	25	25	30	20	0.5	0.4	1
 K	wanderer	full	0.45	1.1	0.4
 K	civilian	full	0.3	1.6	0.5
 K	npc_default	full	0.4	0.9	0.4

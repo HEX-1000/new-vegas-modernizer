@@ -1,0 +1,32 @@
+; By kind (docs/feature-plan.md, F13, "What goes in before the play, decided", item 7): the values of its table, one line
+; per kind. tools/f13_bykind.py writes them onto the K lines of plugin/NVCombat_F10.txt.
+; kind run creep round wait flank high patience
+fiend	25	20	20	35	0.5	0.2	0.9
+crazed_addict	60	15	10	15	0.2	0.1	0.6
+raider	30	25	20	25	0.4	0.3	1
+jackal	25	20	20	35	0.4	0.3	1
+viper	25	25	20	30	0.5	0.3	1
+powder_ganger	30	25	25	20	0.4	0.3	1
+freeside_thug	45	20	25	10	0.3	0.1	0.8
+slaver	25	25	30	20	0.5	0.4	1
+great_khan	15	30	35	20	0.6	0.5	1.1
+white_legs	20	30	30	20	0.6	0.5	1
+dead_horses	10	30	25	35	0.6	0.7	1.2
+sorrows	10	30	25	35	0.6	0.7	1.2
+marked_men	20	35	35	10	0.7	0.5	1.1
+legion_recruit	25	35	30	10	0.6	0.3	1
+legion_line	10	40	40	10	0.7	0.4	1.2
+legion_elite	5	35	45	15	0.8	0.5	1.3
+legion_scout	5	30	30	35	0.8	0.8	1.4
+ncr_rear	25	35	25	15	0.4	0.4	1
+ncr_trooper	10	40	35	15	0.6	0.6	1.2
+ncr_heavy	10	45	30	15	0.3	0.3	1.2
+ncr_recon	5	30	35	30	0.8	0.9	1.4
+ncr_ranger	5	25	35	35	0.8	0.9	1.5
+bos_knight	10	45	35	10	0.6	0.4	1.2
+bos_paladin	10	45	35	10	0.6	0.4	1.2
+enclave_remnant	5	40	40	15	0.8	0.6	1.3
+mercenary	15	35	30	20	0.6	0.5	1.1
+caravan_guard	15	35	30	20	0.6	0.5	1.1
+security	15	35	30	20	0.6	0.5	1.1
+deserter	15	35	30	20	0.6	0.5	1.1

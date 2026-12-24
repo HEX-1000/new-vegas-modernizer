@@ -34,6 +34,793 @@ static void True(const char* what, bool ok) {
 	g_failed += !ok;
 }
 
+// ---- version 45: the shooter's place ("What goes in before the play, decided", item 6; src/tactics_math.h)
+static void TestShooter() {
+	using namespace tac;
+	Cfg c;
+	c.flankPlace = c.flankShort = c.highGround = true;
+	auto near1 = [](float a, float b) { return fabs(a - b) < 0.5f; };
+	True("45 D: 960, 1,040, 1,229 and his own 5,000 at 5,000 from the target; 900 at 900; not under 600", near1(SideDistance(5000.f, 600.f, c),
+		960.f) && near1(SideDistance(5000.f, 650.f, c), 1040.f) && near1(SideDistance(5000.f, 768.f, c), 1228.8f) &&
+		near1(SideDistance(5000.f, 3548.f, c), 5000.f) && near1(SideDistance(900.f, 768.f, c), 900.f) &&
+		near1(SideDistance(300.f, 768.f, c), 600.f));
+
+	// the six points: 1000 from a target at (100, 200), its man north or east of it, turned by the expected degrees
+	const float target[3] = { 100.f, 200.f, 0.f };
+	auto points = [&](float bearing, float side) {
+		const float man[3] = { target[0] + 4000.f * sinf(bearing * kPi / 180.f), target[1] + 4000.f * cosf(bearing * kPi / 180.f), 0.f };
+		const float turns[kSidePoints] = { 70.f, 100.f, 45.f, -70.f, -100.f, -45.f };
+		bool ok = true;
+		for (int i = 0; i < kSidePoints; i++) {
+			float xy[2];
+			SidePoint(i, man, target, 1000.f, side, xy);
+			const float a = (bearing + side * turns[i]) * kPi / 180.f;
+			ok = ok && near1(xy[0], target[0] + 1000.f * sinf(a)) && near1(xy[1], target[1] + 1000.f * cosf(a));
+		}
+		return ok;
+	};
+	True("45 side points: 70, 100 and 45 degrees to his side, then to the other; two bearings, both sides", points(0.f, 1.f) &&
+		points(0.f, -1.f) && points(90.f, 1.f) && points(90.f, -1.f));
+
+	// who may get a role: a 9 mm pistol (768, closing 1,536) with a comrade
+	RoleIn pistol = {};
+	pistol.scope = true; pistol.type = 3; pistol.gun = 0x4353; pistol.recordMax = 768.f; pistol.dist = 1.4f * 1536.f;
+	pistol.nearest = pistol.dist; pistol.others = 1; pistol.outdoors = pistol.heights = true; pistol.t = 100.0; pistol.maxGap = 1.5f;
+	pistol.target[1] = pistol.dist; pistol.J = 0.5f;
+	RoleIn rifle = pistol;
+	rifle.type = 5; rifle.recordMax = 3548.f; rifle.others = 0;
+	Man blank = {};
+	Reset(blank);
+	const Role none = blank.role;
+	auto may = [&](RoleIn in) { return MayRole(none, in, c); };
+	RoleIn x = pistol;
+	x.dist = 1.2f * 1536.f;
+	const bool nearer = may(x) == kRoleNone;
+	x = pistol; x.others = 0;
+	True("45 who: a pistol man at 1.4 times his closing distance, not at 1.2, not alone", may(pistol) == kRoleFlank && nearer &&
+		may(x) == kRoleNone);
+	auto without = [&](void (*change)(RoleIn&), const RoleIn& of) { RoleIn y = of; change(y); return may(y) == kRoleNone; };
+	True("45 who: not a man with the engine's role, in a strategy, a melee man, a thrower, out of the rule, with an enemy at 384",
+		without([](RoleIn& y) { y.engineRole = 1; }, pistol) && without([](RoleIn& y) { y.strategy = true; }, pistol) &&
+		without([](RoleIn& y) { y.type = 2; }, pistol) && without([](RoleIn& y) { y.type = 13; }, pistol) &&
+		without([](RoleIn& y) { y.gun = 0; }, pistol) && without([](RoleIn& y) { y.scope = false; }, pistol) &&
+		without([](RoleIn& y) { y.nearest = 384.f; }, pistol) && !without([](RoleIn& y) { y.nearest = 385.f; }, pistol));
+	True("45 who: a rifle outdoors, alone too; not indoors, not without the height, not a pistol of 1,500, not a rifle of 1,499",
+		may(rifle) == kRoleHigh && without([](RoleIn& y) { y.outdoors = false; }, rifle) && without([](RoleIn& y) { y.heights = false; },
+		rifle) && without([](RoleIn& y) { y.type = 3; y.recordMax = 1500.f; }, rifle) && without([](RoleIn& y) { y.recordMax = 1499.f; },
+		rifle) && !without([](RoleIn& y) { y.recordMax = 1500.f; y.type = 7; }, rifle));
+	Cfg off = c;
+	off.flankPlace = off.highGround = false;
+	True("45 who: bFlankShort needs bFlankPlace; bHighGround 0 gives none", MayRole(none, pistol, off) == kRoleNone && MayRole(none,
+		rifle, off) == kRoleNone);
+	True("45 chances: 0.3 to 0.8 and 0.2 to 0.8", near1(100.f * RoleChance(kRoleFlank, 0.f), 30.f) && near1(100.f * RoleChance(kRoleFlank,
+		1.f), 80.f) && near1(100.f * RoleChance(kRoleHigh, 0.f), 20.f) && near1(100.f * RoleChance(kRoleHigh, 1.f), 80.f));
+
+	Cfg farther = c;
+	farther.flankFar = 6000.f;
+	x = pistol; x.dist = 3500.f;
+	const bool at3500 = may(x) == kRoleFlank;
+	x.dist = 3501.f;
+	RoleIn y = rifle;
+	y.dist = 6000.f;
+	True("50 who: a pistol man within fFlankFar (3,500) of his target, not one unit beyond; farther with a larger value; a rifle's role does "
+		"not ask", at3500 && may(x) == kRoleNone && MayRole(none, x, farther) == kRoleFlank && may(y) == kRoleHigh);
+
+	// high ground: the filter's limits and the order
+	const float man[3] = { 0.f, 0.f, 0.f }, enemy[3] = { 0.f, 5000.f, 0.f };
+	auto fits = [&](float py, float pz, const float* he, float R) { const float p[3] = { 0.f, py, pz }; return HighFits(p, he, enemy, R, c); };
+	const float manUp[3] = { 0.f, 0.f, 60.f };
+	True("45 high ground: 150 over the target, 100 over him, 1,500 from the target, within his closing distance", fits(1000.f, 150.f, man,
+		3548.f) && !fits(1000.f, 149.f, man, 3548.f) && fits(1000.f, 160.f, manUp, 3548.f) && !fits(1000.f, 159.f, manUp, 3548.f) &&
+		!fits(3520.f, 160.f, man, 3548.f) && fits(3500.f, 160.f, man, 3548.f) && fits(2020.f, 160.f, man, 1500.f) &&
+		!fits(1990.f, 160.f, man, 1500.f));
+	auto test50 = [&](float py, float pz, const float* he, float R) { const float p[3] = { 0.f, py, pz }; return HighTest(p, he, enemy, R, c); };
+	True("50 high ground: each point under the first test it does not pass", test50(1000.f, 160.f, man, 3548.f) == kHighOk &&
+		test50(1000.f, 149.f, man, 3548.f) == kHighUnderTarget && test50(1000.f, 159.f, manUp, 3548.f) == kHighUnderHim &&
+		test50(3520.f, 160.f, man, 3548.f) == kHighNear && test50(1990.f, 160.f, man, 1500.f) == kHighBeyond &&
+		test50(3520.f, 100.f, manUp, 3548.f) == kHighUnderTarget);
+	const float hills[8][3] = { { 0, 0, 200 }, { 0, 0, 500 }, { 0, 0, 300 }, { 0, 0, 500 }, { 0, 0, 150 }, { 0, 0, 900 }, { 0, 0, 160 },
+		{ 0, 0, 250 } };
+	int order[kHighTests];
+	True("45 high ground: the six highest, the highest first, the earlier of two as high", HighPick(hills, 8, order) == 6 && order[0] == 5 &&
+		order[1] == 1 && order[2] == 3 && order[3] == 2 && order[4] == 7 && order[5] == 0 && HighPick(hills, 2, order) == 2 &&
+		order[0] == 1 && HighPick(hills, 0, order) == 0);
+
+	// the role's course
+	int event = 0;
+	auto given = [&](int kind, const RoleIn& in) { Role r = none; RoleGive(r, kind, in); return r; };
+	auto ends = [&](void (*change)(RoleIn&), int why) {
+		Role r = given(kRoleFlank, pistol);
+		RoleIn y = pistol;
+		y.t += 0.5;
+		if (RoleStep(r, y, c, event) || r.kind != kRoleFlank) return false;
+		change(y);
+		return RoleStep(r, y, c, event) && r.kind == kRoleNone && r.end == why && r.place.src == kShotNone;
+	};
+	True("45 end: another weapon, no weapon, an enemy at 384, a strategy, out of the rule", ends([](RoleIn& y) { y.gun = 0x99; },
+		kRoleEndGun) && ends([](RoleIn& y) { y.gun = 0; }, kRoleEndGun) && ends([](RoleIn& y) { y.nearest = 384.f; }, kRoleEndNear) &&
+		ends([](RoleIn& y) { y.strategy = true; }, kRoleEndStrategy) && ends([](RoleIn& y) { y.scope = false; }, kRoleEndScope));
+	const float p[3] = { 1000.f, 0.f, 0.f };
+	Role r = given(kRoleFlank, pistol);
+	x = pistol; x.t = 101.0;
+	PlaceGive(r.place, kShotSide, p, 14, 101.0);
+	x.t = 101.6; x.goalFlank = true;
+	const bool taken = !RoleStep(r, x, c, event) && event == kPlaceTaken && r.taken;
+	x.t = 103.0; x.pos[0] = 799.f;
+	const bool on = !RoleStep(r, x, c, event);
+	x.t = 104.0; x.pos[0] = 801.f;
+	True("45 end: taken with a Flank plan 0.5 s later; at his place within 200", taken && on && RoleStep(r, x, c, event) && r.end ==
+		kRoleEndArrived && r.noPlan == 0);
+	r = given(kRoleHigh, rifle);
+	x = rifle; x.goalFlank = true;
+	PlaceGive(r.place, kShotHigh, p, 14, 100.0);
+	bool ran = true;
+	for (int i = 1; i <= 24; i++) { x.t = 100.0 + i; ran = ran && !RoleStep(r, x, c, event); }
+	x.t = 1000.0;                                  // a menu of 15 minutes adds 1.5 s
+	True("45 end: fRoleTime, without a menu's time", ran && RoleStep(r, x, c, event) && r.end == kRoleEndTime && near1(r.ran, 25.5f));
+	r = given(kRoleFlank, pistol);
+	x = pistol; x.t = 103.0;
+	const bool waits = !RoleStep(r, x, c, event);
+	x.t = 103.1;
+	const bool noPlace = RoleStep(r, x, c, event) && r.end == kRoleEndNoPlan && r.noPlan == 1;
+	x.t = 133.0;
+	const bool early = MayRole(r, x, c) == kRoleNone;
+	x.pos[0] = 499.f;
+	const bool near499 = MayRole(r, x, c) == kRoleNone;
+	x.pos[0] = 500.f;
+	const bool far500 = MayRole(r, x, c) == kRoleFlank;
+	x.pos[0] = 0.f; x.t = 133.2;
+	const bool later = MayRole(r, x, c) == kRoleFlank;
+	True("45 end: no place asked for in 3 s is no plan; no new role for 30 s or 500 units", waits && noPlace && early && near499 &&
+		far500 && later);
+	RoleGive(r, kRoleFlank, x);
+	PlaceGive(r.place, kShotSide, p, 14, x.t + 1.0);
+	x.t += 4.0;
+	const bool still = !RoleStep(r, x, c, event);
+	x.t += 0.1;
+	const bool second = RoleStep(r, x, c, event) && event == kPlaceFailed && r.end == kRoleEndNoPlan && r.noPlan == 2;
+	x.t += 500.0;
+	True("45 end: a place without a Flank plan 3 s later is no plan; after the second none in this fight", still && second &&
+		NearFailed(r.place, p) && MayRole(r, x, c) == kRoleNone);
+
+	// the engine's flank role: a place, no role of the plugin's
+	r = none;
+	PlaceGive(r.place, kShotSide, p, 14, 100.0);
+	x = pistol; x.strategy = true; x.engineRole = kRoleFlank; x.goalFlank = true; x.t = 101.0;
+	const bool engines = !RoleStep(r, x, c, event) && event == kPlaceTaken && r.place.src == kShotSide && r.kind == kRoleNone;
+	x.engineRole = 0;
+	True("45 the engine's flank role: its place is followed and ends with the role", engines && !RoleStep(r, x, c, event) &&
+		r.place.src == kShotNone);
+	r = none;
+	PlaceGive(r.place, kShotSide, p, 14, 100.0);
+	const float moved599[3] = { 599.f, 0.f, 0.f }, moved601[3] = { 601.f, 0.f, 0.f };
+	True("45 place: kept while the target is the same and within 600 of where it stood", ShotStands(r, kShotSide, 14, moved599) &&
+		!ShotStands(r, kShotSide, 14, moved601) && !ShotStands(r, kShotSide, 15, moved599) && !ShotStands(r, kShotHigh, 14, moved599));
+	int low = 0;
+	for (unsigned id = 0xF1000; id < 0xF1000 + 1000; id++) low += f10::RoleDraw(id, 0x1234560) < 0.3;
+	True("45 draw: 0.3 passes about 300 of 1,000 men, the same for the same man and fight", low > 250 && low < 350 &&
+		f10::RoleDraw(7, 9) == f10::RoleDraw(7, 9) && f10::RoleDraw(7, 9) != f10::RoleDraw(7, 10));
+}
+
+// ---- version 42: the melee hold and the far shot (docs/feature-plan.md, F13, "The first build, designed", items 3 and 5;
+// src/tactics_math.h)
+static void TestTactics() {
+	using namespace tac;
+	auto close = [](double a, double b) { return fabs(a - b) < 1e-3; };
+	const Cfg c;
+	// a melee man 3000 units out, the gun on him, unhurt, J 0.2 (patience 28 s), at t 100
+	In far;
+	memset(&far, 0, sizeof(far));
+	far.scope = far.aimed = far.sight = true;   // sight: as version 42, which did not ask
+	far.dist = 3000.f;
+	far.sinceHit = far.sinceJoin = -1.f;
+	far.J = 0.2f;
+	far.t = 100.0;
+	far.maxGap = 3.f;
+	far.noGround = far.sinceGo = -1.f;          // version 44: no ground, Run (0), no go
+	auto fresh = [] { Man m; memset(&m, 0, sizeof(m)); Reset(m); return m; };
+	auto one = [&](In in) { Man m = fresh(); Step(m, in, c); return m; };
+	auto is = [](const Man& m, int state, int reason) { return m.state == state && m.reason == reason; };
+	In x = far;
+
+	// the order of the rules, each with the one before it not holding
+	x.scope = false;
+	Man held = one(far);
+	Man out = held;
+	out.heldFor = 5.0;
+	x.t = 101.0;
+	True("42 hold: out of the rule's scope: none, and the held seconds are kept (one more, he was held until now)",
+		Step(out, x, c) && is(out, kNone, kWhyScope) && close(out.heldFor, 6.0));
+	Man tired = fresh();
+	tired.heldFor = 28.0;
+	x = far;
+	x.dist = 500.f;
+	x.sinceHit = 1.f;
+	Step(tired, x, c);
+	const bool over = is(tired, kFree, kWhyPatience) && tired.over;
+	x = far;
+	x.t = 200.0;
+	Step(tired, x, c);
+	True("42 hold: patience over goes before a near target and a hit, and lasts for the fight", over &&
+		is(tired, kFree, kWhyPatience));
+	x = far; x.dist = 1200.f; x.sinceHit = 1.f;
+	True("42 hold: a, the target within 1200", is(one(x), kRush, kWhyNear));
+	x = far; x.sinceHit = 8.f; x.sinceJoin = 1.f;
+	Man hit = one(x);
+	x.sinceHit = 8.1f; x.sinceJoin = -1.f;
+	True("42 hold: b, a hit up to 8 s ago, not 8.1", is(hit, kRush, kWhyHit) && is(one(x), kHeld, kWhyPointed));
+	x = far; x.sinceJoin = 8.f; x.fireCover = true;
+	Man joins = one(x);
+	x.dist = 3001.f; x.fireCover = false;
+	True("42 hold: c, a comrade near the target up to 8 s ago, for a man within 3000 and not at 3001",
+		is(joins, kRush, kWhyJoins) && is(one(x), kHeld, kWhyPointed));
+	x = far; x.dist = 1000.f;
+	Man rush = one(x);
+	x = far; x.dist = 2500.f; x.fireCover = true; x.t = 108.0;
+	Step(rush, x, c);
+	const bool kept = is(rush, kRush, kWhyRushOn) && rush.rushCause == kWhyNear;
+	x.t = 108.1;
+	Step(rush, x, c);
+	const bool cover = is(rush, kFree, kWhyFireCover);
+	x.fireCover = false; x.t = 109.0;
+	Step(rush, x, c);
+	True("42 hold: a rush is kept 8 s after its cause, before the fire cover, and not longer", kept && cover &&
+		is(rush, kHeld, kWhyPointed));
+	x = far; x.dist = 1700.f; x.fireCover = true;
+	True("42 hold: fire cover goes before the band", is(one(x), kFree, kWhyFireCover));
+	x.fireCover = false;
+	Man band = one(x);
+	Man inside = held;
+	x.t = 101.0;
+	Step(inside, x, c);
+	x.dist = 1201.f; x.t = 102.0;
+	Step(inside, x, c);
+	const bool goesOn = is(inside, kHeld, kWhyPointed);
+	x.dist = 1200.f; x.t = 103.0;
+	Step(inside, x, c);
+	x = far; x.dist = 1800.f;
+	const bool at1800 = is(one(x), kFree, kWhyClose);
+	x.dist = 1801.f;
+	True("42 hold: from 1200 to 1800 no hold starts for a free man, and a hold that is on goes on until 1200",
+		is(band, kFree, kWhyClose) && goesOn && is(inside, kRush, kWhyNear) && at1800 && is(one(x), kHeld, kWhyPointed));
+	x = far; x.aimed = false;
+	True("42 hold: a gun that does not point at him starts no hold", is(one(x), kFree, kWhyMovesOn));
+
+	// the gun turns away: held for 2 s from the first step that sees it, then free; it points again: held again
+	Man m = held;
+	x.t = 101.0; Step(m, x, c);
+	const bool waits = is(m, kHeld, kWhyWaits);
+	x.t = 102.9; Step(m, x, c);
+	const bool still = is(m, kHeld, kWhyWaits);
+	x.t = 103.0; Step(m, x, c);
+	const bool moves = is(m, kFree, kWhyMovesOn) && close(m.heldFor, 3.0);
+	x.t = 110.0; x.aimed = true; Step(m, x, c);
+	const bool counted = is(m, kHeld, kWhyPointed) && close(m.heldFor, 3.0);
+	x.t = 111.0; x.aimed = false; Step(m, x, c);
+	x.t = 112.0; x.aimed = true; Step(m, x, c);
+	x.t = 113.0; x.aimed = false; Step(m, x, c);
+	x.t = 114.5; Step(m, x, c);
+	True("42 hold: free 2 s after the gun turned away, held again when it is back; a look back starts the 2 s again; a "
+		"second counts only from a held step", waits && still && moves && counted && is(m, kHeld, kWhyWaits) &&
+		close(m.heldFor, 7.5));
+	Man gap = held;
+	x = far; x.t = 160.0;
+	Step(gap, x, c);
+	True("42 hold: a minute in a menu counts as 3 s", close(gap.heldFor, 3.0) && gap.state == kHeld);
+	auto patience = [&](float J) {
+		Man p = fresh();
+		In y = far;
+		y.J = J;
+		for (int k = 0; k <= 100; k++) { y.t = 100.0 + k; Step(p, y, c); if (p.over) return k; }
+		return -1;
+	};
+	True("42 hold: the patience is 20 s at J 0, 28 at 0.2, 60 at 1", patience(0.f) == 20 && patience(0.2f) == 28 &&
+		patience(1.f) == 60);
+
+	// ---- version 43 ("After the first run, decided", items 3 and 5): the line of sight in the aim test
+	x = far; x.sight = false;
+	const bool never = is(one(x), kFree, kWhyUnseen);
+	Man lost = held;
+	x.t = 101.0;
+	Step(lost, x, c);
+	const bool atOnce = is(lost, kFree, kWhyUnseen) && close(lost.heldFor, 1.0);
+	x.t = 102.0; x.sight = true;
+	Step(lost, x, c);
+	True("43 sight: the gun's direction without a line of sight holds nobody and frees a held man at that verdict; with one "
+		"he is held again", never && atOnce && is(lost, kHeld, kWhyPointed));
+	x = far; x.sight = false; x.aimed = false;
+	Man turned = held;
+	x.t = 101.0;
+	Step(turned, x, c);
+	True("43 sight: a gun that turns away keeps its wait, seen or not", is(turned, kHeld, kWhyWaits));
+	x = far; x.sight = false; x.dist = 1000.f;
+	const bool rushes = is(one(x), kRush, kWhyNear);
+	x = far; x.sight = false; x.fireCover = true;
+	const bool covered = is(one(x), kFree, kWhyFireCover);
+	x = far; x.sight = false; x.dist = 1700.f;
+	True("43 sight: the rush, the fire cover and the band go before it", rushes && covered && is(one(x), kFree, kWhyClose));
+	True("43 window: a line of sight 2.9 s ago is in the 3 s, one 3.1 s ago is not", SightWindow(0.2f, 2.9f, 3.f) &&
+		!SightWindow(0.2f, 3.1f, 3.f) && !SightWindow(0.2f, -1.f, 3.f));
+	True("43 window: no row for the pair, or none in the 3 s: the direction alone decides", SightWindow(-1.f, -1.f, 3.f) &&
+		SightWindow(3.1f, 3.1f, 3.f) && SightWindow(3.1f, -1.f, 3.f) && !SightWindow(2.9f, -1.f, 3.f));
+	Man pair = fresh();
+	SightTarget(pair, 14);
+	const bool nothing = Since(pair.lookAt, 50.0) == -1.f && Since(pair.seeAt, 50.0) == -1.f;
+	SightNote(pair, true, 50.0);
+	SightNote(pair, false, 51.0);
+	SightTarget(pair, 14);
+	const bool both = close(Since(pair.lookAt, 52.0), 1.0) && close(Since(pair.seeAt, 52.0), 2.0) && Since(pair.lookAt, 50.5) == 0.f;
+	SightTarget(pair, 15);
+	True("43 times: a row with a line of sight sets both, one without it the row's; another target starts them again", nothing &&
+		both && pair.lookAt < -1e8 && pair.seeAt < -1e8);
+	True("43 thrown: grenades (10) and thrown weapons (13); no launcher (9) and no mines (11, 12)", !ThrownType(9) &&
+		ThrownType(10) && !ThrownType(11) && !ThrownType(12) && ThrownType(13));
+
+	// ---- version 44 ("What goes in before the play, decided", items 4 and 5): the step with the ground and the patterns
+	// Version 48 ("After the short start, decided", item 5): only one who was seen in this hold, with a reason of its own
+	x = far; x.seen = true;
+	const Man watched = one(x);
+	x = far; x.sight = false; x.ground = true;
+	Man hides = watched;
+	x.t = 101.0; Step(hides, x, c);
+	const bool behind = is(hides, kHeld, kWhyHidden);
+	x.sight = x.seen = true; x.t = 101.5; Step(hides, x, c);
+	const bool again = is(hides, kHeld, kWhyPointed);
+	x.sight = x.seen = false;
+	x.aimed = false; x.t = 102.0; Step(hides, x, c);
+	const bool looksAway = is(hides, kHeld, kWhyWaits);
+	x.t = 104.0; Step(hides, x, c);
+	True("44 ground: an aimed man out of sight at a place of the rule is held; the look away frees him after 2 s (48: he was seen "
+		"in this hold, reason 14; 8 again with a line of sight)", behind && again && looksAway && is(hides, kFree, kWhyMovesOn) &&
+		!hides.seenInHold);
+	Man byLook = held;                          // held by the direction alone: no sight row of the pair had come
+	x.aimed = true; x.t = 101.0;
+	Step(byLook, x, c);
+	True("48 hold: held at his first verdict without a sight row, with a place and rows without a line of sight at his second: free, "
+		"reason 11", !held.seenInHold && is(byLook, kFree, kWhyUnseen));
+	x.t = 105.0; x.sight = true;                // the rows run out: the direction alone again, no line of sight
+	Step(hides, x, c);
+	const bool newHold = is(hides, kHeld, kWhyPointed) && !hides.seenInHold;
+	x.t = 106.0; x.sight = false;
+	Step(hides, x, c);
+	Man noPlace = watched;
+	x.t = 101.0; x.ground = false;
+	Step(noPlace, x, c);
+	True("48 hold: a new hold by the direction alone is not \"seen\" and ends with reason 11; without a place a man who was seen is "
+		"free with reason 11, as in version 47", newHold && is(hides, kFree, kWhyUnseen) && is(noPlace, kFree, kWhyUnseen));
+	{
+		In y = far;
+		y.pattern = kPatWait; y.dist = 2400.f; y.ground = true;
+		Man waiting = one(y);
+		const bool first12 = is(waiting, kHeld, kWhyAmbush);
+		y.sight = false; y.t = 101.0;
+		Step(waiting, y, c);
+		Man other = watched;
+		SightTarget(other, 77);
+		True("48 hold: Wait in the band has reason 12 as before, seen or not; another target has not seen him; the window needs a row",
+			first12 && is(waiting, kHeld, kWhyAmbush) && watched.seenInHold && !other.seenInHold && Seen(2.9f, 3.f) &&
+			!Seen(3.1f, 3.f) && !Seen(-1.f, 3.f));
+	}
+	// ---- version 50 ("After the long play, decided", item 6): the hold by sight. `was` is version 48's rule, bHoldSeen 0
+	{
+		Cfg on = c;
+		on.holdSeen = true;
+		struct Seq { Man now, was; };
+		auto start = [&] { return Seq{ fresh(), fresh() }; };
+		auto step = [&](Seq& s, const In& in) { Step(s.now, in, on); Step(s.was, in, c); };
+		auto pairIs = [&](const Seq& s, int state, int reason, int state0, int reason0) {
+			return is(s.now, state, reason) && is(s.was, state0, reason0);
+		};
+		auto first = [&](In in) { Seq s = start(); step(s, in); return s; };
+		In y = far;                                 // seen by his target, whose gun points elsewhere
+		y.aimed = false; y.seen = true; y.pattern = kPatCreep;
+		const Seq creep = first(y);
+		In z = y; z.pattern = kPatRound;
+		const Seq round50 = first(z);
+		z.pattern = kPatWait; z.dist = 2600.f;
+		const Seq wait50 = first(z);
+		True("50 hold by sight: a Creep man who is seen and not aimed at is held, reason 15; so are a Round man and a Wait man beyond his "
+			"band; bHoldSeen 0: free, as in version 48", pairIs(creep, kHeld, kWhySeen, kFree, kWhyMovesOn) && pairIs(round50, kHeld, kWhySeen,
+			kFree, kWhyMovesOn) && pairIs(wait50, kHeld, kWhySeen, kFree, kWhyMovesOn) && creep.now.seenInHold);
+		z = y; z.pattern = kPatRun;
+		const Seq run50 = first(z);
+		z.pattern = kPatNone;
+		const Seq none50 = first(z);
+		z = y; z.pattern = kPatRun; z.aimed = true;
+		const Seq runAimed = first(z);
+		True("50 hold by sight: a Run man is free, and held by the gun on him alone; a man without a pattern is free", pairIs(run50, kFree,
+			kWhyMovesOn, kFree, kWhyMovesOn) && pairIs(none50, kFree, kWhyMovesOn, kFree, kWhyMovesOn) && pairIs(runAimed, kHeld, kWhyPointed,
+			kHeld, kWhyPointed));
+		z = y; z.seen = false;
+		const Seq unseen50 = first(z);
+		z = y; z.pattern = kPatWait; z.dist = 2400.f;
+		const Seq band50 = first(z);
+		z = y; z.dist = 1700.f;
+		const Seq close50 = first(z);
+		Seq keeps50 = creep;
+		z.t = 101.0; step(keeps50, z);
+		True("50 hold by sight: unseen he comes on; the Wait band keeps reason 12; no hold starts within 1.5 times fMeleeRush, and one that "
+			"runs goes on there", pairIs(unseen50, kFree, kWhyMovesOn, kFree, kWhyMovesOn) && pairIs(band50, kHeld, kWhyAmbush, kHeld,
+			kWhyAmbush) && pairIs(close50, kFree, kWhyClose, kFree, kWhyClose) && pairIs(keeps50, kHeld, kWhySeen, kFree, kWhyClose));
+
+		// a search that found nothing: free at that verdict, without fMeleeLookAway; the aim's rule is still there
+		Seq bare = creep;
+		z = y; z.t = 101.0; z.noGround = 0.5f;
+		step(bare, z);
+		const bool atOnce50 = pairIs(bare, kFree, kWhyMovesOn, kFree, kWhyMovesOn);
+		z.t = 102.0; z.noGround = 19.9f; step(bare, z);
+		const bool still50 = pairIs(bare, kFree, kWhyMovesOn, kFree, kWhyMovesOn);
+		z.t = 103.0; z.noGround = 20.f; step(bare, z);
+		True("50 hold by sight: after a search that found nothing he is free at that verdict, for 20 s, then held again", atOnce50 && still50 &&
+			pairIs(bare, kHeld, kWhySeen, kFree, kWhyMovesOn));
+		Seq aimedBare = creep;
+		z = y; z.t = 101.0; z.noGround = 0.5f; z.aimed = true;
+		step(aimedBare, z);
+		z = y; z.pattern = kPatWait; z.dist = 2400.f; z.noGround = 11.f;
+		const Seq bandBare = first(z);
+		True("50 hold by sight: without ground a gun on him holds him, reason 8; the Wait band's 10 s stay", pairIs(aimedBare, kHeld, kWhyPointed,
+			kHeld, kWhyPointed) && pairIs(bandBare, kHeld, kWhyAmbush, kHeld, kWhyAmbush));
+
+		// out of sight at his place, and out of sight without one
+		Seq hidden50 = creep;
+		z = y; z.seen = false; z.ground = true; z.t = 101.0;
+		step(hidden50, z);
+		const bool at14 = pairIs(hidden50, kHeld, kWhyHidden, kFree, kWhyMovesOn);
+		z.t = 110.0; step(hidden50, z);
+		const bool stays14 = pairIs(hidden50, kHeld, kWhyHidden, kFree, kWhyMovesOn);
+		z.seen = true; z.t = 111.0; step(hidden50, z);
+		const bool again15 = pairIs(hidden50, kHeld, kWhySeen, kFree, kWhyMovesOn);
+		Seq lost50 = creep;
+		z.seen = z.ground = false; z.t = 101.0; step(lost50, z);
+		const bool gone50 = pairIs(lost50, kFree, kWhyMovesOn, kFree, kWhyMovesOn);
+		Seq aimedLost = creep;
+		z.aimed = true; z.sight = false; step(aimedLost, z);
+		True("50 hold by sight: hidden at his place he is held with reason 14, seen again with 15; out of sight without a place he moves on at "
+			"once, with the gun his way as reason 11", at14 && stays14 && again15 && gone50 && pairIs(aimedLost, kFree, kWhyUnseen, kFree,
+			kWhyUnseen));
+
+		// what ends the hold
+		Seq worn50 = creep;
+		z = y; z.ground = true;
+		int over50 = -1;
+		for (int k = 1; k <= 100 && over50 < 0; k++) { z.t = 100.0 + k; z.seen = k % 5 == 0; step(worn50, z); if (worn50.now.over) over50 = k; }
+		const bool patience50 = over50 == 28 && pairIs(worn50, kFree, kWhyPatience, kFree, kWhyMovesOn);
+		z.t += 60.0; z.seen = true; step(worn50, z);
+		const bool lasts50 = is(worn50.now, kFree, kWhyPatience);
+		auto then = [&](void (*change)(In&), int state, int reason) {
+			Seq s = creep;
+			In w = y;
+			w.t = 101.0;
+			change(w);
+			step(s, w);
+			return pairIs(s, state, reason, state, reason);
+		};
+		True("50 hold by sight: his patience of 28 s frees him for the rest of the fight; a near target, a hit, a comrade's rush, the go and fire "
+			"cover go before it", patience50 && lasts50 && then([](In& w) { w.dist = 1200.f; }, kRush, kWhyNear) &&
+			then([](In& w) { w.sinceHit = 1.f; }, kRush, kWhyHit) && then([](In& w) { w.sinceJoin = 1.f; }, kRush, kWhyJoins) &&
+			then([](In& w) { w.sinceGo = 1.f; }, kRush, kWhyGo) && then([](In& w) { w.fireCover = true; }, kFree, kWhyFireCover) &&
+			then([](In& w) { w.scope = false; }, kNone, kWhyScope));
+		bool named = kReasons == 16;
+		for (int k = 0; k < kReasons; k++) named = named && strlen(ReasonName(k)) > 5;
+		True("50 hold by sight: the reason has its name", named && !strcmp(ReasonName(kWhySeen), "his gang keeps to hidden ground: the target has "
+			"a line on him"));
+	}
+	auto ambush = [&](float dist, float noGround) {
+		In y = far;
+		y.aimed = false; y.pattern = kPatWait; y.dist = dist; y.noGround = noGround;
+		return one(y);
+	};
+	True("44 Wait: held without the gun on him at 2,400, free at 2,600, too near at 1,700", is(ambush(2400.f, -1.f), kHeld,
+		kWhyAmbush) && is(ambush(2600.f, -1.f), kFree, kWhyMovesOn) && is(ambush(1700.f, -1.f), kFree, kWhyClose));
+	True("44 Wait: no ground 5 s ago does not hold him, 11 s ago does", is(ambush(2400.f, 5.f), kFree, kWhyMovesOn) &&
+		is(ambush(2400.f, 11.f), kHeld, kWhyAmbush));
+	auto go = [&](float dist, float since) { In y = far; y.dist = dist; y.sinceGo = since; return one(y); };
+	True("44 go: a man at 2,400 rushes for 8 s, one beyond fMeleeJoin does not", is(go(2400.f, 0.f), kRush, kWhyGo) &&
+		is(go(2400.f, 8.f), kRush, kWhyGo) && is(go(2400.f, 8.1f), kHeld, kWhyPointed) && is(go(3001.f, 1.f), kHeld, kWhyPointed));
+	x = far; x.pattern = kPatWait; x.dist = 1000.f;
+	const bool goNear = one(x).askGo;
+	x.dist = 2400.f; x.sinceHit = 1.f;
+	const bool goHit = one(x).askGo;
+	x.sinceHit = -1.f; x.sinceJoin = 1.f;
+	const bool goJoins = one(x).askGo;
+	x.sinceJoin = -1.f;
+	Man worn = one(x);
+	worn.heldFor = 28.0;
+	x.t = 101.0; Step(worn, x, c);
+	const bool goWorn = worn.askGo && worn.over;
+	x.t = 102.0; Step(worn, x, c);
+	const bool once = !worn.askGo;
+	x = far; x.dist = 1000.f;
+	True("44 go: asked for by a near target, a hit and a patience that ends, once; not by a comrade's rush, not in Run", goNear &&
+		goHit && !goJoins && goWorn && once && !one(x).askGo);
+	Gang gangs[3];
+	GangClear(gangs, 3);
+	int ga = 0, gb = 0;
+	GangNote(gangs, 3, &ga, 14, kPatWait, 10.0);
+	Gang* found1 = GangFind(gangs, 3, &ga, 14, 39.0);
+	const bool kept30 = found1 && found1->pattern == kPatWait && GangFind(gangs, 3, &ga, 14, 68.9) == found1;
+	if (found1) GangGo(*found1, 69.0);
+	True("44 gangs: kept until 30 s after the last use; another group or target has none; Run after the go", kept30 &&
+		found1->pattern == kPatRun && close(Since(found1->goAt, 70.0), 1.0) && !GangFind(gangs, 3, &gb, 14, 69.0) &&
+		!GangFind(gangs, 3, &ga, 15, 69.0) && !GangFind(gangs, 3, &ga, 14, 99.1));
+
+	// the weights and the draw
+	auto weights = [&](float J, float run, float creep, float round) {
+		float w[kPatterns];
+		PatternWeights(J, w);
+		return close(w[0], run) && close(w[1], creep) && close(w[2], round) && close(w[3], 0.5);
+	};
+	True("44 weights: at J 0, 0.2, 0.65 and 1", weights(0.f, 1.f, 0.5f, 0.25f) && weights(0.2f, 0.8f, 0.6f, 0.45f) &&
+		weights(0.65f, 0.35f, 0.825f, 0.9f) && weights(1.f, 0.f, 1.f, 1.25f));
+	const float even[kPatterns] = { 1.f, 1.f, 1.f, 1.f };
+	const float onlyCreep[kPatterns] = { 0.f, 1.f, 0.f, 0.f };
+	True("44 draw: at the three borders, and a weight of 0 is not drawn", PatternDraw(even, 0.0) == kPatRun && PatternDraw(even, 0.249) ==
+		kPatRun && PatternDraw(even, 0.25) == kPatCreep && PatternDraw(even, 0.499) == kPatCreep && PatternDraw(even, 0.5) ==
+		kPatRound && PatternDraw(even, 0.749) == kPatRound && PatternDraw(even, 0.75) == kPatWait && PatternDraw(even, 1.0) ==
+		kPatWait && PatternDraw(onlyCreep, 0.0) == kPatCreep && PatternDraw(onlyCreep, 0.99) == kPatCreep);
+
+	// the ring, the sides, the class tests. The man at the origin, his target 3000 units north of him
+	const float o[3] = { 0.f, 0.f, 0.f }, north[3] = { 0.f, 3000.f, 0.f };
+	auto ring = [&](int i, float first, float ex, float ey) {
+		float xy[2];
+		RingPoint(i, o, first, 1000.f, xy);
+		return fabs(xy[0] - ex) < 0.1f && fabs(xy[1] - ey) < 0.1f;
+	};
+	const float away = FirstBearing(kLookFirst, o, north, 1.f), toward = FirstBearing(kLookCreep, o, north, 1.f);
+	const float d45 = 250.f * 0.70710678f;
+	True("44 ring: away from the target first, 45, 90 and 135 degrees to both sides, then toward it; the three circles",
+		ring(0, away, 0.f, -250.f) && ring(1, away, -d45, -d45) && ring(2, away, d45, -d45) && ring(3, away, -250.f, 0.f) &&
+		ring(4, away, 250.f, 0.f) && ring(5, away, -d45, d45) && ring(6, away, d45, d45) && ring(7, away, 0.f, 250.f) &&
+		ring(8, away, 0.f, -500.f) && ring(16, away, 0.f, -900.f) && ring(23, away, 0.f, 900.f));
+	True("44 ring: a Creep hop looks toward the target first, a Round hop across the way to it, on his side", ring(0, toward, 0.f, 250.f) &&
+		ring(0, FirstBearing(kLookRound, o, north, 1.f), -250.f, 0.f) && ring(0, FirstBearing(kLookRound, o, north, -1.f), 250.f, 0.f));
+	bool ordered = true;
+	float lastWay = 0.f;
+	for (int i = 0; i < kRingPoints; i++) {
+		float p3[3] = { 0.f, 0.f, 0.f };
+		RingPoint(i, o, 1.f, 900.f, p3);
+		const float way = Apart(p3, o);
+		ordered = ordered && way >= lastWay - 0.1f;
+		lastWay = way;
+	}
+	True("44 ring: the points come in the order of their distance", ordered);
+	int clockwise = 0;
+	bool same = true;
+	for (unsigned id = 0x000F1000; id < 0x000F1000 + 100; id++) {
+		clockwise += SideOf(id) > 0.f;
+		same = same && SideOf(id) == SideOf(id);
+	}
+	True("44 side: both sides over 100 references, the same for the same one", same && clockwise >= 30 && clockwise <= 70);
+	auto fits = [&](int look, float px, float py, float pz, float side) {
+		const float p3[3] = { px, py, pz };
+		return PointFits(look, o, north, p3, side, c);
+	};
+	True("44 first place: within 1,500 and 400 up or down", fits(kLookFirst, 0.f, -1499.f, 0.f, 1.f) && !fits(kLookFirst, 0.f, -1501.f, 0.f,
+		1.f) && fits(kLookFirst, 500.f, 0.f, 400.f, 1.f) && !fits(kLookFirst, 500.f, 0.f, -401.f, 1.f));
+	Cfg wide = c;
+	wide.hopMax = 3000.f;
+	const float at1199[3] = { 0.f, 1801.f, 0.f }, at1201[3] = { 0.f, 1799.f, 0.f };
+	True("44 Creep hop: a gain of 251 and not of 249, within 900, not inside fMeleeRush", fits(kLookCreep, 0.f, 251.f, 0.f, 1.f) &&
+		!fits(kLookCreep, 0.f, 249.f, 0.f, 1.f) && fits(kLookCreep, 0.f, 899.f, 0.f, 1.f) && !fits(kLookCreep, 0.f, 901.f, 0.f, 1.f) &&
+		!PointFits(kLookCreep, o, north, at1199, 1.f, wide) && PointFits(kLookCreep, o, north, at1201, 1.f, wide));
+	auto round = [&](float degrees, float radius, float side) {   // a point `degrees` clockwise round the target from the man
+		const float b = kPi + degrees * kPi / 180.f;
+		const float p3[3] = { north[0] + radius * sinf(b), north[1] + radius * cosf(b), 0.f };
+		return PointFits(kLookRound, o, north, p3, side, c);
+	};
+	True("44 Round hop: 16 degrees to his side and not 14, not to the other side, at most 100 farther from the target",
+		round(16.f, 3000.f, 1.f) && !round(14.f, 3000.f, 1.f) && !round(16.f, 3000.f, -1.f) && round(-16.f, 3000.f, -1.f) &&
+		round(16.f, 3099.f, 1.f) && !round(16.f, 3101.f, 1.f));
+	{
+		const float me1[3] = { 0.f, 1100.f, 0.f }, target1[3] = { 0.f, 0.f, 0.f };
+		auto at20 = [&](float radius) {
+			const float p3[3] = { radius * sinf(20.f * kPi / 180.f), radius * cosf(20.f * kPi / 180.f), 0.f };
+			return PointFits(kLookRound, me1, target1, p3, 1.f, c);
+		};
+		const float me2[3] = { 0.f, 1300.f, 0.f };
+		const float in[3] = { 1199.f * sinf(0.35f), 1199.f * cosf(0.35f), 0.f }, ok2[3] = { 1201.f * sinf(0.35f), 1201.f * cosf(0.35f), 0.f };
+		True("44 Round hop: not inside fMeleeRush", !at20(1190.f) && !PointFits(kLookRound, me2, target1, in, 1.f, c) &&
+			PointFits(kLookRound, me2, target1, ok2, 1.f, c));
+	}
+	const float eyesAt[3] = { 0.f, 3000.f, 0.f }, behindHim[3] = { 0.f, -500.f, 0.f }, beside[3] = { 500.f, 0.f, 0.f },
+		before[3] = { 0.f, 500.f, 0.f };
+	True("44 own body: in the way of a point behind him, not of one beside or before him", OwnBodyInWay(eyesAt, o, behindHim, 75.f) &&
+		!OwnBodyInWay(eyesAt, o, beside, 75.f) && !OwnBodyInWay(eyesAt, o, before, 75.f));
+
+	// the unseen places
+	Man spots = fresh();
+	int here = 0, there = 0;
+	auto note = [&](float px, double t, const void* space) { const float p3[3] = { px, 0.f, 0.f }; UnseenNote(spots.unseen, p3, space, t); };
+	note(0.f, 1.0, &here); note(100.f, 2.0, &here);
+	const bool moved = spots.unseen[0].p[0] == 100.f && spots.unseen[1].t < -1e8;
+	note(500.f, 3.0, &here); note(1000.f, 4.0, &here); note(1500.f, 5.0, &here);
+	const bool oldest = spots.unseen[0].p[0] == 1500.f && spots.unseen[1].p[0] == 1000.f && spots.unseen[2].p[0] == 500.f;
+	note(1450.f, 6.0, &there);
+	const bool space2 = spots.unseen[1].p[0] == 1500.f;
+	SightTarget(spots, 77);
+	True("44 unseen places: one within 200 gives way, the fourth pushes the oldest out, another space is another place; another "
+		"target clears them", moved && oldest && space2 && spots.unseen[0].t < -1e8);
+
+	// the man's place
+	Place pl = fresh().place;
+	const float p1[3] = { 500.f, 0.f, 0.f };
+	const bool none1 = PlaceStep(pl, 1, 0.f, -1e9, 10.0) == kPlaceSame && SearchDue(pl, 10.0);
+	pl.searchAt = 10.0;
+	PlaceGive(pl, kSrcRing, p1, 14, 10.0);
+	const bool gap3 = !SearchDue(pl, 12.9) && SearchDue(pl, 13.0);
+	Place take = pl;
+	const bool early = PlaceStep(take, 1, 500.f, -1e9, 10.4) == kPlaceSame;
+	const bool taken = PlaceStep(take, 1, 400.f, -1e9, 10.6) == kPlaceTaken && PlaceStep(take, 0, 300.f, -1e9, 20.0) == kPlaceSame;
+	const bool arrived = PlaceStep(take, 1, 120.f, -1e9, 21.0) == kPlaceArrived && PlaceStep(take, 1, 0.f, 21.5, 22.0) == kPlaceSame;
+	True("44 place: taken when his plan hides him 0.5 s later or more, arrived within 120; a line of sight at the arrival does "
+		"not count", none1 && gap3 && early && taken && arrived && take.hidden == 1);
+	Place seen1 = take;
+	True("44 place: a line of sight 1 s after the arrival ends it", PlaceStep(seen1, 1, 0.f, 22.1, 22.2) == kPlaceSeen &&
+		seen1.src == kSrcNone && seen1.hidden == 0 && seen1.tries == 0);
+	Cfg h = c;
+	const bool rests = HopDue(take, kPatCreep, 3000.f, h, 24.9) == kLookFirst && HopDue(take, kPatCreep, 3000.f, h, 25.0) == kLookCreep;
+	Place busy = take;
+	busy.searchAt = 23.0;
+	True("44 hop: due fHopRest after the arrival and 3 s after the last search; Creep, Round, Wait beyond fWaitNear only, not Run",
+		rests && HopDue(busy, kPatCreep, 3000.f, h, 25.5) == kLookFirst && HopDue(take, kPatRound, 3000.f, h, 25.0) == kLookRound &&
+		HopDue(take, kPatWait, 2600.f, h, 25.0) == kLookCreep && HopDue(take, kPatWait, 2400.f, h, 25.0) == kLookFirst &&
+		HopDue(take, kPatRun, 3000.f, h, 25.0) == kLookFirst && HopDue(pl, kPatCreep, 3000.f, h, 25.0) == kLookFirst);
+	// version 48 ("After the short start, decided", items 3 and 7): the rest's slack with bHops, the Round's reach. He arrived at 21.0
+	h.hops = true;
+	True("48 hop: with bHops and fHopRest 4 not due 2.4 s after the arrival, due 2.6 s after it; still 3 s after the last search",
+		h.hopRest == 4.f && HopDue(take, kPatCreep, 3000.f, h, 23.4) == kLookFirst && HopDue(take, kPatCreep, 3000.f, h, 23.6) ==
+		kLookCreep && HopDue(busy, kPatCreep, 3000.f, h, 25.9) == kLookFirst && HopDue(busy, kPatCreep, 3000.f, h, 26.0) == kLookCreep);
+	h.roundReach = RoundReach(h);
+	const float reach = h.roundReach;
+	printf("the Round's reach with the built values: %.0f units\n", reach);
+	Cfg h3 = h;
+	h3.hopMax = 3000.f;
+	True("48 reach: within 100 units of 2,710 with the built values, farther with a longer hop", fabs(reach - 2710.f) <= 100.f &&
+		RoundReach(h3) > reach);
+	True("48 reach: a Round man 10 units inside it looks for a Round hop, 10 beyond it for a Creep hop", HopDue(take, kPatRound,
+		reach - 10.f, h, 25.0) == kLookRound && HopDue(take, kPatRound, reach + 10.f, h, 25.0) == kLookCreep);
+	True("48 who hops: Creep, Round, Wait beyond fWaitNear; not Run, not Wait within it, not a man without a pattern",
+		HopLook(kPatCreep, 3000.f, h) == kLookCreep && HopLook(kPatRound, 2000.f, h) == kLookRound && HopLook(kPatWait, 2600.f, h) ==
+		kLookCreep && HopLook(kPatWait, 2500.f, h) == kLookFirst && HopLook(kPatRun, 3000.f, h) == kLookFirst &&
+		HopLook(kPatNone, 3000.f, h) == kLookFirst);
+	Place way1 = pl;
+	const bool lookGap = !LookDue(way1, 10.9) && LookDue(way1, 11.0) && !LookDue(take, 40.0);
+	const bool stillHidden = !PlaceLooked(way1, true, 11.0) && way1.src == kSrcRing && !LookDue(way1, 11.9);
+	True("44 place: one view test a second on his way; seen ends it", lookGap && stillHidden && PlaceLooked(way1, false, 12.0) &&
+		way1.src == kSrcNone && way1.hidden == 0);
+	Place fails = pl;
+	const bool waits3 = PlaceStep(fails, 0, 500.f, -1e9, 13.0) == kPlaceSame && PlaceStep(fails, -1, 500.f, -1e9, 13.1) == kPlaceSame;
+	const bool failed1 = PlaceStep(fails, 0, 500.f, -1e9, 13.1) == kPlaceFailed && fails.src == kSrcNone && fails.tries == 1;
+	const float near149[3] = { 649.f, 0.f, 0.f }, near151[3] = { 651.f, 0.f, 0.f };
+	const bool offered = NearFailed(fails, near149) && !NearFailed(fails, near151) && !GaveUp(fails);
+	for (int k = 0; k < 2; k++) { PlaceGive(fails, kSrcRing, p1, 14, 20.0 + 10 * k); PlaceStep(fails, 0, 500.f, -1e9, 24.0 + 10 * k); }
+	True("44 place: not taken within 3 s fails; no point within 150 of it; the third failure gives up: no search, no ground", waits3 &&
+		failed1 && offered && GaveUp(fails) && !SearchDue(fails, 1000.0) && NoGround(fails, 1000.0) == 0.f && NoGround(pl, 1000.0) == -1.f);
+
+	// the bearing
+	const float me[3] = { 100.f, 200.f, 0.f };
+	auto at = [&](float heading, float off) {      // a man 3000 units out at heading + off degrees
+		const float a = (heading + off) * 3.14159265f / 180.f;
+		const float man[3] = { me[0] + 3000.f * sinf(a), me[1] + 3000.f * cosf(a), 50.f };
+		return PointedAt(me, man, heading * 3.14159265f / 180.f, 50.f);
+	};
+	True("42 aim: 0 and 49 degrees yes, 51 and 180 no, to both sides", at(90.f, 0.f) && at(90.f, 49.f) && at(90.f, -49.f) &&
+		!at(90.f, 51.f) && !at(90.f, -51.f) && !at(90.f, 180.f));
+	True("42 aim: the same across north and across south", at(350.f, 49.f) && !at(350.f, 51.f) && at(10.f, -49.f) &&
+		!at(10.f, -51.f) && at(170.f, 49.f) && !at(170.f, 51.f) && at(-20.f, 49.f) && !at(-20.f, 51.f));
+
+	// the group's stamps
+	Stamp list[3];
+	StampClear(list, 3);
+	int g1 = 0, g2 = 0;
+	StampNote(list, 3, &g1, 1, 14, 10.0);
+	StampNote(list, 3, &g1, 2, 14, 12.0);
+	StampNote(list, 3, &g1, 1, 14, 13.0);
+	True("42 stamps: another man of the group at the same target, the latest; not his own, not another group's or target's",
+		close(StampSince(list, 3, &g1, 1, 14, 15.0), 3.0) && close(StampSince(list, 3, &g1, 2, 14, 15.0), 2.0) &&
+		StampSince(list, 3, &g2, 3, 14, 15.0) < 0.f && StampSince(list, 3, &g1, 3, 15, 15.0) < 0.f);
+	StampNote(list, 3, &g2, 5, 14, 14.0);
+	StampNote(list, 3, &g2, 6, 14, 15.0);
+	True("42 stamps: a full list gives the oldest place", close(StampSince(list, 3, &g1, 9, 14, 15.0), 2.0) &&
+		StampSince(list, 3, &g1, 1, 14, 15.0) < 0.f);
+
+	// the range rule with the AI Merge's values: maximum x 40, absolute maximum x 100 of that
+	auto cut = [&](int type, float R, float mn, Range& r) {
+		r = Range{ mn, R * 40.f, R * 4000.f };
+		return RangeCut(type, R, c.rangeClose, c.rangeFire, r);
+	};
+	Range r;
+	bool ok = cut(5, 600.f, 128.f, r) && r.min == 128.f && r.max == 1200.f && r.absolute == 2400.f;
+	ok = ok && cut(3, 768.f, 256.f, r) && r.min == 256.f && r.max == 1536.f && r.absolute == 3072.f;
+	ok = ok && cut(9, 3548.f, 256.f, r) && r.max == 7096.f && r.absolute == 14192.f;
+	True("42 range: 600, 768 and 3548 close in to twice and fire within four times", ok);
+	True("42 range: melee (2) and thrown weapons (10), and a weapon without a maximum, are left alone",
+		!cut(2, 768.f, 256.f, r) && r.max == 30720.f && !cut(10, 768.f, 256.f, r) && r.absolute == 3072000.f &&
+		!RangeCut(3, 0.f, 2.f, 4.f, r) && r.max == 30720.f);
+	r = Range{ 900.f, 30720.f, 3072000.f };
+	RangeCut(3, 768.f, 2.f, 4.f, r);
+	const bool half = r.min == 768.f;
+	r = Range{ 256.f, 1000.f, 1000.f };
+	RangeCut(3, 768.f, 2.f, 4.f, r);
+	True("42 range: a minimum above half the new maximum becomes that half; a projectile's shorter reach stays", half &&
+		r.min == 256.f && r.max == 1000.f && r.absolute == 1000.f);
+
+	// the INI
+	static cfg::Ini ini;
+	const char* high = "[Tactics]\nbMeleeHold = 1\nfMeleeRush = 9000\nfMeleeView = 200\nfMeleeLookAway = 99\n"
+		"fMeleeHoldTime = 9999\nfMeleeJoin = 99999\nfMeleeFireCover = 99999\nfMeleeCoverMax = 99999\nbRange = 1\n"
+		"fRangeClose = 99\nfRangeFire = 9999\nbLog = 1\nbHoldSight = 1\nfHoldSightTime = 99\nbHoldThrown = 1\n"
+		"bGround = 1\nfGroundMax = 9999\niGroundSources = 99\niGroundRays = 999\nfGroundHead = 999\nbPatterns = 1\nfHopRest = 999\n"
+		"fHopMax = 99999\nfHopGain = 9999\nfSideGain = 999\nfWaitNear = 99999\niDebugPattern = 9\n"
+		"bFlankPlace = 1\nbFlankShort = 1\nbHighGround = 1\nfShortGun = 9999\nfLongGun = 99999\nfHighMin = 9999\n"
+		"fHighWalk = 9999\nfRoleTime = 999\nbDebugRoles = 1\nbByKind = 1\nbHops = 1\nbHoldSeen = 1\nfFlankFar = 99999\n";
+	ini.Parse(high, strlen(high));
+	static cfg::Settings s;
+	s = cfg::Load(ini);
+	True("[Tactics] read and cut from above", s.tactics.hold && s.tactics.range && s.tactics.log && s.tactics.rush == 4000.f &&
+		s.tactics.view == 180.f && s.tactics.lookAway == 30.f && s.tactics.holdTime == 600.f && s.tactics.join == 20000.f &&
+		s.tactics.fireCover == 20000.f && s.tactics.coverMax == 20000.f && s.tactics.rangeClose == 40.f &&
+		s.tactics.rangeFire == 1000.f && s.tactics.holdSight && s.tactics.thrown && s.tactics.sightTime == 30.f);
+	True("[Tactics] version 44's keys cut from above", s.tactics.ground && s.tactics.groundMax == 3000.f && s.tactics.sources == 7 &&
+		s.tactics.rays == 64 && s.tactics.head == 150.f && s.tactics.patterns && s.tactics.hopRest == 60.f && s.tactics.hopMax ==
+		3000.f && s.tactics.hopGain == 1000.f && s.tactics.sideGain == 90.f && s.tactics.waitNear == 6000.f && s.tactics.debugPattern == 3);
+	True("[Tactics] version 45's keys cut from above", s.tactics.flankPlace && s.tactics.flankShort && s.tactics.highGround &&
+		s.tactics.shortGun == 3000.f && s.tactics.longGun == 20000.f && s.tactics.highMin == 1000.f && s.tactics.highWalk ==
+		4000.f && s.tactics.roleTime == 120.f && s.tactics.debugRoles && s.tactics.byKind);
+	True("[Tactics] version 48: bHops is read, and the Round's reach is that of the values read", s.tactics.hops &&
+		s.tactics.roundReach == RoundReach(s.tactics) && s.tactics.roundReach < 6001.f);
+	True("[Tactics] version 50's keys read and cut from above", s.tactics.holdSeen && s.tactics.flankFar == 20000.f);
+	const char* low = "[Tactics]\nfMeleeRush = 1\nfMeleeView = -1\nfMeleeLookAway = -1\nfMeleeHoldTime = -1\n"
+		"fMeleeJoin = -1\nfMeleeFireCover = -1\nfMeleeCoverMax = -1\nfRangeClose = 0\nfRangeFire = 0\nfHoldSightTime = 0\n"
+		"fGroundMax = 0\niGroundSources = -1\niGroundRays = 0\nfGroundHead = 0\nfHopRest = 0\nfHopMax = 0\nfHopGain = 0\n"
+		"fSideGain = 0\nfWaitNear = 0\niDebugPattern = -9\nfShortGun = 0\nfLongGun = 0\nfHighMin = 0\nfHighWalk = 0\n"
+		"fRoleTime = 0\nfFlankFar = 0\n";
+	ini.Parse(low, strlen(low));
+	s = cfg::Load(ini);
+	True("[Tactics] cut from below; fRangeFire not below fRangeClose", !s.tactics.hold && s.tactics.rush == 800.f &&
+		s.tactics.view == 0.f && s.tactics.lookAway == 0.f && s.tactics.holdTime == 0.f && s.tactics.join == 0.f &&
+		s.tactics.fireCover == 0.f && s.tactics.coverMax == 0.f && s.tactics.rangeClose == 0.5f && s.tactics.rangeFire == 0.5f &&
+		!s.tactics.holdSight && !s.tactics.thrown && s.tactics.sightTime == 0.5f);
+	True("[Tactics] version 44's keys cut from below; fWaitNear not below 1.5 times fMeleeRush", !s.tactics.ground && !s.tactics.patterns &&
+		s.tactics.groundMax == 300.f && s.tactics.sources == 0 && s.tactics.rays == 4 && s.tactics.head == 20.f && s.tactics.hopRest ==
+		1.f && s.tactics.hopMax == 200.f && s.tactics.hopGain == 50.f && s.tactics.sideGain == 5.f && s.tactics.waitNear == 1200.f &&
+		s.tactics.debugPattern == -1);
+	True("[Tactics] version 45's keys cut from below; fLongGun not below fShortGun", !s.tactics.flankPlace && !s.tactics.flankShort &&
+		!s.tactics.highGround && s.tactics.shortGun == 300.f && s.tactics.longGun == 300.f && s.tactics.highMin == 50.f &&
+		s.tactics.highWalk == 300.f && s.tactics.roleTime == 5.f && !s.tactics.debugRoles);
+	True("[Tactics] version 50's keys cut from below", !s.tactics.holdSeen && s.tactics.flankFar == 1000.f);
+	FILE* file = nullptr;
+	fopen_s(&file, "NVCombat.ini", "rb");
+	static char text[65536];
+	const size_t len = file ? fread(text, 1, sizeof(text), file) : 0;
+	if (file) fclose(file);
+	static const char* const keys[] = { "bMeleeHold", "fMeleeRush", "fMeleeView", "fMeleeLookAway", "fMeleeHoldTime",
+		"fMeleeJoin", "fMeleeFireCover", "fMeleeCoverMax", "bRange", "fRangeClose", "fRangeFire", "bLog",
+		"bHoldSight", "fHoldSightTime", "bHoldThrown", "bGround", "fGroundMax", "iGroundSources", "iGroundRays", "fGroundHead",
+		"bPatterns", "fHopRest", "fHopMax", "fHopGain", "fSideGain", "fWaitNear", "iDebugPattern",
+		"bFlankPlace", "bFlankShort", "bHighGround", "fShortGun", "fLongGun", "fHighMin", "fHighWalk", "fRoleTime", "bDebugRoles", "bByKind", "bHops",
+		"bHoldSeen", "fFlankFar" };
+	int found = 0;
+	float v, last = -1.f;
+	const bool parsed = len > 0 && len < sizeof(text) && ini.Parse(text, len);
+	for (const char* key : keys) found += ini.Find("Tactics", key, v) ? 1 : 0;
+	s = cfg::Load(ini);
+	True("the settings file names version 44's twelve [Tactics] keys at their built-in values", !s.tactics.ground && !s.tactics.patterns &&
+		s.tactics.groundMax == c.groundMax && s.tactics.sources == c.sources && s.tactics.rays == c.rays && s.tactics.head == c.head &&
+		s.tactics.hopRest == c.hopRest && s.tactics.hopMax == c.hopMax && s.tactics.hopGain == c.hopGain && s.tactics.sideGain ==
+		c.sideGain && s.tactics.waitNear == c.waitNear && s.tactics.debugPattern == c.debugPattern);
+	True("the settings file names version 45's nine [Tactics] keys at their built-in values", !s.tactics.flankPlace &&
+		!s.tactics.flankShort && !s.tactics.highGround && s.tactics.shortGun == c.shortGun && s.tactics.longGun == c.longGun &&
+		s.tactics.highMin == c.highMin && s.tactics.highWalk == c.highWalk && s.tactics.roleTime == c.roleTime && !s.tactics.debugRoles);
+	True("the settings file names the 40 [Tactics] keys, version 50's two and version 43's fifteen at their built-in values, the switches 0, and its last "
+		"key is within the reader's 384", parsed && found == 40 && !s.tactics.holdSeen && s.tactics.flankFar == c.flankFar && !s.tactics.byKind && !s.tactics.hops && !s.tactics.holdSight && !s.tactics.thrown && s.tactics.sightTime == c.sightTime &&
+		 !s.tactics.hold && !s.tactics.range && !s.tactics.log &&
+		s.tactics.rush == c.rush && s.tactics.view == c.view && s.tactics.lookAway == c.lookAway &&
+		s.tactics.holdTime == c.holdTime && s.tactics.join == c.join && s.tactics.fireCover == c.fireCover &&
+		s.tactics.coverMax == c.coverMax && s.tactics.rangeClose == c.rangeClose && s.tactics.rangeFire == c.rangeFire &&
+		ini.Find("Fix", "iSet3DGuardLog", last) && last == 32.f);
+}
+
 // Runs a full transition at a fixed frame rate and returns its 10 to 90 % time in frames, read from the
 // aim weight by linear interpolation between frames (as the oracle's `curve` does on the picture).
 static double Time1090(bool in, float length, double fps) {
@@ -49,6 +836,105 @@ static double Time1090(bool in, float length, double fps) {
 		prevA = a;
 	}
 	return (t90 - t10) * 60.0 / fps;   // in frames of a 60 fps recording
+}
+
+// ---- version 46: by kind (docs/feature-plan.md, F13, "Version 46, to build", steps 1 to 3)
+static void TestByKind() {
+	using namespace f10;
+	auto close = [](double a, double b) { return fabs(a - b) < 1e-5; };
+	auto modIndex = [](const char*, void*) -> int { return 0; };
+	static Table t;
+	// one K line of the kind "fiend" and a plain one after it; true when the first is read, `d` its doctrine
+	tac::Doctrine d;
+	auto line = [&](const char* values, int bad) {
+		char text[256];
+		_snprintf_s(text, sizeof(text), _TRUNCATE, "K\tfiend\tfull\t0.2\t0.45\t0.2%s\nK\tciv\tfull\t0.3\t1.6\t0.5\n", values);
+		const bool ok = ParseTable(text, strlen(text), modIndex, nullptr, t);
+		const bool read = KindIndex(t, "fiend") == 0;
+		const int civ = KindIndex(t, "civ");
+		if (read) d = t.kinds[0].doctrine;
+		return ok && t.badLines == bad && civ >= 0 && !t.kinds[civ].doctrine.set && read;
+	};
+	auto refused = [&](const char* values) { t.badLines = 0; return !line(values, 1) && t.badLines == 1 && t.kindCount == 1; };
+	t.badLines = 0;
+	const bool thirteen = line("\t25\t20\t20.5\t35\t0.5\t0.2\t0.9", 0);
+	True("46 table: a K line of thirteen fields gives its seven values, and the one after it, of six, none", thirteen && d.set &&
+		close(d.weight[0], 25) && close(d.weight[1], 20) && close(d.weight[2], 20.5) && close(d.weight[3], 35) && close(d.flank, 0.5) &&
+		close(d.high, 0.2) && close(d.patience, 0.9) && close(t.kinds[0].recover, 0.2) && DoctrineKinds(t) == 1);
+	t.badLines = 0;
+	const bool six = line("", 0) && !d.set && DoctrineKinds(t) == 0 && close(t.kinds[0].judgement, 0.2) && close(t.kinds[0].nerve, 0.45);
+	t.badLines = 0;
+	const bool crlf = line("\t0\t0\t1\t0\t0\t1\t0.25\r", 0) && d.set && close(d.patience, 0.25);
+	t.badLines = 0;
+	const bool four = line("\t0\t0\t1\t0\t0\t1\t4", 0) && d.set && close(d.patience, 4.0);
+	True("46 table: six fields as before; the limits themselves and a CR LF are read", six && crlf && four);
+	True("46 table: errors: 7, 12 and 14 fields", refused("\t25") && refused("\t25\t20\t20\t35\t0.5\t0.2") &&
+		refused("\t25\t20\t20\t35\t0.5\t0.2\t0.9\t1"));
+	True("46 table: errors: a negative weight, four weights of 0, a chance of 1.2 and of -0.1, a factor of 0.2 and of 4.1",
+		refused("\t25\t-20\t20\t35\t0.5\t0.2\t0.9") && refused("\t0\t0\t0\t0\t0.5\t0.2\t0.9") && refused("\t25\t20\t20\t35\t1.2\t0.2\t0.9") &&
+		refused("\t25\t20\t20\t35\t0.5\t-0.1\t0.9") && refused("\t25\t20\t20\t35\t0.5\t0.2\t0.2") &&
+		refused("\t25\t20\t20\t35\t0.5\t0.2\t4.1"));
+	True("46 table: errors: an empty field, a word, a number with a tail, nan", refused("\t25\t\t20\t35\t0.5\t0.2\t0.9") &&
+		refused("\t25\tx\t20\t35\t0.5\t0.2\t0.9") && refused("\t25\t20\t20\t35\t0.5x\t0.2\t0.9") && refused("\t25\t20\t20\t35\t0.5\t0.2\tnan"));
+
+	// the use: a kind's numbers, and the formulas without them
+	const tac::Doctrine fiend = { true, { 25.f, 20.f, 20.f, 35.f }, 0.5f, 0.2f, 1.5f };
+	float w[tac::kPatterns], f[tac::kPatterns];
+	tac::PatternWeights(0.9f, w, &fiend);
+	tac::PatternWeights(0.9f, f);
+	True("46 use: the weights are the table's whatever J is, and the formula's without the fields", w[0] == 25.f && w[1] == 20.f && w[2] == 20.f &&
+		w[3] == 35.f && close(f[0], 0.1) && close(f[1], 0.95) && close(f[2], 1.15) && close(f[3], 0.5));
+	int drawn[tac::kPatterns] = {};
+	for (int k = 0; k < 1000; k++) drawn[tac::PatternDraw(w, (k + 0.5) / 1000.0)]++;
+	True("46 use: a Fiend gang's draw over 1,000 even steps: 250 Run, 200 Creep, 200 Round, 350 Wait", drawn[0] == 250 && drawn[1] == 200 &&
+		drawn[2] == 200 && drawn[3] == 350);
+	True("46 use: the two chances", tac::RoleChance(tac::kRoleFlank, 1.f, &fiend) == 0.5f && tac::RoleChance(tac::kRoleHigh, 1.f, &fiend) ==
+		0.2f && tac::RoleChance(tac::kRoleNone, 1.f, &fiend) == 0.f && close(tac::RoleChance(tac::kRoleFlank, 1.f), 0.8));
+	auto held = [&](const tac::Doctrine* of) {     // the whole seconds he is held with the gun on him, at J 0.2
+		tac::Man m;
+		memset(&m, 0, sizeof(m));
+		tac::Reset(m);
+		tac::In in;
+		memset(&in, 0, sizeof(in));
+		in.scope = in.aimed = in.sight = true;
+		in.dist = 3000.f;
+		in.sinceHit = in.sinceJoin = in.noGround = in.sinceGo = -1.f;
+		in.J = 0.2f;
+		in.maxGap = 3.f;
+		in.doctrine = of;
+		const tac::Cfg c;
+		for (int k = 0; k <= 100; k++) { in.t = 100.0 + k; tac::Step(m, in, c); if (m.over) return k; }
+		return -1;
+	};
+	True("46 use: the patience at J 0.2 is 28 s by the formula and 42 with the factor 1.5", held(nullptr) == 28 && held(&fiend) == 42);
+
+	// the release's table: as it is, and with its K lines cut to the six fields of version 41's
+	static char text[400000], old[400000];
+	FILE* file = nullptr;
+	fopen_s(&file, "NVCombat_F10.txt", "rb");
+	const size_t len = file ? fread(text, 1, sizeof(text) - 1, file) : 0;
+	if (file) fclose(file);
+	size_t n = 0;
+	int tabs = 0;
+	bool k = false;
+	for (size_t i = 0; i < len; i++) {
+		if (i == 0 || text[i - 1] == '\n') { k = text[i] == 'K'; tabs = 0; }
+		if (text[i] == '\t') tabs++;
+		if (!k || tabs < 6 || text[i] == '\n') old[n++] = text[i];
+	}
+	const bool whole = len > 0 && len < sizeof(text) - 1;
+	t.badLines = t.unknownKind = 0;
+	const bool now = ParseTable(text, len, modIndex, nullptr, t) && t.badLines == 0 && t.unknownKind == 0 && t.kindCount == 94 &&
+		DoctrineKinds(t) == 29;
+	const int ranger = KindIndex(t, "ncr_ranger"), civilian = KindIndex(t, "civilian");
+	const bool values = ranger >= 0 && civilian >= 0 && close(t.kinds[ranger].doctrine.weight[0], 5) &&
+		close(t.kinds[ranger].doctrine.patience, 1.5) && close(t.kinds[ranger].judgement, 0.85) && !t.kinds[civilian].doctrine.set;
+	const int bases = t.baseCount;
+	const bool before = ParseTable(old, n, modIndex, nullptr, t) && t.badLines == 0 && t.unknownKind == 0 && t.kindCount == 94 &&
+		DoctrineKinds(t) == 0 && t.baseCount == bases;
+	True("46 table: the plugin's own table: 94 kinds, 29 with the seven values, no error; with six fields a line, as version 41 had it, none "
+		"with them and no error", whole && now && values && before);
+	FreeTable(t);
 }
 
 // ---- F10 (version 30): the flight decision (docs/feature-plan.md, F10, "The design", "The design, changed" and "The
@@ -1520,6 +2406,28 @@ static void TestRival() {
 		return -1;
 	};
 	bool parsed = ParseTable(text, sizeof(text) - 1, modIndex, nullptr, t);
+	{
+		// version 47: the band's class
+		static Table cls;
+		static char withClass[] = "V\t1\nB\tncr\tsoldier\tf\nB\tslaver\tslaver\tg\nB\tpg\tPowder Ganger\nB\tx\tX\tq\n"
+			"E\tFalloutNV.esm\t000001\tncr\n";
+		bool a = ParseTable(withClass, sizeof(withClass) - 1, modIndex, nullptr, cls);
+		True("rival table (version 47): the class f, g, none (g); another letter is not understood", a && cls.bandCount == 3 &&
+			cls.bands[0].faction && !cls.bands[1].faction && !cls.bands[2].faction && cls.badLines == 1 &&
+			!strcmp(cls.bands[0].word, "soldier"));
+		FreeTable(cls);
+		True("rival table (version 47): version 41's six bands are not wider bands; the others are", !WiderBand("pg") &&
+			!WiderBand("fiend") && !WiderBand("jackal") && !WiderBand("viper") && !WiderBand("raider") &&
+			!WiderBand("scorpion") && WiderBand("ncr") && WiderBand("slaver") && WiderBand(""));
+	}
+	// version 47: the on-sight test
+	True("rival on sight: aggression 3 always; 2 against an enemy or a neutral; 1 only against an enemy; 0 never",
+		AttacksOnSight(3, kAlly) && AttacksOnSight(2, kNeutral) && AttacksOnSight(2, kEnemy) && !AttacksOnSight(2, kAlly) &&
+		!AttacksOnSight(2, kFriend) && AttacksOnSight(1, kEnemy) && !AttacksOnSight(1, kNeutral) && !AttacksOnSight(1, kFriend) &&
+		!AttacksOnSight(0, kEnemy));
+	True("rival on sight: the pairs' entries add up as the game adds them: a later entry replaces neutral and enemy, only an "
+		"ally replaces a friend", RelationAdd(kNeutral, kEnemy) == kEnemy && RelationAdd(kEnemy, kNeutral) == kEnemy &&
+		RelationAdd(kEnemy, kFriend) == kFriend && RelationAdd(kFriend, kEnemy) == kFriend && RelationAdd(kFriend, kAlly) == kAlly);
 	True("rival table: version 1, 2 bands, 3 bases (one of Mod.esp), 4 names, 4 weapons, 7 texts, 3 lines", parsed &&
 		t.version == 1 && t.bandCount == 2 && t.baseCount == 3 && t.nameCount == 4 && t.weaponCount == 4 && t.lineCount == 3 &&
 		t.haveText[kTxtEscape] && t.haveText[kTxtDead] && !strcmp(t.bands[0].word, "Jackal"));
@@ -1746,14 +2654,55 @@ static void TestRival() {
 		const float* head = TrailAt(tr, 0);
 		float at[3] = { head[0], head[1] + 100.f, 0.f };
 		int age = PickPoint(tr, at, look, 3500.f, 7000.f, 75.f);
+		auto escortAt = [&](const Trail& trail, int from, int i, int want) {
+			float out[3];
+			EscortPlace(trail, from, i, at, 3500.f, 7000.f, out);
+			return !memcmp(out, TrailAt(trail, want), sizeof(out));
+		};
 		bool between = age >= 0 && Dist(at, TrailAt(tr, age)) >= 3500.f && Dist(at, TrailAt(tr, age)) <= 7000.f && age == 9;
 		True("rival point: the newest trail point between fSpawnMin and fSpawnMax and out of view; the escorts the older ones",
-			air && between && EscortPoint(tr, age, 0) == 10 && EscortPoint(tr, age, 2) == 12);
+			air && between && escortAt(tr, age, 0, 10) && escortAt(tr, age, 2, 12));
 		True("rival point: looking back along the trail, every point is in view: none", PickPoint(tr, at, 3.14159f, 3500.f, 7000.f,
 			75.f) == -1);
 		float far_[3] = { at[0], at[1] + 50000.f, 0.f };
 		True("rival point: the whole trail farther than fSpawnMax: none", PickPoint(tr, far_, 0.f, 3500.f, 7000.f, 75.f) == -1);
-		True("rival point: an escort past the oldest point takes the oldest", EscortPoint(tr, 62, 3) == 63);
+		// version 47: five escorts on a trail with one, three and six points in range (the rival's is the first of them); the
+		// player at the origin looks north, the trail lies south of him
+		for (int points : { 1, 3, 6 }) {
+			static Trail s;
+			TrailClear(s);
+			float q[3] = { 0.f, -(3600.f + 400.f * float(points - 1)), 0.f }, origin[3] = { 0.f, 0.f, 0.f };
+			for (int i = 0; i < points; i++, q[1] += 400.f) TrailFrame(s, q, 0xDA726, true, true);
+			bool ok = s.count == points && PickPoint(s, origin, 0.f, 3500.f, 7000.f, 75.f) == 0;
+			for (int i = 0; i < 5; i++) {
+				float out[3];
+				EscortPlace(s, 0, i, origin, 3500.f, 7000.f, out);
+				int own = i + 1 < points ? i + 1 : points - 1;            // his point, or the last one
+				float side = i + 1 < points ? 0.f : 120.f * float(i + 2 - points);
+				ok = ok && fabs(std::fabs(out[0]) - side) < 0.1f && fabs(out[1] + 3600.f + 400.f * float(own)) < 0.1f;
+			}
+			char what[120];
+			sprintf_s(what, "rival point (version 47): five escorts, %d point(s) in range: one each, the rest 120 units apart at the "
+				"last", points);
+			True(what, ok);
+		}
+		{
+			static Trail s;   // points at 6200, 6600, 7000 and 7400 units: the last is out of range
+			TrailClear(s);
+			float q[3] = { 0.f, -7400.f, 0.f }, origin[3] = { 0.f, 0.f, 0.f };
+			for (int i = 0; i < 4; i++, q[1] += 400.f) TrailFrame(s, q, 0xDA726, true, true);
+			bool ok = s.count == 4;
+			float far1 = 0.f, x = 0.f;
+			for (int i = 0; i < 5; i++) {
+				float out[3];
+				EscortPlace(s, 0, i, origin, 3500.f, 7000.f, out);
+				float d = Dist(origin, out);
+				far1 = d > far1 ? d : far1;
+				if (i > 1) { ok = ok && std::fabs(out[0]) > x + 110.f; x = std::fabs(out[0]); }
+			}
+			True("rival point (version 47): nobody stands beyond fSpawnMax, also not to the side of a point that lies on it", ok &&
+				far1 <= 7000.f);
+		}
 		p[1] += 2500.f;
 		bool jump = TrailFrame(tr, p, 0xDA726, true, true) == kTrailEmptied && tr.count == 1;
 		p[1] += 400.f;
@@ -1771,8 +2720,9 @@ static void TestRival() {
 		bool m1 = t.weapons[PickWeapon(t, true, 1, 5u)].melee && t.weapons[PickWeapon(t, true, 2, 5u)].rank == 1 &&
 			t.weapons[PickWeapon(t, true, 3, 5u)].rank == 3;
 		True("rival weapon: by his class and rank; a rank the table lacks takes the next lower one", r1 && r2 && r3 && m1);
-		True("rival escorts: 1, 2, 3 by rank", EscortsFor(1, c) == 1 && EscortsFor(2, c) == 2 && EscortsFor(3, c) == 3 &&
-			EscortsFor(7, c) == 3);
+		True("rival escorts (version 47): 2, 3, 3 by rank for a gang's band, 4, 5, 5 for a faction's", EscortsFor(1, false, c) == 2 &&
+			EscortsFor(2, false, c) == 3 && EscortsFor(3, false, c) == 3 && EscortsFor(7, false, c) == 3 &&
+			EscortsFor(1, true, c) == 4 && EscortsFor(2, true, c) == 5 && EscortsFor(3, true, c) == 5 && EscortsFor(7, true, c) == 5);
 		unsigned e = PickEscortBase(t, 0, 0x001689CF, 9u, 1, 0);
 		True("rival escort's base: of his band, not his own when the band has another; the band's only base all the same",
 			e == 0x00000ABC && PickEscortBase(t, 1, 0x1B000801, 9u, 1, 0) == 0x1B000801 && PickEscortBase(t, 4, 0, 9u, 1, 0) == 0);
@@ -1897,13 +2847,77 @@ static void TestRival() {
 		const size_t putAt = 4 + 1 + kNameLen + 4 + kBandLen + 1 + 1 + 1 + 4 + 4 + 8 + 8 + 4 + 12 + 1 + 4;
 		put3 = put3 && buf[putAt] == 3 && buf[kSlotBytes + putAt] == 1;
 		static Store back;
-		UnpackOut u = Unpack(back, buf, n, 1, nullptr, nullptr);
-		True("rival record (version 35): still version 1 of the same size; a version 34 record with put 3 unpacks as a staying "
-			"original", kRecordVersion == 1 && put3 && u.ok && u.rivals == 2 && back.slots[0].put == kPutStays &&
+		UnpackOut u = Unpack(back, buf, n, kRecordVersion, nullptr, nullptr);
+		True("rival record (version 35; version 2 since version 47): a record with put 3 unpacks as a staying original",
+			kRecordVersion == 2 && put3 && u.ok && u.rivals == 2 && back.slots[0].put == kPutStays &&
 			back.slots[0].original == 0x0016A9A7 && StaysOriginal(back, 0x0016A9A7) == 0 && StayingCount(back) == 1);
 		buf[putAt] = 4;
-		UnpackOut bad = Unpack(back, buf, n, 1, nullptr, nullptr);
-		True("rival record: a put state above 3 is not understood", !bad.ok);
+		UnpackOut held = Unpack(back, buf, n, kRecordVersion, nullptr, nullptr);
+		True("rival record (version 49): put 4 unpacks as an original held away, in both counts", held.ok && held.rivals == 2 &&
+			back.slots[0].put == kPutHeld && StayingCount(back) == 1 && HeldCount(back) == 1 && HeldCount(vs) == 0);
+		buf[putAt] = 5;
+		UnpackOut bad = Unpack(back, buf, n, kRecordVersion, nullptr, nullptr);
+		True("rival record: a put state above 4 is not understood", !bad.ok);
+	}
+
+	// version 49: the original with an enable parent put away and held away (F13, "Version 49, to build", step 3)
+	{
+		static Store vs;
+		StoreClear(vs);
+		Candidate a = {};
+		a.ref = 0x000FF565; a.base = 0x001689CF; a.health = 1.f; a.space = 0x148C05; a.parent = 0x16086754;
+		Escape(vs.slots[0], a, "fiend", "Hex", 3.0, 0.0, 0x148C05, c, true);
+		Candidate b = a;
+		b.ref = 0x0012346; b.parent = 0;
+		Escape(vs.slots[1], b, "fiend", "Rusty", 3.0, 0.0, 0xDA726, c, true);
+		Slot& g = vs.slots[0];
+		bool pending = g.put == kPutPending && vs.slots[1].put == kPutPending && StaysOriginal(vs, a.ref) == -1;
+		Escape(vs.slots[2], a, "fiend", "Old", 3.0, 0.0, 0x148C05, c);
+		True("rival escape (version 49): with the key on an original with an enable parent is to be put away; without it it "
+			"stays (put 3)", pending && vs.slots[2].put == kPutStays && !c.parentedAway && !c.parentWorld && kPutHeld == 4);
+		SlotClear(vs.slots[2]);
+		g.put = kPutHeld;
+		bool away = StaysOriginal(vs, a.ref) == 0 && StayEnds(g, true, 1) && StayEnds(g, true, 2) && !StayEnds(g, true, 0) &&
+			!StayEnds(g, false, 2) && StayingCount(vs) == 1 && HeldCount(vs) == 1;
+		g.state = kOut;
+		bool out = StaysOriginal(vs, a.ref) == 0 && !StayEnds(g, true, 1);
+		True("rival held original: found, counted and ended like one that stays; not ended while his party is out", away && out);
+		g.partyCount = 2; g.party[0] = 0xFF000070; g.party[1] = 0xFF000071; g.returns = 1;
+		Withdraw(g, vs, 6.0, 0.0, c);
+		bool kept = g.state == kAway && g.original == 0x000FF565 && g.put == kPutHeld && vs.leftCount == 2 && g.returns == 0;
+		g.state = kOut; g.partyCount = 1; g.party[0] = 0xFF000072;
+		AwayAgain(g, vs, 7.0, 0.0, c);
+		True("rival held original: kept when the party is called off; when the rival gets away again his own reference takes its "
+			"place", kept && g.original == 0xFF000072 && g.put == kPutPending);
+		Hold h = {};
+		bool five = true;
+		for (int k = 0; k < 5; k++) five = five && HoldPut(h, a.ref, 100.0 * k);
+		bool sixth = HoldPut(h, a.ref, 600.0);
+		bool later = HoldPut(h, a.ref, 600.5) && !HoldPut(h, a.ref, 700.0) && HoldPut(h, a.ref, 700.5);
+		True("rival hold: five put-aways of one original in 600 s, the sixth is refused; after 600 s from the first there is room "
+			"for one again", five && !sixth && later);
+		True("rival hold: another original starts a count of his own", HoldPut(h, b.ref, 701.0) && h.puts == 1 && h.ref == b.ref);
+		Parents up = { 0x148C05, { 0xDA726, 0xDA727, 0xDA728, 0xDA729 }, 4 };
+		Slot w = {};
+		w.state = kAway; w.world = 0x148C05;
+		ReturnIn in = {};
+		in.day = 9.0; in.lastReturnDay = -1e9; in.exterior = true; in.quiet = true; in.playerWorld = 0xDA726;
+		bool off = ReturnWait(w, in, c) == kWaitWorld;
+		in.parents = &up;
+		bool parent = ReturnWait(w, in, c) == kGo;
+		in.playerWorld = 0xDA729;
+		bool fourth = ReturnWait(w, in, c) == kGo;
+		in.playerWorld = 0x148C05;
+		bool own = ReturnWait(w, in, c) == kGo;
+		in.playerWorld = 0x13B308;
+		bool elsewhere = ReturnWait(w, in, c) == kWaitWorld;
+		in.playerWorld = 0xDA726; in.exterior = false;
+		bool inside = ReturnWait(w, in, c) == kWaitWorld;
+		True("rival return (version 49): in his worldspace or one of its parents, up to four; not in another one, not in an "
+			"interior; without the parents' list only in his own", off && parent && fourth && own && elsewhere && inside);
+		Parents none = { 0xDA726, {}, 0 };
+		True("rival return (version 49): a man of the Mojave does not return in the yard, its child; another worldspace's list "
+			"does not count", !WorldFits(0xDA726, 0x148C05, &none) && !WorldFits(0xDA726, 0xDA727, &up) && !WorldFits(0, 0, &up));
 	}
 
 	// the ends (item 9)
@@ -1956,10 +2970,10 @@ static void TestRival() {
 			True("rival (version 35): away again and withdrawn overwrite a staying original as before", again &&
 				v.original == 0 && v.put == kPutNone);
 		}
-		for (unsigned i = 0; i < 14; i++) LeftAdd(st, 0xFF000100 + i);
-		True("rival leftovers: at most 16, the oldest dropped; a ref already there not twice; a ref removed",
-			st.leftCount == 16 && st.left[0] == 0xFF000030 && !LeftAdd(st, 0xFF000100) && LeftRemove(st, 0xFF000105) &&
-			st.leftCount == 15 && !LeftRemove(st, 0xFF000105));
+		for (unsigned i = 0; i < 22; i++) LeftAdd(st, 0xFF000100 + i);
+		True("rival leftovers: at most 24, the oldest dropped; a ref already there not twice; a ref removed",
+			st.leftCount == 24 && st.left[0] == 0xFF000030 && !LeftAdd(st, 0xFF000100) && LeftRemove(st, 0xFF000105) &&
+			st.leftCount == 23 && !LeftRemove(st, 0xFF000105));
 		True("rival leftovers: not in memory waits; found dead dropped; found alive put away when quiet and away from the "
 			"player's eye; in view and near waits", LeftCheck(false, false, true, true, 10.f, false, 6000.f) == kLeftWait &&
 			LeftCheck(true, true, false, true, 10.f, false, 6000.f) == kLeftDrop &&
@@ -1984,7 +2998,7 @@ static void TestRival() {
 		st.lastReturnDay = 3.5;
 		LeftAdd(st, 0xFF000050);
 		LeftAdd(st, 0x22000003);
-		static unsigned char buf[2048];
+		static unsigned char buf[4096];
 		size_t n = Pack(st, buf, sizeof(buf));
 		True("rival record: packed to its fixed size; a buffer too small gives 0", n == kRecordBytes &&
 			Pack(st, buf, kRecordBytes - 1) == 0);
@@ -1996,7 +3010,7 @@ static void TestRival() {
 			return false;
 		};
 		static Store back;
-		UnpackOut u = Unpack(back, buf, n, 1, resolve, nullptr);
+		UnpackOut u = Unpack(back, buf, n, 2, resolve, nullptr);
 		const Slot& b2 = back.slots[2];
 		True("rival record: unpacked with the load order's indexes; a rival whose base does not resolve dropped; a reference "
 			"that does not resolve left out", u.ok && u.rivals == 2 && u.dropped == 1 && back.slots[5].state == kFree &&
@@ -2004,7 +3018,7 @@ static void TestRival() {
 			b2.dueDay == st.slots[2].dueDay && b2.original == 0x0012345 && b2.put == kPutPending && back.lastReturnDay == 3.5 &&
 			back.slots[3].partyCount == 2 && back.slots[3].party[1] == 0xFF000042 && back.leftCount == 1 &&
 			back.left[0] == 0xFF000050 && u.lostRefs == 2);		static Store same;
-		UnpackOut v = Unpack(same, buf, n, 1, nullptr, nullptr);
+		UnpackOut v = Unpack(same, buf, n, 2, nullptr, nullptr);
 		const Slot &x = same.slots[2], &y = st.slots[2];
 		True("rival record: without a resolver every field comes back as packed", v.ok && v.rivals == 3 &&
 			x.state == y.state && !strcmp(x.name, y.name) && x.base == y.base && !strcmp(x.band, y.band) && x.sex == y.sex &&
@@ -2012,11 +3026,50 @@ static void TestRival() {
 			x.dueDay == y.dueDay && x.world == y.world && !memcmp(x.ground, y.ground, sizeof(x.ground)) &&
 			x.haveGround == y.haveGround && x.original == y.original && x.put == y.put && x.partyCount == y.partyCount &&
 			same.slots[3].partyCount == 3 && same.slots[3].party[1] == 0x22000002 && same.leftCount == 2);
-		UnpackOut w = Unpack(same, buf, n, 2, resolve, nullptr);
+		UnpackOut w = Unpack(same, buf, n, 3, resolve, nullptr);
 		bool emptied = ActiveRivals(same) == 0 && same.leftCount == 0;
-		UnpackOut sh = Unpack(same, buf, n - 1, 1, resolve, nullptr);
+		UnpackOut sh = Unpack(same, buf, n - 1, 2, resolve, nullptr);
 		True("rival record: a wrong version or a short record gives an empty store", !w.ok && emptied && !sh.ok &&
 			ActiveRivals(same) == 0);
+
+		// version 47: a version 1 record (4 party references per slot, 16 leftovers), made from the version 2 bytes by cutting
+		// the two places of each slot and the eight leftovers it did not have; every place it had is filled
+		StoreClear(st);
+		for (int i = 0; i < kSlots; i++) {
+			Slot& s = st.slots[i];
+			Escape(s, a, "fiend", "Needle", 4.0 + i, 0.0, 0x1B000ABC, c);
+			if (i % 2) {
+				s.state = kOut;
+				s.partyCount = 4;
+				for (unsigned k = 0; k < 4; k++) s.party[k] = 0xFF001000 + 16u * unsigned(i) + k;
+				s.messageShown = true;
+				s.lineShown = i == 3;
+				s.returns = i;
+			}
+		}
+		st.lastReturnDay = 11.25;
+		for (unsigned k = 0; k < 16; k++) LeftAdd(st, 0xFF002000 + k);
+		n = Pack(st, buf, sizeof(buf));
+		static unsigned char v1[4096];
+		size_t n1 = 4;
+		memcpy(v1, buf, 4);
+		const size_t cut = kSlotBytes - 2 - 8;   // the slot up to its fifth party reference
+		for (int i = 0; i < kSlots; i++) {
+			const unsigned char* from = buf + 4 + size_t(i) * kSlotBytes;
+			memcpy(v1 + n1, from, cut);
+			memcpy(v1 + n1 + cut, from + kSlotBytes - 2, 2);
+			n1 += cut + 2;
+		}
+		memcpy(v1 + n1, buf + 4 + size_t(kSlots) * kSlotBytes, 8 + 4 + 4 * 16);
+		n1 += 8 + 4 + 4 * 16;
+		UnpackOut old = Unpack(same, v1, n1, 1, nullptr, nullptr);
+		static unsigned char again[4096];
+		size_t n2 = Pack(same, again, sizeof(again));
+		True("rival record (version 47): a version 1 record of its old size (984 bytes) is read, and written back as version 2 it "
+			"keeps every field", n1 == 984 && old.ok && old.rivals == kSlots && old.leftovers == 16 && n2 == n &&
+			!memcmp(again, buf, n));
+		True("rival record (version 47): version 1's bytes are not read as version 2, nor version 2's as version 1",
+			!Unpack(same, v1, n1, 2, nullptr, nullptr).ok && !Unpack(same, buf, n, 1, nullptr, nullptr).ok);
 	}
 	FreeTable(t);
 
@@ -2072,24 +3125,28 @@ static void TestRival() {
 			"fAwayNear = 1000\nfAwayFar = 5000\nfViewAngle = 60\nfSpawnMin = 3000\nfSpawnMax = 6000\nfClearRadius = 0\n"
 			"iEscorts1 = 0\niEscorts2 = 5\niEscorts3 = 2\nfPartyOrder = 900\niApproach = 0\nfEngage = 2000\nfTaunt = 1000\n"
 			"fLostTime = 60\nfLostDistance = 12000\nbNoteEscape = 0\nfMessageSeconds = 3\nfDebugReturnSeconds = 20\niDebugMake = 2\n"
-			"bParented = 0\n";
+			"bParented = 0\niEscortsFaction1 = 3\niEscortsFaction2 = 9\niEscortsFaction3 = 0\nbOnSight = 1\n"
+			"bParentedAway = 1\nbParentWorld = 1\n";
 		ini.Parse(text7, strlen(text7));
 		none.Parse("", 0);
 		const rival::Cfg v = cfg::Load(ini).rival, d = cfg::Load(none).rival;
-		True("[Rival] read: every key; iMax 12 reads as 8, iEscorts2 5 as 3", v.on && v.log && v.max == 8 && v.rankMax == 2 &&
+		True("[Rival] read: every key; iMax 12 reads as 8, iEscortsFaction2 9 as 5", v.on && v.log && v.max == 8 && v.rankMax == 2 &&
 			fabs(v.returnDaysMin - 0.1f) < 1e-6f && fabs(v.returnDaysMax - 0.2f) < 1e-6f && fabs(v.retryDays - 0.05f) < 1e-6f &&
 			v.forgetDays == 3.f && v.gapDays == 0.f && v.territory == 9000.f && v.candidateTime == 60.f && v.awayQuiet == 10.f &&
 			v.awayNear == 1000.f && v.awayFar == 5000.f && v.viewAngle == 60.f && v.spawnMin == 3000.f && v.spawnMax == 6000.f &&
-			v.clearRadius == 0.f && v.escorts[0] == 0 && v.escorts[1] == 3 && v.escorts[2] == 2 && v.partyOrder == 900.f &&
+			v.clearRadius == 0.f && v.escorts[0] == 0 && v.escorts[1] == 5 && v.escorts[2] == 2 &&
+			v.escortsFaction[0] == 3 && v.escortsFaction[1] == 5 && v.escortsFaction[2] == 0 && v.onSight && v.partyOrder == 900.f &&
 			v.approach == 0 && v.engage == 2000.f && v.taunt == 1000.f && v.lostTime == 60.f && v.lostDistance == 12000.f &&
-			!v.noteEscape && v.messageSeconds == 3.f && v.debugReturnSeconds == 20.f && v.debugMake == 2 && !v.parented);
+			!v.noteEscape && v.messageSeconds == 3.f && v.debugReturnSeconds == 20.f && v.debugMake == 2 && !v.parented &&
+			v.parentedAway && v.parentWorld);
 		True("[Rival] without the section: the design's values, off", !d.on && !d.log && d.max == 3 && d.rankMax == 3 &&
 			d.returnDaysMin == 2.f && d.returnDaysMax == 4.f && d.retryDays == 0.5f && d.forgetDays == 30.f && d.gapDays == 1.f &&
 			d.territory == 0.f && d.candidateTime == 600.f && d.awayQuiet == 30.f && d.awayNear == 1500.f && d.awayFar == 6000.f &&
-			d.viewAngle == 75.f && d.spawnMin == 3500.f && d.spawnMax == 7000.f && d.clearRadius == 3000.f && d.escorts[0] == 1 &&
-			d.escorts[1] == 2 && d.escorts[2] == 3 && d.partyOrder == 1800.f && d.approach == 1 && d.engage == 2200.f &&
+			d.viewAngle == 75.f && d.spawnMin == 3500.f && d.spawnMax == 7000.f && d.clearRadius == 3000.f && d.escorts[0] == 2 &&
+			d.escorts[1] == 3 && d.escorts[2] == 3 && d.escortsFaction[0] == 4 && d.escortsFaction[1] == 5 &&
+			d.escortsFaction[2] == 5 && !d.onSight && d.partyOrder == 1800.f && d.approach == 1 && d.engage == 2200.f &&
 			d.taunt == 1500.f && d.lostTime == 180.f && d.lostDistance == 15000.f && d.noteEscape && d.messageSeconds == 5.f &&
-			d.debugReturnSeconds == 0.f && d.debugMake == 0 && d.parented);
+			d.debugReturnSeconds == 0.f && d.debugMake == 0 && d.parented && !d.parentedAway && !d.parentWorld);
 		static cfg::Ini make3, make4;   // version 40: iDebugMake 3 starts an escape; above 3 reads as 3
 		make3.Parse("[Rival]\niDebugMake = 3\n", strlen("[Rival]\niDebugMake = 3\n"));
 		make4.Parse("[Rival]\niDebugMake = 7\n", strlen("[Rival]\niDebugMake = 7\n"));
@@ -2107,7 +3164,10 @@ static void TestRival() {
 			const rival::Cfg s = cfg::Load(shipped).rival;
 			True("the settings file (version 35) has [Rival] with bOn 0, bParented 1 and the design's values, the last key read "
 				"within the reader's 256 keys", ok && shipped.Find("Rival", "bParented", last) && last == 1.f && !s.on && !s.log &&
-				s.max == d.max && s.spawnMin == d.spawnMin && s.partyOrder == d.partyOrder && s.escorts[2] == 3 &&
+				s.max == d.max && s.spawnMin == d.spawnMin && s.partyOrder == d.partyOrder && !memcmp(s.escorts, d.escorts, sizeof(s.escorts)) &&
+				!memcmp(s.escortsFaction, d.escortsFaction, sizeof(s.escortsFaction)) && shipped.Find("Rival", "bOnSight", last) &&
+				last == 0.f && !s.onSight && shipped.Find("Rival", "bParentedAway", last) && last == 0.f &&
+				shipped.Find("Rival", "bParentWorld", last) && last == 0.f && !s.parentedAway && !s.parentWorld &&
 				s.messageSeconds == d.messageSeconds && s.noteEscape && s.parented);
 			char notes[512];
 			True("the settings file still writes no note (version 34)", cfg::DesignNotes(shipped, notes, sizeof(notes)) == 0);
@@ -4605,10 +5665,12 @@ int main() {
 			sq::NoPlaceFights(true, true, 12, true, sq::FleeAnswer(sq::kFleeNothing, false, false, true)));
 		// version 40: 9, the away point of a rival's escape (it was "nothing past 8" until version 39); version 41, third
 		// build: 10, where he stands
-		True("the branch names of 8, 9 and 10, and nothing past them", strcmp(sq::FleeBranchName(sq::kFleeFightsOn),
+		// version 44: 11, hidden ground
+		True("the branch names of 8 to 11, and nothing past them", strcmp(sq::FleeBranchName(sq::kFleeFightsOn),
 			"no place, he fights on") == 0 && strcmp(sq::FleeBranchName(sq::kFleeAway), "the away point") == 0 &&
 			sq::kFleeStands == 10 && strcmp(sq::FleeBranchName(sq::kFleeStands), "where he stands") == 0 &&
-			strcmp(sq::FleeBranchName(11), "none") == 0);
+			sq::kFleeGround == 11 && strcmp(sq::FleeBranchName(sq::kFleeGround), "hidden ground") == 0 &&
+			strcmp(sq::FleeBranchName(12), "none") == 0);
 		sq::Flight r = sq::Flight();
 		True("a place to measure a rally against: not 8", (r.branch = sq::kFleeFightsOn, !sq::FlightHasPlace(r)));
 	}
@@ -4857,6 +5919,9 @@ int main() {
 	}
 
 	TestF10();
+	TestShooter();
+	TestTactics();
+	TestByKind();   // version 42
 	TestRumble();   // version 31
 	TestDeathRumble();   // version 32
 	TestRival();   // version 34

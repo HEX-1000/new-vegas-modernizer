@@ -25,11 +25,23 @@ comments of `plugin/NVCombat.ini` for them. The check printed 230 keys, 31 "star
 `plugin/THIRD_PARTY.md` and `LICENSE` have no change; the rivals table has one new line (`T gone`); both tables are
 byte-equal to the copy's.
 
+0.50.0 (2026-12-24; `docs/feature-plan.md`, F13, "After the second long play, decided", item 6): the INI of needs-on is the
+one of the second long play (last written 2026-12-23 19:08:15, sha256 2ee45843...). The release INI got the section
+`[Tactics]` with the comments of `plugin/NVCombat.ini` and the play's values, `[Rival] bOnSight`, `bParentedAway` and
+`bParentWorld` 1, `iEscorts1` 2 and `iEscorts2` 3, `iEscortsFaction1` to `iEscortsFaction3` 4, 5, 5, and `[Sight]
+bPlayerLooks` 1. Against 0.41.0's INI no other key differs (230 keys then, 276 now). Two things differ from needs-on's INI:
+the five `bLog` keys, which needs-on keeps at 1, and `[Tactics] bHighGround`, 0 here and 1 there. `release_ini_check.py`
+has them as `OFF_KEYS`, and printed 58 "start value" lines and `passed (0 problems)`. Its limits are the reader's of
+version 44 on (384 keys, values of 191 characters). The DLL and both tables are byte-equal to needs-on's. Against the tag
+`v0.41.0`: the F10 table has new `K` lines (the ways of fighting by kind) and the same bases; the rivals table is new; the
+fragment, `plugin/THIRD_PARTY.md` and `LICENSE` have no change.
+
 ## The rule
 
 A feature is on only if it is on in the copy's INI and `docs/feature-plan.md` or `MODLOG.md` records an in-game
 take that passed or the user's verdict for it. Every log (`[Debug]`, `[Probe]`, each section's `bLog`) is off. On
-2026-12-10 every switch that is on in the copy has such a record, so the release turns nothing off.
+2026-12-10 every switch that is on in the copy has such a record, so the release turns nothing off. 0.50.0 turns off
+`[Tactics] bHighGround`, which found no place in two plays.
 
 ## The features
 
@@ -55,6 +67,13 @@ FP is `docs/feature-plan.md`, ML is `MODLOG.md`.
 | Flight decision (F10), known value, fled men hold, fire hold | `[F10] bOn`, `iKnownValue`, `bFledHolds`, `bFireHold` | on | FP F10, "Version 33's take, done (light lane, 2026-12-04; ...)": the user's verdict and "the take's keys stay as the setting" |
 | No flight on the odds for fighters (0.41.0) | `[F10] bNoGiveWay` | on | `docs/v39-take-results.md` (2026-12-20): all pass lines passed, Arca's "different, more exciting"; ML "2026-12-20: NVCombat 39's take with Arca": "`bNoGiveWay` stays 1" |
 | The weak man's escape; the man who got away keeps away (0.41.0) | `[F10] fEscapeChance` 1 and the keys after it | on | `docs/v41-play-check-report.md` (2026-12-21): all pass lines passed, Arca saw no problem, the rate "yerinde", the version stays |
+| Knife men hide from a drawn gun, by sight, on hidden ground, in four patterns with hops; by kind (0.50.0) | `[Tactics] bMeleeHold`, `bHoldSight`, `bHoldThrown`, `bHoldSeen`, `bGround`, `bPatterns`, `bHops`, `bByKind` | on | FP F13, "After the second long play, decided", item 5: "Stay on" per rule, with Arca's words |
+| Short guns come near (0.50.0) | `[Tactics] bRange` | on | the same table: "Stays on" |
+| A place on the flank; the short gun's flank (0.50.0) | `[Tactics] bFlankPlace`, `bFlankShort` | on | the same table: "Stays on"; for `bFlankShort` "no fault, and no effect seen in this play" |
+| High ground for rifles (0.50.0) | `[Tactics] bHighGround` | off | the same table: 64 searches in two plays, no high ground found |
+| Rivals of 20 groups, on sight only, more escorts; the return in a parent worldspace (0.50.0) | `[Rival] bOnSight`, `iEscorts*`, `bParentWorld` | on | the same table: Hex returned in the Mojave with 2 of 2 escorts; Arca: "2 kişi vardı yanında, doğaldı" |
+| The man with an enable parent is put away (0.50.0) | `[Rival] bParentedAway` | on | not met in the play; FP F13, "Version 50's short start, done" (one start in the copy); the heavy lane's decision in item 5 |
+| The player's look scaled too (0.50.0) | `[Sight] bPlayerLooks` | on | FP F13, "After the long play, decided", item 2; Arca: "Böyle kalsın" |
 | Pad rumble by kind | `[Rumble] bOn` | on | FP F6, "Rumble, read and designed (2026-12-04, ...)": "it rumbles, good", then 1.5 |
 | Rivals (F7) | `[Rival] bOn`, `bParented` | on | `reference/wildcard/f7/take35/results.md`, "Sixth sitting, closed (2026-12-06, ...)": "The user's answer ...: `Rival.bOn` 1, `Rival.bParented` 1" |
 | Rival escape note | `[Rival] bNoteEscape` | on | on (the code's start value) in the takes of the line above; no verdict of its own |
@@ -65,15 +84,19 @@ the shake").
 
 ## Keys at the code's start value
 
-The copy has no line for these 31 keys, so the game ran with the code's start values; the release INI writes those
+The copy has no line for these 58 keys, so the game ran with the code's start values; the release INI writes those
 values (read in `plugin/src/camera_math.h` `DynCfg`, `plugin/src/move_math.h` `TurnCfg`, `plugin/src/config.h`
-`Settings`, `plugin/src/f10_math.h` `EscapeCfg`):
+`Settings`, `plugin/src/f10_math.h` `EscapeCfg`, `plugin/src/tactics_math.h` and `plugin/src/rival_math.h` `Cfg`):
 
 - `[Dynamic]`: the five `fDrawn*` and five `fSneak*` keys, `fSprintSide`, `fSprintHeight`, `fSprintTime`,
   `fSprintFrom`, `fSprintFull`, `fTrailBackward`, `fTrailSide`, `fTrailTime`, `fTrailMaxSide`, `fTrailMaxIn`.
 - `[Turn]`: `fTurnTauRun`, `fTurnTauStand`, `fAimTurnTime`, `fPivotAngle`, `fAttackHold`, `iStates`, `bStick`.
 - `[Squad]`: `fNoticeCooldown`, `sNoticeText`.
 - `[F10]` (0.41.0): `iEscapeStay`, `fCornerNear`.
+- `[Tactics]` (0.50.0): the seven `fMelee*` keys, `fHoldSightTime`, `fGroundMax`, `iGroundSources`, `iGroundRays`,
+  `fGroundHead`, `fHopRest`, `fHopMax`, `fHopGain`, `fSideGain`, `fWaitNear`, `fShortGun`, `fLongGun`, `fHighMin`,
+  `fHighWalk`, `fRoleTime`, `fRangeClose`, `fRangeFire`.
+- `[Rival]` (0.50.0): `iEscortsFaction1` to `iEscortsFaction3`.
 
 ## Values outside the design ranges
 
@@ -98,7 +121,7 @@ Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and
 | Rumble kinds and strengths; the game's Rumble setting | `plugin/release/NVCombat.ini`, `[Rumble]` |
 | The Set3D guard | `plugin/release/NVCombat.ini`, `[Fix]` comment; `plugin/src/set3d_guard.h` |
 | Rows of plugins not loaded are skipped and counted; defaults for the rest | `plugin/src/f10_math.h` and `plugin/src/rival_math.h` `ParseTable`; the table's `D` line |
-| 7135 base rows, 6454 in the game and story DLCs; 707 rows of 21 other plugins; their names | `tools/make_release.py` output; `plugin/test/release_tables.cpp` output; `docs/release-plan.md`, "What was read" |
+| 7135 base rows, 6454 in the game and story DLCs; 726 rows of 21 other plugins (682 and 44; 707 until 0.41.0); their names | `tools/make_release.py` output; `plugin/test/release_tables.cpp` output; `docs/release-plan.md`, "What was read" |
 | A3PC writes the same camera settings | `docs/wildcard-port.md` (the camera row and the rest camera row) |
 | The patched places; chaining to another plugin's hook; not patched when not as expected | `plugin/src/main.cpp` `Chain`; `NVCombat.log` of 2026-12-10 (the "site" lines) |
 | `NVCombat.log` in the game folder | `plugin/README.md`, "Logs (game folder)"; `plugin/src/main.cpp` `g_dir` |
@@ -119,3 +142,15 @@ Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and
 | 0.41.0: a refused escort is disabled and removed | `plugin/README.md`, "Version 39" (F7 item 1 step 3); `docs/feature-plan.md`, F7, "Open after 0.38.0", item 1 |
 | 0.41.0: the save's rival record is unchanged | `plugin/README.md`, "Version 39", "Version 40", "Version 41": "The co-save record (NVRV version 1) ... unchanged" |
 | 0.41.0: version 41 played since 2026-12-21; sha256 95a3ee5a... | `docs/v41-play-check-report.md`; `MODLOG.md`, 2026-12-21 play check; `tools/make_release.py` `DLL_SHA256` |
+| 0.50.0: how knife men hide, rush and go in (1200 units, hit, gang, patience), the four ways, the short guns' ranges (2 and 4 times), the flank place | `plugin/release/NVCombat.ini`, `[Tactics]` comments and values; `plugin/README.md`, "Version 42" to "Version 50" |
+| 0.50.0: in 0.41.0 knife men ran across open ground | `plugin/README.md`, "Version 42", "Why": 33 of 41 melee Fiends at full health in their last row, 9 within 300 units |
+| 0.50.0: Fiends lie in wait more often than NCR troopers | `plugin/NVCombat_F10.txt`, the `K` lines (Wait 35 and 15) |
+| 0.50.0: in 0.41.0 a man tied to a switch stayed at his place, crouched; now he is put away | `docs/feature-plan.md`, F13, "After the long play, decided", items 1, 3 and 4 |
+| 0.50.0: `bParentedAway` tried in one start, put away again after a load; not met in the long play; five put-aways in 600 s | `docs/feature-plan.md`, F13, "Version 50's short start, done" and "After the second long play, decided", item 5; `kHoldPuts`, `kHoldTime` in `plugin/src/rival_math.h` |
+| 0.50.0: the return from the yard outside Vault 3 in the Mojave | `docs/f13-play-report-2.md`, "Rivals"; `[Rival] bParentWorld` comment |
+| 0.50.0: 20 groups; 2, 3, 3 and 4, 5, 5 men; on sight only | `plugin/NVCombat_Rivals.txt`, the `B` lines; `plugin/release/NVCombat.ini` `[Rival]`; `plugin/README.md`, "Version 47" |
+| 0.50.0: far enemies on the compass from farther away | `docs/f13-play-report.md`, "Seeing farther on the compass" (Arca's words); `[Sight] bPlayerLooks` comment |
+| 0.50.0: a hiding man walks on under two goals; high ground found nothing in 64 searches | `docs/feature-plan.md`, F13, "After the second long play, decided", item 5 |
+| 0.50.0: earlier saves load; 0.41.0 reads no rival from any save of 0.50.0 | `Unpack` in `plugin/src/rival_math.h` (reads record versions 1 and 2, writes 2) and in `git show v0.41.0:plugin/src/rival_math.h` (any version but 1 empties the store); `RivalLoad` in v0.41.0's `main.cpp` (the log line) |
+| 0.50.0: 0.41.0 cannot read all of the new INI and rivals table | v0.41.0's `kMax` 256 keys (`config.h`), `kMaxBands` 16 and `kMaxNames` 256 (`rival_math.h`); now 276 keys, 20 bands, 485 names |
+| 0.50.0: version 50 played since 2026-12-23; sha256 bb628a84... | `docs/f13-play-report-2.md`; `tools/make_release.py` `DLL_SHA256` |

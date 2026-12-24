@@ -13203,3 +13203,293 @@ After Arca's yes on the zip's file list and the texts (publish-order D 3), and A
   crouched before his death is Rot's original at "where he stands", 1,052 to 1,778 units from Arca at the engine's
   asks, beyond `fCornerNear`: as built, nothing changes.
 - Next: the middle lane (`.claude/handoffs/20261221-heavy-to-middle-f13-study.md`). Nothing committed.
+
+### 2026-12-21, F12's play: the commands, the text and the reading tool (middle lane, Opus 5.6)
+
+- Written: "The play's commands" (T1 to T9) in `docs/feature-plan.md`, F12, with Arca's Turkish text and questions. New:
+  `tools/f12_looks.py` and `tools/test_f12_looks.py` (PASSED: 0 failed; made-up rows, and two real logs for the settings
+  line and a return's lines). No sight log of a play is on the disk, so the tool has not read a real one yet.
+- Checked: `verify` against `freeze-20261221` prints "frozen set unchanged"; T2's commands were run on a scratch copy of
+  the INI, not on needs-on. With only `bPlayerLooks` 1 the INI's sha256 starts e6bf020889d11ee5.
+- Found: the play check's last saves hold the rival Ripjaw, due on day 28.67, who can return only in "WastelandNVmini"
+  (the yard outside Vault 3), where he got away. Arca's text offers it as a choice.
+- Next: the light lane runs the play with Arca (`.claude/handoffs/20261221-middle-to-light-f12-play.md`); F13's study, middle
+  lane, in a new session. Nothing installed or changed under `C:\Modlists`, the game not started, nothing committed.
+
+### 2026-12-21, F13's study: the facts for the design (middle lane, Opus 5.6)
+
+- Read and counted, a to i of F13's item 7: `docs/feature-plan.md`, F13, "The facts read". Scripts, outputs and
+  disassembly notes: `reference/wildcard/f13/study/`. Nothing built or installed, the game not started.
+- Found: Flank needs a cover point beyond the target within 2,048 units of the man, so the role has no plan from far;
+  war dogs hide when the target is outside their style's combat radius (4,000 + 384; version 41's play: 0 of 30 rows hide
+  inside, 358 of 358 outside); the AI Merge's range factors (20 and 100) leave most guns only the projectile's reach
+  as a limit; the melee hold, a range per man, a role without a strategy and sneaking in combat each have a place in the code.
+- Corrected: the log's `rgun` and `rall` are weapon ratings, not reaches; world state property 4 is "target detected in the
+  last 10 s", not "has cover". The older notes and comments were not edited.
+- Not read: what sets the unreachable bits, why Nightkin and Nightstalkers hide inside their area, the start point of the
+  Flank side test, the setting values in the running copy.
+- Arca agreed that F13 goes before the wider rivals.
+- Next: the heavy lane designs F13 (`.claude/handoffs/20261221-middle-to-heavy-f13-design.md`). Nothing committed.
+
+### 2026-12-22, F13's first build designed: version 42, the charge and the far shot (heavy lane, Fable 5.2)
+
+- Read: the handoff, F13's "Decided" and "The facts read", the study's notes on the melee costs and the range
+  function's callers, F3's `range.txt`, F10's "The fight wishes, designed", the plugin's source, the doctrine table,
+  needs-on's INI. Nothing built or installed, the game not started.
+- Counted (`reference/wildcard/f13/design/hide_places.py`, `.txt`): of 860 hide place answers of the engine in the
+  seven play starts 423 are nothing, 225 an ally, 126 cover, 86 a destination. A held man's hide place therefore
+  comes from the plugin.
+- Decided (`docs/feature-plan.md`, F13, "The first build, designed"): F13 stays in front of the wider rivals. Version
+  42 has two rules under a new section `[Tactics]`, both off as built. The melee hold: a melee man beyond 1,800
+  units from a target whose drawn gun points at him gets no blow from the planner and hides (the engine's cover
+  within 1,500 units, else a crouch where he stands); he moves on 2 s after the gun turns away, rushes within
+  1,200 units, after a hit or with his group, is free while a gun man of his group stands within 2,000 units of the
+  target, and his patience is 40 s times (0.5 + his judgement). The far shot: a gun man closes in to twice his
+  weapon's record range and fires within four times it, at the two callers of 0x9A9180. Flank, a picked cover
+  point, sneaking and the values by kind stay for parts 2 and 3.
+- Written: "Version 42, to build: the charge and the far shot", 14 steps with their checks; the first run in the
+  copy may start at once, the install in needs-on waits for F12's play and its report.
+- Next: the middle lane builds it (`.claude/handoffs/20261222-heavy-to-middle-f13-v42-build.md`). Nothing committed.
+
+### 2026-12-22, version 42 built: the charge and the far shot (middle lane, Opus 5.6)
+
+- Steps 1 to 9 and 11 of "Version 42, to build" (`docs/feature-plan.md`, F13) done; details in `plugin/README.md`, "Version
+  42". New: `plugin/src/tactics_math.h`, the section `[Tactics]` (twelve keys, both rules 0 as built), four calls patched
+  only with their key on, eight columns at the end of the squad CSV, `tools/f13_play.py` with its test.
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,548 checks (1,244 host, 1,304 stub), no compiler warning
+  (`plugin/build/build42.log`). DLL 490,496 bytes, SHA-256 starts 655BB5277D283EB6. The stub test takes about 8 minutes now.
+- `python tools/test_f13_play.py`: PASSED, 0 failed; on the plays of versions 40 and 41 it gives 41 melee Fiends, 9 within
+  300 units, 33 at full health. `test_f12_looks.py` and `test_v41_play_check.py` still pass.
+- The wider rivals are version 43 now (the heading, its own text and the Order table).
+- Found: the copy and needs-on share one NVCombat folder, so the first run uses a mod folder of its own, in the copy's
+  profile only, taken out in the same sitting ("Version 42's first run, the commands").
+- Next: the first run in the copy with Arca (step 10), middle lane. Steps 12 and 13 wait for it and for F12's play.
+  Nothing installed under `C:\Modlists`, the game not started, nothing committed.
+
+### 2026-12-22, version 42's first run: played by Arca, liked (middle lane, Opus 5.6)
+
+- Step 10 of "Version 42, to build" in the copy, with version 42 in a mod folder of its own, taken out after the run; both mod
+  lists and the shared NVCombat folder have their sha256 from before. Results: `docs/feature-plan.md`, F13, "Version 42's
+  first run, done"; files: `reference/wildcard/f13/v42-first-run/`.
+- `f13_play.py` on the fight: PASS. By hand every line passed but one row of the hold (KillTarget with a grenade attack
+  0.15 s before the man was free; grenades are not held in this build). 128 blows refused, 0 faults, no crash.
+- Found: the lab save's "melee" Powder Gangers fight with dynamite, so the console has to take it; a message box text of
+  about 260 characters did not show, one of about 90 did; a held man can still walk under ActivateCombatItem.
+- Arca wants the mechanic developed: variations of the pattern, terrain, height, the advantage of a position.
+- Not done: the sneak flag's try (R5). Next: the heavy lane; F12's play is still to be played. Nothing committed.
+
+### 2026-12-22, F13 after the first run: judged, version 43 planned, a second study set (heavy lane, Fable 5.2)
+
+- `docs/feature-plan.md`, F13, "After the first run, decided" and "Version 43, to build: the hold closed". Two counts on
+  the run's CSVs: `reference/wildcard/f13/after-first-run/`. Nothing built or installed, the game not started.
+- No second run of version 42: the one failing row is the grenade attack, which the design had left unheld.
+- Found in the run's sight CSV: the man who crouched had a line of sight to the player in 22 of 22 rows (the engine
+  offered an ally 6 times of 6, never cover); 000F1050 was held with no line of sight in 12 of 12 rows; the engine's
+  crouch is sneaking and the player's detection value of the man falls from 24 to 2.
+- Decided: the hold reaches the grenade attacks and a man with a grenade or thrown weapon in hand (`bHoldThrown`); the
+  aim test needs a line of sight in the last 3 s, from the sight formula's call (`bHoldSight`); ActivateCombatItem is
+  not held and is counted. Both keys 0 as built; version 43 takes version 42's place for needs-on.
+- Arca's wish, in three builds: version 43; the ground (hidden ground as the held man's place, and four patterns per
+  gang and fight: wait, creep, round, run); the shooter's place (the side for short guns, high ground for rifles). The
+  ground and the shooter's place need a second study first (a ray between two points, the cover search asked alone,
+  FindCombatLocation's types, the role from the plugin). The wider rivals wait behind the ground build.
+- Next: the middle lane, two sessions in either order: `.claude/handoffs/20261222-heavy-to-middle-f13-v43-build.md` and
+  `.claude/handoffs/20261222-heavy-to-middle-f13-second-study.md`. F12's play is still to be played. Nothing committed.
+
+### 2026-12-22, version 43 built: the hold closed (middle lane, Opus 5.6)
+
+- Steps 1 to 8 of "Version 43, to build" (`docs/feature-plan.md`, F13) done; details in `plugin/README.md`, "Version 43". Two
+  rules more for the melee hold, both 0 as built: `bHoldSight` (the aim test needs a line of sight in the last 3 s) and
+  `bHoldThrown` (throwers are held, and the grenade attacks are refused at three new calls).
+- `plugin\build.cmd`: ALL TESTS PASSED and STUB TEST PASSED, 2,570 checks (1,251 host, 1,319 stub), no compiler warning. DLL
+  494,080 bytes, SHA-256 starts E48ACB84C952426C. The first full run failed 11 checks, all in the test and not in the
+  plugin: three asked for version 42's name, eight stood within 8 s of an earlier test's rush stamp.
+- `python tools/test_f13_play.py`: PASSED, 0 failed. The wider rivals are version 44 now.
+- Open: the sight's pass line fails on rows the rule allows; the question is in "Version 43, steps 1 to 8, done".
+- Next: the heavy lane's answer, then the first run in the copy with Arca (step 9). The second study is still to be done.
+  Nothing installed under `C:\Modlists`, the game not started, nothing committed.
+
+### 2026-12-22, version 43's first run: passed (middle lane, Opus 5.6)
+
+- `tools/f13_play.py` and its test have the sight's new pass line ("The sight's pass line, decided", item 4); the test:
+  PASSED, 0 failed.
+- The run with Arca in the copy, version 43 in a mod folder of its own, taken out after it; both mod lists and the shared
+  NVCombat folder have their sha256 from before. Every pass line of step 9 passed ("Moving on" in a repeat).
+  Results: `docs/feature-plan.md`, F13, "Version 43's first run, done"; files: `reference/wildcard/f13/v43-first-run/`.
+- Found: `SetForceSneak 1` does not make a man in a fight move crouched; both men ran at 250 to 270 units a second with it.
+- The game folder's logs of a version 41 play (2026-12-22, ended 01:55) were in no archive; copied to
+  `reference/wildcard/f13/v43-first-run/live-before/` before the run.
+- Next: the second study (middle lane), then the heavy lane. F12's play is still to be played. Nothing committed.
+
+### 2026-12-22, F13's second study done, version 43 in needs-on (middle lane, Opus 5.6)
+
+- The second study: `docs/feature-plan.md`, F13, "The facts read, second study"; files in `reference/wildcard/f13/study2/`.
+- Arca's decision: the real tests are long ordinary play in needs-on, no more staged fights in the copy. The first run's
+  first fight was disturbed by a coyote pack ("Version 43's first run, done").
+- Version 43 installed in needs-on (DLL SHA-256 starts E48ACB84C952426C) with the four rules and their log on; `--status` "same"
+  for the DLL and both tables, the mod list unchanged. Version 41 is kept in
+  `C:\Modlists\_backup\20261222-nvcombat-v41-needs-on`. The game was not started with it there yet.
+- Next, by Arca's decision: the heavy lane designs everything still to be added, the middle lane builds it, then Arca plays
+  one long test in needs-on (F12 and F13 read together). Nothing committed.
+
+### 2026-12-22, F13: what goes in before the play, decided (heavy lane, Fable 5.2)
+
+- `docs/feature-plan.md`, F13, "What goes in before the play, decided", with "Version 44, to build: the ground", "Version
+  45, to build: the shooter's place" and "Version 46, to build: by kind". One count on version 43's first run:
+  `reference/wildcard/f13/design2/`. Nothing built or installed, the game not started.
+- All four open builds go in before Arca's long play, each rule behind its own key and with its own log lines: the
+  ground (44), the shooter's place (45), by kind (46), the wider rivals (47, renumbered from 44; four of its steps
+  changed because no lab sitting is planned).
+- The ground: a held man's hide place is ground his target cannot see (the engine's view test 0x9A7940, asked at the hide
+  place's call), from places where he was unseen, a ring over the terrain, or the engine's cover asked alone; a gang
+  draws one of four patterns (Run, Creep, Round, Wait).
+- The shooter's place: the plugin gives the Flank goal its place at 0x99AF40 when the engine finds none; a short gun
+  gets the flank role, a rifle the role with high ground (0x9AAC5B).
+- By kind: seven more fields on the table's K lines (pattern weights, two chances, a patience factor), Claude's values.
+- No lever is tried in the game before the play. Each rule checks its own effect and falls back to version 43 for that
+  man. One short start in the copy after the last build shows that it loads; Arca plays nothing in it.
+- Found: the ground's height is `TES::GetTerrainHeight`, 0x4572E0 (JIP LN's source on GitHub; not read in the image yet).
+  `doctrines.csv`, `assign.csv` and `roster.csv` are not on the disk (`*.csv` is in `.gitignore`); `tools/f10_table.py`
+  and `tools/f7_table.py` cannot run until the roster is made again (the wider rivals' step 0).
+- Next: the middle lane, one session per build, starting with `.claude/handoffs/20261222-heavy-to-middle-f13-v44-ground.md`.
+  Nothing committed.
+
+### 2026-12-22, version 44 built: the ground (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 44, steps 1 to 8, done"; `plugin/README.md`, "Version 44"; the reads in
+  `reference/wildcard/f13/build44/`. 2,613 checks (1,277 host, 1,336 stub), 0 failures; the DLL is 514,560 bytes, SHA-256 starts AEDCBB3295B00A0C.
+- `[Tactics] bGround` (a held man hides where his target cannot see him) and `bPatterns` (Run, Creep, Round, Wait), both 0
+  as built, ten more keys, four CSV columns, `tools/f13_play.py` with two new blocks.
+- Found: the terrain's height function 0x4572E0 can make a land record for a cell without one. Arca decided to use it only
+  after the plugin has seen that the cell is loaded and has its land.
+- Open, for the heavy lane: Round finds no ring point beyond 2,710 units from the target; the gang's go shows as reason 4
+  when a man of the gang gets near.
+- Next: version 45 (middle lane, a new session). Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-22, version 45 built: the shooter's place (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 45, steps 1 to 7, done"; `plugin/README.md`, "Version 45"; the reads in
+  `reference/wildcard/f13/build45/`. 2,652 checks (1,297 host, 1,355 stub), 0 failures; the DLL is 531,456 bytes, SHA-256 starts A65BB5B012B0F9AD.
+- `[Tactics] bFlankPlace` (a man with the flank role gets a point on the target's side), `bFlankShort` (short guns may get the role)
+  and `bHighGround` (rifles may, with high ground), all 0 as built, six more keys, two call sites (0x99AF40, 0x9AAC5B), three
+  CSV columns, `tools/f13_play.py` with a new block.
+- Next: version 46, by kind (middle lane, a new session). Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-22, version 46 built: by kind (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 46, steps 1 to 4, done"; `plugin/README.md`, "Version 46". 2,666 checks (1,307 host, 1,359
+  stub), 0 failures; the DLL is 537,600 bytes, SHA-256 starts 502B18EFD3AF9F7E.
+- `[Tactics] bByKind`, 0 as built: 29 kinds have pattern weights, two role chances and a patience factor of their own on the K lines
+  of `plugin/NVCombat_F10.txt`. New: `tools/f13_bykind.py` with its test, `reference/wildcard/f13/bykind/doctrine_fields.txt` (let in by
+  `.gitignore`), a block in `tools/f13_play.py`.
+- Next: version 47, the wider rivals (middle lane, a new session). Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-22, version 47 built: the wider rivals (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F7, "Version 47, steps 0 to 6, done"; `plugin/README.md`, "Version 47". 2,696 checks (1,316 host, 1,380
+  stub), 0 failures; the DLL is 542,208 bytes, SHA-256 starts 6B2EA04BBE22518F.
+- `[Rival] bOnSight`, 0 as built: only a man who would attack the player on sight becomes a rival. Arca decided that the plugin reads
+  the game's rule itself (aggression and the factions' entries), because neither script command is the wanted test.
+- The table has 21 bands (6 before), parties of 3 to 4 for gangs and 5 to 6 for factions; co-save record version 2, which older
+  versions drop. Seven planned bands have too few usable bases and stay out.
+- Found: the rivals table of 0.41.0 holds 17 corpse bases an escort can be spawned from. They are out of the new table.
+- The roster's three CSVs are made again and let in by `.gitignore`. New: `tools/test_f7_table.py`.
+- Next: the short start in the copy. Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-22, the short start of version 47: passed (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "The short start, done"; files in `reference/wildcard/f13/v47-short-start/`. Version 47 ran in the copy
+  with every rule of versions 42 to 47 on: all calls installed, 0 faults, no new crash file. The lab folder is out again;
+  needs-on still has version 43.
+- Found: a man at a hidden place gets no further ask from the engine, so the hops of Creep and Round do not come and these
+  patterns play like Run.
+- Found: version 43's line of sight pass line in `tools/f13_play.py` fails on men who have a hidden place, whom the ground rule
+  holds on purpose.
+- Next: the heavy lane decides both (`.claude/handoffs/20261222-middle-to-heavy-f13-short-start-done.md`), then the long play's
+  commands. Nothing committed.
+
+### 2026-12-22, version 48 built: the hop's ask (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 48, steps 1 to 7, done"; `plugin/README.md`, "Version 48". 2,711 checks (1,324 host, 1,387
+  stub), 0 failures; the DLL is 545,792 bytes, SHA-256 starts DDEF2EC131E27BBE.
+- `[Tactics] bHops`, 0 as built: a man of a hopping gang leaves his hidden place after `fHopRest`. Without a key: only a man who was
+  seen in his hold is held at a place out of sight (reason 14), and a Round man beyond 2,710 units hops as Creep.
+- `tools/f13_play.py` keeps the hidden and the ambush rows out of the line of sight's pass line and counts them.
+- Next: the short start in the copy ("Version 48's short start, the commands"). Nothing committed.
+
+### 2026-12-22, the short start of version 48: passed, men hop (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 48's short start, done"; files in `reference/wildcard/f13/v48-short-start/`. Two Creep men left their
+  hidden places after the rest, three hops of 310 to 461 units towards the player; 0 faults, no new crash file; `tools/f13_play.py` PASS.
+  The lab folder is out again; needs-on still has version 43.
+- "The long play's commands" (L1 to L8) are written; `reference/wildcard/f13/long-play/check.py` checks a start's log.
+- Next: the light lane runs L1 and L2, then Arca's long play in needs-on. Nothing committed.
+
+### 2026-12-23, version 49 built: the man with an enable parent is put away (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 49, done"; `plugin/README.md`, "Version 49"; the reads in `reference/wildcard/f13/v49/`.
+  2,740 checks (1,332 host, 1,408 stub), 0 failures; the DLL is 551,936 bytes, SHA-256 starts C93C780727C2DD04.
+- `[Rival] bParentedAway` (the original of a man with an enable parent is put away by the engine's disable list and held away) and
+  `bParentWorld` (a rival of a yard returns in the large world around it too), both 0 as built. The Legion's band is out of the table.
+- The stub test runs in three parts at the same time: 5 minutes instead of 10.
+- Next: version 50 (middle lane, a new session). Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-23, version 50 built: the hold by sight (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 50, done"; `plugin/README.md`, "Version 50". 2,757 checks (1,344 host, 1,413 stub), 0
+  failures; the DLL is 553,984 bytes, SHA-256 starts BB628A84BC5777A6.
+- `[Tactics] bHoldSeen` (0 as built): knife men of a gang that creeps, goes round or waits hide once a man with a drawn gun has a line
+  of sight on them, wherever the gun points. `fFlankFar` (3500): the short gun's flank starts only within this of the target. The high
+  ground's log line says why points were dropped. `tools/f13_play.py` has the four changes; the long play's files now pass.
+- "Version 50's short start, the commands" and "The second long play's commands" are written; the scripts are in
+  `reference/wildcard/f13/v50-short-start/`.
+- Next: the short start in the copy (middle lane, with Arca). Nothing installed, the game not started. Nothing committed.
+
+### 2026-12-23, version 50's short start passed (middle lane, Opus 5.6)
+
+- `docs/feature-plan.md`, F13, "Version 50's short start, done"; files in `reference/wildcard/f13/v50-short-start/`. Every pass line PASS,
+  0 faults, no new crash file; the copy and needs-on are as before.
+- Seen in the game: a knife man hid when seen, with the gun turned away; the man who got away was put away; a load switched him on
+  again and the plugin put him away 1 s later; he came back with two men.
+- Open for the heavy lane: one line of `tools/f13_play.py` counts an escaping man as held; no obstacle to the play.
+- Next: "The second long play's commands" (light lane, with Arca). Nothing committed.
+
+### 2026-12-24, F13: the second long play judged, release 0.50.0 named (heavy lane, Fable 5.2)
+
+- `docs/feature-plan.md`, F13, "After the second long play, decided". The play: `docs/f13-play-report-2.md`, version 50 in needs-on,
+  2026-12-23 evening to 2026-12-24 02:21, files in `reference/wildcard/f13/long-play-2/`.
+- Arca: the game was left open (no exit message, no hang); "son versiyon güzel", nothing more is built, GitHub and Nexus get the
+  version that runs.
+- Read in the rows, against the report: a Fiend did get away at 01:57 and was put away (the rival Itch); the 15 "fled" rows are a
+  wanderer who gave way, not an escape. The report has a section "Corrected by the heavy lane".
+- Decided: the tool's two pass lines change, the plugin does not; every rule stays on; `bHighGround` is 0 in the release (64 searches
+  in two plays, no high ground) and stays 1 in needs-on; `bParentedAway` is 1 in the release on the lab start alone. Release 0.50.0 is
+  the played DLL (SHA-256 starts BB628A84BC5777A6) with the play's INI values and the logs off.
+- Next: the middle lane, "The two pass lines, to change", then `docs/publish-order.md`, E. Nothing built, installed or committed; the
+  game not started; needs-on as it was.
+
+### 2026-12-24, the tool's two pass lines, the new freeze and release 0.50.0 prepared (middle lane, Opus 5.6)
+
+- `tools/f13_play.py`: the hold's line leaves out rows within `fMeleeRush`; "mh 1, f10 0, goal Flee, two in a row" stands in place of the
+  `fled` line; the held rows with `f10` not 0 are printed. `tools/test_f13_play.py`: 0 failed. PASS on the second long play, the first
+  one's two starts and the short starts of versions 48 and 50. The printed line for 0010A72F has 10 rows where the plan had 9: the tenth
+  is the escape's first row, before his Flee goal, which the old line could not count. Accepted by Arca; the plan's step 4 says 10.
+  `long-play-2/f13_play.txt` and `start1/f13_play.txt` are written again.
+- Freeze `reference/wildcard/modern-into-needs-on/freeze-20261224`: `verify` "frozen set unchanged". `make` exits 1 on the known plugin
+  order line and on the logs (`Squad`, `Sight`, `F10`, `Rival` `bLog` 1), which needs-on keeps on by the decision. Against
+  `freeze-20261221`: the four NVCombat files, MO2's `archives.txt` and those keys.
+- Release INI: 276 keys; against 0.41.0's it differs in the keys of the decision's item 6 and in no other; `release_ini_check` passed (0
+  problems, 58 start values, off against needs-on: the five `bLog` and `bHighGround`). The check's limits are now the reader's (384 keys).
+- Found for the text on going back: 0.41.0 reads no rival from any save made with 0.50.0, held man or not, because the co-save record has
+  been version 2 since version 47 and 0.41.0's `Unpack` takes version 1 only. The earlier saves load in 0.50.0.
+- Texts: `NVCombat_README.md` (changes, limits, going back), `release-notes-0.50.0.md`, `docs/nexus-page.md` ("Update to 0.50.0"),
+  `plugin/release/README.md` (check, feature rows, sources), `README.md`, `plugin/README.md` (state). Hidden character scan clean.
+- Trial zip `plugin/dist/NVCombat-0.50.0.zip`, 344,904 bytes, sha256 394fcbfc68b8879f...; both tables read with 0 lines not understood.
+  DLL and both tables byte-equal to needs-on's; the fragment differs only in line ends and blank lines. `um publish check`: 0 failures, 1
+  warning (no README by that name, as for the earlier releases).
+- Not done: nothing committed, tagged, pushed or uploaded; the game not started; needs-on, `plugin/src` and the DLL not touched. Next:
+  Arca's yes (`docs/publish-order.md`, E 4), then the light lane (E 5).
+- Arca's yes the same day, for GitHub and Nexus, without reading the texts, on the condition that they hold nothing illogical and no
+  personal file. Checked: the zip's 8 files, the lines added to 26 tracked files and the 22 new files. No e-mail address, user folder,
+  key, binary, save or log among them; the release notes and the changed README sections read again, no contradiction found.
+  Next: the light lane, publish-order E 5 (`.claude/handoffs/20261224-middle-to-light-publish-050.md`).

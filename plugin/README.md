@@ -7,10 +7,10 @@ the start and the stop; from version 11 step M3, the turn toward the direction o
 designs, the numbers and the engine facts
 are in those files; this file says how to build, install, switch stages and read the logs.
 
-State (2026-12-21): version 41 (its fourth build, SHA-256 95A3EE5A...) is the DLL in the frozen needs-on profile
+State (2026-12-24): version 50 (SHA-256 BB628A84...) is the DLL in the frozen needs-on profile
 (`[NoDelete] MU Hardcore Performance Needs On` of the FNV Wild Card copy; freeze
-`reference/wildcard/modern-into-needs-on/freeze-20261221`) and the DLL of release 0.41.0. Releases 0.37.0 and 0.38.0
-shipped versions 37 and 38. The packaged files and their texts are in `release/`.
+`reference/wildcard/modern-into-needs-on/freeze-20261224`) and the DLL of release 0.50.0. Releases 0.37.0, 0.38.0 and
+0.41.0 shipped versions 37, 38 and 41 (its fourth build). The packaged files and their texts are in `release/`.
 The sections from "Version 7" on record each version as it was built; the newest is at the end.
 
 This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animlist.cpp`); see the last section.
@@ -62,7 +62,8 @@ This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animli
   above is built as `test_stub_body.dll` ("Version 30").
 - `NVCombat.ini`: the stage 0 settings file. `NVCombat_Tweaks.ini`: the Stewie's Tweaks fragment.
 - `NVCombat_F10.txt`: version 30's doctrine table, installed beside the INI. Made by `python tools/f10_table.py`
-  from `reference/wildcard/f10/roster/`; not edited by hand.
+  from `reference/wildcard/f10/roster/`; since version 46 `python tools/f13_bykind.py` adds seven fields to some K lines. Not
+  edited by hand.
 - `NVCombat_Rivals.txt`: version 34's table of rivals (bands, bases, names, weapons, texts, lines), installed beside
   the F10 table. Made by `python tools/f7_table.py` from `reference/wildcard/f7/rivals_src.txt`, the roster and the
   copy's load order; not edited by hand.
@@ -73,7 +74,7 @@ This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animli
     plugin\build.cmd
 
 Needs Visual Studio Build Tools 2019 (x86 compiler, Windows SDK). It runs the host test, builds
-`build\NVCombat.dll`, runs the stub test (about 3 minutes since version 17; an exe and a DLL since version 30,
+`build\NVCombat.dll`, runs the stub test (about 5 minutes, in three parts at the same time since version 49; an exe and a DLL since version 30,
 "Version 30"), and stages the MO2 mod layout in
 `dist\NVCombat`. A failing test stops the build before `dist` is written. The line about
 `vswhere.exe` is printed by the Build Tools' own script and is harmless.
@@ -2419,6 +2420,400 @@ to 650 units the engine asked for his place again every 1.05 s; each "where he s
 - 2,496 checks (1,222 host, 1,274 stub), 0 failures, no compiler warning (`build/build41-fourth.log`).
 - The DLL: 478,208 bytes, SHA-256 starts 95A3EE5A6C6904F9, staged in `dist/NVCombat`. The third build kept as
   `build/prev/NVCombat.v41-third-build.dll` (477,184 bytes, EC9ACAEB308B340D).
+
+## Version 42 (2026-12-22): the charge and the far shot (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 42, to build: the charge and the far shot" (steps 1 to 9), from "The
+first build, designed".
+
+Why: in the plays of versions 40 and 41, 33 of 41 melee Fiends who went for the player were at full health in their last
+row, and 9 came within 300 units. They ran across open ground at a drawn gun. The profile's range factors let a man
+with a 9 mm pistol fire at any distance his projectile reaches.
+
+- Two rules under a new section `[Tactics]`, both 0 as built. Both read F10's record, so they need `[F10] bOn`; a note in
+  the log says so when it is off. With both at 0 none of the four new calls is patched and version 42 does what version
+  41 does, apart from the CSV's new columns.
+- `bMeleeHold`: a person (an NPC of a kind with a mode, in high process, no teammate) with a melee weapon or bare hands
+  whose target has a gun drawn. The step is made at F10's verdict (`TacticsRead`, `tac::Step`); the first rule that
+  matches wins: his patience is over (`fMeleeHoldTime` times 0.5 + J held seconds: free for the rest of the fight); the
+  target is within `fMeleeRush`, or a hit damaged him in the last 8 s, or another melee man of his group was within
+  `fMeleeRush` of the same target in the last 8 s and he is within `fMeleeJoin` (he rushes, and goes on for 8 s); a gun
+  man of his group stands within `fMeleeFireCover` of the target (free); he is within 1.5 times `fMeleeRush` and not held
+  yet (free); the gun points at him (held); it turned away less than `fMeleeLookAway` ago (still held); else free. The
+  player's gun points at him within `fMeleeView` degrees of the look heading, an NPC's when he is that NPC's target.
+- While he is held the blow's cost is FLT_MAX at 0x97B4B4 (CombatActionAttackMelee) and 0x97B5F1
+  (CombatActionAttackHandToHand), as long as he stands farther than `fMeleeRush` from his target at the call. KillTarget
+  then has no plan and the engine takes HideFromTarget. At FindCombatLocation's call with place type 10 he gets the
+  engine's cover when it lies within `fMeleeCoverMax` of him, else his own position; no ally, destination or home. An
+  escape goes before the hold. Type 12 is as in version 41.
+- `bRange`: after the engine's range function 0x9A9180 at 0x9D0CA2 (CombatProcedureAttackRanged) and 0x9D3C88
+  (CombatProcedureEngageTarget), for such a person with a weapon of type 3 to 9: the maximum is at most `fRangeClose`
+  times the weapon's record maximum, the absolute maximum at most `fRangeFire` times it, the minimum at most half the
+  new maximum. The function's entry and its other three callers are not touched.
+- The squad CSV has eight more columns after `fhold`: `tref` and `tdist` (his controller's target and its distance, -1 in
+  another space), `wtype` and `wmax` (the weapon in his hands, -1 and 0 for none), `act` (his animation action, -1 when
+  not in high process), `mh` (0 none, 1 held, 2 free, 3 rush), `mhw` (the reason's number, `tac::Reason`), `rcap` (the last
+  absolute maximum the range rule gave him). 64 columns.
+- Log: the settings line "settings: tactics (version 42)" after each read, with the state of the four calls; under
+  `bLog` "tactics melee" per change of state, "tactics hide place" per place given (the same answer within a second
+  writes none), "tactics range" once per weapon form and call. The exit line counts blows refused, hide places and ranges
+  cut.
+- `src/tactics_math.h`, new: both rules without a read of the game. `src/engine.h`: the four calls with the bytes round
+  them, compared with the image by `reference/wildcard/f13/build/sites.py`. `src/config.h`, `NVCombat.ini`: the twelve keys.
+- `tools/f13_play.py` reads a play's CSV and log for both rules.
+- Tests: host, each rule with the one before it not holding, the band, the patience at three values of J, the bearing
+  across north and south, the stamps, the range rule, the keys' limits and the shipped INI. Stub: the four calls at 0
+  and 1, who is held and who is not, the blow at the call, the hide place for each of the engine's answers, the reasons, the
+  ranges, a fault, the lines and the new columns.
+- 2,548 checks (1,244 host, 1,304 stub), 0 failures, no compiler warning (`build/build42.log`).
+- The DLL: 490,496 bytes, SHA-256 starts 655BB5277D283EB6, staged in `dist/NVCombat`. Version 41's fourth build kept as
+  `build/prev/NVCombat.v41-fourth-build.dll` (95A3EE5A6C6904F9).
+- Not run in the game yet.
+
+## Version 43 (2026-12-22): the hold closed (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 43, to build: the hold closed" (steps 1 to 8), from "After the first run,
+decided".
+
+Why: in version 42's first run a man was held in 12 of 12 rows without a line of sight to the player, and a held man took
+dynamite in hand, left the rule and ran in to throw.
+
+- Three keys in `[Tactics]`: `bHoldSight` 0, `fHoldSightTime` 3 (0.5 to 30), `bHoldThrown` 0. Both rules need `bMeleeHold`; a
+  note in the log says so when it is off. With both at 0 version 43 does what version 42 does, apart from two CSV columns.
+- `bHoldSight`: "the gun points at him" also needs a line of sight between the two, in either direction, in the last
+  `fHoldSightTime` seconds. The call of the sight formula (0x8A152D, version 28's) notes it: a pair that is a man and his
+  target at his last verdict gets the time of its row and of its last row with a line of sight in the man's record. Other
+  pairs cost a walk through 96 places and no lock. The formula's arguments and answer stay. Without a row in the window,
+  without the hook or after its faults the gun's direction decides alone. A held man with the gun on him and no line of
+  sight is free at that verdict (`mhw` 11). A gun that turns away keeps `fMeleeLookAway`, seen or not.
+- `bHoldThrown`: a man with a grenade (weapon type 10) or a thrown weapon (13) in hand is of the rule; mines (11, 12) are
+  not. A held man gets FLT_MAX as the cost of the grenade attacks too, beyond `fMeleeRush`: at 0x97BBA4 (the grenade attack
+  and the one from cover share this cost), 0x97B9BF (the one that flushes a target) and 0x97C6E7 (the move with a grenade
+  attack). The three calls are patched at the first read with `bMeleeHold` and `bHoldThrown` at 1.
+- The squad CSV has two more columns after `rcap`: `tlook` and `tsee`, the seconds since the pair's last sight row and since
+  its last one with a line of sight, -1 for none in this fight. 66 columns. They stay -1 with `bHoldSight` 0.
+- Log: a second settings line, "settings: tactics, the hold closed (version 43)", with the state of the three calls (one
+  line holds 1,023 characters); "tactics melee" ends with the last line of sight; the exit line counts the grenade attacks
+  refused.
+- `src/engine.h`: the three calls with the bytes round them, compared with the image by
+  `reference/wildcard/f13/build43/sites.py`.
+- `tools/f13_play.py`: the hold's line by rule, the line of sight's line, the count for ActivateCombatItem.
+- Tests: host, the aim without a line of sight, the window at 2.9 and 3.1 s, the times, the thrown types, the keys. Stub:
+  the rows of the pair in both directions and of other pairs, out of sight and back, the thrown types, the three calls in
+  each case of the blow's, a thrower's stamp, the keys at 0.
+- 2,570 checks (1,251 host, 1,319 stub), 0 failures, no compiler warning (`build/build43.log`).
+- The DLL: 494,080 bytes, SHA-256 starts E48ACB84C952426C, staged in `dist/NVCombat`. Version 42 kept as
+  `build/prev/NVCombat.v42.dll` (655BB5277D283EB6).
+- Not run in the game yet.
+
+## Version 44 (2026-12-22): the ground (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 44, to build: the ground" (steps 1 to 8), from "What goes in before the
+play, decided", items 4 and 5.
+
+Why: a held melee man had the engine's cover or the spot he stood on, often in plain view, and every gang fought the same way.
+
+- Twelve keys in `[Tactics]`. `bGround` 0 needs `bMeleeHold`; `bPatterns` 0 needs `bGround`; a note in the log says so. With both
+  at 0 version 44 does what version 43 does, apart from four CSV columns. No call site is added.
+- `bGround`: at FindCombatLocation's call with place type 10 a held man gets a point his target cannot see. In this order
+  (`iGroundSources`): where he, or a man of his gang with the same target, stood without a line of sight in the last 20 s
+  (noted at the sight formula's call); outdoors 24 points round him at 0.25, 0.5 and 0.9 of `fGroundMax`, nearest first; the
+  engine's cover within `fGroundMax`; else where he stands. The point stays the same from ask to ask. While he has one,
+  reason 11 (out of the target's sight) does not free him.
+- A place ends when the target sees it (one view test a second on his way; after the arrival a sight row with a line of
+  sight, from 1 s on), when the hold ends, or when his plan's goal is not HideFromTarget or Ambush within 3 s. After three
+  such failures he has version 43's rules for the rest of the fight. One search per man in 3 s, `iGroundRays` view tests an
+  ask, 200 a second for all.
+- `bPatterns`: each gang and target draws Run, Creep, Round or Wait from the judgement J of the man at whose verdict it is
+  drawn (`tac::PatternWeights`), kept until 30 s after its last use. Creep and Round hop to the next hidden point after
+  `fHopRest`. Wait holds a man between 1.5 times `fMeleeRush` and `fWaitNear` whatever the gun does (`mhw` 12); a near
+  target, a hit or a patience that ends sends the whole gang in for 8 s (`mhw` 13), and it has Run from then on.
+- Three engine functions are called, each only while its first 16 bytes are as read, outside the squad lock and behind a
+  guard of their own (the third "GROUND FAULT" turns `bGround` off for the session): the view test 0x9A7940, the terrain's
+  height 0x4572E0, the cover search 0x99B8E0. The height function can make a land record for a cell that has none, so the
+  plugin looks first that the point's cell is in the grid, outdoors, loaded and has its land's data; other points are left out.
+- The cover search is asked alone only when the engine answered with an ally: for every other answer the engine has just
+  asked it itself.
+- A Round hop from the ring is possible only up to about 2,710 units from the target: farther off, no ring point within
+  `fHopMax` 900 turns him 15 degrees without taking him over 100 units farther away. He stays at his place there.
+- When a gang man comes within `fMeleeRush`, the others rush with reason 4 (he joins), which stands before 13 in the order;
+  13 is seen after a hit or a patience that ends.
+- The squad CSV has four more columns after `tsee`: `pat` (-1 none, 0 Run, 1 Creep, 2 Round, 3 Wait), `gsrc` (0 none or where he
+  stands, 1 his unseen place, 2 a comrade's, 3 the ring, 4 the engine's cover), `gdist` (to his place, -1), `ghid` (the last
+  view test: 1 hidden, 0 seen, -1 none). 70 columns. `fplace` 11 is "hidden ground".
+- Log: a third settings line, "settings: tactics, the ground (version 44)", with "as read" or not for each function; under
+  `bLog` "tactics pattern", "tactics ground" (searches and changes of a place) and "tactics hop"; an exit line of its own.
+- `src/config.h`: the INI reader holds 384 keys (256 before); the file has 254.
+- `reference/wildcard/f13/build44/`: the four reads (`reads.md`) and `sites.py`, which compares the first bytes.
+- `tools/f13_play.py`: the ground's and the patterns' blocks with their pass lines.
+- Tests: host, the step, the gangs, the weights and the draw, the ring, the class tests at their limits, the man's place, the
+  keys. Stub: the three functions with their first bytes, the search from each source, a place seen, failed, taken and
+  reached, the cells without a height, the budgets, Wait's go, the hops, three faults.
+- 2,613 checks (1,277 host, 1,336 stub), 0 failures, no compiler warning (`build/build44.log`).
+- The DLL: 514,560 bytes, SHA-256 starts AEDCBB3295B00A0C, staged in `dist/NVCombat`. Version 43 kept as
+  `build/prev/NVCombat.v43.dll` (E48ACB84C952426C).
+- Not run in the game yet.
+
+## Version 45 (2026-12-22): the shooter's place (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 45, to build: the shooter's place" (steps 1 to 7), from "What goes in before
+the play, decided", item 6.
+
+Why: the engine sends a man round the target's flank only when it finds a cover edge there, so the flank role had a plan in 100
+of 7,859 rows. Men with a gun fought straight on.
+
+- Nine keys in `[Tactics]`: `bFlankPlace` 0, `bFlankShort` 0 (needs `bFlankPlace`), `bHighGround` 0, `fShortGun` 1024,
+  `fLongGun` 1500, `fHighMin` 150, `fHighWalk` 1500, `fRoleTime` 25, `bDebugRoles` 0. They do not need `bMeleeHold`. With the
+  first three at 0 version 45 does what version 44 does, apart from three CSV columns.
+- `bFlankPlace`: the call of the cover search in FindCombatLocation (0x99AF40). The engine's search runs first. When it answers
+  0 to an ask of type 4 (flank) by a man with a gun in hand and the flank role, he gets the first of six points round the target
+  from which he would see it: turned 70, 100 and 45 degrees to his side, then to the other; at 0.8 times his closing distance
+  (record maximum times `fRangeClose`) or his own distance, whichever is lower, and not under 600. The point stays the same
+  while the target is within 600 units of where it stood. Types 2 and 5 and the engine's own cover are not changed.
+- `bFlankShort`: a man with a short gun (record maximum up to `fShortGun`) beyond 1.3 times his closing distance, with
+  another man of his group in the fight, may get the flank role from the plugin, by one draw a fight against 0.3 + 0.5 J.
+- `bHighGround`: a man with a rifle (types 5 to 7, from `fLongGun` on), outdoors, may get it likewise, against 0.2 + 0.6 J. His
+  point is the highest of the 24 ring points with a view of the target: `fHighMin` over its feet, 100 over his own, at least
+  1,500 from it and within his closing distance. The farthest ring point is 0.9 times `fHighWalk` from him, as in version 44.
+- The role reaches the planner at 0x9AAC5B, in the world state's build: property 0x13 becomes 1 when no strategy of the group
+  runs. The handler reads a small table without a lock; an entry holds for `fFresh` after the man's last verdict.
+- Who may get a role: an NPC of a kind with a mode, in high process, no teammate, whose verdict is to fight, with a living
+  target in his space, no strategy running in his group and no enemy within 384 units.
+- A role ends within 200 units of his place, with an enemy within 384, after `fRoleTime`, with another weapon, without a Flank
+  plan for 3 s, without high ground, when a strategy of the group's starts, or when the line above no longer holds. No new one
+  for 30 s, unless he has moved 500 units; after two without a plan none in that fight.
+- The view test is asked with the man as the looker. Where his own body stands in the way the same line is asked from the
+  target with him as the target actor. It shares version 44's budgets (`iGroundRays` an ask, 200 a second).
+- A fault count of its own: the third "SHOOTER FAULT" turns the three keys off for the session.
+- The squad CSV has three more columns after `ghid`: `prole` (0 none, 1 the flank for a short gun, 2 high ground), `fpsrc` (0
+  none, 1 a side point, 2 high ground, 3 a cover the engine found for him), `fpdist` (to it, -1). 73 columns. The `role`
+  column stays the engine's.
+- Log: a fourth settings line, "settings: tactics, the shooter's place (version 45)"; under `bLog` "tactics role" and "tactics
+  flank place"; an exit line, "tactics roles".
+- `reference/wildcard/f13/build45/`: the reads (`reads.md`) and `sites.py`, which compares the bytes with `src/engine.h`.
+- `tools/f13_play.py`: the shooter's block with its pass lines.
+- Tests: host, the distances, the six points, who may get a role, the filter and order of high ground, each end, the draw, the
+  keys. Stub: the role in the world state (the game's own setter runs), the points and their order, each end, the engine's flank
+  role, high ground, the view test both ways, three faults.
+- An old fault of the stub test is mended: the rivals' part cleared six places of a list with three and wiped the group's
+  target count, so the [Tactics] part ran without the group's enemy.
+- 2,652 checks (1,297 host, 1,355 stub), 0 failures, no compiler warning (`build/build45.log`).
+- The DLL: 531,456 bytes, SHA-256 starts A65BB5B012B0F9AD, staged in `dist/NVCombat`. Version 44 kept as `build/prev/NVCombat.v44.dll`
+  (AEDCBB3295B00A0C).
+- Not run in the game yet.
+
+## Version 46 (2026-12-22): by kind (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 46, to build: by kind" (steps 1 to 4), from "What goes in before the play,
+decided", item 7.
+
+Why: a gang's pattern, a gun man's role and a held man's patience followed the judgement J alone, so a Fiend and a Legion man of
+the same J fought alike.
+
+- One key in `[Tactics]`: `bByKind` 0. With it at 0 version 46 does what version 45 does. No call site and no CSV column is added.
+- A K line of `NVCombat_F10.txt` has six fields or thirteen. The seven after `recover`: the weights of Run, Creep, Round and Wait (0
+  or more, their sum above 0), the flank's chance and high ground's (0 to 1), a factor on the hold's patience (0.25 to 4). Another
+  number of fields, or a value outside its range, is a line not understood. An older table, with six fields a line, still reads:
+  its kinds have the formulas. An older DLL reads the new table too: it stops after the sixth field's value.
+- With `bByKind` 1 and a kind that has the fields: the gang's pattern is drawn from the weights of the kind of the man at whose
+  verdict it is drawn, the two roles' chances take the place of 0.3 + 0.5 J and 0.2 + 0.6 J, and `fMeleeHoldTime` times 0.5 + J is
+  multiplied by the factor. `iDebugPattern` and `bDebugRoles` go before the table as before.
+- The values (29 of the 94 kinds; every other kind keeps the formulas):
+
+  | Kind | Run | Creep | Round | Wait | Flank | High | Patience |
+  |---|---|---|---|---|---|---|---|
+  | fiend | 25 | 20 | 20 | 35 | 0.5 | 0.2 | 0.9 |
+  | crazed_addict | 60 | 15 | 10 | 15 | 0.2 | 0.1 | 0.6 |
+  | raider | 30 | 25 | 20 | 25 | 0.4 | 0.3 | 1 |
+  | jackal | 25 | 20 | 20 | 35 | 0.4 | 0.3 | 1 |
+  | viper | 25 | 25 | 20 | 30 | 0.5 | 0.3 | 1 |
+  | powder_ganger | 30 | 25 | 25 | 20 | 0.4 | 0.3 | 1 |
+  | freeside_thug | 45 | 20 | 25 | 10 | 0.3 | 0.1 | 0.8 |
+  | slaver | 25 | 25 | 30 | 20 | 0.5 | 0.4 | 1 |
+  | great_khan | 15 | 30 | 35 | 20 | 0.6 | 0.5 | 1.1 |
+  | white_legs | 20 | 30 | 30 | 20 | 0.6 | 0.5 | 1 |
+  | dead_horses | 10 | 30 | 25 | 35 | 0.6 | 0.7 | 1.2 |
+  | sorrows | 10 | 30 | 25 | 35 | 0.6 | 0.7 | 1.2 |
+  | marked_men | 20 | 35 | 35 | 10 | 0.7 | 0.5 | 1.1 |
+  | legion_recruit | 25 | 35 | 30 | 10 | 0.6 | 0.3 | 1 |
+  | legion_line | 10 | 40 | 40 | 10 | 0.7 | 0.4 | 1.2 |
+  | legion_elite | 5 | 35 | 45 | 15 | 0.8 | 0.5 | 1.3 |
+  | legion_scout | 5 | 30 | 30 | 35 | 0.8 | 0.8 | 1.4 |
+  | ncr_rear | 25 | 35 | 25 | 15 | 0.4 | 0.4 | 1 |
+  | ncr_trooper | 10 | 40 | 35 | 15 | 0.6 | 0.6 | 1.2 |
+  | ncr_heavy | 10 | 45 | 30 | 15 | 0.3 | 0.3 | 1.2 |
+  | ncr_recon | 5 | 30 | 35 | 30 | 0.8 | 0.9 | 1.4 |
+  | ncr_ranger | 5 | 25 | 35 | 35 | 0.8 | 0.9 | 1.5 |
+  | bos_knight | 10 | 45 | 35 | 10 | 0.6 | 0.4 | 1.2 |
+  | bos_paladin | 10 | 45 | 35 | 10 | 0.6 | 0.4 | 1.2 |
+  | enclave_remnant | 5 | 40 | 40 | 15 | 0.8 | 0.6 | 1.3 |
+  | mercenary | 15 | 35 | 30 | 20 | 0.6 | 0.5 | 1.1 |
+  | caravan_guard | 15 | 35 | 30 | 20 | 0.6 | 0.5 | 1.1 |
+  | security | 15 | 35 | 30 | 20 | 0.6 | 0.5 | 1.1 |
+  | deserter | 15 | 35 | 30 | 20 | 0.6 | 0.5 | 1.1 |
+
+- Their source is `reference/wildcard/f13/bykind/doctrine_fields.txt`. `python tools/f13_bykind.py` writes them onto the K lines and
+  leaves every other line as it is, byte for byte; run twice it gives the same file. To change a value: change that file and run
+  the tool. `tools/f10_table.py` writes six fields a line, so the tool runs again after it.
+- Log: a fifth settings line, "settings: tactics, by kind (version 46)"; one line after the table is read with the number of kinds
+  that have the values; "tactics pattern" and "tactics role" say "from the table, J" or "from the formula at J".
+- `tools/f13_play.py`: block 9, the gangs' patterns per kind beside the share their weights give; it takes version 46's logs.
+- Tests: host, the K line's forms and errors, the draw's shares, the chances, the patience, the plugin's own table with thirteen and
+  with six fields. Stub: a kind with the fields and one without, the key at 1 and 0, for the patterns, the patience and the roles.
+  `tools/test_f13_bykind.py`.
+- 2,666 checks (1,307 host, 1,359 stub), 0 failures, no compiler warning (`build/build46.log`).
+- The DLL: 537,600 bytes, SHA-256 starts 502B18EFD3AF9F7E, staged in `dist/NVCombat` with the new table. Version 45 kept as
+  `build/prev/NVCombat.v45.dll` (A65BB5B012B0F9AD), its table as `build/prev/NVCombat_F10.v45.txt`.
+- Not run in the game yet.
+
+## Version 47 (2026-12-22): the wider rivals (F7)
+
+Ordered in `docs/feature-plan.md`, F7, "Version 47, to build: the wider rivals" (steps 0 to 6). What was found and what differs
+from the plan: "Version 47, steps 0 to 6, done", there.
+
+Why: only the six gangs had rivals, and a returned rival came with one to three men.
+
+- **On sight**, `[Rival] bOnSight`, 0 as built. With 1 a man starts an escape, or is noted as a candidate, only when the game's own
+  rule would have him attack the player on sight. The plugin reads the rule itself, from the man's aggression and from how his
+  factions stand to the player's (their entries, with the changes made in the game): aggression 1 attacks an enemy, 2 a neutral
+  too, 3 everybody. A hit by the player, a crime and the present fight do not count, so a friendly faction's man whom the player
+  shot does not come back with a party. Neither script command gives this answer (`reference/wildcard/f7/onsight/reads.md`).
+  - The known miss: a faction that a quest makes hostile only by the mark `SetPCEnemyofFaction` reads "no".
+  - Asked once per man and fight, on the main thread. Until the answer is there he is no candidate, and his group's decision on an
+    escape waits.
+  - With `bLog` 1, one line per man and fight: "rival on sight: <man> (<kind>, band <band>) at frame N: yes|no (aggression A,
+    relation R); with the player's crimes, as GetFactionRelation: R2".
+- **The bands.** `NVCombat_Rivals.txt` has 21 bands and 1,128 bases (before: 6 and 354). The new ones: the NCR, the Legion, the
+  Brotherhood, the Remnants, Great Khans, Kings, Freeside thugs, Omertas, security, caravan guards, mercenaries, Boomers, slavers,
+  wanderers, crazed addicts. They have rivals only with `bOnSight` 1; with 0 only version 41's six bands do.
+- **The party's size.** A `B` line has a fourth field, the class: `g` a gang, `f` a faction (missing: `g`). Escorts at the first,
+  second and third return: `iEscorts1` to `iEscorts3` 2, 3, 3 for a gang (before: 1, 2, 3), `iEscortsFaction1` to
+  `iEscortsFaction3` 4, 5, 5 for a faction. Each man takes his own point of the player's trail from the rival's point back; when no
+  point within `fSpawnMax` is left, the others stand beside the last one, 120 units apart.
+- **The save.** The co-save record `NVRV` is version 2 (six men per party, 24 left behind). Version 47 reads versions 1 and 2 and
+  writes 2. **A save made with version 47 and loaded with version 46 or an older one down to 38 loses its rivals, and nothing
+  else.**
+- If the read of the rule faults, one "rival: OFF for the bands beyond the six gangs'" line is written: those bands have no new
+  rivals until the game is started again, and the six gangs go on as in version 41, without the test.
+- With `bOnSight` 0 and version 41's table, version 47 does what version 46 does, except the record's version and the escorts.
+- `tools/f7_table.py`: a `G` line with the name `*` takes every full name of its kind. Left out of every band and listed by the run
+  (`reference/wildcard/f7/table-run-47.txt`): bases whose traits come from a leveled list, corpses, children, and, for a `*` line,
+  single persons. A band left with fewer than three bases stays out. `tools/test_f7_table.py`.
+- 2,696 checks (1,316 host, 1,380 stub), 0 failures, no compiler warning (`build/build47.log`).
+- The DLL: 542,208 bytes, SHA-256 starts 6B2EA04BBE22518F, staged in `dist/NVCombat` with the new table. Version 46 kept as
+  `build/prev/NVCombat.v46.dll` (502B18EFD3AF9F7E), its rivals table as `build/prev/NVCombat_Rivals.v46.txt`.
+- Run in the game once, in the copy (2026-12-22): 0 faults ("The short start, done" in `docs/feature-plan.md`, F13).
+
+## Version 48 (2026-12-22): the hop's ask (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 48, to build: the hop's ask, the seen hold, the Round's reach" (steps 1 to 7),
+from "After the short start, decided", items 3 and 5 to 7.
+
+Why: a man at his hidden place needs no move, so the engine asked nothing more for him, and Creep, Round and Wait played like Run
+until the gun turned away.
+
+- One key in `[Tactics]`: `bHops` 0, which needs `bPatterns`; a note in the log says so. With it at 0 version 48 does what version 47
+  does, apart from the two rules without a key below.
+- `bHops`: the word at 0x108CDD8 (`CombatActionHide`'s execute function, 0x97D2D0) is replaced, once, and only while it holds the
+  engine's function with its first bytes as read. The handler calls the engine's function first, in every case. Then the Hide it has
+  made gets `fHopRest` as its time and its byte +0x3D becomes 1, which makes the engine drop the place at the timer's end, so that
+  the next plan asks for one. This is done only for a held man with a fresh verdict whose gang's pattern hops at his distance
+  (`tac::HopLook`: Creep, Round, Wait beyond `fWaitNear`), and only on a Hide procedure in its state 0.
+- With `bHops` a hop is due `fHopRest` less 1.5 s (`kRestSlack`) after the arrival. The arrival is noted up to one verdict late and
+  the ask comes at the Hide's end.
+- Without a key: **a place holds a man out of sight only when his target has seen him in this hold.** Such a man has the new reason 14,
+  "hidden: the gun is on him and he is out of sight at his place", in the place of 8. A man held by the direction alone and never seen
+  is free at his next verdict with reason 11, place or not. The mark ends with the hold and with a change of target.
+- Without a key of its own (under `bPatterns`): **a Round man beyond the Round's reach hops as Creep.** `tac::RoundReach` computes the
+  reach when the settings are read: 2,710 units with the built values. The hop's line says "Round, beyond its reach".
+- A guard of its own: the third "HOP FAULT" turns `bHops` off for the session.
+- Log: a line "settings: tactics, the hops (version 48)" with the slot and the function; under `bLog` "tactics rest", 200 at most; an
+  exit line "tactics hops: N Hides set to fHopRest; N hop faults". No new CSV column: `mhw` carries 14.
+- `reference/wildcard/f13/build48/`: the three reads (`reads.md`) and `sites.py`, which compares the word, the bytes and the fields.
+- `tools/f13_play.py`: rows with `mhw` 14 are hidden rows and rows with 12 ambush rows, not runs; a long hold with such rows is
+  hidden. New: the rests, the hops a man and the Round men who hopped as Creep; the men freed by reason 11 at the verdict after their
+  held line. A "HOP FAULT", or a slot not installed with `bHops` 1, is not passed.
+- Checks of version 47 that changed, all by the two rules without a key:
+  - host, "44 ground: an aimed man out of sight at a place of the rule is held": he is seen first, and the reason is 14;
+  - stub, "the ground: taken when the plan hides him, arrived": likewise;
+  - stub, the Round hop from 3,375 units, which found no point: now a Creep hop;
+  - stub, the counts in the ground's exit line, and the host's count of keys (38).
+- 2,711 checks (1,324 host, 1,387 stub), 0 failures, no compiler warning (`build/build48.log`).
+- The DLL: 545,792 bytes, SHA-256 starts DDEF2EC131E27BBE, staged in `dist/NVCombat`. Version 47 kept as `build/prev/NVCombat.v47.dll` (6B2EA04BBE22518F).
+- Run in the game once, in the copy (2026-12-22): three hops, 0 faults ("Version 48's short start, done" in `docs/feature-plan.md`, F13).
+
+## Version 49 (2026-12-23): the man with an enable parent is put away (F7)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 49, to build" (steps 1 to 6), from "After the long play, decided", items 4, 5 and 7.
+
+Why: three of four placed Fiends have an enable state parent. Such a man stayed at his place after "got away from you", and a
+rival who got away in the yard outside Vault 3 waited for that yard and did not come back.
+
+- Two keys in `[Rival]`, both 0 as built: `bParentedAway` (it needs `bParented` 1; a note in the log says so) and `bParentWorld`. With
+  both at 0 version 49 does what version 48 does; the table has no Legion band.
+- `bParentedAway`: the original with an enable parent is put away by the engine's function 0x5AA500, which `Disable` itself calls
+  after its check for a parent. Same second, same conditions as `Disable` for the others. The disabled bit is read at the next ticks.
+  - The hold: his put state is 4 (`kPutHeld`). Each second he is looked up. Switched on again, by a load or by his parent, he keeps
+    away as an original that stays, and he is put away again when the conditions hold. Found dead, the record ends with the message.
+  - Five put-aways of one original within 600 s; at the sixth the hold is given up and he stays. A load starts this count anew.
+  - The bit not set 3 ticks after the call: the "rival FAILED" line, and he stays.
+  - When the record ends, nothing is done to him.
+  - The call is made only while the function starts with its ten bytes as read, under a fault guard. The third "RIVAL LIST FAULT" turns
+    the key off for the session.
+  - A direct call does not send xNVSE's event `OnDisable`, which `Disable` sends.
+- `bParentWorld`: a rival returns in the worldspace he got away in or in one of its parents, at most four up. A man of the yard
+  00148C05 returns in the Mojave too; a man of the Mojave does not return in a yard or a town. His party is not called off there: the
+  hunt's test for "lost" follows the same rule.
+- The co-save record keeps version 2. **A save made while an original is held away (put state 4), loaded with version 47 or 48, loses
+  its rivals, and nothing else.** A save without such a man is read as before.
+- `NVCombat_Rivals.txt`: the Legion's band is out, because its 18 bases are all Centurions. 20 bands, 1,110 bases, 485 names. Its lines
+  stand as comments in `reference/wildcard/f7/rivals_src.txt`. The run: `reference/wildcard/f7/table-run-49.txt`.
+- Log: the line "settings: rival (version 49)" with both keys and "as read" for 0x5AA500; under `bLog` one line each for the
+  put-away with its bit, "still switched off after the load", "is switched on again", "is put away again", the worldspace's parents, and a
+  return in a parent; an exit line "rival list: N put-aways by the engine's list, N times found switched on again; N faults".
+- `reference/wildcard/f13/v49/`: the reads (`reads.md`), `sites.py` and `world_parents.py`.
+- The stub test runs in three parts at the same time (`test/run_stub.ps1`: core, rivals, tactics), because one process took over 10
+  minutes. `build/stub/test_stub.exe` on its own still runs all of it. The parts share the load and the squad block, so those checks run
+  three times.
+- 2,740 checks (1,332 host, 1,408 stub, each counted once), 0 failures, no compiler warning (`build/build49.log`).
+- The DLL: 551,936 bytes, SHA-256 starts C93C780727C2DD04, staged in `dist/NVCombat` with the new table. Version 48 kept as
+  `build/prev/NVCombat.v48.dll` (DDEF2EC131E27BBE), its rivals table as `build/prev/NVCombat_Rivals.v48.txt`.
+- Not run in the game yet.
+
+## Version 50 (2026-12-23): the hold by sight (F13)
+
+Ordered in `docs/feature-plan.md`, F13, "Version 50, to build" (steps 1 to 5), from "After the long play, decided", item 6.
+
+Why: in the long play the knife men were held in 23 % of their far rows. In 35 % the gun did not point at them, so nothing held them.
+
+- Two keys in `[Tactics]`: `bHoldSeen` 0, which needs `bPatterns`, `bGround` and `bMeleeHold` (a note in the log says so), and
+  `fFlankFar` 3500 (1000 to 20000). With `bHoldSeen` 0 and `fFlankFar` 20000 version 50 does what version 49 does. With the built
+  3500 the short gun's flank starts nearer than in version 49.
+- `bHoldSeen`: a melee man whose gang's pattern is Creep, Round or Wait is held once his target, gun drawn, has had a line of sight on
+  him in `fHoldSightTime`, wherever the gun points. The new reason 15 is "his gang keeps to hidden ground: the target has a line on
+  him". Hidden at his place he stays held with reason 14. In `tac::Step` the rule stands after the ambush band's and before the aim's.
+  - Not for 20 s (`kNoGroundWide`) after a search near him that found no hidden ground.
+  - A man whom reason 15 held and whom no rule holds now is free at once, without `fMeleeLookAway`.
+  - The rush, the fire cover and the patience end this hold as they end the others. A Run gang keeps the aim test alone.
+- The lines of sight are now also read with `bHoldSight` 0 while `bGround` has them noted, because `bHoldSeen` needs them. No older
+  rule reads them in that case.
+- `fFlankFar`: the short gun's flank role is drawn only within this of the target. The draw waits until then; it stays one draw a man
+  and fight.
+- Log: a line "settings: tactics, the hold by sight (version 50)" with both keys. The line of a search for high ground says how many of
+  the ring's 24 points each test dropped: too low over the target, too low over him, nearer than 1,500, beyond his closing distance, no
+  view, and no height, near a failed place, not tested. A point counts under the first test it did not pass.
+- No call site, no engine function and no CSV column is added; `mhw` carries 15.
+- `tools/f13_play.py`: an attack row within 2 s after a man's first row with a new target is not held against the far shot's line; a held row
+  within `fMeleeRush` fails only when the man's row before it was within it too; reason 15 is a row in sight; block 10 prints the far
+  rows by reason beside version 48's long play. The long play's two starts, which failed, now pass, and block 10 gives the numbers
+  of `reference/wildcard/f13/after-long-play/far_rows.txt`.
+- Checks of version 49 that changed: the host's count of keys (40), the count of "tactics rest" lines (7, from the new scene), and the
+  version 45 scene, which has `fFlankFar` 5000 because its men stand farther than 3,500.
+- 2,757 checks (1,344 host, 1,413 stub, each counted once), 0 failures, no compiler warning (`build/build50.log`).
+- The DLL: 553,984 bytes, SHA-256 starts BB628A84BC5777A6, staged in `dist/NVCombat`. Version 49 kept as `build/prev/NVCombat.v49.dll`
+  (C93C780727C2DD04). Both tables are version 49's.
+- Run in the game once, in the copy (2026-12-23): 0 faults, a man held by sight, put away, put away again after a load, back with two
+  men ("Version 50's short start, done" in `docs/feature-plan.md`, F13). A man who escapes while he is held keeps `mh` 1 in the CSV.
 
 ## The second plugin: `zMUAnimList.dll` (not part of NVCombat)
 

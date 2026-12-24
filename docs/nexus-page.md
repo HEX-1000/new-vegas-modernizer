@@ -3,28 +3,40 @@
 Draft of 2026-12-10 for step 3 of `docs/release-plan.md`; the page went live from it the same day
 (https://www.nexusmods.com/newvegas/mods/100983) and the description below matches the live one as changed by hand
 on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for release 0.38.0 (`docs/publish-order.md`,
-C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0: the section "Update to
-0.41.0" says what to do on the form, and the description below is the new text. Nothing of 0.41.0 is uploaded yet;
-the form is filled after the GitHub release and the user's yes.
+C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0, published the same day.
+Changed on 2026-12-24 for release 0.50.0: the section "Update to 0.50.0" says what to do on the form, and the
+description below is the new text. Nothing of 0.50.0 is uploaded yet; the form is filled after the GitHub release and
+the user's yes.
 
-## Update to 0.41.0 (on the live page's edit form)
+## Update to 0.50.0 (on the live page's edit form)
 
-As 0.38.0's update was done (`MODLOG.md`, 2026-12-17, "NVCombat 0.38.0 published on GitHub and Nexus").
+As 0.41.0's update was done (`MODLOG.md`, 2026-12-21, "NVCombat 0.41.0 published on GitHub and Nexus").
 
-1. Files tab: the zip `NVCombat-0.41.0.zip` downloaded from the GitHub release `v0.41.0` (its sha256 the one
-   `tools/make_release.py` printed) as an update of "NVCombat 0.38.0" with "Archive existing file" (the old file goes
-   to the file archive, not deleted). Name "NVCombat 0.41.0", version 0.41.0, category Main Files, description "The
-   DLL (version 41), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas Script
-   Extender (xNVSE), minimum 6.3.10b, as on 0.38.0's file.
-2. The mod's version: 0.41.0 ("Update mod version" ticked).
-3. Changelog, version 0.41.0, the lines of "Changelog" below under 0.41.0.
-4. Description: the text of "Description" below, pasted whole through the editor's BBCode source. What changed
-   against the live text: the summary's "flight decision" words, the second and fourth bullets under NPCs, and
-   the line "What changed in 0.41.0".
-5. Check on the public page (not logged in): version 0.41.0, the new file "Safe to use" after the virus scan, the
+1. Files tab: the zip `NVCombat-0.50.0.zip` downloaded from the GitHub release `v0.50.0` (its sha256 the one
+   `tools/make_release.py` printed) as an update of "NVCombat 0.41.0" with "Archive existing file" (the old file goes
+   to the file archive, not deleted). Name "NVCombat 0.50.0", version 0.50.0, category Main Files, description "The
+   DLL (version 50), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas Script
+   Extender (xNVSE), minimum 6.3.10b, as on 0.41.0's file.
+2. The mod's version: 0.50.0 ("Update mod version" ticked).
+3. Changelog, version 0.50.0, the lines of "Changelog" below under 0.50.0.
+4. Summary and description: the text of "Summary" and "Description" below, the description pasted whole through the
+   editor's BBCode source. What changed against the live text: the summary; under NPCs the third and fourth bullets are
+   new, and the bullets on sight and on rivals are changed; "What changed in 0.50.0" stands in place of 0.41.0's; the
+   model names under "How it was made"; one sentence under "Uninstall".
+5. Check on the public page (not logged in): version 0.50.0, the new file "Safe to use" after the virus scan, the
    requirement card, the changelog tab.
 
 ## Changelog
+
+0.50.0:
+- Knife men hide from a drawn gun and come from hidden place to hidden place; they rush when they are near, hit or out of patience. New INI section [Tactics].
+- Each gang fights in one of four ways; who they are sets how often each one comes up.
+- Men with a pistol, a shotgun or a flamer come nearer before they fire. A man sent round your flank gets a place to shoot from.
+- A man who got away now leaves the map also when the game ties him to a switch ([Rival] bParentedAway). He used to stay crouched at his place.
+- A rival who got away in a walled yard with a small world of its own returns in the Mojave.
+- Rivals come with 2 or 3 men (a gang) or 4 or 5 (a faction), from 20 groups instead of six. Only a man who would attack you on sight becomes a rival.
+- Your character notices far enemies outdoors at the same longer range at which they see you.
+- Saves of the earlier releases load as before. Going back to 0.41.0 loses the rivals of saves made with 0.50.0, and nothing else of NVCombat's.
 
 0.41.0:
 - Fighters no longer flee because the odds are against them; badly hurt they move to cover or an ally and fight on. Civilians, brahmin, critters and Cowardly men still run.
@@ -46,10 +58,10 @@ As 0.38.0's update was done (`MODLOG.md`, 2026-12-17, "NVCombat 0.38.0 published
 |---|---|
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
-| Version | 0.41.0 (0.38.0 until the update) |
+| Version | 0.50.0 (0.41.0 until the update) |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
-| Main file | `NVCombat-0.41.0.zip` from the GitHub release `v0.41.0`, name "NVCombat 0.41.0" ("Update to 0.41.0", step 1). Until then `NVCombat-0.38.0.zip` from `v0.38.0`, name "NVCombat 0.38.0". |
+| Main file | `NVCombat-0.50.0.zip` from the GitHub release `v0.50.0`, name "NVCombat 0.50.0" ("Update to 0.50.0", step 1). Until then `NVCombat-0.41.0.zip` from `v0.41.0`, name "NVCombat 0.41.0". |
 | Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
 | AI content tag | AI-Generated Content (AI wrote most of the code); AI Media (AI wrote the page text and the README) |
 | AI training / tool use permission | Allowed (decision 9) |
@@ -64,8 +76,8 @@ stay off this page.
 ## Summary (one line)
 
 An xNVSE plugin: an over-the-shoulder camera with an aim camera, movement with weight and turning, NPC group
-tactics, enemies who fight to the end, sight by light, rivals who come back. Played only inside the FNV Wild Card
-modlist.
+tactics, enemies who fight to the end, knife men who hide from your gun, sight by light, rivals who come back. Played
+only inside the FNV Wild Card modlist.
 
 ## Description
 
@@ -97,14 +109,24 @@ patched; please attach it to a bug report.
 - Fighters fight to the end: they do not flee because the odds are against them; badly hurt, they move to cover
   or to an ally and fight on. Civilians, brahmin, critters and Cowardly men still weigh the odds and flee home.
   Robots and turrets always fight.
-- NPCs outdoors who have you in their line of sight see you from further away, more by day than at night.
-- Rivals: when a gang has lost a third of its men, its weakest man may break off and run. If he gets away, he
-  comes back hours or days later along your trail, with a name, a better weapon and his men. A man who got away
-  but stays in the world keeps away from you until then, and if he dies first, a message tells you. JIP LN NVSE
+- Knife men hide from a drawn gun: they go to ground you cannot see, come on when the gun turns away, and rush when they
+  are near, hit or out of patience. Each gang fights in one of four ways: hide and come, creep nearer from hidden place to
+  hidden place, go round to your side, or lie in wait and rush together.
+- Men with a pistol, a shotgun or a flamer come nearer before they fire.
+- NPCs outdoors who have you in their line of sight see you from further away, more by day than at night, and your
+  character notices them at the same range.
+- Rivals: when a gang has lost a third of its men, its weakest man may break off and run. If he gets away, he leaves the
+  map and comes back hours or days later along your trail, with a name, a better weapon and two to five men. Only a man
+  who would attack you on sight becomes a rival. If he dies before his return, a message tells you. JIP LN NVSE
   gives rivals their names and their walk toward you; nothing else is needed.
 
-**What changed in 0.41.0.** In 0.38.0 many enemies fled before they had been hit. Now fighters fight on, and the
-weak man's escape is the one way a gang man breaks off. See the changelog.
+**What changed in 0.50.0.** In 0.41.0 men with knives ran at you across open ground, and many a man who got away stayed
+crouched at his place. Now knife men hide and come closer unseen, and the man who got away is gone until he returns.
+Limits: on ground without a hidden place a knife man crouches where he stands while your gun points at him; under two of
+the game's own goals a man can still walk toward you while he counts as hiding; the rule that sends riflemen to high
+ground is off, because it found no place in the author's plays. Taking a man off the map whom the game ties to a switch
+was seen to work in one test start only; [Rival] bParentedAway = 0 turns it off. Going back to 0.41.0 loses the rivals
+of saves made with 0.50.0. See the changelog.
 
 **Other**
 - Pad rumble by kind (stronger hits, no rumble on every shot, a rumble at your death).
@@ -138,14 +160,14 @@ your own game: https://github.com/HEX-1000/new-vegas-modernizer/blob/main/docs/f
 **Install.** With MO2, install the archive as a mod. By hand, unpack it into `Data`.
 
 **Uninstall.** Remove the files. Rivals live in NVCombat's record in the save's co-save; without the DLL nothing
-reads it. A gang man put away after his escape stays disabled in older saves, and a rival in the world loses his
-name. Details in `NVCombat_README.md`.
+reads it. A man put away after his escape stays disabled in older saves (one whom the game ties to a switch can come
+back at a load), and a rival in the world loses his name. Details in `NVCombat_README.md`.
 
 One player reported broken camera and movement in a save after removing NVCombat in the middle of a game, while a
 save from before the install was fine. The cause is not known yet; keep a save from before you install NVCombat.
 
 **How it was made.** The code, the tools and the documents were written by Claude (Anthropic) in Claude Code,
-models Fable 5.2, Opus 5.5 and Sonnet 5.5, working under the author's direction. The author set the goals, made
+models Fable 5.2, Opus 5.5 and 5.6, and Sonnet 5.5 and 5.6, working under the author's direction. The author set the goals, made
 the decisions and played every in-game test. This page text was written by Claude too.
 
 **Source.** https://github.com/HEX-1000/new-vegas-modernizer (MIT). The designs, measurements and the full work

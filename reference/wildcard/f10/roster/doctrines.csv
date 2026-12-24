@@ -1,0 +1,95 @@
+kind,mode,judgement,nerve,recover,conf4,what,can_do,reason
+machine,none,0.5,1,0,,"Robots, turrets, Securitrons, Protectrons, Sentry bots, Eyebots, Mr. Handy and Gutsy, Robobrains, roboscorpions, cyberdogs",Ranged or melee by model; armoured; no fear,A program fights until it is destroyed; it does not weigh odds.
+hologram,none,0.5,1,0,,Dead Money's security holograms,Beam at sight; cannot be hurt,A projection has nothing to lose and nowhere to go.
+feral_ghoul,none,0.1,1,0,,"Feral ghouls, reavers, glowing ones, feral troopers, TLD's ghoulified legionaries",Melee swarm (reavers throw); fast; pack,No mind left to judge a fight; they come at what they see.
+ghost_people,none,0.3,1,0,,Dead Money's ghost people,"Melee and spears, some guns; play dead and rise",The Sierra Madre's hunters; they keep coming and only dismemberment stops them.
+lobotomite,none,0.1,1,0,,Old World Blues' lobotomites,"Guns, melee, grenades; pack",Their brains were cut out; they fight on as a program would.
+spore,none,0.1,1,0,,Honest Hearts' spore carriers and spore plants,Melee or fixed; plants do not move,A plant or a fungal body has no flight.
+centaur,none,0.1,1,0,,Centaurs and evolved centaurs,"Spit at range, tongue melee; slow",A failed FEV body that only feeds.
+insect,none,0.1,1,0,,"Giant ants, fire ants, radscorpions, cazadors, mantises, bloatflies, radroaches, mirelurks, lakelurks","Melee, poison, spit or fire; armoured shells",An arthropod attacks or does not; it does not read odds.
+deathclaw,full,0.5,0.3,0.25,keep,"Deathclaws: young, adult, mother, alpha, blind","Melee; very strong, fast, armoured","The Mojave's apex predator: it gives way only to a clearly greater force, and much later when hurt."
+nightstalker,full,0.45,0.6,0.3,keep,Nightstalkers,Poison melee; stealth; fast; pack,An ambush hunter: it presses an advantage and slips away from a losing fight.
+tunneler,full,0.35,0.4,0.25,keep,Lonesome Road's tunnelers,"Melee, poison; fast; large packs",A swarm hunter of the Divide; packs rely on numbers and break only when the pack is gone.
+yao_guai,full,0.35,0.4,0.3,keep,Yao guai,Melee; strong; lone,"A bear: rarely backs down, but a badly hurt one leaves."
+bighorner,full,0.3,0.9,0.3,keep,Bighorners,Charge and horns; herd,"A herd grazer: bulls defend the herd, but the herd runs from a stronger enemy."
+brahmin,full,0.2,2.5,0.5,keep,Brahmin,Kick; slow,Pack cattle: runs unless cornered.
+coyote,full,0.4,1,0.3,keep,Coyotes,Bite; fast; pack,A scavenger that attacks the weak and runs from the strong.
+wild_dog,full,0.35,0.8,0.3,keep,"Wild and feral dogs, mongrels without a master",Bite; fast; pack,"A wild pack: bold in numbers, quick to scatter."
+war_dog,full,0.45,0.45,0.3,keep,"Trained dogs: Legion mongrels, Fiend, Viper, NCR and guard dogs",Bite; fast; with handlers,Trained to attack and to stay with its handlers.
+gecko,full,0.25,0.7,0.3,keep,"Geckos: common, golden, fire, green","Bite, fire breath (fire geckos); pack",An aggressive pack reptile; it keeps biting while the pack holds.
+small_beast,full,0.2,0.8,0.3,keep,"Mole rats, giant rats, pups",Bite; small; swarm,Small and aggressive; gives way when clearly beaten.
+super_mutant,full,0.35,0.35,0.25,keep,"Super mutants (Black Mountain, wasteland, Jacobstown's)","Big guns, guns, melee; very strong; tough","Huge, strong and proud of it: few things make a super mutant give way."
+nightkin,full,0.4,0.45,0.3,keep,Nightkin,Melee and guns; Stealth Boys; tough,Elite mutants who rely on stealth; under a cloak they slip off to strike again.
+alien,full,0.6,0.7,0.35,keep,Wild Wasteland aliens,Alien blasters,"Armed with better weapons than anyone; they act as a crew, not as beasts."
+critter,full,0.2,3,0.5,keep,"Harmless animals: ravens, void critters, ordinary wildlife",Little or none,No reason to stay in a fight.
+creature_default,full,0.3,0.7,0.3,keep,Any creature no rule places,Unknown,A fallback: an ordinary beast.
+ncr_ranger,full,0.85,0.45,0.4,keep,"NCR Rangers: veteran, desert and patrol rangers","Rifles, pistols; combat armour; skilled",The NCR's best: they read a fight well and do not panic.
+ncr_recon,full,0.8,0.55,0.4,keep,NCR 1st Recon snipers,Sniper rifles; light armour,Snipers who fight from range and change position rather than trade fire up close.
+ncr_heavy,full,0.6,0.45,0.3,keep,NCR heavy troopers in salvaged power armour,"Big guns, rifles; power armour",Armoured veterans; they hold where troopers break.
+ncr_trooper,full,0.55,0.65,0.35,as3,"NCR troopers, recruits, scouts, sergeants, officers","Service rifles, varmint rifles, pistols; light armour",A drilled but often green army: they hold in numbers and fall back when outmatched.
+ncr_rear,full,0.5,0.9,0.4,as3,"NCR MPs, engineers, clerks, medics, prospectors under NCR","Pistols, rifles; little armour","Not line troops: they fight to protect themselves, not to hold ground."
+legion_recruit,full,0.4,0.45,0.3,keep,Legion recruits and recruit decani,"Machetes, spears, old guns; light armour",Raised to obey; a Legionary who flees is killed by his own (decimation).
+legion_line,full,0.65,0.3,0.3,keep,"Prime and veteran legionaries, decani, vexillarii","Machetes, ripper, rifles; medium armour",Seasoned and fanatical: they give way only to crushing odds.
+legion_elite,full,0.8,0.2,0.3,keep,Centurions and praetorian guards,"Power fists, thermic lances, rifles; heavy armour",Caesar's best; a centurion who runs loses everything.
+legion_scout,full,0.75,0.7,0.4,keep,"Frumentarii, explorers, Legion assassins and hunters","Rifles, binoculars, stealth","Spies and scouts: they report and live, they do not die holding ground."
+bos_paladin,full,0.75,0.4,0.35,keep,Brotherhood paladins and senior knights in T-45 and T-51 armour,"Laser rifles, gatlings, power fists; power armour",Armoured and disciplined; they fight on but do not waste a paladin.
+bos_knight,full,0.65,0.55,0.35,keep,"Brotherhood knights, initiates and scouts","Laser rifles, pistols; recon or combat armour",Trained soldiers of a small order that cannot spare its members.
+bos_scribe,full,0.55,1.2,0.45,as3,Brotherhood scribes,Laser pistols; robes,"Scholars, not fighters."
+enclave_remnant,full,0.85,0.35,0.35,keep,Enclave Remnants,Plasma and laser weapons; Remnants power armour,"Old soldiers of the last Enclave: steady, expert, hard to rattle."
+great_khan,full,0.4,0.55,0.3,keep,Great Khans,"Guns, melee, chems; leather and metal armour","Proud raider warriors who honour bravery, though chems cloud their reading of a fight."
+powder_ganger,full,0.35,0.85,0.35,as3,Powder Gangers,"Dynamite, varmint rifles, guns; prison and leather armour",Escaped convicts held together by fear and dynamite; they break when it goes badly.
+fiend,full,0.2,0.45,0.2,keep,Fiends,"Guns, melee, flamers, chems",Chem-crazed raiders who hardly notice the odds.
+jackal,full,0.25,0.9,0.35,as3,Jackals,"Varmint rifles, pistols, melee; leather",Scavenging bandits who prey on the weak and run from the strong.
+viper,full,0.3,0.75,0.35,as3,Vipers,"Pistols, rifles, melee; leather","Gunslinger bandits, tougher than Jackals, still raiders who do not die for loot."
+raider,full,0.3,0.8,0.35,as3,"Other raiders and bandits (Scorpions, FO3 raiders, TLD raiders)","Guns, melee; leather and metal",Raiders fight for loot and leave a losing fight.
+crazed_addict,full,0.1,0.4,0.2,keep,Crazed chem addicts,"Melee, pistols",Out of their minds on chems.
+kings,full,0.45,0.75,0.35,as3,The Kings,"Pistols, melee; casual clothes",A Freeside street gang that defends its turf.
+freeside_thug,full,0.3,1,0.4,as3,Freeside and Westside thugs,"Melee, pistols",Muggers who pick the weak and run from the strong.
+omerta,full,0.45,0.75,0.35,as3,Omertas,"Guns, melee; suits","Mob muscle: hard men, but paid ones."
+chairmen,full,0.5,0.8,0.35,as3,Chairmen,"Pistols, Maria-style guns; suits",Casino family muscle with style more than war in mind.
+van_graff,full,0.5,0.6,0.35,as3,Van Graffs and their thugs,Energy weapons; armour,A ruthless crime family with the best energy weapons in Vegas.
+security,full,0.5,0.75,0.4,as3,"Casino and town security officers, guards, militia","Pistols, rifles, batons",Guards who defend their post but are not soldiers.
+caravan_guard,full,0.55,0.75,0.35,as3,"Caravan and Gun Runner guards, Crimson Caravan","Rifles, shotguns, armour",Paid to protect cargo; they do not die for wages.
+mercenary,full,0.55,0.65,0.35,as3,"Mercenaries and hired guns, TLD's hired squads","Guns, energy weapons, explosives, armour",Professionals who weigh a fight by its price.
+boomer,full,0.5,0.5,0.35,keep,Boomers of Nellis,"Missile launchers, grenades, rifles; flight suits",Isolationists defending home with heavy ordnance and drill.
+white_legs,full,0.3,0.5,0.3,keep,Honest Hearts' White Legs,"Tommy guns, melee",A brutal tribe that wins by overwhelming force; it breaks when that fails.
+dead_horses,full,0.45,0.4,0.3,keep,Honest Hearts' Dead Horses,"Melee, rifles",A warrior tribe that prides itself on courage.
+sorrows,full,0.5,0.9,0.4,as3,Honest Hearts' Sorrows,"Rifles, bows; light","A peaceful tribe; Joshua and Daniel teach them to fight, they fight to protect, not to win ground."
+marked_men,full,0.6,0.35,0.3,keep,Lonesome Road's Marked Men,"Guns, energy weapons, melee; burned","NCR and Legion deserters burned in the Divide; trained, desperate, with nowhere to go."
+deserter,full,0.5,0.75,0.35,keep,NCR deserters (TLD) and other renegade soldiers,"Service rifles, pistols",Trained soldiers who already chose to live rather than hold.
+slaver,full,0.4,0.8,0.35,keep,Slavers,"Guns, net, melee",Hunters of the weak who avoid a fair fight.
+wanderer,full,0.45,1.1,0.4,as3,"Armed wastelanders: prospectors, hunters, trappers, travellers, adventurers","Varmint rifles, pistols, shotguns",Survivors who fight when they must and leave when they can.
+civilian,full,0.3,1.6,0.5,as3,"Townsfolk, settlers, farmers, gamblers, tourists, prostitutes, refugees, slaves, children, scientists",Little or none,They run unless they must fight.
+npc_default,full,0.4,0.9,0.4,keep,Any person no rule places,Unknown,A fallback: an ordinary armed person.
+by_entry,entry,,,,,A base whose traits come from a leveled list whose entries are of several kinds,The entry's,The entry the list picks at spawn decides; its own kind applies.
+n_hanlon,reposition,0.95,0.5,0.45,keep,Chief Hanlon,"Ranger sequoia, combat armour",Chief of the Rangers for decades: reads a fight better than anyone; the game's Foolhardy fits an old Ranger who does not leave his post.
+n_ghost,full,0.9,0.5,0.4,keep,Ranger Ghost,Sniper rifle from the Mojave Outpost,"A Ranger sniper: she shoots from range and moves, she does not hold a lost position."
+n_grant,full,0.9,0.4,0.4,keep,Ranger Grant (Hoover Dam),Ranger gear,"A Ranger officer at the Dam; steady, reads the odds well."
+n_boone,reposition,0.9,0.4,0.35,keep,Craig Boone,Sniper rifle; ex-1st Recon,A 1st Recon sniper who does not run; in the Courier's team the engine's test stands.
+n_moore,full,0.75,0.6,0.4,keep,Colonel Cassandra Moore,Pistol; officer,A hard-line staff officer; she fights from the rear and keeps herself alive to command.
+n_lanius,reposition,0.95,0.05,0.15,keep,Legate Lanius,Blade of the East; heavy armour,The Monster of the East: he does not give ground.
+n_caesar,reposition,0.95,0.6,0.5,keep,Caesar,Machete; old and ill,"The Legion's god-emperor lets his praetorians fight; hurt, he falls back among them."
+n_vulpes,full,0.95,0.8,0.45,keep,Vulpes Inculta,"Pistol, machete; frumentarius","The Legion's chief spy: cold and clever, he leaves a fight he cannot win (the game says Foolhardy: shown to the user)."
+n_lucius,reposition,0.85,0.15,0.3,keep,"Lucius, praetorian commander",Heavy praetorian gear,Commands Caesar's guard: he holds his ground.
+n_cato,full,0.75,1.3,0.5,keep,"Cato Hostilius, Legion ambassador",Little,"An envoy, not a fighter."
+n_benny,full,0.75,0.9,0.45,keep,Benny,"Maria, a 9mm pistol; suit",A schemer who ran from the Strip to the Fort when found out (the game says Foolhardy: shown to the user).
+n_papa_khan,full,0.6,0.4,0.3,keep,Papa Khan,Guns; Khan armour,"An old war chief: proud, he does not run from a fair fight."
+n_the_king,full,0.65,0.6,0.4,keep,The King,Pistol; leader of the Kings,A street leader who protects his people and weighs a fight before taking it.
+n_ulysses,reposition,0.95,0.2,0.3,keep,Ulysses,"Rifle, mask; courier of the Divide",Waits for the Courier at the end of the road: he will not give way.
+n_joshua,reposition,0.95,0.15,0.3,keep,Joshua Graham,Pistol (A Light Shining in Darkness),The Burned Man survived his own execution; he does not run.
+n_daniel,full,0.7,1.3,0.5,keep,Daniel,Rifle; missionary,A pacifist missionary who would rather lead the Sorrows away (the game says Foolhardy: shown to the user).
+n_salt,reposition,0.5,0.3,0.25,keep,Salt-Upon-Wounds,"Tommy gun, melee; White Legs war chief",War chief of a tribe that wants to join the Legion: he fights to the end.
+n_hh_guides,reposition,0.65,0.4,0.35,keep,Follows-Chalk and Waking Cloud,"Rifles, melee",Young warrior and warrior-mother of Zion's tribes; they stand by the Courier.
+n_elijah,reposition,0.9,0.6,0.4,keep,Father Elijah,Holorifle; old,The Sierra Madre's obsessed Elder: he will not give up his prize.
+n_dean,full,0.8,1,0.5,keep,Dean Domino,Pistol; ghoul crooner,A self-serving survivor who looks after himself (the game says Foolhardy: shown to the user).
+n_christine,reposition,0.85,0.5,0.35,keep,Christine Royce,"Blades, pistols; trained assassin",A Brotherhood-trained assassin with a score to settle.
+n_dog_god,reposition,0.5,0.3,0.25,keep,Dog / God,Melee; nightkin,"A nightkin with two minds: Dog charges, God plans; neither gives way."
+n_marcus,reposition,0.7,0.3,0.3,keep,Marcus,Big guns; first-generation mutant,Old soldier and leader of Jacobstown: smart and steady.
+n_lily,reposition,0.3,0.3,0.25,keep,Lily,Vertibird blade; nightkin grandmother,Gentle until Leo takes over; she does not leave her 'grandchild'.
+n_raul,reposition,0.85,0.5,0.35,keep,Raul Tejada,Revolvers; ghoul vaquero,An old gunslinger: his eye is the best of all; in the team the engine's test stands.
+n_arcade,full,0.7,0.9,0.45,keep,Arcade Gannon,Plasma pistol; doctor,A Followers doctor who fights when he must and knows when to stop.
+n_cass,full,0.6,0.6,0.35,keep,Rose of Sharon Cassidy,"Shotguns, rifles; caravaner","A caravan boss's daughter: tough and quick to fight, not to die."
+n_veronica,reposition,0.7,0.45,0.35,keep,Veronica Santangelo,Power fist; Brotherhood scribe,A scribe who brawls; she stays with the Courier.
+n_rex,reposition,0.5,0.4,0.3,keep,Rex,Bite; cyberdog,The King's loyal cyberdog; stays with his master.
+n_mr_house,none,0.9,1,0,,Mr. House,A screen and his Securitrons,A face on a screen: it cannot move.
+n_jason_bright,full,0.6,1.2,0.5,keep,Jason Bright,Glowing ghoul; Bright Brotherhood,A peaceful prophet who leads his followers away from fights (the game says Foolhardy: shown to the user).

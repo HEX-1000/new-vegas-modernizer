@@ -40,6 +40,8 @@
 /reference/**
 !/reference/**/
 !/reference/**/*.md
+# The by kind values, the source of the F10 table's last seven fields (tools/f13_bykind.py)
+!/reference/wildcard/f13/bykind/doctrine_fields.txt
 
 # Third-party files: other authors' mods, not ours to upload
 /flashlight/orig/
@@ -77,6 +79,10 @@ __pycache__/
 *.raw
 *.wav
 *.csv
+# The NPC roster the F10 and F7 tables are made from (reference/wildcard/f7/roster_again.py), after *.csv so it wins
+!/reference/wildcard/f10/roster/doctrines.csv
+!/reference/wildcard/f10/roster/roster.csv
+!/reference/wildcard/f10/roster/assign.csv
 
 # README media (made by tools/make_readme_media.sh), after the media rules above so it wins
 !/docs/media/

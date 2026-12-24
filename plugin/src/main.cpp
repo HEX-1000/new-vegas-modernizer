@@ -375,6 +375,74 @@
 // the first 16 bytes at 0x4839C0. Those were Stewie's Tweaks' inline ([Inlines] bMisc 1), so version 37's rival part
 // was off in every game without it. The plugin never calls that function; it walks the form map, and form 0x14 giving
 // the player stays the condition. The bytes are logged and named: as read in lab, the engine's own, or other.
+//
+// Version 42 (docs/feature-plan.md, F13, "The first build, designed"): [Tactics], two rules that read F10's record, both 0
+// as built (tactics_math.h; engine.h, "The melee hold and the far shot").
+//   bMeleeHold 1       a melee man far from a target whose drawn gun points at him gets FLT_MAX as the cost of his blow at
+//                      0x97B4B4 and 0x97B5F1, so the planner drops KillTarget and sends him to hide; the hide place
+//                      (type 10 at 0x99B1C9) is the engine's cover near him, or where he stands. The step is made at
+//                      F10's verdict (TacticsRead, tac::Step); the calls only read the record.
+//   bRange 1           after the engine's range function at 0x9D0CA2 (firing) and 0x9D3C88 (closing in) the maximum and
+//                      the absolute maximum of a gun are cut by the weapon's own range (tac::RangeCut).
+// The squad CSV gets eight columns at its end. With both keys at 0 the four calls are not patched and version 42 does what
+// version 41 does.
+//
+// Version 43 (docs/feature-plan.md, F13, "After the first run, decided"): two rules more for the melee hold, both 0 as
+// built, both only with bMeleeHold.
+//   bHoldSight 1       "the gun points at him" also needs a line of sight between the two in the last fHoldSightTime
+//                      seconds. The sight formula's call (0x8A152D, version 28's) notes it for the pairs in the men's
+//                      records (SightNotePair); the formula's answer stays. No row for a pair: the direction alone.
+//   bHoldThrown 1      a man with a grenade (10) or a thrown weapon (13) in hand is of the rule, and a held man gets
+//                      FLT_MAX as the cost of the grenade attacks too (0x97BBA4, 0x97B9BF, 0x97C6E7).
+// The squad CSV gets tlook and tsee at its end. With both keys at 0 version 43 does what version 42 does.
+//
+// Version 44 (docs/feature-plan.md, F13, "What goes in before the play, decided", items 4 and 5): two rules more for the
+// melee hold, both 0 as built. No call site is added; three engine functions are called from the hide place's handler
+// (0x99B1C9), outside g_squadLock and behind a fault guard of their own (GroundFault): the view test 0x9A7940, the terrain's
+// height 0x4572E0 and the cover search 0x99B8E0.
+//   bGround 1          a held man's place is a point his target cannot see (GroundAnswer): where he or a man of his gang
+//                      stood unseen (noted at the sight formula's call), a point of a ring round him, else the engine's
+//                      cover, else where he stands. It stays the same point until it is seen, fails or the hold ends.
+//   bPatterns 1        each gang and target draws Run, Creep, Round or Wait (tac::Gang), at F10's verdict.
+// The squad CSV gets pat, gsrc, gdist and ghid at its end. With both keys at 0 version 44 does what version 43 does.
+//
+// Version 45 (docs/feature-plan.md, F13, "What goes in before the play, decided", item 6): the shooter's place, three rules
+// for people with a gun, all 0 as built. Two call sites more, patched at the first read with bFlankPlace or bHighGround on.
+//   bFlankPlace 1      at the cover search's call in FindCombatLocation (0x99AF40) a man with the flank role, whose type 4
+//                      ask the engine answered with 0, gets a point on his target's side from which he would see it.
+//   bFlankShort 1      some men with a short gun get the flank role from the plugin: F10's verdict gives it (tac::RoleStep,
+//                      tac::MayRole), and the planner's world state gets it at 0x9AAC5B when no strategy of the group runs.
+//   bHighGround 1      some men with a rifle get the role likewise, and high ground as their point.
+// The squad CSV gets prole, fpsrc and fpdist at its end. With the three keys at 0 version 45 does what version 44 does.
+//
+// Version 46 (docs/feature-plan.md, F13, "What goes in before the play, decided", item 7): by kind. No call site is added.
+//   bByKind 1          a man whose kind has the seven fields on its K line of NVCombat_F10.txt (tac::Doctrine) gets the
+//                      patterns' weights, the two roles' chances and a factor on the hold's patience from there; every other
+//                      man, and every man with the key at 0, has the formulas of versions 42 to 45.
+//
+// Version 48 (docs/feature-plan.md, F13, "After the short start, decided", items 3 and 5 to 7): the hop's ask. One word of data is
+// replaced, CombatActionHide's execute function in its vtable (0x108CDD8), at the first read with bHops on.
+//   bHops 1            the Hide of a held man whose gang's pattern hops at his distance lasts fHopRest and gives its place up at
+//                      the end (HideExecuteHook), so the next plan asks for a place and the hop is searched. Without it a man
+//                      at his place is asked nothing.
+// Without a key: a place holds a man out of sight only when his target has seen him in this hold (reason 14, else 11), and a
+// Round man beyond the Round's reach hops as Creep. For the rest version 48 with bHops 0 does what version 47 does.
+//
+// Version 49 (docs/feature-plan.md, F13, "After the long play, decided", items 4 and 5): the man with an enable parent. No call
+// site and no data of the game are changed; one function of the game is called (0x5AA500, RivalListAdd).
+//   [Rival] bParentedAway 1  the original of a rival who has an enable state parent is put away by the engine's disable list,
+//                      which Disable refuses to do, and held away while the record lives: switched on again by a load or by his
+//                      parent, he is put away again (RivalHold), at most 5 times in 600 s. His put state is 4 (kPutHeld).
+//   [Rival] bParentWorld 1  a rival returns also in a parent of the worldspace he got away in (WorldFits), at most four up.
+// With both keys at 0 version 49 does what version 48 does; its table has no Legion band.
+//
+// Version 50 (docs/feature-plan.md, F13, "After the long play, decided", item 6): the hold by sight. No call site is added.
+//   [Tactics] bHoldSeen 1  a melee man whose gang's pattern is Creep, Round or Wait is held once his target, gun drawn, has had a
+//                      line of sight on him in fHoldSightTime, wherever the gun points (reason 15), unless a search near him found
+//                      no hidden ground in the last 20 s. Needs bGround and bPatterns.
+//   [Tactics] fFlankFar    the short gun's flank (bFlankShort) is drawn only within this of the target.
+// The line of a search for high ground says how many of the ring's points each test dropped. With bHoldSeen at 0 and fFlankFar
+// at 20000 version 50 does what version 49 does.
 
 #include <windows.h>
 #include <intrin.h>
@@ -396,7 +464,7 @@
 
 using namespace fnv;
 
-static const UInt32 kVersion = 41;
+static const UInt32 kVersion = 50;
 static_assert(sizeof(sight::Args) == 0x64, "the sight formula's 25 arguments take 0x64 bytes on the stack");
 
 // ---- the part of the xNVSE plugin interface used here (layout from xNVSE PluginAPI.h)
@@ -857,10 +925,19 @@ static bool g_f10TableTried = false;
 // version 34 (F7): every part the rivals need is there (RivalReadyCheck); that check's line was written
 static volatile bool g_rivalReady = false;
 static bool g_rivalReadyLogged = false;
+// version 49: the engine's disable list is as read (looked at each time); bParentedAway is off for the session (faults)
+static bool DisableListAsRead();
+static bool g_listOff = false;
 // version 33: the fire hold's two cost calls (engine.h, "The fire hold"); patched only with [F10] bFireHold, once
 static void FireHoldApply(bool mayInstall);
 static bool g_costOk[2] = { false, false };
 static bool g_fireHoldTried = false;
+// version 42: the melee hold's two cost calls and the range's two calls; each pair is patched once, at the first read of
+// the settings with its key on after the squad hooks were installed. TacticsApply writes the settings line.
+static void TacticsApply();
+static bool g_meleeCostOk[kMeleeCostSites] = { false, false }, g_rangeOk[kRangeSites] = { false, false };
+static bool g_meleeCostTried = false, g_rangeTried = false;
+static bool g_thrownCostOk[kThrownCostSites] = { false, false, false }, g_thrownCostTried = false;   // version 43
 static void SightApply();                            // version 28
 static void SightOpenCsv();
 static void SightFrame(double t);
@@ -1167,6 +1244,18 @@ static void LogSettings(const cfg::Settings& s) {
 		v7.awayQuiet, v7.awayNear, v7.awayFar, v7.viewAngle, v7.spawnMin, v7.spawnMax, v7.clearRadius, v7.escorts[0],
 		v7.escorts[1], v7.escorts[2], v7.partyOrder, v7.approach, v7.engage, v7.taunt, v7.lostTime, v7.lostDistance,
 		v7.noteEscape, v7.messageSeconds, v7.parented, v7.debugReturnSeconds, v7.debugMake);
+	// version 47
+	Log("settings: rival (version 47): on sight %d (%s); escorts of a faction's band %d %d %d", v7.onSight, v7.onSight ?
+		"only a man who would attack the player on sight becomes a rival" : "not asked; the bands beyond the six gangs' have "
+		"no rivals", v7.escortsFaction[0], v7.escortsFaction[1], v7.escortsFaction[2]);
+	// version 49
+	Log("settings: rival (version 49): bParentedAway %d (the engine's disable list, 0x%08X, is %s; %s), bParentWorld %d (%s)",
+		v7.parentedAway, kDisableListAdd, DisableListAsRead() ? "as read" : "NOT as read", !v7.parentedAway ?
+		"the original of a man with an enable parent stays in the world" : g_listOff ? "OFF after three faults" :
+		!DisableListAsRead() ? "it does nothing" : "the original of a man with an enable parent is put away and held away",
+		v7.parentWorld, v7.parentWorld ? "a rival returns also in a parent of his worldspace" : "a rival returns in his own "
+		"worldspace only");
+	if (v7.parentedAway && !v7.parented) Log("note: [Rival] bParentedAway is set, but bParented is not; it does nothing");
 	if (v7.on && g_rivalReadyLogged && !g_rivalReady) Log("note: [Rival] bOn is set, but the part is OFF (its line above says why)");
 	if (v7.on && !s.f10.on) Log("note: [Rival] bOn is set, but [F10] bOn is not; no man becomes a candidate");
 	// version 36
@@ -1246,6 +1335,7 @@ static void CheckSettings() {
 	SightApply();
 	RumbleApply(true);   // version 31: the entry is patched at the first read with bOn or bLog
 	FireHoldApply(true); // version 33: the cost calls are patched at the first read with bFireHold after the hooks' load
+	TacticsApply();      // version 42
 }
 
 // ---- reading the game
@@ -3217,6 +3307,60 @@ static volatile LONG g_f10Verdicts = 0, g_f10GiveWay = 0, g_repoStarts = 0, g_re
 static volatile LONG g_holdDropped = 0, g_holdRaised = 0;   // version 33: moves with fire dropped, plain attacks raised
 static int g_holdLines = 0;
 static UInt32 g_nextCost[2] = { 0, 0 };                      // version 33: the cost calls' previous targets
+// version 42: [Tactics]. The stamps and the range lines' table behind g_squadLock
+static UInt32 g_nextMeleeCost[kMeleeCostSites] = { 0, 0 }, g_nextRange[kRangeSites] = { 0, 0 };
+static tac::Stamp g_rushStamps[64];
+static UInt32 g_rangeSeen[kRangeSites][64];
+static int g_rangeSeenCount[kRangeSites] = { 0, 0 };
+static int g_tacLines = 0, g_tacPlaceLines = 0;
+static volatile LONG g_blowsRefused = 0, g_hidePlaces = 0, g_rangesCut = 0;   // for the exit line
+// version 43: the grenade costs' previous targets, and the pairs the sight formula's call looks for, one place for each
+// place of g_men: the man and his target at his last verdict. Written behind g_squadLock, read without it: a pair read
+// while it changes is checked again behind the lock (SightNotePair).
+static UInt32 g_nextThrownCost[kThrownCostSites] = { 0, 0, 0 };
+static volatile LONG g_grenadesRefused = 0;
+struct SightPairWatch { volatile LONG man, target; };
+static SightPairWatch g_sightPairs[_countof(g_men)] = {};
+static bool SightCanNote();                     // the sight formula's call is the plugin's and gives the pair
+// version 44: the ground and the patterns. The gangs, their draws' seed and the second's view tests behind g_squadLock
+static tac::Gang g_gangs[32];
+static unsigned g_gangSeed = 0;
+static LONG g_raySecond = -1;
+static int g_rayCount = 0;
+static bool g_groundTried = false, g_viewOk = false, g_heightOk = false, g_coverOk = false;   // the functions' first bytes
+static bool g_groundOff = false;                // three faults in the ground's engine calls
+static volatile LONG g_groundFaults = 0;
+static int g_groundLines = 0, g_patternLines = 0;
+static volatile LONG g_groundSearches = 0, g_groundRays = 0, g_groundPlaces[tac::kSources], g_groundTaken = 0,
+	g_groundArrived = 0, g_groundFailed = 0, g_groundSeen = 0, g_groundGaveUp = 0, g_groundHops = 0,
+	g_patternsDrawn[tac::kPatterns], g_gangGoes = 0;   // for the exit line
+// version 45: the shooter's place. g_roleWatch, one place for each place of g_men, is what the world state's call reads without
+// a lock: the man with a role of the plugin's, and the plugin's clock in ms until which it holds (his last verdict + fFresh)
+static UInt32 g_nextCoverFind = 0, g_nextRole = kStateItem90;
+static bool g_shootTried = false, g_coverFindOk = false, g_roleOk = false, g_worldSetOk = false;
+static bool g_shootOff = false;                 // three faults in its code
+struct RoleWatch { volatile LONG man, until; };
+static RoleWatch g_roleWatch[_countof(g_men)] = {};
+static volatile LONG g_shootFaults = 0, g_rolesGiven[3], g_roleEnds[tac::kRoleEnds], g_rolesTaken = 0, g_rolesSet = 0,
+	g_shotPlaces[4], g_shotNothing = 0, g_shotRays = 0;   // for the exit line
+static int g_roleLines = 0, g_shotLines = 0;
+static bool ShootOn() {
+	return g_set.f10.on && (g_set.tactics.flankPlace || g_set.tactics.highGround) && !g_shootOff && !g_squadOff && !g_disabled;
+}
+// The plugin may give a role: both calls are its own, the setter and the view test are as read.
+static bool RolesCan() { return ShootOn() && g_coverFindOk && g_roleOk && g_worldSetOk && g_viewOk; }
+static bool GroundOn() {
+	return g_set.f10.on && g_set.tactics.hold && g_set.tactics.ground && !g_groundOff && !g_squadOff && !g_disabled;
+}
+// version 48: the hop's ask
+static UInt32 g_nextHideExecute = kHideExecute;
+static bool g_hopTried = false, g_hopSlotOk = false, g_hideFnOk = false;
+static bool g_hopOff = false;                   // three faults in its code
+static volatile LONG g_hopFaults = 0, g_restsSet = 0;   // for the exit line
+static int g_restLines = 0;
+static bool HopsOn() {
+	return g_set.tactics.hops && g_set.tactics.patterns && g_hopSlotOk && !g_hopOff && GroundOn();
+}
 static NVSECommandTableInterface* g_cmdTable = nullptr;
 static CmdExecute_t g_nextStartCombat = nullptr;
 static UInt32* g_startCombatEntry = nullptr;     // the execute pointer in xNVSE's table
@@ -3232,6 +3376,12 @@ static bool g_rivalTableOk = false, g_rivalTableTried = false;
 static volatile LONG g_playerTargetMs = 0;      // Now() in ms + 1 at the last group update that listed the player as a target
 static volatile LONG g_candNotes = 0;           // for the exit line
 static int g_rivalLines = 0;                    // log lines under [Rival] bLog (at most 2000)
+// version 47 (docs/feature-plan.md, F7, "Version 47, to build: the wider rivals", step 2): the on-sight test. The answer lies
+// in the man's record (f10_math.h, Man.sight) behind g_squadLock; g_sightAsk: a man of g_judged waits for it; g_onSightOff:
+// the read faulted once, so the test and the bands beyond version 41's six are off until the game ends.
+static volatile LONG g_sightAsk = 0;
+static volatile LONG g_onSightOff = 0;
+static bool SightTest() { return g_set.rival.onSight && !g_onSightOff; }
 // version 39 (docs/feature-plan.md, F11, "Decided", item 3): the rival's escape. Behind g_squadLock: the running escape
 // (ref 0: none) and the last start; the copy of the rival slots F10Judge reads (written by RivalSetLastStand on the main
 // thread, as the last-stand list): the free slots and the out rivals under iRankMax, who have their own. g_giveWay: the
@@ -3568,7 +3718,11 @@ static void SquadOpenCsv() {
 	// version 24: fourteen columns after version 23's 24; version 25: two more; version 26: three more
 	fputs("t,frame,group,strategy,forced,members,targets,i,ref,role,x,y,z,det,gun,out,seen_x,seen_y,seen_z,proc1,proc2,"
 		"px,py,pz,dist,ratio,thr,weak,conf,cmod,str,sbase,fst,goal,gown,genemy,rall,rgun,hurt,fled,fplace,fpx,fpy,"
-		"f10,fown,fest,ftrue,fknown,ftgt,fR,fthr,fJ,fkind,fh,flvl,fhold\n", file);   // version 30: eleven more; 33: two
+		"f10,fown,fest,ftrue,fknown,ftgt,fR,fthr,fJ,fkind,fh,flvl,fhold,"   // version 30: eleven more; 33: two
+		"tref,tdist,wtype,wmax,act,mh,mhw,rcap,"                            // version 42: eight more
+		"tlook,tsee,"                                                       // version 43: two more
+		"pat,gsrc,gdist,ghid,"                                              // version 44: four more
+		"prole,fpsrc,fpdist\n", file);                                      // version 45: three more
 	fflush(file);
 	g_squadCsv = file;
 	Log("squad log: %s", path);
@@ -3687,6 +3841,25 @@ static float ReachOf(char* actor) {
 	float range = At<float>(weapon, kWeapMaxRange);
 	return At<UInt8>(weapon, kWeapType) <= 2 || !(range > 0.f) ? melee : range;   // 0 to 2: the melee types
 }
+// Version 42: the weapon form in his hands, null for none; `read` is false for a process that keeps no weapon there.
+static char* WeaponInHand(char* actor, bool& read) {
+	char* proc = At<char*>(actor, kActorProcess);
+	read = proc && At<UInt32>(proc, kProcLevel) <= 1;
+	char* info = read ? At<char*>(proc, kProcWeaponInfo) : nullptr;
+	char* weapon = info ? At<char*>(info, 8) : nullptr;
+	return weapon && At<UInt8>(weapon, kFormType) == kFormTypeWeapon ? weapon : nullptr;
+}
+static bool HoldsGun(char* actor) {
+	bool read;
+	char* weapon = WeaponInHand(actor, read);
+	return weapon && tac::GunType(At<UInt8>(weapon, kWeapType));
+}
+// The distance to a target in the actor's space, -1 without one.
+static float TargetDistance(char* actor, char* target) {
+	if (!target) return -1.f;
+	void* space = SpaceOf(actor);
+	return space && SpaceOf(target) == space ? Dist3(&At<float>(actor, kRefPos), &At<float>(target, kRefPos)) : -1.f;
+}
 // A man's true strength as the engine's group sum takes it (0x98C870): the player's and a man's without a combat state
 // through 0x8ACBE0, a man's with one his state's +0xD0; -1 for a target the sum leaves out.
 static float TrueStrength(char* actor, char* player) {
@@ -3727,12 +3900,14 @@ static void ConfidenceOf(char* actor, int& current, int& form) {
 // Version 39: `escape`, his rival's escape runs (his verdict gives way for it); such a man is no reposition. Version 40: also
 // for a man who got away and stays in the world (`staysOut`), for the rest of that fight. Version 41: also for the original
 // of a record that is away, in a fight with the player or a teammate (f10::StaysOut).
-struct F10View { bool have; int verdict, why, mode; bool repo; float R, thr; bool escape, staysOut; };
+// Version 42: `held`, the melee hold stands in a record fresh for this fight.
+struct F10View { bool have; int verdict, why, mode; bool repo; float R, thr; bool escape, staysOut, held; };
 static bool EscapeHolds(const f10::Man* m, UInt32 ref) {   // behind g_squadLock
 	return m->verdict == 1 && m->why == f10::kWhyEscape && (g_escape.ref == ref || f10::StaysOut(*m));
 }
 static F10View F10Of(UInt32 ref, const void* state) {
-	F10View v = { false, -1, 0, -1, false, 0.f, 0.f, false, false };
+	F10View v = { false, -1, 0, -1, false, 0.f, 0.f, false, false, false };
+	const double t = Now();
 	EnterCriticalSection(&g_squadLock);
 	if (const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref)) {
 		if (m->state == state && m->verdict >= 0) {
@@ -3741,6 +3916,7 @@ static F10View F10Of(UInt32 ref, const void* state) {
 			v.staysOut = v.escape && f10::StaysOut(*m) && g_escape.ref != ref;
 			v.repo = !v.escape && (m->repoWanted || m->repoActive);
 			v.R = m->r.R; v.thr = m->r.thr;
+			v.held = m->tac.state == tac::kHeld && f10::FreshVerdict(m, state, t, g_set.f10.fresh) >= 0;
 		}
 	}
 	LeaveCriticalSection(&g_squadLock);
@@ -3760,9 +3936,13 @@ static bool F10FullFresh(UInt32 ref, const void* state, double t) {
 // 40: and for a man who got away and stays in the world).
 // Version 33: two more, `flvl` (his level of his controller's target at the verdict, -1 not read) and `fhold` (1 while
 // his fire hold is on).
-struct F10Cols { int verdict, known, targets, kind; float own, est, trueSum, R, thr, J, health; int level, hold; };
+// Version 42: the melee hold's state and reason, and the range rule's last absolute maximum. Version 43: the seconds since
+// the pair's last sight row and since its last one with a line of sight, -1 for none. Version 44: his gang's pattern, his
+// place's source and point, and its last view test. Version 45: the plugin's role, the flank place's source and point.
+struct F10Cols { int verdict, known, targets, kind; float own, est, trueSum, R, thr, J, health; int level, hold, mh, mhw;
+	float rcap, tlook, tsee; int pat, gsrc, ghid; float place[3]; int prole, fpsrc; float fplace[3]; };
 static F10Cols F10ColsOf(UInt32 ref, const void* state, double t) {
-	F10Cols c = { -1, -1, -1, -1, -1.f, -1.f, -1.f, -1.f, -1.f, -1.f, -1.f, -1, 0 };
+	F10Cols c = { -1, -1, -1, -1, -1.f, -1.f, -1.f, -1.f, -1.f, -1.f, -1.f, -1, 0, 0, 0, 0.f, -1.f, -1.f, -1, 0, -1, {}, 0, 0, {} };
 	if (!state) return c;
 	EnterCriticalSection(&g_squadLock);
 	const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
@@ -3775,6 +3955,12 @@ static F10Cols F10ColsOf(UInt32 ref, const void* state, double t) {
 		c.health = m->health;
 		c.level = m->targetLevel;
 		c.hold = f10::FireHoldOn(*m, t) ? 1 : 0;
+		c.mh = m->tac.state; c.mhw = m->tac.reason; c.rcap = m->tac.rangeCap;
+		c.tlook = tac::Since(m->tac.lookAt, t); c.tsee = tac::Since(m->tac.seeAt, t);
+		c.pat = m->tac.pattern; c.gsrc = m->tac.place.src; c.ghid = m->tac.place.hidden;
+		memcpy(c.place, m->tac.place.p, sizeof(c.place));
+		if (t - m->madeAt <= double(g_set.f10.fresh)) { c.prole = m->tac.role.kind; c.fpsrc = m->tac.role.place.src; }
+		memcpy(c.fplace, m->tac.role.place.p, sizeof(c.fplace));
 	}
 	LeaveCriticalSection(&g_squadLock);
 	return c;
@@ -3803,12 +3989,359 @@ static void EscapeNearest(float d) {
 	if (d >= 0.f && (g_escape.nearest < 0.f || d < g_escape.nearest)) g_escape.nearest = d;
 }
 
+// ---- version 44: the ground (F13, "What goes in before the play, decided", items 4 and 5). Called from FleeAfter only, for a
+// held man's ask of type 10, so on a thread on which the engine makes the same view test itself (0x99C966). The records are
+// read and written behind g_squadLock; every engine call is made outside it, behind this guard.
+static void GroundFault(const char* where, DWORD code) {
+	const LONG n = InterlockedIncrement(&g_groundFaults);
+	Log("GROUND FAULT %ld in %s: exception 0x%08X at frame %u", n, where, code, g_frameNo);
+	if (n == 3) {
+		g_groundOff = true;
+		Log("[Tactics] bGround is OFF after three faults: a held man hides as in version 43");
+	}
+}
+
+typedef bool(__cdecl* ViewTest_t)(char* looker, char* target, const float* from, const float* to, int unused, int layer);
+typedef bool(__thiscall* TerrainHeight_t)(char* tes, const float* xy, float* height);
+typedef bool(__thiscall* CoverSearch_t)(char* state, void* weapon, char* query, void* path, char* place, int type);
+
+// Version 45: the shooter's place has a fault count of its own.
+static void ShootFault(const char* where, DWORD code) {
+	const LONG n = InterlockedIncrement(&g_shootFaults);
+	Log("SHOOTER FAULT %ld in %s: exception 0x%08X at frame %u", n, where, code, g_frameNo);
+	if (n == 3) {
+		g_shootOff = true;
+		Log("[Tactics] bFlankPlace, bFlankShort and bHighGround are OFF after three faults: a man with a gun fights as in version 44");
+	}
+}
+
+// Version 48: so has the hop's ask.
+static void HopFault(const char* where, DWORD code) {
+	const LONG n = InterlockedIncrement(&g_hopFaults);
+	Log("HOP FAULT %ld in %s: exception 0x%08X at frame %u", n, where, code, g_frameNo);
+	if (n == 3) {
+		g_hopOff = true;
+		Log("[Tactics] bHops is OFF after three faults: a man stays at his hidden place as in version 47");
+	}
+}
+
+struct GroundAsk {
+	bool shooter;        // version 45: the shooter's place asks
+	char* man;
+	char* target;
+	float manPos[3], targetPos[3];
+	const void* space;
+	bool outdoors;
+	float side;
+	double t;
+	int rays;            // view tests of this ask
+	bool spent, faulted; // a budget is used up; an engine call faulted
+	int tried[tac::kSources];
+};
+
+static void AskFault(GroundAsk& g, const char* where, DWORD code) {
+	g.faulted = true;
+	if (g.shooter) ShootFault(where, code); else GroundFault(where, code);
+}
+// Whether the ask may make one view test more (iGroundRays an ask, kRaysPerSecond over all men); counts it.
+static bool RayAllowed(GroundAsk& g) {
+	bool allowed = g_viewOk && g.rays < g_set.tactics.rays;
+	if (allowed) {
+		EnterCriticalSection(&g_squadLock);
+		if (g_raySecond != LONG(g.t)) { g_raySecond = LONG(g.t); g_rayCount = 0; }
+		allowed = g_rayCount < tac::kRaysPerSecond;
+		if (allowed) g_rayCount++;
+		LeaveCriticalSection(&g_squadLock);
+	}
+	if (!allowed) { g.spent = true; return false; }
+	g.rays++;
+	InterlockedIncrement(g.shooter ? &g_shotRays : &g_groundRays);
+	return true;
+}
+
+// Whether the target cannot see a crouched man at the point: 1 hidden, 0 seen, -1 not asked (no budget, a fault). At the
+// man's own place, and where his body is in the way, he is the target actor, whose body the ray passes by (engine.h).
+static int GroundHidden(GroundAsk& g, const float* point) {
+	if (!RayAllowed(g)) return -1;
+	const float from[3] = { g.targetPos[0], g.targetPos[1], g.targetPos[2] };
+	float to[3] = { point[0], point[1], point[2] + g_set.tactics.head };
+	char* actor = nullptr;
+	if (Dist3(point, g.manPos) <= tac::kArrived) {
+		actor = g.man;
+		memcpy(to, g.manPos, sizeof(to));
+	} else if (tac::OwnBodyInWay(g.targetPos, g.manPos, point, g_set.tactics.head)) {
+		actor = g.man;
+		to[2] -= tac::kChest;
+	}
+	bool seen = true;
+	__try { seen = reinterpret_cast<ViewTest_t>(kViewTest)(g.target, actor, from, to, 1, -1); }
+	__except (EXCEPTION_EXECUTE_HANDLER) { AskFault(g, "the view test", GetExceptionCode()); return -1; }
+	return seen ? 0 : 1;
+}
+
+// The terrain's height at x and y. False, without the call, for a point whose cell is not in the grid, loaded, outdoors and
+// with a land that has its data (engine.h, "The terrain's height": then the call only reads).
+static bool GroundHeight(GroundAsk& g, const float* xy, float& z) {
+	__try {
+		char* tes = At<char*>(kTesObject);
+		char* grid = tes ? At<char*>(tes, kTesGrid) : nullptr;
+		char** cells = grid ? At<char**>(grid, kGridCells) : nullptr;
+		const int n = grid ? At<int>(grid, kGridSize) : 0;
+		if (!cells || n <= 0) return false;
+		const int x = int(std::floor(xy[0] / 4096.f)) - (At<int>(tes, kTesGridX) - n / 2);
+		const int y = int(std::floor(xy[1] / 4096.f)) - (At<int>(tes, kTesGridY) - n / 2);
+		if (x < 0 || y < 0 || x >= n || y >= n) return false;
+		char* cell = cells[x * n + y];
+		if (!cell || (At<UInt8>(cell, kCellFlags) & kCellInterior) || (At<UInt32>(cell, kFormFlags) & kCellNoLand)) return false;
+		const UInt8 state = At<UInt8>(cell, kCellState);
+		char* land = At<char*>(cell, kCellLand);
+		if (state < 2 || state > 6 || !land || !At<char*>(land, kLandData)) return false;
+		float height = 0.f;
+		if (!reinterpret_cast<TerrainHeight_t>(kTerrainHeight)(tes, xy, &height) || !std::isfinite(height)) return false;
+		z = height;
+		return true;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { AskFault(g, "the terrain's height", GetExceptionCode()); return false; }
+}
+
+// The engine's cover search asked alone, as the flight place search asks it at 0x99F338. True when it wrote a cover into
+// the place.
+static bool GroundCover(GroundAsk& g, char* state, void* path, char* place, const UInt8* before) {
+	memcpy(place, before, kPlaceSize);
+	bool found = false;
+	__try { found = reinterpret_cast<CoverSearch_t>(kCoverSearch)(state, nullptr, state + kStateCoverQuery, path, place, 10); }
+	__except (EXCEPTION_EXECUTE_HANDLER) { AskFault(g, "the cover search", GetExceptionCode()); }
+	return found && !g.faulted;
+}
+
+// The unseen places of one source in the order of their distance from him; 1 for a hidden one, 0 for none, -1 to stop.
+static int GroundUnseen(GroundAsk& g, int src, int look, const tac::Unseen* list, int n, const tac::Place& p, float* out) {
+	bool used[_countof(g_men)] = {};
+	for (;;) {
+		int best = -1;
+		float bestWay = 0.f;
+		for (int i = 0; i < n && i < int(_countof(used)); i++) {
+			const tac::Unseen& u = list[i];
+			if (used[i] || u.space != g.space || u.t < -1e8 || g.t - u.t > tac::kUnseenAge) continue;
+			const float way = Dist3(u.p, g.manPos);
+			if (best < 0 || way < bestWay) { best = i; bestWay = way; }
+		}
+		if (best < 0) return 0;
+		used[best] = true;
+		if (!tac::PointFits(look, g.manPos, g.targetPos, list[best].p, g.side, g_set.tactics) || tac::NearFailed(p, list[best].p))
+			continue;
+		const int hidden = GroundHidden(g, list[best].p);
+		if (hidden < 0) return -1;
+		g.tried[src]++;
+		if (hidden) { memcpy(out, list[best].p, 12); return 1; }
+	}
+}
+
+// A search over the unseen places and the ring; the source of what it found.
+static int GroundSearch(GroundAsk& g, int look, const tac::Unseen* own, const tac::Unseen* mates, int nm, const tac::Place& p,
+	float* out) {
+	const tac::Cfg& c = g_set.tactics;
+	if (c.sources & 1) {
+		int r = GroundUnseen(g, tac::kSrcOwn, look, own, tac::kUnseenKept, p, out);
+		if (r) return r > 0 ? tac::kSrcOwn : tac::kSrcNone;
+		r = GroundUnseen(g, tac::kSrcComrade, look, mates, nm, p, out);
+		if (r) return r > 0 ? tac::kSrcComrade : tac::kSrcNone;
+	}
+	if (!(c.sources & 4) || !g.outdoors || !g_heightOk) return tac::kSrcNone;
+	const float first = tac::FirstBearing(look, g.manPos, g.targetPos, g.side);
+	for (int i = 0; i < tac::kRingPoints; i++) {
+		float at[3];
+		tac::RingPoint(i, g.manPos, first, look == tac::kLookFirst ? c.groundMax : c.hopMax, at);
+		if (!GroundHeight(g, at, at[2])) {
+			if (g.faulted) return tac::kSrcNone;
+			continue;
+		}
+		if (std::fabs(at[2] - g.manPos[2]) > tac::kClimb || !tac::PointFits(look, g.manPos, g.targetPos, at, g.side, c) ||
+			tac::NearFailed(p, at)) continue;
+		const int hidden = GroundHidden(g, at);
+		if (hidden < 0) return tac::kSrcNone;
+		g.tried[tac::kSrcRing]++;
+		if (hidden) { memcpy(out, at, sizeof(at)); return tac::kSrcRing; }
+	}
+	return tac::kSrcNone;
+}
+
+// A change of a man's place: counted, and one line. `was` is the place before the change, `tries` his failed places after it.
+static void GroundEvent(UInt32 ref, int event, const tac::Place& was, float way, int tries, double t) {
+	if (event == tac::kPlaceSame) return;
+	const bool gaveUp = event == tac::kPlaceFailed && tries >= tac::kTries;
+	InterlockedIncrement(event == tac::kPlaceTaken ? &g_groundTaken : event == tac::kPlaceArrived ? &g_groundArrived :
+		event == tac::kPlaceFailed ? &g_groundFailed : &g_groundSeen);
+	if (gaveUp) InterlockedIncrement(&g_groundGaveUp);
+	if (!g_set.tactics.log || g_groundLines >= 1500) return;
+	g_groundLines++;
+	Log("tactics ground: %08X at frame %u: %s: %s; %.1f s after it was given, he is %.0f units from it%s", ref, g_frameNo,
+		tac::SourceName(was.src), event == tac::kPlaceTaken ? "taken, his plan hides him" : event == tac::kPlaceArrived ? "arrived" :
+		event == tac::kPlaceFailed ? "failed, his plan does not hide him" : "seen by his target, it ends", t - was.givenAt, way,
+		gaveUp ? "; given up: three places failed, version 43's rules for the rest of this fight" : "");
+}
+
+// Where a held man hides with bGround: `src` kSrcNone where he stands, kSrcCover the engine's cover as it stands in `place`,
+// else the point. False when the rule has no answer (no target in his space, given up, a fault): version 43's answer.
+struct GroundOut { int src; float p[3]; float way; };
+static bool GroundAnswer(char* state, void* path, char* place, const UInt8* before, int engine, char* man, char* target,
+	UInt32 ref, const void* space, const float* targetPos, double t, GroundOut& o) {
+	o.src = tac::kSrcNone;
+	o.way = -1.f;
+	if (!targetPos || !space) return false;
+	tac::Cfg c = g_set.tactics;
+	c.hops = HopsOn();   // version 48: the rest's slack only while the plugin ends the Hides
+	GroundAsk g;
+	memset(&g, 0, sizeof(g));
+	g.man = man;
+	g.target = target;
+	memcpy(g.manPos, &At<float>(man, kRefPos), sizeof(g.manPos));
+	memcpy(g.targetPos, targetPos, sizeof(g.targetPos));
+	g.space = space;
+	g.outdoors = !(At<UInt8>(At<char*>(man, kRefParentCell), kCellFlags) & kCellInterior);
+	g.side = tac::SideOf(ref);
+	g.t = t;
+	const UInt32 targetRef = At<UInt32>(target, kFormRefId);
+	const float toTarget = Dist3(g.manPos, g.targetPos);
+
+	// his record and his gang's unseen places
+	tac::Unseen own[tac::kUnseenKept], mates[24];
+	int nm = 0, pattern = tac::kPatNone, event = tac::kPlaceSame;
+	tac::Place was, p;
+	EnterCriticalSection(&g_squadLock);
+	f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
+	const bool his = m && m->state == state;
+	if (his) {
+		tac::Place& now = m->tac.place;
+		if (now.src != tac::kSrcNone && now.target != targetRef) tac::PlaceEnd(now);
+		was = now;
+		event = tac::PlaceStep(now, -1, Dist3(now.p, g.manPos), m->tac.seeAt, t);
+		p = now;
+		pattern = m->tac.pattern;
+		memcpy(own, m->tac.unseen, sizeof(own));
+		for (const f10::Man& other : g_men) {
+			if (!other.ref || other.ref == ref || !m->tac.group || other.tac.group != m->tac.group || !m->tac.target ||
+				other.tac.target != m->tac.target) continue;
+			for (const tac::Unseen& u : other.tac.unseen)
+				if (t - u.t <= tac::kUnseenAge && nm < int(_countof(mates))) mates[nm++] = u;
+		}
+	}
+	LeaveCriticalSection(&g_squadLock);
+	if (!his) return false;
+	GroundEvent(ref, event, was, Dist3(was.p, g.manPos), p.tries, t);
+	if (tac::GaveUp(p)) return false;
+
+	// a place that stands: one view test a second on his way
+	int looked = -1;
+	bool seen = false;
+	if (tac::LookDue(p, t)) {
+		looked = GroundHidden(g, p.p);
+		if (g.faulted) return false;
+		was = p;
+		if (looked >= 0) seen = tac::PlaceLooked(p, looked == 1, t);
+		if (seen) GroundEvent(ref, tac::kPlaceSeen, was, Dist3(was.p, g.manPos), p.tries, t);
+	}
+
+	// the engine's cover, from its own answer or asked alone. The engine's function had asked the cover search itself unless
+	// its answer is an ally, so only then is it asked here.
+	const bool useCover = (c.sources & 2) != 0;
+	int cover = -1;                        // -1 not looked at, 0 none, 1 it stands in `place`
+	float coverAt[3] = { 0.f, 0.f, 0.f };
+	auto coverStands = [&]() {
+		if (cover >= 0) return cover == 1;
+		cover = 0;
+		if (!useCover || (engine != sq::kFleeCover && !(engine == sq::kFleeAlly && g_coverOk && path &&
+			GroundCover(g, state, path, place, before)))) return false;
+		const sq::PlaceView v = ViewOf(place);
+		if (v.space && v.space != space) return false;
+		coverAt[0] = v.x; coverAt[1] = v.y; coverAt[2] = v.z;
+		cover = 1;
+		return true;
+	};
+
+	// a search: a first place for a man without one, or the hop of a man who has rested at his
+	const float dist = toTarget;
+	const int hop = p.src != tac::kSrcNone ? tac::HopDue(p, pattern, dist, c, t) : tac::kLookFirst;
+	const bool search = p.src == tac::kSrcNone ? tac::SearchDue(p, t) : hop != tac::kLookFirst;
+	bool gave = false, done = false;
+	const tac::Place from = p;
+	if (search) {
+		float at[3];
+		int src = GroundSearch(g, hop, own, mates, nm, p, at);
+		if (g.faulted) return false;
+		done = !(g.spent && g.rays == (looked >= 0 ? 1 : 0) && g_viewOk);   // no budget at all: the ask gives what it gave before
+		if (done && src == tac::kSrcNone && coverStands()) {
+			if ((hop == tac::kLookFirst ? Dist3(coverAt, g.manPos) <= c.groundMax :
+				tac::PointFits(hop, g.manPos, g.targetPos, coverAt, g.side, c)) && !tac::NearFailed(p, coverAt)) {
+				src = tac::kSrcCover;
+				memcpy(at, coverAt, sizeof(at));
+			}
+		}
+		if (g.faulted) return false;
+		if (done) {
+			p.searchAt = t;
+			if (src != tac::kSrcNone) { tac::PlaceGive(p, src, at, targetRef, t); gave = true; }
+			else if (hop == tac::kLookFirst) p.noGroundAt = t;
+		}
+	}
+	// the engine's cover is asked again at each ask, and is not kept when it is gone
+	bool coverGone = false;
+	if (p.src == tac::kSrcCover && !gave) {
+		if (coverStands() && Dist3(coverAt, g.manPos) <= c.groundMax) {
+			if (Dist3(coverAt, p.p) > tac::kFailedNear) p.reachedAt = -1e9;
+			memcpy(p.p, coverAt, sizeof(coverAt));
+		} else { tac::PlaceEnd(p); coverGone = true; }
+		if (g.faulted) return false;
+	}
+
+	// written back, unless a verdict changed the place meanwhile and this ask gave none
+	EnterCriticalSection(&g_squadLock);
+	m = f10::ManFind(g_men, _countof(g_men), ref);
+	if (m && m->state == state && (gave || done || looked >= 0 || p.src == tac::kSrcCover || coverGone)) {
+		tac::Place& now = m->tac.place;
+		if (gave || (now.src == from.src && now.givenAt == from.givenAt) || seen) {
+			const bool newer = now.takenAt > p.takenAt && !gave;
+			const double taken = now.takenAt;
+			const int tries = now.tries;
+			if (tries == p.tries) { now = p; if (newer) now.takenAt = taken; }
+		}
+	}
+	LeaveCriticalSection(&g_squadLock);
+
+	o.src = p.src;
+	memcpy(o.p, p.p, sizeof(o.p));
+	o.way = p.src == tac::kSrcNone ? -1.f : Dist3(p.p, g.manPos);
+	if (gave) InterlockedIncrement(&g_groundPlaces[p.src]);
+	if (!done) return true;
+	InterlockedIncrement(&g_groundSearches);
+	const bool hopped = gave && hop != tac::kLookFirst;
+	if (hopped) InterlockedIncrement(&g_groundHops);
+	if (!c.log || g_groundLines >= 1500) return true;
+	g_groundLines++;
+	char what[160];
+	if (gave)
+		_snprintf_s(what, sizeof(what), _TRUNCATE, "he gets %s, %.0f units from him, %.0f from his target", tac::SourceName(p.src),
+			o.way, Dist3(p.p, g.targetPos));
+	else if (hop != tac::kLookFirst) strcpy_s(what, "no such place, he stays");
+	else _snprintf_s(what, sizeof(what), _TRUNCATE, "nothing hidden within fGroundMax %.0f, he stays where he stands", c.groundMax);
+	Log("tactics ground: %08X at frame %u: a search for %s: tried %d of his unseen places, %d of his comrades', %d ring points; "
+		"%d view tests%s: %s", ref, g_frameNo, tac::LookName(hop), g.tried[tac::kSrcOwn], g.tried[tac::kSrcComrade],
+		g.tried[tac::kSrcRing], g.rays, g.spent ? " (the budget is used up)" : "", what);
+	if (hopped)
+		Log("tactics hop: %08X at frame %u (%s): from (%.0f, %.0f, %.0f) to (%.0f, %.0f, %.0f), gain %.0f %s", ref, g_frameNo,
+			pattern == tac::kPatRound && hop == tac::kLookCreep ? "Round, beyond its reach" : tac::PatternName(pattern),
+			from.p[0], from.p[1], from.p[2], p.p[0], p.p[1], p.p[2], hop == tac::kLookRound ?
+			tac::SideGain(g.manPos, g.targetPos, p.p, g.side) : dist - Dist3(p.p, g.targetPos), hop == tac::kLookRound ?
+			"degrees round his target" : "units nearer to his target");
+	return true;
+}
+
 // After the engine's answer: read it, maybe put his home in its stead, keep it, log it. `before` is the place as it
 // came in. Version 27: true when the call is to answer 0 (bNoPlaceFight; the place is then left as the engine wrote it,
 // FindCombatLocation frees it). Version 39: `escape`, his rival's escape runs. Version 41, third build: `staysOut`, he is
-// the man who stays out (F10View.staysOut).
+// the man who stays out (F10View.staysOut). Version 42: `held`, the melee hold stands and he asks where to hide (type 10).
 static bool FleeAfter(int site, char* state, void* path, char* place, int type, const UInt8* before, bool answer,
-	bool repo, bool escape, bool staysOut) {
+	bool repo, bool escape, bool staysOut, bool held) {
 	char* controller = At<char*>(state, kStateController);
 	char* man = controller ? At<char*>(controller, kControllerActor) : nullptr;
 	if (!man) return false;
@@ -3928,6 +4461,29 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		}
 		if (escCorneredNow) InterlockedIncrement(&g_escCornered);
 	}
+	// version 42 (F13, "The first build, designed", item 4): the engine's cover near him, else where he stands
+	// Version 44 (item 5 of "What goes in before the play, decided"): with bGround a place his target cannot see
+	float hideDist = -1.f;
+	float hideMax = g_set.tactics.coverMax;
+	GroundOut ground = { tac::kSrcNone, {}, -1.f };
+	bool onGround = false;
+	if (held) {
+		if (GroundOn()) {
+			hideMax = g_set.tactics.groundMax;
+			onGround = GroundAnswer(state, path, place, before, engine, man, target, ref, manSpace, targetPos, t, ground);
+		}
+		if (onGround) {
+			out = ground.src == tac::kSrcNone ? sq::kFleeStands : ground.src == tac::kSrcCover ? sq::kFleeCover : sq::kFleeGround;
+			hideDist = ground.way;
+		} else {
+			if (engine == sq::kFleeCover && (!a.space || a.space == manSpace)) {
+				const float pt[3] = { a.x, a.y, a.z };
+				hideDist = Dist3(pt, manPos);
+			}
+			out = hideDist >= 0.f && hideDist <= hideMax ? sq::kFleeCover : sq::kFleeStands;
+		}
+		InterlockedIncrement(&g_hidePlaces);
+	}
 	if (out == sq::kFleeHome || out == sq::kFleeHomeFirst) {
 		memcpy(place, before, kPlaceSize);
 		At<float>(place, 0) = home[0];
@@ -3946,6 +4502,12 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		At<float>(place, 0) = manPos[0];
 		At<float>(place, 4) = manPos[1];
 		At<float>(place, 8) = manPos[2];
+		At<void*>(place, kPlaceSpace) = manSpace;
+	} else if (out == sq::kFleeGround) {   // version 44: likewise, at the hidden point
+		memcpy(place, before, kPlaceSize);
+		At<float>(place, 0) = ground.p[0];
+		At<float>(place, 4) = ground.p[1];
+		At<float>(place, 8) = ground.p[2];
 		At<void*>(place, kPlaceSpace) = manSpace;
 	}
 	// version 27: still nothing, so no place at all (FindCombatLocation, type 12)
@@ -4044,6 +4606,29 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 				stays ? " (he got away and stays in the world)" : "", what, LogNum(escToPlayer));
 		}
 	}
+	// version 42: one line per place given to a held man; the same answer again within a second writes none
+	if (held && g_set.tactics.log) {
+		bool due = false;
+		EnterCriticalSection(&g_squadLock);
+		if (f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref)) {
+			due = m->tac.placeWas != out || t - m->tac.placeLineAt >= 1.0;
+			if (due) { m->tac.placeWas = out; m->tac.placeLineAt = t; }
+		}
+		LeaveCriticalSection(&g_squadLock);
+		if (due && g_tacPlaceLines < 600) {
+			g_tacPlaceLines++;
+			char what[96];
+			if (out == sq::kFleeGround)
+				_snprintf_s(what, sizeof(what), _TRUNCATE, "%s, %.0f units from him", tac::SourceName(ground.src), hideDist);
+			else if (out == sq::kFleeCover) _snprintf_s(what, sizeof(what), _TRUNCATE, "the engine's cover, %.0f units from him", hideDist);
+			else if (hideDist >= 0.f)
+				_snprintf_s(what, sizeof(what), _TRUNCATE, "where he stands (the cover is %.0f units from him, %s %.0f)",
+					hideDist, GroundOn() ? "fGroundMax" : "fMeleeCoverMax", hideMax);
+			else strcpy_s(what, "where he stands");
+			Log("tactics hide place: %08X at frame %u: the engine's answer %s; he gets %s; his target is %.0f units from him", ref,
+				g_frameNo, sq::FleeBranchName(engine), what, LogNum(manToTarget));
+		}
+	}
 	InterlockedIncrement(&g_flightAnswers);
 	sq::PlaceView fin = ViewOf(place);
 	// an ally's or a destination's reference: the place moves with it (the rally measures against it)
@@ -4051,7 +4636,7 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 
 	// kept for the man; a line unless the same answer in the same fight had one within kFlightLineGap
 	bool line = false;
-	int held = 0;
+	int linesHeld = 0;
 	EnterCriticalSection(&g_squadLock);
 	if (sq::Flight* f = sq::FlightNote(g_flights, _countof(g_flights), ref)) {
 		bool repeat = f->branch == out && f->state == state && t - f->lineAt < kFlightLineGap;
@@ -4064,7 +4649,7 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		f->allyRef = FormIdOf(followed);
 		if (g_set.squadLog) {
 			if (repeat) f->linesHeld++;
-			else { line = true; held = f->linesHeld; f->linesHeld = 0; f->lineAt = t; }
+			else { line = true; linesHeld = f->linesHeld; f->linesHeld = 0; f->lineAt = t; }
 		}
 	}
 	LeaveCriticalSection(&g_squadLock);
@@ -4082,7 +4667,10 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		PlaceText(at, sizeof(at), h, manPos, manSpace, targetPos);
 		_snprintf_s(homeText, sizeof(homeText), _TRUNCATE, "%s: %s", at, sq::HomeRefusalName(refusal));
 	} else _snprintf_s(homeText, sizeof(homeText), _TRUNCATE, "%s", g_homeOk ? "none (no start)" : "not read");
-	if (escRefused)
+	if (held)
+		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "%s (the melee hold)", out == sq::kFleeCover ? "the engine's cover" :
+			out == sq::kFleeGround ? tac::SourceName(ground.src) : "where he stands");
+	else if (escRefused)
 		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "none, FindCombatLocation is told it failed: he fights on until the "
 			"next pass (a rival's escape: %s)", escRefused);
 	else if (escape && (out == sq::kFleeHome || out == sq::kFleeHomeFirst))
@@ -4101,7 +4689,8 @@ static bool FleeAfter(int site, char* state, void* path, char* place, int type, 
 		_snprintf_s(outText, sizeof(outText), _TRUNCATE, "none, FindCombatLocation is told it failed: he fights on (bNoPlaceFight)");
 	else _snprintf_s(outText, sizeof(outText), _TRUNCATE, "his home (%s)", out == sq::kFleeHome ? "bFleeHome" : "fHelpless");
 	char heldText[64] = "";
-	if (held) _snprintf_s(heldText, sizeof(heldText), _TRUNCATE, "; answers like the last one without a line before this one: %d", held);
+	if (linesHeld)
+		_snprintf_s(heldText, sizeof(heldText), _TRUNCATE, "; answers like the last one without a line before this one: %d", linesHeld);
 	Log("squad flight: %08X (type %d, %s) at frame %u: the engine's answer %s%s%s%s; his home %s; ratio %.3g against "
 		"%.3g%s; the place he gets: %s%s", ref, type, site == 0 ? "FindCombatLocation" : "the direct flee", g_frameNo,
 		sq::FleeBranchName(engine), refText, engineText[0] ? " " : "", engineText, homeText, LogNum(ratio), LogNum(thr),
@@ -4116,7 +4705,7 @@ static bool FleePlaceAt(int site, UInt32 next, char* state, void* path, char* pl
 		g_set.squadHelpless > 0.f || g_set.squadRally || g_set.squadNoPlaceFight || g_set.f10.on))
 		return engine(state, path, place, type);
 	UInt8 before[kPlaceSize];
-	bool read = true, repo = false, escape = false, staysOut = false;
+	bool read = true, repo = false, escape = false, staysOut = false, held = false;
 	__try {
 		memcpy(before, place, kPlaceSize);
 		// version 30: an F10 reposition shuts the door before the engine looks for a place (the engine's own way: the
@@ -4129,6 +4718,9 @@ static bool FleePlaceAt(int site, UInt32 next, char* state, void* path, char* pl
 				repo = v.repo;
 				escape = v.escape;
 				staysOut = v.staysOut;
+				// version 42: a held man who asks where to hide; the escape goes first, a reposition asks with type 12
+				held = v.held && g_set.tactics.hold && site == 0 && type == 10 && !escape;
+				if (held) repo = false;
 			}
 			if (repo) At<float>(state, kStateDoorStamp) = At<float>(kGameClock);
 		}
@@ -4137,7 +4729,10 @@ static bool FleePlaceAt(int site, UInt32 next, char* state, void* path, char* pl
 	bool answer = engine(state, path, place, type);
 	if (!read) return answer;
 	bool noPlace = false;
-	__try { noPlace = FleeAfter(site, state, path, place, type, before, answer, repo, escape, staysOut); }
+	__try {
+		noPlace = FleeAfter(site, state, path, place, type, before, answer, repo, escape, staysOut, held);
+		if (held) answer = true;   // version 42: he has a place whatever the engine's function answered
+	}
 	__except (EXCEPTION_EXECUTE_HANDLER) { SquadFault("the flight place", GetExceptionCode()); }
 	// version 27: bNoPlaceFight; FindCombatLocation's own way for a failed place (0x99B459)
 	return noPlace ? false : answer;
@@ -4147,6 +4742,276 @@ static bool __fastcall FleeFindHook(char* state, void*, void* path, char* place,
 }
 static bool __fastcall FleeDirectHook(char* state, void*, void* path, char* place, int type) {
 	return FleePlaceAt(1, g_nextFleeDirect, state, path, place, type);
+}
+
+// ---- version 45: the shooter's place (F13, "What goes in before the play, decided", item 6; engine.h, "The shooter's place").
+// Whether a man standing at the point would see his target: 1 yes, 0 no, -1 not asked. He is the looker and the target the
+// target actor. Where his own body stands in the way, the same line is asked from the target to him, which passes it by.
+static int ShooterSees(GroundAsk& g, const float* point) {
+	if (!RayAllowed(g)) return -1;
+	const bool turned = tac::OwnBodyInWay(g.targetPos, g.manPos, point, tac::kChest);
+	bool sees = false;
+	__try {
+		sees = turned ? reinterpret_cast<ViewTest_t>(kViewTest)(g.target, g.man, g.targetPos, point, 1, -1) :
+			reinterpret_cast<ViewTest_t>(kViewTest)(g.man, g.target, point, g.targetPos, 1, -1);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { AskFault(g, "the view test", GetExceptionCode()); return -1; }
+	return sees ? 1 : 0;
+}
+
+// The engine's role of a man: the word in his entry of the group's members, while the group runs a strategy. May fault.
+static int EngineRoleOf(char* group, const char* man) {
+	if (!group || !At<char*>(group, kGroupStrategy)) return 0;
+	char* data;
+	const UInt32 count = MemberCount(group, data);
+	for (UInt32 i = 0; i < count; i++)
+		if (At<char*>(data, i * kMemberSize + kMemberActor) == man) return At<int>(data, i * kMemberSize + kMemberRole);
+	return 0;
+}
+
+// The place the plugin writes: a plain point in his space, all else as the place came in.
+static void WritePoint(char* place, const UInt8* before, const float* p, void* space) {
+	memcpy(place, before, kPlaceSize);
+	At<float>(place, 0) = p[0];
+	At<float>(place, 4) = p[1];
+	At<float>(place, 8) = p[2];
+	At<void*>(place, kPlaceSpace) = space;
+	At<void*>(place, kPlaceRef) = nullptr;
+}
+
+// After the cover search's answer to an ask of type 4; returns the answer FindCombatLocation gets. The engine's own place
+// stays, and a man with a role of the plugin's keeps it as his place. Engine calls outside the lock; may fault.
+static bool ShooterPlace(char* state, void* path, char* place, const UInt8* before, bool answer) {
+	char* controller = At<char*>(state, kStateController);
+	char* man = controller ? At<char*>(controller, kControllerActor) : nullptr;
+	char* target = controller ? At<char*>(controller, kControllerTarget) : nullptr;
+	void* space = man ? SpaceOf(man) : nullptr;
+	if (!target || !space || SpaceOf(target) != space) return answer;
+	bool read;
+	char* gun = WeaponInHand(man, read);
+	if (!gun || !tac::GunType(At<UInt8>(gun, kWeapType))) return answer;
+	const float recordMax = At<float>(gun, kWeapMaxRange);
+	const UInt32 ref = At<UInt32>(man, kFormRefId), targetRef = At<UInt32>(target, kFormRefId);
+	const int engineRole = EngineRoleOf(At<char*>(controller, kControllerGroup), man);
+	const tac::Cfg c = g_set.tactics;
+	GroundAsk g;
+	memset(&g, 0, sizeof(g));
+	g.shooter = true;
+	g.man = man;
+	g.target = target;
+	memcpy(g.manPos, &At<float>(man, kRefPos), sizeof(g.manPos));
+	memcpy(g.targetPos, &At<float>(target, kRefPos), sizeof(g.targetPos));
+	g.space = space;
+	g.outdoors = !(At<UInt8>(At<char*>(man, kRefParentCell), kCellFlags) & kCellInterior);
+	g.side = tac::SideOf(ref);
+	g.t = Now();
+
+	tac::Role role;
+	EnterCriticalSection(&g_squadLock);
+	f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
+	const bool his = f10::FreshVerdict(m, state, g.t, g_set.f10.fresh) >= 0 && m->tac.people;
+	if (his) role = m->tac.role;
+	LeaveCriticalSection(&g_squadLock);
+	if (!his || (role.kind == tac::kRoleNone && engineRole != kRoleFlankValue)) return answer;
+
+	const int src = role.kind == tac::kRoleHigh ? tac::kShotHigh : c.flankPlace ? tac::kShotSide : tac::kShotNone;
+	float at[3] = { 0.f, 0.f, 0.f }, turn = 0.f;
+	int got = tac::kShotNone, tried = 0;
+	bool gave = false, noPlace = false;
+	int dropped[tac::kHighWhys] = {}, noHeight = 0, failedNear = 0, fitting = 0;   // version 50: a high search's points
+	if (answer) {
+		if (role.kind == tac::kRoleNone) return true;
+		const sq::PlaceView v = ViewOf(place);
+		at[0] = v.x; at[1] = v.y; at[2] = v.z;
+		got = tac::kShotEngine;
+		gave = role.place.src != got || Dist3(at, role.place.p) > tac::kFailedNear;
+	} else {
+		// an old cover of his in the path object would be tied to the plugin's point (engine.h): no point then
+		if (src == tac::kShotNone || !g_viewOk || tac::GaveUp(role.place) || (path && At<UInt32>(path, kPathCoverEdge)))
+			return false;
+		if (tac::ShotStands(role, src, targetRef, g.targetPos)) {
+			WritePoint(place, before, role.place.p, space);
+			return true;
+		}
+		if (src == tac::kShotSide) {
+			const float d = tac::SideDistance(Dist3(g.manPos, g.targetPos), recordMax, c);
+			for (int i = 0; i < tac::kSidePoints && got == tac::kShotNone; i++) {
+				tac::SidePoint(i, g.manPos, g.targetPos, d, g.side, at);
+				at[2] = g.targetPos[2];
+				if (g.outdoors && (!g_heightOk || !GroundHeight(g, at, at[2]))) { if (g.faulted) return false; continue; }
+				if (tac::NearFailed(role.place, at)) continue;
+				const int sees = ShooterSees(g, at);
+				if (sees < 0) break;
+				tried++;
+				if (sees) { got = src; turn = tac::SideTurn(i); }
+			}
+		} else if (g.outdoors && g_heightOk) {
+			float points[tac::kRingPoints][3];
+			int n = 0, order[tac::kHighTests];
+			const float first = tac::Bearing(g.manPos, g.targetPos);
+			for (int i = 0; i < tac::kRingPoints; i++) {
+				float* p = points[n];
+				tac::RingPoint(i, g.manPos, first, c.highWalk, p);
+				if (!GroundHeight(g, p, p[2])) { if (g.faulted) return false; noHeight++; continue; }
+				const int why = tac::HighTest(p, g.manPos, g.targetPos, recordMax, c);
+				if (why != tac::kHighOk) dropped[why]++;
+				else if (tac::NearFailed(role.place, p)) failedNear++;
+				else n++;
+			}
+			fitting = n;
+			const int picked = tac::HighPick(points, n, order);
+			for (int i = 0; i < picked && got == tac::kShotNone; i++) {
+				const int sees = ShooterSees(g, points[order[i]]);
+				if (sees < 0) break;
+				tried++;
+				if (sees) { got = src; memcpy(at, points[order[i]], sizeof(at)); }
+			}
+		}
+		if (g.faulted) return false;
+		gave = got != tac::kShotNone;
+		// no high ground ends the role, unless the second's budget cut the search before its first test
+		noPlace = !gave && src == tac::kShotHigh && !(g.spent && !tried);
+	}
+
+	bool stands = false, line = false;
+	EnterCriticalSection(&g_squadLock);
+	m = f10::ManFind(g_men, _countof(g_men), ref);
+	if (m && m->state == state && m->tac.role.kind == role.kind) {   // no verdict ended the role meanwhile
+		tac::Role& r = m->tac.role;
+		stands = true;
+		if (gave) {
+			tac::PlaceGive(r.place, got, at, targetRef, g.t);
+			memcpy(r.targetAt, g.targetPos, sizeof(r.targetAt));
+		} else if (noPlace) {
+			tac::RoleStop(r, tac::kRoleEndNoPlace, g.manPos, g.t);
+			g_roleWatch[m - g_men].man = 0;
+		} else if (!answer && r.place.src != tac::kShotNone) tac::PlaceEnd(r.place);   // the target has moved, and no new point
+		line = gave || r.lineWas != got || g.t - r.lineAt >= 1.0;
+		if (line) { r.lineAt = g.t; r.lineWas = got; }
+	}
+	LeaveCriticalSection(&g_squadLock);
+	if (!stands) return answer;
+	if (got == tac::kShotSide || got == tac::kShotHigh) WritePoint(place, before, at, space);
+	if (gave) InterlockedIncrement(&g_shotPlaces[got]);
+	else if (got == tac::kShotNone) InterlockedIncrement(&g_shotNothing);
+	if (noPlace) InterlockedIncrement(&g_roleEnds[tac::kRoleEndNoPlace]);
+	const char* whose = role.kind == tac::kRoleNone ? "the engine's flank role" : tac::RoleName(role.kind);
+	if (c.log && line && (gave || got == tac::kShotNone) && g_shotLines < 1000) {
+		g_shotLines++;
+		char what[160];
+		const float toTarget = Dist3(at, g.targetPos), way = Dist3(at, g.manPos);
+		if (got == tac::kShotEngine)
+			_snprintf_s(what, sizeof(what), _TRUNCATE, "a cover; he keeps it, %.0f units from his target, %.0f from him", toTarget, way);
+		else if (got == tac::kShotSide)
+			_snprintf_s(what, sizeof(what), _TRUNCATE, "none; he gets a side point, turned %.0f degrees, %.0f units from his target, "
+				"%.0f from him", turn, toTarget, way);
+		else if (got == tac::kShotHigh)
+			_snprintf_s(what, sizeof(what), _TRUNCATE, "none; he gets high ground, %.0f units over his target, %.0f from it, %.0f "
+				"from him", at[2] - g.targetPos[2], toTarget, way);
+		else strcpy_s(what, "none; he gets nothing");
+		char high[400] = "";   // version 50: each point under the first test it did not pass
+		if (!answer && src == tac::kShotHigh && g.outdoors && g_heightOk) {
+			const int noView = tried - (got == tac::kShotHigh ? 1 : 0);
+			_snprintf_s(high, sizeof(high), _TRUNCATE, "; high ground, of %d points: %d too low over his target, %d too low over him, "
+				"%d nearer to the target than %.0f, %d beyond his closing distance %.0f, %d without a view; %d without a height, %d "
+				"near a failed place, %d not tested", tac::kRingPoints, dropped[tac::kHighUnderTarget], dropped[tac::kHighUnderHim],
+				dropped[tac::kHighNear], tac::kHighFar, dropped[tac::kHighBeyond], tac::Closing(recordMax, c), noView, noHeight,
+				failedNear, fitting - tried);
+		}
+		Log("tactics flank place: %08X at frame %u (%s): the engine's answer %s; %d points tested, %d view tests%s%s", ref, g_frameNo,
+			whose, what, tried, g.rays, g.spent ? " (the budget is used up)" : "", high);
+	}
+	if (noPlace && c.log && g_roleLines < 1000) {
+		g_roleLines++;
+		Log("tactics role: %08X at frame %u: %s ends after %.1f s: %s", ref, g_frameNo, whose, g.t - role.givenAt,
+			tac::RoleEndName(tac::kRoleEndNoPlace));
+	}
+	return answer || gave;
+}
+
+typedef bool(__thiscall* CoverFind_t)(char* state, void* weapon, char* query, void* path, char* place, int type);
+static bool __fastcall CoverFindHook(char* state, void*, void* weapon, char* query, void* path, char* place, int type) {
+	CoverFind_t engine = reinterpret_cast<CoverFind_t>(g_nextCoverFind);
+	if (type != kPlaceTypeFlank || !state || !place || !ShootOn()) return engine(state, weapon, query, path, place, type);
+	UInt8 before[kPlaceSize];
+	bool kept = true;
+	__try { memcpy(before, place, kPlaceSize); }
+	__except (EXCEPTION_EXECUTE_HANDLER) { ShootFault("the flank place, before", GetExceptionCode()); kept = false; }
+	const bool answer = engine(state, weapon, query, path, place, type);
+	if (!kept) return answer;
+	__try { return ShooterPlace(state, path, place, before, answer); }
+	__except (EXCEPTION_EXECUTE_HANDLER) { ShootFault("the flank place", GetExceptionCode()); }
+	return answer;
+}
+
+// The world state's build at 0x9AAC5B, for the planner: a man with a role of the plugin's gets property 0x13 = 1 when no
+// strategy of his group runs. `frame` is the builder's EBP.
+typedef void(__thiscall* WorldSet_t)(char* world, int property, int value);
+static void __stdcall OnWorldState(char* frame) {
+	if (!ShootOn() || !g_worldSetOk) return;
+	__try {
+		if (*reinterpret_cast<char**>(frame - kRoleFrameStrategyBelow)) return;
+		const char* actor = *reinterpret_cast<char**>(frame - kRoleFrameActorBelow);
+		if (!actor) return;
+		const LONG ref = LONG(At<UInt32>(actor, kFormRefId)), now = LONG(Now() * 1000.0);
+		for (const RoleWatch& w : g_roleWatch) {
+			if (w.man != ref || !ref) continue;
+			if (w.until < now) return;
+			reinterpret_cast<WorldSet_t>(kWorldSet)(*reinterpret_cast<char**>(frame - kRoleFrameWorldBelow), kPropertyRole,
+				kRoleFlankValue);
+			InterlockedIncrement(&g_rolesSet);
+			return;
+		}
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { ShootFault("the role in the world state", GetExceptionCode()); }
+}
+// At the call: [esp] the return address, ECX the state, EBP the builder's frame. The engine's function runs last.
+static __declspec(naked) void RoleHook() {
+	__asm {
+		push ecx
+		push ebp
+		call OnWorldState
+		pop ecx
+		jmp dword ptr [g_nextRole]
+	}
+}
+
+// Version 48: CombatActionHide's execute function, from its vtable, for the step runner on the thread that plans. The engine's
+// function runs first, once and in every case; then the Hide it has just made gets fHopRest as its time and gives its place up
+// at the end, for a held man (his last verdict, fresh) whose gang's pattern hops at his distance. Every other Hide stays the engine's.
+static void HideRest(char* controller) {
+	char* man = At<char*>(controller, kControllerActor);
+	char* target = At<char*>(controller, kControllerTarget);
+	const void* state = At<void*>(controller, kControllerState);
+	if (!man || !target || !state) return;
+	const UInt32 ref = At<UInt32>(man, kFormRefId);
+	const double t = Now();
+	int pattern = tac::kPatNone;
+	EnterCriticalSection(&g_squadLock);
+	const f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
+	if (m && m->state == state && m->tac.state == tac::kHeld && f10::FreshVerdict(m, state, t, g_set.f10.fresh) >= 0)
+		pattern = m->tac.pattern;
+	LeaveCriticalSection(&g_squadLock);
+	if (pattern == tac::kPatNone) return;
+	const float dist = TargetDistance(man, target);
+	if (dist < 0.f || tac::HopLook(pattern, dist, g_set.tactics) == tac::kLookFirst) return;
+	char* hide = At<char*>(controller, kControllerProcedure2);
+	if (!hide || At<UInt32>(hide, 0) != kVtblProcHide || At<UInt32>(hide, kProcedureState) != 0) return;
+	const float was = At<float>(hide, kHideTime), rest = g_set.tactics.hopRest;
+	At<float>(hide, kHideTime) = rest;
+	At<UInt8>(hide, kHideGivesUp) = 1;
+	InterlockedIncrement(&g_restsSet);
+	if (!g_set.tactics.log || g_restLines >= 200) return;
+	g_restLines++;
+	Log("tactics rest: %08X at frame %u (%s), %.0f units from his target: his Hide lasts %.1f s (the engine's %.0f) and gives its "
+		"place up at the end", ref, g_frameNo, tac::PatternName(pattern), dist, rest, was);
+}
+typedef void(__thiscall* HideExecute_t)(void* action, char* controller, int value);
+static void __fastcall HideExecuteHook(void* action, void*, char* controller, int value) {
+	reinterpret_cast<HideExecute_t>(g_nextHideExecute)(action, controller, value);
+	if (!controller || !HopsOn()) return;
+	__try { HideRest(controller); }
+	__except (EXCEPTION_EXECUTE_HANDLER) { HopFault("the Hide's rest", GetExceptionCode()); }
 }
 
 // The rally's place now: an ally or a destination's reference kept with the answer is read again while it is still an
@@ -4333,16 +5198,31 @@ static int SquadRows(char* group, double t, int strategy, bool forced, char* tex
 		// version 30: his F10 verdict in this fight and what it was made from (the table is only read once it is whole)
 		F10Cols fc = F10ColsOf(At<UInt32>(actor, kFormRefId), state, t);
 		const char* fkind = g_f10TableOk && fc.kind >= 0 && fc.kind < g_f10Table.kindCount ? g_f10Table.kinds[fc.kind].name : "-";
+		// version 42: his controller's target and its distance, the weapon in his hands, his animation action, the tactics
+		char* tgt = controller ? At<char*>(controller, kControllerTarget) : nullptr;
+		bool weaponRead;
+		char* weapon = WeaponInHand(actor, weaponRead);
+		int wtype = weapon ? At<UInt8>(weapon, kWeapType) : -1;
+		float wmax = weapon ? At<float>(weapon, kWeapMaxRange) : 0.f;
+		int act = HighProcess(actor) ? At<short>(At<char*>(actor, kActorProcess), kProcAnimAction) : -1;
+		const float at[3] = { ax, ay, az };
+		const float gdist = fc.gsrc ? Dist3(at, fc.place) : -1.f;   // version 44
+		const float fpdist = fc.fpsrc ? Dist3(at, fc.fplace) : -1.f;   // version 45
 		int n = _snprintf_s(text + used, size - used, _TRUNCATE,
 			"%.3f,%u,%08X,%d,%d,%u,%u,%u,%08X,%d,%.1f,%.1f,%.1f,%d,%d,%d,%.1f,%.1f,%.1f,%08X,%08X,%.1f,%.1f,%.1f,"
 			"%.1f,%.6g,%.6g,%d,%d,%.6g,%.6g,%.6g,%d,%d,%.6g,%.6g,%.1f,%.1f,%.2f,%.2f,%d,%.1f,%.1f,"
-			"%d,%.6g,%.6g,%.6g,%d,%d,%.6g,%.6g,%.6g,%s,%.6g,%d,%d\n",
+			"%d,%.6g,%.6g,%.6g,%d,%d,%.6g,%.6g,%.6g,%s,%.6g,%d,%d,"
+			"%08X,%.1f,%d,%.6g,%d,%d,%d,%.6g,%.2f,%.2f,"
+			"%d,%d,%.1f,%d,%d,%d,%.1f\n",
 			t, g_frameNo, reinterpret_cast<UInt32>(group), strategy, forced ? 1 : 0, count, targets, i,
 			At<UInt32>(actor, kFormRefId), role, ax, ay, az, det, gun, out, sx, sy, sz, proc1, proc2, px, py, pz,
 			LogNum(dist), LogNum(ratio), LogNum(thr), weak, conf, LogNum(cmod), LogNum(str), LogNum(sbase), fst, goal,
 			LogNum(gown), LogNum(genemy), LogNum(rall), LogNum(rgun), LogNum(hurt), fled, fplace, LogNum(fpx), LogNum(fpy),
 			fc.verdict, LogNum(fc.own), LogNum(fc.est), LogNum(fc.trueSum), fc.known, fc.targets, LogNum(fc.R),
-			LogNum(fc.thr), LogNum(fc.J), fkind, LogNum(fc.health), fc.level, fc.hold);
+			LogNum(fc.thr), LogNum(fc.J), fkind, LogNum(fc.health), fc.level, fc.hold,
+			tgt ? At<UInt32>(tgt, kFormRefId) : 0, LogNum(TargetDistance(actor, tgt)), wtype, LogNum(wmax), act, fc.mh, fc.mhw,
+			LogNum(fc.rcap), LogNum(fc.tlook), LogNum(fc.tsee), fc.pat, fc.gsrc, LogNum(gdist), fc.ghid,
+			fc.prole, fc.fpsrc, LogNum(fpdist));
 		if (n < 0) { text[used] = 0; break; }       // the buffer is full: the rows so far are written
 		used += size_t(n);
 		rows++;
@@ -4383,7 +5263,7 @@ static void SquadLogGroup(char* group) {
 	// version 24: a row is up to about 330 characters, so the rows go to the heap and not to this thread's stack
 	// (version 23 kept 14 KB there). A fault while the rows are built leaves this buffer behind; the third fault
 	// switches the part off.
-	const size_t kRowMax = 640;                  // version 25: two more columns; version 26: three; version 30: eleven
+	const size_t kRowMax = 768;                  // version 25: two more columns; 26: three; 30: eleven; 42: eight; 43: two; 44: four; 45: three
 	char roles[16 * kSquadMaxMembers];
 	char* text = static_cast<char*>(malloc(kRowMax * kSquadMaxMembers));
 	if (!text) return;
@@ -4661,6 +5541,8 @@ static bool RivalCandidateOf(char* actor, UInt32 ref, const f10::KeyOut& key, ch
 	targetOk = false;
 	const rival::EBase* e = rival::FindE(g_rivalTable, key.key);
 	if (!e) return false;
+	// version 47: a band beyond version 41's six has rivals only while the on-sight test runs
+	if (rival::WiderBand(g_rivalTable.bands[e->band].id) && !SightTest()) return false;
 	rival::CandIn in;
 	memset(&in, 0, sizeof(in));
 	in.npc = At<UInt32>(actor, 0) == kVtblCharacter;
@@ -4715,6 +5597,113 @@ static bool PlayerSide(char* a, char* player) {
 	if (a == player) return true;
 	const UInt32 v = At<UInt32>(a, 0);
 	return (v == kVtblCharacter || v == kVtblCreature) && At<UInt8>(a, kActorTeammate) != 0;
+}
+
+// Version 42 (F13, "The first build, designed", item 3): what the melee hold's step takes from the game, read before the
+// lock. `people`: he is of the rule (an NPC record of a kind with a mode, in high process, no teammate of the player); the
+// range rule asks only for that. in.t, in.J, in.sinceJoin and version 43's in.sight are filled behind the lock.
+static void TacticsRead(char* actor, char* state, int kindMode, bool high, char* target, char* members, UInt32 count,
+	tac::In& in, bool& people) {
+	memset(&in, 0, sizeof(in));
+	in.dist = in.sinceJoin = -1.f;
+	in.sinceHit = sq::HurtSeconds(At<float>(kGameClock), At<float>(state, kStateHitStamp));
+	in.maxGap = g_set.f10.fresh;
+	in.noGround = in.sinceGo = -1.f;   // version 44: filled behind the lock, with in.ground and in.pattern
+	in.pattern = tac::kPatNone;
+	people = high && kindMode != f10::kNone && At<UInt32>(actor, 0) == kVtblCharacter && !At<UInt8>(actor, kActorTeammate);
+	if (!people || !g_set.tactics.hold || !target || At<UInt32>(target, kActorLifeState) != 0) return;
+	bool read;
+	char* mine = WeaponInHand(actor, read);
+	if (!read) return;
+	if (mine) {
+		const int type = At<UInt8>(mine, kWeapType);
+		if (!tac::MeleeType(type) && !(g_set.tactics.thrown && tac::ThrownType(type))) return;   // version 43: throwers
+	}
+	in.dist = TargetDistance(actor, target);
+	if (in.dist < 0.f || !HoldsGun(target) || !At<UInt8>(At<char*>(target, kActorProcess), kProcWeaponOut)) return;
+	in.scope = true;
+	const float* targetPos = &At<float>(target, kRefPos);
+	if (target == Player())
+		in.aimed = tac::PointedAt(targetPos, &At<float>(actor, kRefPos), At<float>(kLookHeading), g_set.tactics.view);
+	else {
+		const UInt32 v = At<UInt32>(target, 0);
+		char* controller = nullptr;
+		if (v == kVtblCharacter || v == kVtblCreature) MemberState(target, &controller);
+		in.aimed = controller && At<char*>(controller, kControllerTarget) == actor;
+	}
+	void* space = SpaceOf(target);
+	for (UInt32 i = 0; i < count && i < UInt32(kSquadMaxMembers) && !in.fireCover; i++) {
+		char* other = At<char*>(members, i * kMemberSize + kMemberActor);
+		if (!other || other == actor || other == target || At<UInt32>(other, kActorLifeState) != 0) continue;
+		char* os = MemberState(other);
+		if (!os || At<UInt8>(os, kStateOut) || !HoldsGun(other) || SpaceOf(other) != space) continue;
+		in.fireCover = Dist3(&At<float>(other, kRefPos), targetPos) <= g_set.tactics.fireCover;
+	}
+}
+
+// Version 45 (F13, "What goes in before the play, decided", item 6): what the shooter's role takes from the game, read before
+// the lock. `people` is TacticsRead's; in.J, and that his verdict is to fight, are filled behind the lock.
+static void RoleRead(char* actor, char* state, char* controller, char* target, char* group, bool people, int living,
+	const f10::Enemy* enemies, int nt, double t, tac::RoleIn& in) {
+	memset(&in, 0, sizeof(in));
+	in.t = t;
+	in.maxGap = g_set.f10.fresh;
+	memcpy(in.pos, &At<float>(actor, kRefPos), sizeof(in.pos));
+	in.dist = target && At<UInt32>(target, kActorLifeState) == 0 ? TargetDistance(actor, target) : -1.f;
+	in.scope = people && in.dist >= 0.f;
+	if (in.dist >= 0.f) memcpy(in.target, &At<float>(target, kRefPos), sizeof(in.target));
+	in.strategy = group && At<char*>(group, kGroupStrategy);
+	in.engineRole = EngineRoleOf(group, actor);
+	bool read;
+	char* weapon = WeaponInHand(actor, read);
+	in.type = weapon ? At<UInt8>(weapon, kWeapType) : -1;
+	in.gun = weapon && tac::GunType(in.type) ? At<UInt32>(weapon, kFormRefId) : 0;
+	in.recordMax = weapon ? At<float>(weapon, kWeapMaxRange) : 0.f;
+	in.nearest = in.dist;   // his own target counts too when the group's list lacks it
+	for (int j = 0; j < nt; j++)
+		if (in.nearest < 0.f || enemies[j].dist < in.nearest) in.nearest = enemies[j].dist;
+	in.others = living;
+	char* cell = At<char*>(actor, kRefParentCell);
+	in.outdoors = cell && !(At<UInt8>(cell, kCellFlags) & kCellInterior);
+	in.heights = g_heightOk;
+	in.goalFlank = MemberGoal(controller) == kGoalFlank;
+	in.u = f10::RoleDraw(At<UInt32>(actor, kFormRefId), reinterpret_cast<UInt32>(state));
+}
+
+// Version 46: where a draw's numbers come from, for its line; the judgement follows.
+static const char* FromText(const tac::Doctrine* d) { return d ? "the table, J" : "the formula at J"; }
+
+// Version 45: the counts and the lines of one verdict's change, outside the lock.
+static void RoleLines(UInt32 ref, const char* kind, UInt32 target, const tac::Role& was, const tac::Role& now,
+	const tac::RoleIn& in, int event, bool ended, int given, bool notDrawn, float chance) {
+	const char* whose = was.kind == tac::kRoleNone ? "the engine's flank role" : tac::RoleName(was.kind);
+	if (event == tac::kPlaceTaken && was.kind != tac::kRoleNone) InterlockedIncrement(&g_rolesTaken);
+	if (ended) InterlockedIncrement(&g_roleEnds[now.end]);
+	if (given != tac::kRoleNone && !notDrawn) InterlockedIncrement(&g_rolesGiven[given]);
+	if (!g_set.tactics.log || g_roleLines >= 1000) return;
+	if (event == tac::kPlaceTaken || event == tac::kPlaceFailed) {
+		g_roleLines++;
+		Log("tactics role: %08X at frame %u: %s: the place is %s, %.1f s after it was given; he is %.0f units from it", ref, g_frameNo,
+			whose, event == tac::kPlaceTaken ? "taken, his plan is Flank" : "without a Flank plan", in.t - was.place.givenAt,
+			LogNum(Dist3(in.pos, was.place.p)));
+	}
+	if (ended) {
+		g_roleLines++;
+		char where[96] = "";
+		if (in.dist >= 0.f)
+			_snprintf_s(where, sizeof(where), _TRUNCATE, "; turned %.0f degrees round his target, now %.0f units from it",
+				std::fabs(tac::Wrap(tac::Bearing(in.target, in.pos) - was.startBearing)) * 180.f / tac::kPi, in.dist);
+		const float ran = was.ran + float(in.t - was.at < in.maxGap ? in.t - was.at : in.maxGap);
+		Log("tactics role: %08X at frame %u: %s ends after %.1f s: %s%s; %.0f units higher than at the start", ref, g_frameNo, whose,
+			ran, tac::RoleEndName(now.end), where, in.pos[2] - was.startPos[2]);
+	}
+	if (given != tac::kRoleNone) {
+		g_roleLines++;
+		Log("tactics role: %08X (%s) at frame %u: %s%s: weapon %08X (type %d, record maximum %.0f), %.0f units from his target %08X; "
+			"the draw %.3f against %.2f, from %s %.2f%s", ref, kind, g_frameNo, notDrawn ? "not drawn in this fight, " :
+			"gets ", tac::RoleName(given), in.gun, in.type, in.recordMax, in.dist, target, in.u, chance, FromText(in.doctrine), in.J,
+			g_set.tactics.debugRoles ? " (bDebugRoles: every draw passes)" : "");
+	}
 }
 
 // One member's verdict. Everything from the game is read first; then his record is taken under the lock. Version 40:
@@ -4779,7 +5768,7 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	}
 	// his allies: the group's other members who are not out
 	f10::Ally allies[kSquadMaxMembers];
-	int na = 0;
+	int na = 0, living = 0;   // version 45: `living`, those of them who are alive
 	for (UInt32 i = 0; i < count && i < UInt32(kSquadMaxMembers); i++) {
 		char* other = At<char*>(members, i * kMemberSize + kMemberActor);
 		if (!other || other == actor) continue;
@@ -4788,6 +5777,7 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 		allies[na].strength = At<float>(os, kStateStrength);
 		allies[na].dist = Dist3(pos, &At<float>(other, kRefPos));
 		na++;
+		living += At<UInt32>(other, kActorLifeState) == 0;
 	}
 	float stamp = At<float>(state, kStateHitStamp);
 	double fledAge = FledAge(ref, t);
@@ -4810,6 +5800,7 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	// it), and, when his group is ready and its decision open, the full strength of each of its men.
 	const bool hitNow = f10::HitInFight(stamp);
 	const bool escOn = fs.noGiveWay && g_set.rival.on && g_rivalReady && fs.on;
+	const bool sightTest = SightTest();   // version 47
 	const float myDist = escOn ? PlayerDistance(actor) : -1.f;
 	const bool fleeGoal = escOn && MemberGoal(controller) == kGoalFlee;
 	bool groupAsk = false;
@@ -4843,6 +5834,30 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	float escStartDist = -1.f, escNearest = -1.f, escValue = -1.f, escLow = -1.f, escHigh = -1.f;
 	double escDraw = 1.0;
 	const void* escGroup = group;
+
+	// version 42: the tactics' inputs; without [F10] bOn, or with both keys at 0, nothing is read and no man is held
+	const bool tacOn = fs.on && (g_set.tactics.hold || g_set.tactics.range);
+	tac::In tin;
+	bool tacPeople = false;
+	const bool shootOn = ShootOn();   // version 45
+	if (tacOn || shootOn) TacticsRead(actor, state, kind.mode, in.high, ctlTarget, members, count, tin, tacPeople);
+	tac::RoleIn rin;
+	if (shootOn) RoleRead(actor, state, controller, ctlTarget, group, tacPeople, living, enemies, nt, t, rin);
+	// version 46: his kind's own numbers; the table does not change after it was read
+	tin.doctrine = rin.doctrine = g_set.tactics.byKind && kind.doctrine.set ? &kind.doctrine : nullptr;
+	tac::Role roleWas, roleNow;
+	int rolePlaceEvent = tac::kPlaceSame, roleGiven = tac::kRoleNone;
+	bool roleEnded = false, roleNotDrawn = false;
+	float roleChance = 0.f;
+	// version 44: whether his plan hides him, for the place's self-check (engine.h, kGoalHide)
+	const bool groundOn = tacOn && GroundOn();
+	const int planGoal = groundOn ? MemberGoal(controller) : -1;
+	tac::Place placeWas;
+	int placeEvent = tac::kPlaceSame, placeTries = 0, drawn = tac::kPatNone;
+	float placeWay = -1.f, weights[tac::kPatterns] = {};
+	double drawU = 0.0;
+	bool gangGo = false;
+	memset(&placeWas, 0, sizeof(placeWas));
 
 	f10::Result r;
 	int before = -1, starts = 0;
@@ -4926,14 +5941,17 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	if (escOn && !escRuns && !escStays && !cornered) {
 		f10::EscapeIn ei;
 		memset(&ei, 0, sizeof(ei));
-		ei.rival = candidate;
+		// version 47: a man who would not attack the player on sight cannot become a rival; while the answer is not there he
+		// may not leave either, and his group's decision stays open (kEscNoTarget)
+		const bool sightNo = sightTest && m->sight == rival::kSightNo, sightNone = sightTest && m->sight == rival::kSightNone;
+		ei.rival = candidate && !sightNo;
 		ei.mode38 = mode38;
 		ei.conf = conf.own;
 		ei.scriptFight = scriptFight;
 		ei.lastStand = o.lastStand;
 		ei.had = m->escHad;
 		ei.high = in.high;
-		ei.target = candTarget;
+		ei.target = candTarget && !sightNone;
 		m->escMay = f10::EscapeMayLeave(ei);
 		ei.forced = g_escForce == ref && t - g_escForceAt <= 10.0;
 		f10::Group* g = group ? f10::GroupFind(g_groups, _countof(g_groups), group) : nullptr;
@@ -5005,13 +6023,19 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	// version 34 (F7, item 3): a man whose gaveWay turns true is noted as a candidate; one whose gaveWay turns false again
 	// went back to the fight and is a candidate no more. Every man who could be one is kept for iDebugMake.
 	if (candidate) {
-		if (!in.gaveWay && m->gaveWay && candTarget && !kept) {   // version 41: the original that keeps away is not noted
-			rival::CandidateNote(g_cands, rival::kCandidates, cand);
-			candNoted = true;
+		if ((!in.gaveWay || m->sightWait) && m->gaveWay && candTarget && !kept) {   // version 41: the original that keeps away is not noted
+			// version 47: with the on-sight test only on a yes; without an answer yet he waits for it
+			m->sightWait = sightTest && m->sight == rival::kSightNone;
+			if (!sightTest || m->sight == rival::kSightYes) {
+				rival::CandidateNote(g_cands, rival::kCandidates, cand);
+				candNoted = true;
+			}
 		} else if (in.gaveWay && !m->gaveWay) {
+			m->sightWait = false;
 			if (rival::Candidate* c = rival::CandidateFind(g_cands, rival::kCandidates, ref)) { c->ref = 0; candEnded = true; }
 		}
 		rival::CandidateNote(g_judged, _countof(g_judged), cand);
+		if (sightTest && m->sight == rival::kSightNone) InterlockedExchange(&g_sightAsk, 1);   // version 47: RivalSight answers
 	}
 	if (r.why == f10::kWhyRepoHealth) m->repoWanted = true;
 	else if (r.verdict == 0) m->repoWanted = false;
@@ -5031,6 +6055,89 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 	int hold = m->hold, holdEnd = m->holdEnd, holdMoves = m->holdMoves, holdAttacks = m->holdAttacks;
 	double heldFor = m->holdOverAt - m->holdStart;
 	float holdLen = m->holdLen;
+	// version 42: the melee hold's step. A melee man near the target stamps his group first, whatever his own state.
+	const int tacBefore = m->tac.state;
+	m->tac.people = (tacOn || shootOn) && tacPeople;
+	if (!g_set.tactics.range) m->tac.rangeCap = 0.f;
+	// version 43: the pair the sight formula's call notes from now on
+	const bool noteSight = tacOn && g_set.tactics.hold && g_set.tactics.holdSight && SightCanNote();
+	tac::SightTarget(m->tac, noteSight || (groundOn && SightCanNote()) ? stayTargetRef : 0);   // version 44: the ground too
+	{
+		SightPairWatch& w = g_sightPairs[m - g_men];
+		w.man = m->tac.target ? LONG(ref) : 0;
+		w.target = LONG(m->tac.target);
+	}
+	tin.sight = !noteSight || tac::SightWindow(tac::Since(m->tac.lookAt, t), tac::Since(m->tac.seeAt, t),
+		g_set.tactics.sightTime);
+	// version 48; since version 50 also without bHoldSight, while bGround has the pairs noted (bHoldSeen reads it)
+	tin.seen = (noteSight || (groundOn && SightCanNote())) && tac::Seen(tac::Since(m->tac.seeAt, t), g_set.tactics.sightTime);
+	if (tacOn && g_set.tactics.hold) {
+		tin.t = t;
+		tin.J = r.J;
+		if (tin.scope) {
+			tin.sinceJoin = tac::StampSince(g_rushStamps, _countof(g_rushStamps), group, ref, stayTargetRef, t);
+			if (tin.dist <= g_set.tactics.rush)
+				tac::StampNote(g_rushStamps, _countof(g_rushStamps), group, ref, stayTargetRef, t);
+		}
+		// version 44: his place at this verdict, and his gang's pattern against this target
+		tac::Place& pl = m->tac.place;
+		tac::Gang* gang = nullptr;
+		m->tac.group = group;
+		if (groundOn) {
+			if (pl.src != tac::kSrcNone && pl.target != stayTargetRef) tac::PlaceEnd(pl);
+			placeWas = pl;
+			placeWay = Dist3(pl.p, pos);
+			placeEvent = tac::PlaceStep(pl, planGoal == kGoalHide || planGoal == kGoalAmbush ? 1 : 0, placeWay, m->tac.seeAt, t);
+			placeTries = pl.tries;
+			tin.ground = pl.src != tac::kSrcNone;
+			tin.noGround = tac::NoGround(pl, t);
+			if (tin.scope) {
+				tin.pattern = tac::kPatRun;
+				if (g_set.tactics.patterns && group) {
+					gang = tac::GangFind(g_gangs, _countof(g_gangs), group, stayTargetRef, t);
+					if (!gang) {
+						tac::PatternWeights(tin.J, weights, tin.doctrine);
+						drawU = f10::GroupDraw(reinterpret_cast<UInt32>(group), GetTickCount() + 7919u * ++g_gangSeed);
+						drawn = g_set.tactics.debugPattern >= 0 ? g_set.tactics.debugPattern : tac::PatternDraw(weights, drawU);
+						gang = tac::GangNote(g_gangs, _countof(g_gangs), group, stayTargetRef, drawn, t);
+					}
+					tin.pattern = gang->pattern;
+					tin.sinceGo = tac::Since(gang->goAt, t);
+				}
+			}
+		}
+		tac::Step(m->tac, tin, g_set.tactics);
+		if (m->tac.askGo && gang) { tac::GangGo(*gang, t); gangGo = true; }
+		m->tac.pattern = gang ? gang->pattern : tin.pattern;
+		if (m->tac.state != tac::kHeld || !groundOn) tac::PlaceEnd(pl);   // the hold's end is the place's
+	} else {
+		m->tac.state = tac::kNone;
+		m->tac.reason = tac::kWhyScope;
+		m->tac.seenInHold = false;
+		m->tac.pattern = tac::kPatNone;
+		tac::PlaceEnd(m->tac.place);
+	}
+	// version 45: the shooter's role and its place at this verdict
+	{
+		tac::Role& role = m->tac.role;
+		roleWas = role;
+		if (shootOn) {
+			rin.scope = rin.scope && r.verdict == 0;
+			rin.J = r.J;
+			roleEnded = tac::RoleStep(role, rin, g_set.tactics, rolePlaceEvent);
+			const int may = !roleEnded && RolesCan() ? tac::MayRole(role, rin, g_set.tactics) : tac::kRoleNone;
+			if (may != tac::kRoleNone) {
+				roleChance = tac::RoleChance(may, rin.J, rin.doctrine);
+				if (g_set.tactics.debugRoles || rin.u < double(roleChance)) { tac::RoleGive(role, may, rin); roleGiven = may; }
+				else if (!role.drawn) { role.drawn = roleNotDrawn = true; roleGiven = may; }
+			}
+		} else if (role.kind != tac::kRoleNone || role.place.src != tac::kShotNone) tac::RoleReset(role);
+		roleNow = role;
+		RoleWatch& w = g_roleWatch[m - g_men];
+		w.until = LONG((t + double(fs.fresh)) * 1000.0);
+		w.man = role.kind != tac::kRoleNone ? LONG(ref) : 0;
+	}
+	const tac::Man tacNow = m->tac;
 	LeaveCriticalSection(&g_squadLock);
 
 	InterlockedIncrement(&g_f10Verdicts);
@@ -5116,6 +6223,33 @@ static void F10Judge(char* actor, char* state, UInt32 ref, const F10Target* targ
 		else _snprintf_s(end, sizeof(end), _TRUNCATE, "%s", f10::HoldEndName(holdEnd));
 		Log("f10 fire hold: %08X held %.1f s of %.1f (over: %s); moves with fire dropped %d, plain attacks raised %d", ref,
 			heldFor, holdLen, end, holdMoves, holdAttacks);
+	}
+	if (tacNow.state != tacBefore && g_set.tactics.log && g_tacLines < 1000) {
+		g_tacLines++;
+		char seenText[48];   // version 43
+		const float seen = tac::Since(tacNow.seeAt, t);
+		if (seen >= 0.f) _snprintf_s(seenText, sizeof(seenText), _TRUNCATE, "the last line of sight %.1f s ago", seen);
+		else _snprintf_s(seenText, sizeof(seenText), _TRUNCATE, "no line of sight noted");
+		Log("tactics melee: %08X (%s) at frame %u: %s -> %s: %s; his target %08X, %.0f units; held %.1f s of %.1f; %s", ref,
+			kind.name, g_frameNo, tac::StateName(tacBefore), tac::StateName(tacNow.state), tac::ReasonName(tacNow.reason),
+			stayTargetRef, tin.dist, tacNow.heldFor, tacNow.patience, seenText);
+	}
+	if (shootOn) RoleLines(ref, kind.name, stayTargetRef, roleWas, roleNow, rin, rolePlaceEvent, roleEnded, roleGiven, roleNotDrawn,
+		roleChance);   // version 45
+	// version 44: the place's change, the gang's draw and its go
+	GroundEvent(ref, placeEvent, placeWas, placeWay, placeTries, t);
+	if (drawn >= 0) InterlockedIncrement(&g_patternsDrawn[drawn]);
+	if (gangGo) InterlockedIncrement(&g_gangGoes);
+	if (g_set.tactics.log && (drawn >= 0 || gangGo) && g_patternLines < 400) {
+		g_patternLines++;
+		if (drawn >= 0)
+			Log("tactics pattern: group %08X, first man %08X (%s) at frame %u, target %08X: %s (%s; the draw %.3f against Run %.2f, "
+				"Creep %.2f, Round %.2f, Wait %.2f, from %s %.2f)", reinterpret_cast<UInt32>(group), ref, kind.name,
+				g_frameNo, stayTargetRef, tac::PatternName(drawn), g_set.tactics.debugPattern >= 0 ? "iDebugPattern" : "drawn", drawU,
+				weights[0], weights[1], weights[2], weights[3], FromText(tin.doctrine), tin.J);
+		if (gangGo)
+			Log("tactics pattern: group %08X goes in together at frame %u against %08X: %08X, %s; Run from now on",
+				reinterpret_cast<UInt32>(group), g_frameNo, stayTargetRef, ref, tac::ReasonName(tacNow.reason));
 	}
 	if (!fs.log || !changed || g_f10Lines >= 600) return;
 	g_f10Lines++;
@@ -5341,6 +6475,108 @@ static void* const kCostHooks[kCostSites] = { reinterpret_cast<void*>(&CostHook0
 static const char* const kCostNames[kCostSites] = { "the base cost in the plain ranged attack's cost",
 	"the base cost in the move with fire's cost" };
 
+// ---- version 42: the melee hold's two cost calls (engine.h, "The melee hold and the far shot"; docs/feature-plan.md, F13,
+// "The first build, designed", item 3). The engine's base cost runs first. FLT_MAX only for a man whose record is fresh
+// for this fight and says held, and who stands farther than fMeleeRush from his controller's target now.
+static bool HeldFar(char* controller) {   // may fault
+	char* actor = At<char*>(controller, kControllerActor);
+	char* state = At<char*>(controller, kControllerState);
+	char* target = At<char*>(controller, kControllerTarget);
+	return actor && state && target && F10Of(At<UInt32>(actor, kFormRefId), state).held &&
+		TargetDistance(actor, target) > g_set.tactics.rush;
+}
+static float MeleeCostAt(int site, char* action, char* controller, void* x) {
+	float game = reinterpret_cast<ActionCost_t>(g_nextMeleeCost[site])(action, controller, x);
+	if (g_disabled || g_squadOff || !controller || !g_set.f10.on || !g_set.tactics.hold) return game;
+	float out = game;
+	__try {
+		if (HeldFar(controller)) {
+			out = FLT_MAX;
+			InterlockedIncrement(&g_blowsRefused);
+		}
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { SquadFault("the melee hold's cost", GetExceptionCode()); out = game; }
+	return out;
+}
+static float __fastcall MeleeCostHook0(char* a, void*, char* controller, void* x) { return MeleeCostAt(0, a, controller, x); }
+static float __fastcall MeleeCostHook1(char* a, void*, char* controller, void* x) { return MeleeCostAt(1, a, controller, x); }
+static void* const kMeleeCostHooks[kMeleeCostSites] = { reinterpret_cast<void*>(&MeleeCostHook0),
+	reinterpret_cast<void*>(&MeleeCostHook1) };
+static const char* const kMeleeCostNames[kMeleeCostSites] = { "the base cost in the melee attack's cost",
+	"the base cost in the hand to hand attack's cost" };
+
+// ---- version 43: the grenade attacks' three cost calls (engine.h, "The grenade attacks"; F13, "After the first run,
+// decided", item 3), by the blow's rule: whoever is held, with a grenade in his hand or in his pack. With bHoldThrown.
+static float ThrownCostAt(int site, char* action, char* controller, void* x) {
+	float game = reinterpret_cast<ActionCost_t>(g_nextThrownCost[site])(action, controller, x);
+	if (g_disabled || g_squadOff || !controller || !g_set.f10.on || !g_set.tactics.hold || !g_set.tactics.thrown) return game;
+	float out = game;
+	__try {
+		if (HeldFar(controller)) {
+			out = FLT_MAX;
+			InterlockedIncrement(&g_grenadesRefused);
+		}
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { SquadFault("the melee hold's grenade cost", GetExceptionCode()); out = game; }
+	return out;
+}
+static float __fastcall ThrownCostHook0(char* a, void*, char* controller, void* x) { return ThrownCostAt(0, a, controller, x); }
+static float __fastcall ThrownCostHook1(char* a, void*, char* controller, void* x) { return ThrownCostAt(1, a, controller, x); }
+static float __fastcall ThrownCostHook2(char* a, void*, char* controller, void* x) { return ThrownCostAt(2, a, controller, x); }
+static void* const kThrownCostHooks[kThrownCostSites] = { reinterpret_cast<void*>(&ThrownCostHook0),
+	reinterpret_cast<void*>(&ThrownCostHook1), reinterpret_cast<void*>(&ThrownCostHook2) };
+static const char* const kThrownCostNames[kThrownCostSites] = { "the base cost in the grenade attack's cost",
+	"the base cost in the grenade attack that flushes a target's cost", "the base cost in the move with a grenade attack's cost" };
+
+// ---- version 42: the range's two calls (item 5). The engine's function runs first and writes its three values; for a man
+// of the rule with a fresh record they are then cut by the weapon's record maximum.
+typedef void(__cdecl* WeaponRange_t)(char* controller, char* weapon, float* mn, float* mx, float* absolute);
+static void RangeAt(int site, char* controller, char* weapon, float* mn, float* mx, float* absolute) {
+	reinterpret_cast<WeaponRange_t>(g_nextRange[site])(controller, weapon, mn, mx, absolute);
+	if (g_disabled || g_squadOff || !controller || !weapon || !g_set.f10.on || !g_set.tactics.range) return;
+	__try {
+		char* actor = At<char*>(controller, kControllerActor);
+		char* state = At<char*>(controller, kControllerState);
+		if (!actor || !state || At<UInt8>(weapon, kFormType) != kFormTypeWeapon) return;
+		const float recordMax = At<float>(weapon, kWeapMaxRange);
+		const int type = At<UInt8>(weapon, kWeapType);
+		const UInt32 ref = At<UInt32>(actor, kFormRefId), form = At<UInt32>(weapon, kFormRefId);
+		const tac::Range game = { *mn, *mx, *absolute };
+		tac::Range cut = game;
+		if (!tac::RangeCut(type, recordMax, g_set.tactics.rangeClose, g_set.tactics.rangeFire, cut)) return;
+		const double t = Now();
+		bool his = false, first = false;
+		EnterCriticalSection(&g_squadLock);
+		f10::Man* m = f10::ManFind(g_men, _countof(g_men), ref);
+		if (f10::FreshVerdict(m, state, t, g_set.f10.fresh) >= 0 && m->tac.people) {
+			his = true;
+			m->tac.rangeCap = cut.absolute;
+			if (g_set.tactics.log && g_rangeSeenCount[site] < int(_countof(g_rangeSeen[site]))) {
+				first = true;
+				for (int k = 0; k < g_rangeSeenCount[site]; k++) if (g_rangeSeen[site][k] == form) first = false;
+				if (first) g_rangeSeen[site][g_rangeSeenCount[site]++] = form;
+			}
+		}
+		LeaveCriticalSection(&g_squadLock);
+		if (!his) return;
+		*mn = cut.min;
+		*mx = cut.max;
+		*absolute = cut.absolute;
+		if (cut.min != game.min || cut.max != game.max || cut.absolute != game.absolute) InterlockedIncrement(&g_rangesCut);
+		if (first)
+			Log("tactics range: weapon %08X (type %d, record maximum %.0f) at the %s call, first for %08X at frame %u: the engine's "
+				"minimum %.0f, maximum %.0f, absolute maximum %.0f; given %.0f, %.0f, %.0f", form, type, recordMax,
+				site == 0 ? "firing" : "closing in", ref, g_frameNo, LogNum(game.min), LogNum(game.max), LogNum(game.absolute),
+				LogNum(cut.min), LogNum(cut.max), LogNum(cut.absolute));
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) { SquadFault("the weapon's range", GetExceptionCode()); }
+}
+static void __cdecl RangeHook0(char* c, char* w, float* mn, float* mx, float* a) { RangeAt(0, c, w, mn, mx, a); }
+static void __cdecl RangeHook1(char* c, char* w, float* mn, float* mx, float* a) { RangeAt(1, c, w, mn, mx, a); }
+static void* const kRangeHooks[kRangeSites] = { reinterpret_cast<void*>(&RangeHook0), reinterpret_cast<void*>(&RangeHook1) };
+static const char* const kRangeNames[kRangeSites] = { "the weapon's range in the ranged attack",
+	"the weapon's range in the approach" };
+
 // ---- version 30: StartCombat ([Squad] bScriptFight; docs/feature-plan.md, F3, "After F3", item 6). The previous
 // execute runs first; then, for an NPC or a creature, the order is kept with the combat state his controller held before
 // and after the call.
@@ -5384,12 +6620,13 @@ static bool StartCombatHook(void* paramInfo, void* scriptData, char* thisObj, vo
 
 // ---- F8 (version 28): NPC sight by light (docs/feature-plan.md, F8, "The design"; engine.h, "NPC sight")
 // The formula's call runs on the AI's threads too (which ones was not read), so this part keeps no state but its
-// counters, and reads the settings only. A row goes to the file in one fwrite, which the C runtime locks.
+// counters, and reads the settings only (version 43: a pair of [Tactics] bHoldSight goes into the man's record behind
+// g_squadLock, SightNotePair). A row goes to the file in one fwrite, which the C runtime locks.
 static UInt32 g_nextSight = 0;
 static bool g_sightFrameOk = false;        // 0x8A0D10 starts as read: the looker and the target are read from its frame
 static bool g_sightRadiusOk = false;       // the radius of NPC targets reads the plugin's setting object
 static bool g_sightNameOk = false;         // after the game's start the setting at 0x011CD7D8 is fSneakMaxDistance
-static volatile LONG g_sightActive = 0;    // 1: the thunk calls OnSight (bOn or bLog, and the part can act)
+static volatile LONG g_sightActive = 0;    // 1: the thunk calls OnSight (bOn, bLog or version 43's notes, and the part can act)
 static bool g_sightOff = false;            // three faults in this part
 static volatile LONG g_sightFaults = 0;
 static FILE* g_sightCsv = nullptr;
@@ -5410,11 +6647,15 @@ static void SightFault(const char* where, DWORD code) {
 	}
 }
 
+// Version 43 ([Tactics] bHoldSight): the thunk notes the lines of sight of the men's pairs.
+static bool SightNotesWanted() { return (g_set.f10.on && g_set.tactics.hold && g_set.tactics.holdSight) || GroundOn(); }
+static bool SightCanNote() { return g_sightHookOk && g_sightFrameOk && !g_disabled && !g_sightOff; }
+
 // Whether the thunk does more than pass on, and the radius object's value. Main thread (the settings, the camera frame,
 // the load and the faults).
 static void SightApply() {
 	bool alive = g_sightHookOk && !g_disabled && !g_sightOff;
-	InterlockedExchange(&g_sightActive, alive && (g_set.sight.on || g_set.sight.log) ? 1 : 0);
+	InterlockedExchange(&g_sightActive, alive && (g_set.sight.on || g_set.sight.log || SightNotesWanted()) ? 1 : 0);
 	if (!g_sightRadiusOk) return;
 	g_sightRadius.vtbl = At<UInt32>(kGS_SneakMaxDistance);
 	g_sightRadius.name = At<UInt32>(kGS_SneakMaxDistance + kIniName);
@@ -5443,7 +6684,7 @@ static void SightFrame(double t) {
 		g_sightLastFlush = t;
 		fflush(g_sightCsv);
 	}
-	if (g_sightLastCount < 0.0 || !g_sightActive) {
+	if (g_sightLastCount < 0.0 || !g_sightActive || !(g_set.sight.on || g_set.sight.log)) {   // version 43: no line for notes only
 		g_sightLastCount = t;
 		InterlockedExchange(&g_sightCalls, 0);
 		InterlockedExchange(&g_sightScaled, 0);
@@ -5461,7 +6702,8 @@ static void SightFrame(double t) {
 
 // What the pair's frame says about one call: its caller (the return address), the looker and the target, and who
 // is who (sight::Who).
-struct SightPairRead { UInt32 from = 0, lookerRef = 0, targetRef = 0; int who = sight::kWhoUnknown; };
+struct SightPairRead { UInt32 from = 0, lookerRef = 0, targetRef = 0; int who = sight::kWhoUnknown;
+	char* looker = nullptr; char* target = nullptr; };   // version 44: the two pointers
 
 // Reads the caller's frame (version 29: once per call, before the rule, which needs `who`); may fault. Nothing is
 // read while 0x8A0D10 does not start as read.
@@ -5475,8 +6717,40 @@ static void SightFrameRead(char* frame, SightPairRead& p) {
 	p.from = from;
 	p.lookerRef = lookerRef;
 	p.targetRef = targetRef;
+	p.looker = looker;
+	p.target = target;
 	p.who = player && looker == player ? sight::kWhoPlayerLooks : player && target == player ? sight::kWhoPlayerSeen :
 		sight::kWhoNpcs;
+}
+
+// Version 43: one call of the formula for looker and target. When the two are a man and his target at his last verdict, in
+// either direction, his record gets the time, and with a line of sight the second time. Any other pair costs the walk
+// through g_sightPairs and no lock. Version 44: with bGround and bit 1 of iGroundSources a row without a line of sight also
+// notes where the man stands (tac::UnseenNote). May fault, before the lock only.
+static void SightNotePair(const SightPairRead& pr, bool los) {
+	const UInt32 looker = pr.lookerRef, target = pr.targetRef;
+	if (!looker || !target) return;
+	const LONG a = LONG(looker), b = LONG(target);
+	for (const SightPairWatch& w : g_sightPairs) {
+		const LONG man = w.man, his = w.target;
+		if (!man || !((man == a && his == b) || (man == b && his == a))) continue;
+		const double t = Now();
+		const char* body = man == a ? pr.looker : pr.target;
+		const bool spot = !los && GroundOn() && (g_set.tactics.sources & 1) && body;
+		float at[3] = { 0.f, 0.f, 0.f };
+		const void* space = nullptr;
+		if (spot) {
+			memcpy(at, body + kRefPos, sizeof(at));
+			space = SpaceOf(body);
+		}
+		EnterCriticalSection(&g_squadLock);
+		f10::Man* m = f10::ManFind(g_men, _countof(g_men), UInt32(man));
+		if (m && m->tac.target == UInt32(his)) {
+			tac::SightNote(m->tac, los, t);
+			if (space) tac::UnseenNote(m->tac.unseen, at, space, t);
+		}
+		LeaveCriticalSection(&g_squadLock);
+	}
 }
 
 // One row of the log into `row`; 0 for none (an NPC pair between the rows kept). Reads the formula's three terms;
@@ -5530,10 +6804,15 @@ static int __stdcall OnSight(sight::Args* game, char* frame) {
 	InterlockedIncrement(&g_sightCalls);
 	const sight::Cfg c = g_set.sight;   // a copy: the camera frame may read the INI meanwhile
 	const bool logging = c.log && g_sightCsv && !g_sightOff;
+	const bool noting = SightNotesWanted() && !g_sightOff && !g_squadOff;   // version 43
 	SightPairRead pr;
-	if ((c.on && !c.playerLooks) || logging) {
+	if ((c.on && !c.playerLooks) || logging || noting) {
 		__try { SightFrameRead(frame, pr); }
 		__except (EXCEPTION_EXECUTE_HANDLER) { SightFault("the caller's frame", GetExceptionCode()); pr = SightPairRead(); }
+	}
+	if (noting) {
+		__try { SightNotePair(pr, game->los != 0); }
+		__except (EXCEPTION_EXECUTE_HANDLER) { SightFault("the pair's note", GetExceptionCode()); }
 	}
 	sight::Args sent = *game;
 	float k = sight::K(c, sent.light);
@@ -6099,6 +7378,8 @@ static void InstallSquadHooks() {
 	// version 30: the ratio test's three calls, each patched only while the test's own start and the code round the call
 	// are as read (engine.h, "F10")
 	for (f10::Man& m : g_men) f10::ManReset(m, 0);
+	tac::StampClear(g_rushStamps, _countof(g_rushStamps));   // version 42
+	tac::GangClear(g_gangs, _countof(g_gangs));              // version 44
 	LogBytes("the ratio test (0x9A1380)", kRatioTest);
 	static const UInt8* const kTestBytes[kRatioTestSites] = { kRatioTestBytes0, kRatioTestBytes1, kRatioTestBytes2 };
 	static const UInt32 kTestSizes[kRatioTestSites] = { sizeof(kRatioTestBytes0), sizeof(kRatioTestBytes1),
@@ -6116,6 +7397,7 @@ static void InstallSquadHooks() {
 		g_ratioTestOk[2] ? "installed" : "FAILED");
 	g_f10HooksDone = true;
 	FireHoldApply(true);   // version 33: with bFireHold in the settings read at load
+	TacticsApply();        // version 42: likewise, and the settings line, which waits for the hooks
 }
 
 // Version 33: the fire hold's two cost calls, each patched only while the code round it is as read (engine.h, "The fire
@@ -6136,6 +7418,157 @@ static void FireHoldInstall() {
 }
 static void FireHoldApply(bool mayInstall) {
 	if (mayInstall && g_set.f10.fireHold && !g_fireHoldTried && g_f10HooksDone && !g_disabled) FireHoldInstall();
+}
+
+// Version 42: the four calls of [Tactics], and version 43's three, each patched only while the code round it is as read
+// (engine.h, "The melee hold and the far shot", "The grenade attacks"); a set is tried once, at the first read of the settings with its key on. Then the settings line,
+// after every read: it names each call's state, so it waits for the hooks.
+static const char* const kCoverFindName = "the cover search in FindCombatLocation";   // version 45
+static const char* const kRoleSiteName = "the role in the planner's world state";
+static const char* const kHopSlotName = "the Hide action's execute function";          // version 48
+static const char* CallState(bool tried, bool ok) {
+	return !tried ? "not patched (its key is 0)" : ok ? "installed" : "FAILED (left alone)";
+}
+static void TacticsApply() {
+	if (!g_f10HooksDone) return;
+	const tac::Cfg& c = g_set.tactics;
+	if (c.hold && !g_meleeCostTried && !g_disabled) {
+		g_meleeCostTried = true;
+		static const UInt8* const kBytes[kMeleeCostSites] = { kMeleeCostBytes0, kMeleeCostBytes1 };
+		static const UInt32 kSizes[kMeleeCostSites] = { sizeof(kMeleeCostBytes0), sizeof(kMeleeCostBytes1) };
+		for (int i = 0; i < kMeleeCostSites; i++) {
+			LogBytes(kMeleeCostNames[i], kMeleeCostFrom[i]);
+			if (BytesAsRead(kMeleeCostFrom[i], kBytes[i], kSizes[i], kMeleeCostSite[i]))
+				g_meleeCostOk[i] = Chain(kMeleeCostNames[i], kMeleeCostSite[i], kActionBaseCost, kMeleeCostHooks[i], g_nextMeleeCost[i]);
+			else Log("tactics: the code round 0x%08X is NOT as read from the game; that call is left alone", kMeleeCostSite[i]);
+		}
+	}
+	if (c.hold && c.thrown && !g_thrownCostTried && !g_disabled) {   // version 43
+		g_thrownCostTried = true;
+		static const UInt8* const kBytes[kThrownCostSites] = { kThrownCostBytes0, kThrownCostBytes1, kThrownCostBytes2 };
+		static const UInt32 kSizes[kThrownCostSites] = { sizeof(kThrownCostBytes0), sizeof(kThrownCostBytes1),
+			sizeof(kThrownCostBytes2) };
+		for (int i = 0; i < kThrownCostSites; i++) {
+			LogBytes(kThrownCostNames[i], kThrownCostFrom[i]);
+			if (BytesAsRead(kThrownCostFrom[i], kBytes[i], kSizes[i], kThrownCostSite[i]))
+				g_thrownCostOk[i] = Chain(kThrownCostNames[i], kThrownCostSite[i], kActionBaseCost, kThrownCostHooks[i],
+					g_nextThrownCost[i]);
+			else Log("tactics: the code round 0x%08X is NOT as read from the game; that call is left alone", kThrownCostSite[i]);
+		}
+	}
+	if (c.range && !g_rangeTried && !g_disabled) {
+		g_rangeTried = true;
+		static const UInt8* const kBytes[kRangeSites] = { kRangeBytes0, kRangeBytes1 };
+		static const UInt32 kSizes[kRangeSites] = { sizeof(kRangeBytes0), sizeof(kRangeBytes1) };
+		LogBytes("the weapon's range (0x9A9180)", kWeaponRange);
+		for (int i = 0; i < kRangeSites; i++) {
+			LogBytes(kRangeNames[i], kRangeFrom[i]);
+			if (BytesAsRead(kRangeFrom[i], kBytes[i], kSizes[i], kRangeSite[i]))
+				g_rangeOk[i] = Chain(kRangeNames[i], kRangeSite[i], kWeaponRange, kRangeHooks[i], g_nextRange[i]);
+			else Log("tactics: the code round 0x%08X is NOT as read from the game; that call is left alone", kRangeSite[i]);
+		}
+	}
+	const bool shooter = c.flankPlace || c.highGround;   // version 45
+	// version 44: the ground's three engine functions, looked at once, at the first read of the settings with bGround on;
+	// version 45: or with bFlankPlace or bHighGround, which use the first two
+	if (((c.hold && c.ground) || shooter) && !g_groundTried && !g_disabled) {
+		g_groundTried = true;
+		LogBytes("the view test", kViewTest);
+		LogBytes("the terrain's height", kTerrainHeight);
+		LogBytes("the cover search", kCoverSearch);
+		g_viewOk = BytesAsRead(kViewTest, kViewTestBytes, sizeof(kViewTestBytes), 0);
+		g_heightOk = BytesAsRead(kTerrainHeight, kTerrainHeightBytes, sizeof(kTerrainHeightBytes), 0);
+		g_coverOk = BytesAsRead(kCoverSearch, kCoverSearchBytes, sizeof(kCoverSearchBytes), 0);
+	}
+	if (shooter && !g_shootTried && !g_disabled) {   // version 45
+		g_shootTried = true;
+		LogBytes(kCoverFindName, kCoverFindFrom);
+		LogBytes(kRoleSiteName, kRoleFrom);
+		LogBytes("the world state's setter", kWorldSet);
+		if (BytesAsRead(kCoverFindFrom, kCoverFindBytes, sizeof(kCoverFindBytes), kSiteCoverFind))
+			g_coverFindOk = Chain(kCoverFindName, kSiteCoverFind, kCoverSearch, reinterpret_cast<void*>(&CoverFindHook),
+				g_nextCoverFind);
+		else Log("tactics: the code round 0x%08X is NOT as read from the game; that call is left alone", kSiteCoverFind);
+		g_worldSetOk = BytesAsRead(kWorldSet, kWorldSetBytes, sizeof(kWorldSetBytes), 0);
+		if (g_worldSetOk && BytesAsRead(kRoleFrom, kRoleBytes, sizeof(kRoleBytes), kSiteRole))
+			g_roleOk = Chain(kRoleSiteName, kSiteRole, kStateItem90, reinterpret_cast<void*>(&RoleHook), g_nextRole);
+		else Log("tactics: the code round 0x%08X or the setter is NOT as read from the game; that call is left alone", kSiteRole);
+	}
+	// version 48: the slot is written only while it holds the engine's function and that function's first bytes are as read
+	const bool hops = c.hold && c.ground && c.patterns && c.hops;
+	// (tried again at the next read when it was not: the slot is looked at each time)
+	if (hops && !g_hopSlotOk && !g_disabled) {
+		g_hopTried = true;
+		LogBytes(kHopSlotName, kHideExecute);
+		g_hideFnOk = BytesAsRead(kHideExecute, kHideExecuteBytes, sizeof(kHideExecuteBytes), 0);
+		if (At<UInt32>(kSlotHideExecute) != kHideExecute)
+			LogVtableOwner(kHopSlotName, kSlotHideExecute, 0, kHideExecute, reinterpret_cast<void*>(&HideExecuteHook));
+		else if (g_hideFnOk)
+			g_hopSlotOk = ChainVtable(kHopSlotName, kSlotHideExecute, 0, kHideExecute, reinterpret_cast<void*>(&HideExecuteHook),
+				g_nextHideExecute);
+	}
+	Log("settings: tactics (version 50): bMeleeHold %d (fMeleeRush %.0f units, a hold from %.0f; fMeleeView %.0f degrees, "
+		"fMeleeLookAway %.1f s, fMeleeHoldTime %.0f s times 0.5 + J, fMeleeJoin %.0f, fMeleeFireCover %.0f, fMeleeCoverMax %.0f), "
+		"bRange %d (fRangeClose %.2f, fRangeFire %.2f times the weapon's range), bLog %d; the calls: the melee attack's cost %s, "
+		"the hand to hand attack's cost %s, the range at firing %s, the range at closing in %s", c.hold, c.rush,
+		c.rush * tac::kStartFactor, c.view, c.lookAway, c.holdTime, c.join, c.fireCover, c.coverMax, c.range, c.rangeClose,
+		c.rangeFire, c.log, CallState(g_meleeCostTried, g_meleeCostOk[0]), CallState(g_meleeCostTried, g_meleeCostOk[1]),
+		CallState(g_rangeTried, g_rangeOk[0]), CallState(g_rangeTried, g_rangeOk[1]));
+	// version 43: a line of its own, because a log line holds 1,023 characters
+	Log("settings: tactics, the hold closed (version 43): bHoldSight %d (fHoldSightTime %.1f s), bHoldThrown %d; the calls: the "
+		"grenade attack's cost %s, the grenade attack that flushes a target's cost %s, the move with a grenade attack's cost %s",
+		c.holdSight, c.sightTime, c.thrown, CallState(g_thrownCostTried, g_thrownCostOk[0]),
+		CallState(g_thrownCostTried, g_thrownCostOk[1]), CallState(g_thrownCostTried, g_thrownCostOk[2]));
+	auto fn = [](bool ok) { return !g_groundTried ? "not looked at (bGround is 0)" : ok ? "as read" : "NOT as read (not called)"; };
+	Log("settings: tactics, the ground (version 44): bGround %d (fGroundMax %.0f, iGroundSources %d, iGroundRays %d, fGroundHead "
+		"%.0f), bPatterns %d (fHopRest %.1f s, fHopMax %.0f, fHopGain %.0f, fSideGain %.0f degrees, fWaitNear %.0f, iDebugPattern "
+		"%d); the engine's functions: the view test %s, the terrain's height %s, the cover search %s; a ring point's height: %s",
+		c.ground, c.groundMax, c.sources, c.rays, c.head, c.patterns, c.hopRest, c.hopMax, c.hopGain, c.sideGain, c.waitNear,
+		c.debugPattern, fn(g_viewOk), fn(g_heightOk), fn(g_coverOk), g_heightOk ? "the terrain function, for a loaded cell with "
+		"its land" : "none, the ring is not asked");
+	Log("settings: tactics, the shooter's place (version 45): bFlankPlace %d, bFlankShort %d (fShortGun %.0f), bHighGround %d "
+		"(fLongGun %.0f, fHighMin %.0f, fHighWalk %.0f), fRoleTime %.0f s, bDebugRoles %d; the calls: %s %s, %s %s; the world "
+		"state's setter %s", c.flankPlace, c.flankShort, c.shortGun, c.highGround, c.longGun, c.highMin, c.highWalk, c.roleTime,
+		c.debugRoles, kCoverFindName, CallState(g_shootTried, g_coverFindOk), kRoleSiteName, CallState(g_shootTried, g_roleOk),
+		!g_shootTried ? "not looked at (its keys are 0)" : g_worldSetOk ? "as read" : "NOT as read (not called)");
+	char byKind[64];   // version 46
+	if (g_f10TableOk) _snprintf_s(byKind, sizeof(byKind), _TRUNCATE, "has them for %d of %d kinds", f10::DoctrineKinds(g_f10Table),
+		g_f10Table.kindCount);
+	else strcpy_s(byKind, "is not read yet");
+	Log("settings: tactics, by kind (version 46): bByKind %d (the patterns' weights, the roles' chances and the patience from "
+		"NVCombat_F10.txt); the table %s", c.byKind, byKind);
+	Log("settings: tactics, the hops (version 48): bHops %d (the Hide of a man who hops lasts fHopRest %.1f s and gives its place up; "
+		"a Round man hops as Creep beyond %.0f units); the slot of %s %s, the function %s", c.hops, c.hopRest, c.roundReach,
+		kHopSlotName, !g_hopTried ? "not written (its key is 0)" : g_hopSlotOk ? "installed" : "NOT written (left alone)",
+		!g_hopTried ? "not looked at" : g_hideFnOk ? "as read" : "NOT as read");
+	Log("settings: tactics, the hold by sight (version 50): bHoldSeen %d (a man whose gang creeps, goes round or waits is held once "
+		"his target, gun drawn, has had a line of sight on him in fHoldSightTime %.1f s), fFlankFar %.0f units", c.holdSeen,
+		c.sightTime, c.flankFar);
+	if (c.holdSeen && !(c.hold && c.ground && c.patterns))
+		Log("note: [Tactics] bHoldSeen needs bPatterns, bGround and bMeleeHold; without them it is off");
+	if (c.hops && !hops)
+		Log("note: [Tactics] bHops needs bPatterns, bGround and bMeleeHold; without them it is off");
+	if (c.flankShort && !c.flankPlace)
+		Log("note: [Tactics] bFlankShort needs bFlankPlace; without it the key does nothing");
+	if (g_shootTried && shooter && !(g_coverFindOk && g_roleOk && g_worldSetOk && g_viewOk))
+		Log("note: [Tactics] bFlankShort and bHighGround give no role: a call or a function of theirs is not as read");
+	if (g_shootTried && c.highGround && !g_heightOk)
+		Log("note: [Tactics] bHighGround does nothing: the terrain's height function is not as read");
+	if ((c.ground && !c.hold) || (c.patterns && !(c.ground && c.hold)))
+		Log("note: [Tactics] bGround needs bMeleeHold, and bPatterns needs bGround; without it the key does nothing");
+	if (c.hold && c.ground && g_sightHooksDone && !SightCanNote())
+		Log("note: [Tactics] bGround: the sight formula's call does not give the plugin its pairs; no unseen places, and a place "
+			"he has reached does not end when it is seen%s", c.holdSeen ? "; bHoldSeen holds nobody" : "");
+	if ((c.holdSight || c.thrown) && !c.hold)
+		Log("note: [Tactics] bHoldSight or bHoldThrown is set, but bMeleeHold is not; they do nothing without it");
+	if (c.hold && c.holdSight && g_sightHooksDone && !SightCanNote())
+		Log("note: [Tactics] bHoldSight: the sight formula's call does not give the plugin its pairs; the gun's direction alone "
+			"decides");
+	if ((c.hold || c.range || shooter) && !g_set.f10.on)
+		Log("note: [Tactics] is set, but [F10] bOn is not; its rules read F10's record and do nothing");
+	if (c.hold && !g_fleeFindOk)
+		Log("note: [Tactics] bMeleeHold: the hide place's call in FindCombatLocation is not the plugin's; a held man hides where "
+			"the engine sends him");
 }
 
 // Version 28: the sight formula's call (A) and the radius of NPC targets (B), each patched only while the code round it
@@ -6180,6 +7613,9 @@ static void InstallSightHooks() {
 		"[Sight] bOn)" : "is NOT patched");
 	g_sightHooksDone = true;
 	SightApply();
+	if (SightNotesWanted() && !SightCanNote())   // version 43: the settings' lines came before these hooks
+		Log("note: [Tactics] bHoldSight: the sight formula's call does not give the plugin its pairs; the gun's direction alone "
+			"decides");
 }
 
 static bool SiteIsOurs(UInt32 site, void* hook) {
@@ -6204,6 +7640,15 @@ static void CheckSquadAgain() {
 		{ kRatioTestNames[2], kRatioTestSite[2], kRatioTestHooks[2], &g_ratioTestOk[2] },
 		{ kCostNames[0], kCostSite[0], kCostHooks[0], &g_costOk[0] },                                 // version 33
 		{ kCostNames[1], kCostSite[1], kCostHooks[1], &g_costOk[1] },
+		{ kMeleeCostNames[0], kMeleeCostSite[0], kMeleeCostHooks[0], &g_meleeCostOk[0] },             // version 42
+		{ kMeleeCostNames[1], kMeleeCostSite[1], kMeleeCostHooks[1], &g_meleeCostOk[1] },
+		{ kThrownCostNames[0], kThrownCostSite[0], kThrownCostHooks[0], &g_thrownCostOk[0] },         // version 43
+		{ kThrownCostNames[1], kThrownCostSite[1], kThrownCostHooks[1], &g_thrownCostOk[1] },
+		{ kThrownCostNames[2], kThrownCostSite[2], kThrownCostHooks[2], &g_thrownCostOk[2] },
+		{ kRangeNames[0], kRangeSite[0], kRangeHooks[0], &g_rangeOk[0] },
+		{ kRangeNames[1], kRangeSite[1], kRangeHooks[1], &g_rangeOk[1] },
+		{ kCoverFindName, kSiteCoverFind, reinterpret_cast<void*>(&CoverFindHook), &g_coverFindOk },  // version 45
+		{ kRoleSiteName, kSiteRole, reinterpret_cast<void*>(&RoleHook), &g_roleOk },
 	};
 	int ours = 0, wanted = 0;
 	for (auto& s : sites) {
@@ -6231,6 +7676,15 @@ static void CheckSquadAgain() {
 			LogVtableOwner("Advance's go-on test", kVtblStrategyAdvance, kVirtStrategyGoesOn, kStrategyAdvanceGoesOn,
 				reinterpret_cast<void*>(&AdvanceGoesOnHook));
 			Log("after all plugins loaded: Advance's go-on test is NOT as NVCombat left it");
+		}
+	}
+	if (g_hopSlotOk) {   // version 48
+		if (At<UInt32>(kSlotHideExecute) == reinterpret_cast<UInt32>(&HideExecuteHook))
+			Log("after all plugins loaded: the Hide action's execute function still points at NVCombat");
+		else {
+			// another plugin stands in front now; if it chains, the plugin's handler still runs behind it
+			LogVtableOwner(kHopSlotName, kSlotHideExecute, 0, kHideExecute, reinterpret_cast<void*>(&HideExecuteHook));
+			Log("after all plugins loaded: the Hide action's execute function is NOT as NVCombat left it");
 		}
 	}
 	g_squadIniOk = SquadIniIsThere();
@@ -6538,6 +7992,7 @@ static void LoadF10Table(const char* when) {
 		"fallbacks %s and %s", when, path, size, ok ? "is read" : "holds no kind; F10 judges no one", t.kindCount,
 		t.baseCount, t.classCount, types, mods, t.lines, t.badLines, t.unknownPlugin, t.unknownKind,
 		t.npcDefault >= 0 ? t.kinds[t.npcDefault].name : "none", t.creatureDefault >= 0 ? t.kinds[t.creatureDefault].name : "none");
+	Log("f10: %d of the %d kinds have the seven values of by kind (version 46)", f10::DoctrineKinds(t), t.kindCount);
 	if (t.badLines) Log("f10: the first line not understood: %s", t.firstBad);
 	if (t.unknownPlugin) Log("f10: the first plugin that is not loaded: %s", t.firstUnknownPlugin);
 	g_f10TableOk = ok;
@@ -6645,11 +8100,19 @@ static RivalChecks g_checks[rival::kSlots];
 // list (0x11CAC98, through 0x5AA500), and the main update (0x86E650, the call at 0x86EE6A) empties that list each
 // frame (0x5AA720 -> 0x574400). So the bit is read at the ticks after the line. A reference sent Disable is kept here
 // until then; not saved (the engine saves its own list).
-struct RivalSent { UInt32 id; unsigned tick; float dist; };
+struct RivalSent { UInt32 id; unsigned tick; float dist; bool list; };   // list: version 49, by the engine's list
 static RivalSent g_putSent[rival::kSlots + rival::kLeftovers];
 static unsigned g_rivalTickNo = 0;           // RivalSecond's count
 const unsigned kPutTicks = 3;                // the bit still not set this many ticks after Disable: the put-away failed
 static double g_rivalTickAt = -1e9;
+// version 49: the holds of the originals with an enable parent and the parents of the rivals' worldspaces, per slot, not saved
+static rival::Hold g_hold[rival::kSlots];
+static rival::Parents g_parents[rival::kSlots];
+static volatile LONG g_listPuts = 0, g_listBacks = 0, g_listFaults = 0;
+static void RivalHoldClear() {
+	memset(g_hold, 0, sizeof(g_hold));
+	memset(g_parents, 0, sizeof(g_parents));
+}
 static bool g_rivalLoaded = false;           // a save or a new game runs (from PostLoadGame or NewGame to the next load or exit)
 static int g_lastDebugMake = 0;
 static bool g_debugSeen = false;
@@ -6757,10 +8220,37 @@ static RivalSent* PutSentFind(UInt32 id) {
 		if (e.id == id) return &e;
 	return nullptr;
 }
-// Sends Disable to a reference; its bit is read at a later tick (RivalSecond).
-static void RivalPutAwaySend(char* ref, float dist) {
+// Version 49: the engine's disable list may be used: its function starts as read.
+static bool DisableListAsRead() { return BytesAsRead(kDisableListAdd, kDisableListAddBytes, sizeof(kDisableListAddBytes), 0); }
+// Version 49: originals with an enable parent are put away and held away now.
+static bool ListAway() {
+	const rival::Cfg& c = g_set.rival;
+	return c.parentedAway && c.parented && !g_listOff && DisableListAsRead();
+}
+// Version 49: puts a reference on the engine's disable list, as Disable does after its check for an enable parent, without a
+// fade. False when the call faulted; the third fault turns bParentedAway off for the session.
+static bool RivalListAdd(char* ref) {
+	const UInt32 id = At<UInt32>(ref, kFormRefId);
+	__try { reinterpret_cast<void (__cdecl*)(void*, int)>(kDisableListAdd)(ref, 0); }
+	__except (EXCEPTION_EXECUTE_HANDLER) {
+		const LONG n = InterlockedIncrement(&g_listFaults);
+		Log("RIVAL LIST FAULT %ld in the engine's disable list for %08X: exception 0x%08X", n, id, GetExceptionCode());
+		if (n >= 3 && !g_listOff) {
+			g_listOff = true;
+			Log("[Rival] bParentedAway is OFF after three faults: the original of a man with an enable parent stays in the world, as "
+				"in version 48");
+		}
+		return false;
+	}
+	InterlockedIncrement(&g_listPuts);
+	return true;
+}
+// Sends Disable to a reference, or puts it on the engine's list (`list`, version 49); its bit is read at a later tick
+// (RivalSecond).
+static void RivalPutAwaySend(char* ref, float dist, bool list = false) {
 	UInt32 id = At<UInt32>(ref, kFormRefId);
-	RivalLine("Disable", ref);
+	if (!list) RivalLine("Disable", ref);
+	else if (!RivalListAdd(ref)) return;
 	RivalSent* e = PutSentFind(id);
 	if (!e) e = PutSentFind(0);
 	if (!e) {                                  // full: the oldest gives way
@@ -6771,6 +8261,7 @@ static void RivalPutAwaySend(char* ref, float dist) {
 	e->id = id;
 	e->tick = g_rivalTickNo;
 	e->dist = dist;
+	e->list = list;
 }
 // The disabled bit of a reference being put away is set: one made in the game (ID from 0xFF000000) is marked for delete.
 static void RivalPutAwayEnd(char* ref) {
@@ -6871,7 +8362,7 @@ static void RivalSetLastStand() {
 	if (g_set.rival.on) {
 		for (const rival::Slot& s : g_rivals.slots) {
 			if (s.state == rival::kOut && s.partyCount > 0 && s.returns < g_set.rival.rankMax) own[nOwn++] = s.party[0];
-			if (s.state == rival::kAway && s.put == rival::kPutStays && s.original) {   // version 41
+			if (s.state == rival::kAway && rival::Stays(s.put) && s.original) {   // version 41; 49: held, but switched on again
 				stay[nStay].ref = s.original;
 				strcpy_s(stay[nStay].name, s.name);
 				nStay++;
@@ -6916,8 +8407,9 @@ static void RivalEscaped(const rival::Candidate& c, int why, const PlayerNow& p)
 	// version 35: the original of a living record who stayed in the world is that rival already
 	int stays = rival::StaysOriginal(g_rivals, c.ref);
 	if (stays >= 0) {
-		Log("rival: %08X got away (%s), but he is %s's original, which stays in the world; no new record", c.ref,
-			rival::AwayName(why), g_rivals.slots[stays].name);
+		Log("rival: %08X got away (%s), but he is %s's original, which %s; no new record", c.ref, rival::AwayName(why),
+			g_rivals.slots[stays].name, g_rivals.slots[stays].put == rival::kPutHeld ? "was switched on again" :
+			"stays in the world");
 		return;
 	}
 	int free = rival::FreeSlot(g_rivals, cfg.max);
@@ -6930,7 +8422,7 @@ static void RivalEscaped(const rival::Candidate& c, int why, const PlayerNow& p)
 	int name = rival::PickName(g_rivalTable, c.band, c.sex, rival::SeedOf(c.ref, p.day), g_rivals, -1);
 	rival::Slot& s = g_rivals.slots[free];
 	rival::Escape(s, c, band.id, name >= 0 ? g_rivalTable.names[name].text : band.word, p.day, p.t, c.interior ? 0 : c.space,
-		cfg);
+		cfg, ListAway());
 	s.putNow = c.debugAway;
 	g_checks[free] = RivalChecks();
 	rival::LeftRemove(g_rivals, c.ref);
@@ -6942,10 +8434,13 @@ static void RivalEscaped(const rival::Candidate& c, int why, const PlayerNow& p)
 		s.world ? "" : " (an interior: the first exterior the player stands in)");
 	if (c.parent && RivalLog()) {   // version 35
 		g_rivalLines++;
-		Log("rival: %s's original %08X has the enable parent %08X; it is not put away and stays in the world", s.name, c.ref,
-			c.parent);
+		Log("rival: %s's original %08X has the enable parent %08X; it %s", s.name, c.ref, c.parent,
+			s.put == rival::kPutStays ? "is not put away and stays in the world" : "is put away by the engine's list");
 	}
 }
+
+// Version 49: the parents of a rival's worldspace; null with bParentWorld 0.
+static const rival::Parents* ParentsOf(int slot) { return g_set.rival.parentWorld ? &g_parents[slot] : nullptr; }
 
 // Item 7: the party, in one tick. `age`: the rival's trail point.
 static void RivalReturn(int slot, int age, const PlayerNow& p) {
@@ -6982,11 +8477,12 @@ static void RivalReturn(int slot, int age, const PlayerNow& p) {
 	RivalLine(line, rv);
 	ck.nameAt = rv;
 	int band = rival::BandIndex(g_rivalTable, s.band);
-	int escorts = rival::EscortsFor(s.returns, cfg);
+	int escorts = rival::EscortsFor(s.returns, band >= 0 && g_rivalTable.bands[band].faction, cfg);   // version 47: by class
 	for (int i = 0; i < escorts && band >= 0; i++) {
 		UInt32 key = rival::PickEscortBase(g_rivalTable, band, s.base, s.seed, s.returns, i);
 		if (!key) break;
-		const float* ep = rival::TrailAt(g_trail, rival::EscortPoint(g_trail, age, i));
+		float ep[3];
+		rival::EscortPlace(g_trail, age, i, p.pos, cfg.spawnMin, cfg.spawnMax, ep);   // version 47
 		char* e = RivalSpawn(key, ep, p.pos, "an escort");
 		if (!e) continue;
 		memcpy(ck.want[s.partyCount], ep, sizeof(ck.want[0]));
@@ -7013,6 +8509,8 @@ static void RivalReturn(int slot, int age, const PlayerNow& p) {
 		"escorts %d of %d: %s; weapon %s; the player's health %.2f, his fight %s", s.name, slot, s.returns, age, point[0],
 		point[1], point[2], Dist3(point, p.pos), s.party[0], s.partyCount - 1, escorts, s.partyCount > 1 ? refs : "none",
 		weaponText, PlayerHealthShare(p.actor), p.quiet ? "quiet" : "not quiet");   // version 39: the last two
+	if (p.world != s.world)   // version 49
+		Log("rival: %s got away in the worldspace %08X and returns in its parent %08X", s.name, s.world, p.world);
 }
 
 // Item 8 and 9 for one out party, once a second.
@@ -7110,7 +8608,8 @@ static void RivalHunt(int slot, const PlayerNow& p) {
 		RivalLine(line, refs[0]);
 		ck.nameAt = refs[0];
 	}
-	bool lostNow = !p.exterior || p.world != s.world || !m[0].inMemory || m[0].dist > cfg.lostDistance;
+	// version 49: a party that came in a parent of his worldspace is not lost there
+	bool lostNow = !p.exterior || !rival::WorldFits(s.world, p.world, ParentsOf(slot)) || !m[0].inMemory || m[0].dist > cfg.lostDistance;
 	if (rival::LostTick(g_runs[slot], lostNow, p.t, cfg.lostTime)) {
 		int dropped = rival::Withdraw(s, g_rivals, p.day, p.t, cfg);
 		InterlockedIncrement(&g_rivalLost);
@@ -7170,6 +8669,193 @@ static bool EscapeEndFor(UInt32 ref, int end, double t, const char* detail, floa
 	return due;
 }
 
+// ---- version 47: the on-sight test (step 2; reference/wildcard/f7/onsight/reads.md)
+// Native reads on the main thread, as the engine's 0x8B87A0 makes them. The factions of an actor: his base's list, then the
+// changes made in the game (a rank of -1 takes one out). Returns how many `out` holds.
+static int FactionsOf(char* actor, char** out, int max) {
+	int n = 0;
+	char* base = At<char*>(actor, kRefBaseForm);
+	int guard = 0;
+	for (char* e = base ? base + kBaseFactions : nullptr; e && guard < 256; e = At<char*>(e, kNodeNext), guard++) {
+		char* d = At<char*>(e, kNodeData);
+		if (d && At<signed char>(d, kRankRank) > -1 && n < max) out[n++] = At<char*>(d, kRankFaction);
+	}
+	char* extra = static_cast<char*>(reinterpret_cast<ExtraByType_t>(kGetExtraByType)(actor + kRefExtraList, kExtraFactionChanges));
+	guard = 0;
+	for (char* e = extra ? At<char*>(extra, kExtraFcList) : nullptr; e && guard < 256; e = At<char*>(e, kNodeNext), guard++) {
+		char* d = At<char*>(e, kNodeData);
+		if (!d) continue;
+		char* f = At<char*>(d, kRankFaction);
+		const bool member = At<signed char>(d, kRankRank) > -1;
+		int at = -1;
+		for (int i = 0; i < n; i++) if (out[i] == f) at = i;
+		if (at < 0) { if (member && n < max) out[n++] = f; }
+		else if (!member) out[at] = nullptr;
+	}
+	return n;
+}
+static int FactionEntry(char* faction, char* other) {   // 0x48C1B0
+	int guard = 0;
+	for (char* e = faction + kFactionEntries; e && guard < 1024; e = At<char*>(e, kNodeNext), guard++) {
+		char* d = At<char*>(e, kNodeData);
+		if (!d) break;
+		if (At<char*>(d, kEntryFaction) == other) return At<int>(d, kEntryRelation);
+	}
+	return rival::kNeutral;
+}
+// What the man's factions say about the player's. `crimes`: with the factions' flag a crime sets, as GetFactionRelation.
+static int RelationToPlayer(char** his, int n, char** players, int np, bool crimes) {
+	int r = rival::kNeutral;
+	for (int i = 0; i < n; i++) {
+		if (!his[i]) continue;
+		if (crimes && (At<UInt32>(his[i], kFactionFlags) & kFactionPcEnemy)) { r = rival::kEnemy; continue; }
+		for (int j = 0; j < np; j++) {
+			if (!players[j]) continue;
+			r = rival::RelationAdd(r, FactionEntry(his[i], players[j]));
+			if (r == rival::kAlly) return r;
+		}
+	}
+	return r;
+}
+struct SightRead { int aggression, relation, game; };
+static bool ReadSight(char* actor, char* player, SightRead& s) {
+	__try {
+		static char* his[128];       // the main thread only
+		static char* players[128];
+		int n = FactionsOf(actor, his, 128), np = FactionsOf(player, players, 128);
+		s.aggression = AvIntOf(actor + kActorAvOwner, kVirtAvInt, kAV_Aggression);
+		s.relation = RelationToPlayer(his, n, players, np, false);
+		s.game = RelationToPlayer(his, n, players, np, true);
+		return true;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) {
+		if (!InterlockedExchange(&g_onSightOff, 1))
+			Log("rival: OFF for the bands beyond the six gangs' (the on-sight read faulted, 0x%08X); bOnSight does nothing from "
+				"now on, the six gangs' bands go on without it", GetExceptionCode());
+		return false;
+	}
+}
+// Answers for the men of g_judged whose record waits: once per man and fight.
+static void RivalSight(char* player) {
+	if (!InterlockedExchange(&g_sightAsk, 0) || !SightTest()) return;
+	struct Ask { UInt32 ref; const void* state; int kind, band; } ask[_countof(g_judged)];
+	int n = 0;
+	EnterCriticalSection(&g_squadLock);
+	for (const rival::Candidate& c : g_judged) {
+		const f10::Man* m = c.ref ? f10::ManFind(g_men, _countof(g_men), c.ref) : nullptr;
+		if (!m || m->sight != rival::kSightNone || !m->state) continue;
+		Ask& a = ask[n++];
+		a.ref = c.ref; a.state = m->state; a.kind = m->kind; a.band = c.band;
+	}
+	LeaveCriticalSection(&g_squadLock);
+	for (int i = 0; i < n; i++) {
+		char* a = LookupNpc(ask[i].ref);
+		SightRead s;
+		if (!a) continue;            // asked again at his next verdict
+		if (!ReadSight(a, player, s)) return;
+		const bool yes = rival::AttacksOnSight(s.aggression, s.relation);
+		bool kept = false;
+		EnterCriticalSection(&g_squadLock);
+		f10::Man* m = f10::ManFind(g_men, _countof(g_men), ask[i].ref);
+		if (m && m->state == ask[i].state && m->sight == rival::kSightNone) {
+			m->sight = yes ? rival::kSightYes : rival::kSightNo;
+			kept = true;
+		}
+		LeaveCriticalSection(&g_squadLock);
+		if (kept && RivalLog()) {
+			g_rivalLines++;
+			Log("rival on sight: %08X (%s, band %s) at frame %u: %s (aggression %d, relation %s); with the player's crimes, as "
+				"GetFactionRelation: %s", ask[i].ref, ask[i].kind >= 0 && ask[i].kind < g_f10Table.kindCount ?
+				g_f10Table.kinds[ask[i].kind].name : "-", g_rivalTable.bands[ask[i].band].id, g_frameNo, yes ? "yes" : "no",
+				s.aggression, rival::RelationName(s.relation), rival::RelationName(s.game));
+		}
+	}
+}
+
+// Version 49: one more put-away of slot i's original by the engine's list at `t`. False when that is one too many: the hold is
+// given up and he stays in the world.
+static bool RivalHoldPut(int i, double t) {
+	rival::Slot& s = g_rivals.slots[i];
+	if (rival::HoldPut(g_hold[i], s.original, t)) return true;
+	s.put = rival::kPutStays;
+	Log("rival: %s's original %08X was put away %d times within %.0f s and is switched on again; it stays in the world from now on",
+		s.name, s.original, rival::kHoldPuts, rival::kHoldTime);
+	return false;
+}
+// Version 49: the parents of slot i's worldspace, read from the game.
+static void ParentsRead(int i) {
+	const rival::Slot& s = g_rivals.slots[i];
+	rival::Parents& pr = g_parents[i];
+	memset(&pr, 0, sizeof(pr));
+	pr.world = s.world;
+	char text[64] = "";
+	char* w = LookupForm(s.world);
+	while (w && pr.n < rival::kParentSteps && At<UInt8>(w, kFormType) == kFormTypeWorldspace) {
+		w = At<char*>(w, kWorldParent);
+		if (!w || At<UInt8>(w, kFormType) != kFormTypeWorldspace) break;
+		pr.up[pr.n++] = At<UInt32>(w, kFormRefId);
+		const size_t used = strlen(text);
+		_snprintf_s(text + used, sizeof(text) - used, _TRUNCATE, " %08X", pr.up[pr.n - 1]);
+	}
+	if (RivalLog()) {
+		g_rivalLines++;
+		Log("rival: %s's worldspace %08X has %s%s", s.name, s.world, pr.n ? "the parents, the nearest first:" : "no parent", text);
+	}
+}
+// Version 49: an original held away (kPutHeld), once a second while the record lives. Found switched on (a load, his parent's
+// switch), he is put away again when the conditions hold; until then the rules for one that stays hold for him. Found dead,
+// the next loop of RivalSecond ends the record.
+static void RivalHold(int i, const PlayerNow& p) {
+	rival::Slot& s = g_rivals.slots[i];
+	if (s.state == rival::kFree || s.put != rival::kPutHeld || !s.original || !ListAway()) return;
+	rival::Hold& h = g_hold[i];
+	rival::HoldFor(h, s.original);
+	RivalSent* sent = PutSentFind(s.original);
+	char* a = LookupForm(s.original);
+	if (!a || At<UInt32>(a, 0) != kVtblCharacter || IsDead(a)) {
+		if (sent) sent->id = 0;
+		return;
+	}
+	if (IsDisabled(a)) {
+		if (RivalLog() && (sent || !h.read)) {
+			g_rivalLines++;
+			if (sent)
+				Log("rival: %s's original %08X is put away again by the engine's list (%.0f units from the player; the bit read %u "
+					"tick(s) after the call)", s.name, s.original, sent->dist, g_rivalTickNo - sent->tick);
+			else Log("rival: %s's original %08X is still switched off after the load", s.name, s.original);
+		}
+		if (sent) sent->id = 0;
+		h.read = true;
+		h.back = false;
+		return;
+	}
+	if (sent) {
+		if (g_rivalTickNo - sent->tick < kPutTicks) return;
+		sent->id = 0;
+		RivalFail("%s's original %08X could not be put away again (its disabled bit is not set %u ticks after the engine's list)",
+			s.name, s.original, kPutTicks);
+		s.put = rival::kPutStays;
+		return;
+	}
+	bool same;
+	float d = DistTo(p, a, same);
+	if (!h.back) {
+		h.back = true;
+		InterlockedIncrement(&g_listBacks);
+		if (RivalLog()) {
+			g_rivalLines++;
+			Log("rival: %s's original %08X is switched on again (%s), %.0f units from the player; he is put away again when nobody "
+				"sees it", s.name, s.original, h.read ? "his parent or another part of the game" : "found so after the load",
+				same ? d : -1.f);
+		}
+	}
+	h.read = true;
+	bool out = rival::OutOfView(p.pos, p.look, &At<float>(a, kRefPos), g_set.rival.viewAngle);
+	if (!rival::PutAwayNow(same, d, out, p.dialog, g_set.rival.awayFar)) return;
+	if (!RivalHoldPut(i, p.t)) return;
+	RivalPutAwaySend(a, d, true);
+}
+
 // The second's work: candidates, the put-aways, the leftovers, the worldspaces, the forgetting, the parties, a return.
 static void RivalSecond(PlayerNow& p) {
 	const rival::Cfg& cfg = g_set.rival;
@@ -7213,6 +8899,11 @@ static void RivalSecond(PlayerNow& p) {
 		rival::Candidate judged[_countof(g_judged)];
 		EnterCriticalSection(&g_squadLock);
 		memcpy(judged, g_judged, sizeof(judged));
+		if (SightTest())             // version 47: only a man who would attack the player on sight
+			for (rival::Candidate& c : judged) {
+				const f10::Man* m = c.ref ? f10::ManFind(g_men, _countof(g_men), c.ref) : nullptr;
+				if (!m || m->sight != rival::kSightYes) c.ref = 0;
+			}
 		LeaveCriticalSection(&g_squadLock);
 		const rival::Candidate* best = nullptr;
 		float bestDist = 4000.f;
@@ -7308,7 +8999,8 @@ static void RivalSecond(PlayerNow& p) {
 		if (!a || At<UInt32>(a, 0) != kVtblCharacter) {   // not in memory: waits; after a Disable, counts as put away
 			if (sent) {
 				sent->id = 0;
-				s.put = rival::kPutDone;
+				s.put = sent->list ? rival::kPutHeld : rival::kPutDone;
+				g_hold[i].read = sent->list;   // version 49
 				if (RivalLog()) {
 					g_rivalLines++;
 					Log("rival: %s's original %08X left memory after Disable; counted as put away", s.name, s.original);
@@ -7316,12 +9008,28 @@ static void RivalSecond(PlayerNow& p) {
 			}
 			continue;
 		}
+		// version 49: with an enable parent he is pending only while bParentedAway works
+		const bool child = EnableParentOf(a) != 0;
+		if (child && !sent && !ListAway()) {
+			s.put = rival::kPutStays;
+			Log("rival: %s's original %08X has an enable parent and bParentedAway does not work now; it stays in the world", s.name,
+				s.original);
+			continue;
+		}
 		if (IsDisabled(a)) {
 			RivalPutAwayEnd(a);
-			s.put = rival::kPutDone;
+			s.put = child ? rival::kPutHeld : rival::kPutDone;
+			if (child) {
+				rival::HoldFor(g_hold[i], s.original);
+				g_hold[i].read = true;
+			}
 			if (RivalLog()) {
 				g_rivalLines++;
-				if (sent)
+				if (sent && sent->list)
+					Log("rival: %s's original %08X is put away by the engine's list (%.0f units from the player%s; the bit read %u "
+						"tick(s) after the call; at %p); it is held away while the record lives", s.name, s.original, sent->dist,
+						s.putNow ? ", iDebugMake 2" : "", g_rivalTickNo - sent->tick, static_cast<void*>(a));
+				else if (sent)
 					Log("rival: %s's original %08X is put away (%.0f units from the player%s; the bit read %u tick(s) after "
 						"Disable; at %p)", s.name, s.original, sent->dist, s.putNow ? ", iDebugMake 2" : "",
 						g_rivalTickNo - sent->tick, static_cast<void*>(a));
@@ -7334,8 +9042,8 @@ static void RivalSecond(PlayerNow& p) {
 		if (sent) {
 			if (g_rivalTickNo - sent->tick < kPutTicks) continue;
 			sent->id = 0;
-			RivalFail("%s's original %08X could not be put away (its disabled bit is not set %u ticks after Disable)",
-				s.name, s.original, kPutTicks);
+			RivalFail("%s's original %08X could not be put away (its disabled bit is not set %u ticks after %s)",
+				s.name, s.original, kPutTicks, sent->list ? "the engine's list" : "Disable");
 			s.put = rival::kPutStays;   // version 35: it stays in the world, with the same two rules as a parented one
 			continue;
 		}
@@ -7349,12 +9057,14 @@ static void RivalSecond(PlayerNow& p) {
 		float d = DistTo(p, a, same);
 		bool out = rival::OutOfView(p.pos, p.look, &At<float>(a, kRefPos), cfg.viewAngle);
 		if (!rival::PutAwayNow(same, d, out || s.putNow, p.dialog, cfg.awayFar)) continue;
-		RivalPutAwaySend(a, d);   // stays pending until the bit is read
+		if (child && !RivalHoldPut(i, p.t)) continue;   // version 49
+		RivalPutAwaySend(a, d, child);   // stays pending until the bit is read
 	}
+	for (int i = 0; i < rival::kSlots; i++) RivalHold(i, p);   // version 49
 	// version 35: an original that stays in the world and is found dying or dead before the return ends the record
 	for (int i = 0; i < rival::kSlots; i++) {
 		rival::Slot& s = g_rivals.slots[i];
-		if (s.state != rival::kAway || s.put != rival::kPutStays || !s.original) continue;
+		if (s.state != rival::kAway || !rival::Stays(s.put) || !s.original) continue;
 		char* a = LookupForm(s.original);
 		bool in = a && At<UInt32>(a, 0) == kVtblCharacter;
 		UInt32 life = in ? At<UInt32>(a, kActorLifeState) : 0;
@@ -7412,6 +9122,8 @@ static void RivalSecond(PlayerNow& p) {
 		if (p.exterior && rival::NoteWorld(s, p.world, p.pos))
 			Log("rival: %s gave way in an interior; his worldspace is %08X, his ground (%.0f, %.0f)", s.name, s.world,
 				s.ground[0], s.ground[1]);
+		// version 49: his worldspace's parents, once when it is set (also by a load)
+		if (cfg.parentWorld && s.state != rival::kFree && s.world && g_parents[i].world != s.world) ParentsRead(i);
 		if (rival::Forgotten(s, p.day, cfg.forgetDays)) {
 			Log("rival: %s is forgotten (due on day %.2f, now %.2f, fForgetDays %.0f); the record ends", s.name, s.dueDay, p.day,
 				cfg.forgetDays);
@@ -7436,6 +9148,7 @@ static void RivalSecond(PlayerNow& p) {
 			in.quiet = p.quiet;
 			in.menu = p.menu;
 			in.controls = p.controls;
+			in.parents = ParentsOf(i);   // version 49
 			int w = rival::ReturnWait(s, in, cfg);
 			int age = -1;
 			if (w == rival::kGo) {
@@ -7501,6 +9214,7 @@ static void RivalFrame() {
 		g_rivalLines++;
 		Log("rival trail: emptied at frame %u (a jump, another space or an interior)", g_frameNo);
 	}
+	RivalSight(player);   // version 47: every frame in which a man waits for his answer
 	if (p.t - g_rivalTickAt < 1.0) return;
 	g_rivalTickAt = p.t;
 	(void)cfg;
@@ -7538,6 +9252,7 @@ static void RivalLoad(void*) {
 		rival::StoreClear(g_rivals);
 		for (RivalChecks& c : g_checks) c = RivalChecks();
 		memset(g_putSent, 0, sizeof(g_putSent));
+		RivalHoldClear();   // version 49
 		UInt32 type = 0, version = 0, length = 0;
 		int records = 0;
 		while (g_ser->GetNextRecordInfo(&type, &version, &length)) {
@@ -7552,8 +9267,9 @@ static void RivalLoad(void*) {
 			else {
 				if (o.dropped) Log("rival load: %d rivals dropped: their base no longer resolves", o.dropped);
 				if (g_set.rival.log || o.dropped)
-					Log("rival load: %d rivals, %d leftovers; %d references did not resolve; %d originals stay in the world",
-						o.rivals, o.leftovers, o.lostRefs, rival::StayingCount(g_rivals));
+					Log("rival load: %d rivals, %d leftovers; %d references did not resolve; %d originals stay in the world%s",
+						o.rivals, o.leftovers, o.lostRefs, rival::StayingCount(g_rivals), rival::HeldCount(g_rivals) ?
+						" or are held away" : "");
 			}
 		}
 		if (!records && g_set.rival.log) Log("rival load: no record in this save");
@@ -7567,6 +9283,7 @@ static void RivalNewGame(void*) {
 	rival::StoreClear(g_rivals);
 	for (RivalChecks& c : g_checks) c = RivalChecks();
 	memset(g_putSent, 0, sizeof(g_putSent));
+	RivalHoldClear();   // version 49
 	if (g_set.rival.log) Log("rival: a new game; no rival");
 }
 
@@ -7740,6 +9457,10 @@ static void MessageHandler(NVSEMessage* msg) {
 			// version 30: F10's records of men and the scripts' orders likewise
 			int judged = 0, orders = 0;
 			for (f10::Man& m : g_men) { if (m.ref) judged++; f10::ManReset(m, 0); }
+			tac::StampClear(g_rushStamps, _countof(g_rushStamps));   // version 42
+			tac::GangClear(g_gangs, _countof(g_gangs));              // version 44
+			for (SightPairWatch& w : g_sightPairs) w.man = w.target = 0;   // version 43
+			for (RoleWatch& w : g_roleWatch) w.man = 0;                    // version 45
 			for (f10::Order& o : g_orders) { if (o.ref) orders++; o = f10::Order(); }
 			LeaveCriticalSection(&g_squadLock);
 			if (men) Log("squad weigh: the memory of men who fled is cleared (%d entries)", men);
@@ -7800,12 +9521,35 @@ static void MessageHandler(NVSEMessage* msg) {
 				"with fire dropped %ld, plain attacks raised %ld", g_f10Verdicts, g_f10GiveWay, g_testAnswers[0],
 				g_testAnswers[1], g_testAnswers[2], g_testF10[0], g_testF10[1], g_testF10[2], g_testDiffer[0], g_testDiffer[1],
 				g_testDiffer[2], g_repoStarts, g_repoRefusals, g_scriptOrders, g_holdDropped, g_holdRaised);
+		if (g_meleeCostTried || g_rangeTried)   // version 42
+			Log("tactics: %ld blows refused, %ld hide places given, %ld ranges cut, %ld grenade attacks refused; %d squad faults",
+				g_blowsRefused, g_hidePlaces, g_rangesCut, g_grenadesRefused, g_squadFaults);
+		if (g_groundTried)   // version 44
+			Log("tactics ground: %ld searches, %ld view tests; places: %ld his unseen, %ld a comrade's, %ld of the ring, %ld the "
+				"engine's cover; %ld taken, %ld arrived, %ld failed, %ld seen, %ld men given up; %ld hops; patterns: %ld Run, %ld Creep, "
+				"%ld Round, %ld Wait, %ld goes; %ld ground faults", g_groundSearches, g_groundRays, g_groundPlaces[tac::kSrcOwn],
+				g_groundPlaces[tac::kSrcComrade], g_groundPlaces[tac::kSrcRing], g_groundPlaces[tac::kSrcCover], g_groundTaken,
+				g_groundArrived, g_groundFailed, g_groundSeen, g_groundGaveUp, g_groundHops, g_patternsDrawn[0], g_patternsDrawn[1],
+				g_patternsDrawn[2], g_patternsDrawn[3], g_gangGoes, g_groundFaults);
+		if (g_hopTried)     // version 48
+			Log("tactics hops: %ld Hides set to fHopRest; %ld hop faults", g_restsSet, g_hopFaults);
+		if (g_shootTried)   // version 45
+			Log("tactics roles: %ld for a short gun, %ld for high ground, %ld taken; set at %ld plannings; ended: %ld at the place, %ld "
+				"an enemy near, %ld by time, %ld another weapon, %ld no Flank plan, %ld no high ground, %ld a strategy, %ld out of the "
+				"rule; places: %ld on the side, %ld high ground, %ld the engine's, %ld asks without one; %ld view tests; %ld shooter "
+				"faults", g_rolesGiven[tac::kRoleFlank], g_rolesGiven[tac::kRoleHigh], g_rolesTaken, g_rolesSet, g_roleEnds[0],
+				g_roleEnds[1], g_roleEnds[2], g_roleEnds[3], g_roleEnds[4], g_roleEnds[5], g_roleEnds[6], g_roleEnds[7],
+				g_shotPlaces[tac::kShotSide], g_shotPlaces[tac::kShotHigh], g_shotPlaces[tac::kShotEngine], g_shotNothing, g_shotRays,
+				g_shootFaults);
 		LogRumbleCounts();   // version 31
 		g_rivalLoaded = false;   // version 34
 		if (g_candNotes || g_rivalEscapes || g_rivalReturns || g_rivalFailed)
 			Log("rival: %ld candidates, %ld escapes, %ld returns, %ld deaths, %ld got away again, %ld called off; %ld lines "
 				"sent, %ld FAILED", g_candNotes, g_rivalEscapes, g_rivalReturns, g_rivalDeaths, g_rivalAgain, g_rivalLost,
 				g_rivalLinesRun, g_rivalFailed);
+		if (g_listPuts || g_listBacks || g_listFaults)   // version 49
+			Log("rival list: %ld put-aways by the engine's list, %ld times found switched on again; %ld faults", g_listPuts,
+				g_listBacks, g_listFaults);
 		break;
 	}
 }

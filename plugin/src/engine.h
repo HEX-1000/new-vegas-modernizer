@@ -513,6 +513,18 @@ const UInt8 kActorStartGetterBytes[32] = { 0x55, 0x8B, 0xEC, 0x51, 0x89, 0x4D, 0
 // The rally checks an ally it kept by these and kVtblPlayer before it reads him again.
 const UInt32 kVtblCreature = 0x010870AC;
 
+// ---- the rivals' put-away and return (version 49; docs/feature-plan.md, F13, "After the long play, decided", items 4 and 5;
+// RH, read on 2026-12-23 from the image of 2026-11-25: reference/wildcard/f13/v49/reads.md)
+// 0x5AA500 (cdecl; the reference, a fade flag) puts a reference on the engine's disable list 0x11CAC98 (0x11CACE8 with the
+// flag) behind the lists' lock 0x11CACF8. Cmd_Disable calls it at 0x5C47B6, after its check that the reference has no enable
+// state parent; the function itself looks at no parent. The next main update empties the list with the real disable. The
+// plugin calls it only while it starts with these bytes: push ebp; mov ebp, esp; push 0; mov ecx, 0x11CACF8.
+const UInt32 kDisableListAdd = 0x005AA500;
+const UInt8 kDisableListAddBytes[10] = { 0x55, 0x8B, 0xEC, 0x6A, 0x00, 0xB9, 0xF8, 0xAC, 0x1C, 0x01 };
+// A worldspace's parent (JIP LN's TESWorldSpace; the exe saves it as WNAM at 0x5841C4), 0 without one.
+const UInt8 kFormTypeWorldspace = 0x41;
+const UInt32 kWorldParent = 0x70;
+
 // ---- NPC sight (version 28; RH, read on 2026-12-03 from the image of 2026-11-25: docs/feature-plan.md, F8, "How the
 // game computes sight" and "Version 28, built")
 // 0x8A0D10 (thiscall; ECX the looker, [ebp+0xC] the target) gathers one pair's inputs and calls the sight formula
@@ -631,6 +643,124 @@ const UInt32 kCostSite[kCostSites] = { 0x0097AE5F, 0x0097C392 };
 const UInt32 kCostFrom[kCostSites] = { 0x0097AE5C, 0x0097C38F };
 const UInt8 kCostBytes0[10] = { 0x8B, 0x4D, 0xFC, 0xE8, 0xDC, 0xEF, 0xFF, 0xFF, 0x6A, 0x01 };
 const UInt8 kCostBytes1[14] = { 0x8B, 0x4D, 0xFC, 0xE8, 0xA9, 0xDA, 0xFF, 0xFF, 0x8B, 0xE5, 0x5D, 0xC2, 0x08, 0x00 };
+// The melee hold and the far shot (version 42; docs/feature-plan.md, F13, "The first build, designed"; read on 2026-12-21
+// and 2026-12-22 in the image of 2026-11-25; reference/wildcard/f13/study/melee_dis.txt, range_users_dis.txt, and
+// f13/build/sites.txt, which compares the runs below with the image).
+// The blow. Two more calls of the base cost 0x979E40, each `push [ebp+0xC]; push [ebp+8]; mov ecx, [ebp-4]; call`:
+// 0: in CombatActionAttackMelee's cost (0x97B4A0); 1: in CombatActionAttackHandToHand's cost (0x97B5A0), which answers
+// FLT_MAX without this call for a man its two tests refuse (0x566950, 0x8A1710; not read). Each answer is that base cost
+// plus 0x97AC30's; FLT_MAX plus a value of that size stays FLT_MAX as a float, so the planner drops the action.
+const int kMeleeCostSites = 2;
+const UInt32 kMeleeCostSite[kMeleeCostSites] = { 0x0097B4B4, 0x0097B5F1 };
+const UInt32 kMeleeCostFrom[kMeleeCostSites] = { 0x0097B4B1, 0x0097B5EE };
+const UInt8 kMeleeCostBytes0[14] = { 0x8B, 0x4D, 0xFC, 0xE8, 0x87, 0xE9, 0xFF, 0xFF, 0x6A, 0x02, 0x8B, 0x55, 0x08, 0x52 };
+const UInt8 kMeleeCostBytes1[14] = { 0x8B, 0x4D, 0xFC, 0xE8, 0x4A, 0xE8, 0xFF, 0xFF, 0x6A, 0x06, 0x8B, 0x45, 0x08, 0x50 };
+// The grenade attacks (version 43; docs/feature-plan.md, F13, "After the first run, decided", item 3; read on 2026-12-22 in
+// the same image: reference/wildcard/f13/build43/grenade_dis.txt, classes.txt, sites.txt). Four of the planner's actions
+// have "Grenade" in their class name, with three cost functions; each has one call of the base cost 0x979E40, in the
+// blow's form:
+// 0: 0x97BB90, the cost of CombatActionAttackGrenade and of CombatActionAttackGrenadeFromCover: the base cost plus
+//    0x97AC30's for a grenade;
+// 1: 0x97B980, CombatActionAttackGrenadeFlushTarget's: FLT_MAX without this call when 0x97AC30 gives FLT_MAX, else the same
+//    sum;
+// 2: 0x97C6B0, CombatActionMoveAndAttackGrenade's: FLT_MAX without this call likewise, else the base cost alone.
+const int kThrownCostSites = 3;
+const UInt32 kThrownCostSite[kThrownCostSites] = { 0x0097BBA4, 0x0097B9BF, 0x0097C6E7 };
+const UInt32 kThrownCostFrom[kThrownCostSites] = { 0x0097BBA1, 0x0097B9BC, 0x0097C6E4 };
+const UInt8 kThrownCostBytes0[14] = { 0x8B, 0x4D, 0xFC, 0xE8, 0x97, 0xE2, 0xFF, 0xFF, 0x6A, 0x03, 0x8B, 0x55, 0x08, 0x52 };
+const UInt8 kThrownCostBytes1[14] = { 0x8B, 0x4D, 0xF8, 0xE8, 0x7C, 0xE4, 0xFF, 0xFF, 0xD8, 0x45, 0xFC, 0xD9, 0x5D, 0xF4 };
+const UInt8 kThrownCostBytes2[14] = { 0x8B, 0x4D, 0xFC, 0xE8, 0x54, 0xD7, 0xFF, 0xFF, 0x8B, 0xE5, 0x5D, 0xC2, 0x08, 0x00 };
+// The range. 0x9A9180, cdecl (CombatController*, TESObjectWEAP*, float* minimum, float* maximum, float* absolute maximum),
+// no answer, the caller removes 0x14 bytes. With no weapon it takes other values (0x9A930F). Two of its five calls:
+// 0: in CombatProcedureAttackRanged (0x9D0A30): the three values are locals ([ebp-0x84], [ebp-0x80], [ebp-0x7C]); he fires
+//    only within the absolute maximum;
+// 1: in CombatProcedureEngageTarget (0x9D3B80): the values go into the procedure's fields +0x14, +0x18 and +0x1C; it
+//    compares each one's square with the squared distance and asks for a move outside the minimum and the maximum.
+const UInt32 kWeaponRange = 0x009A9180;
+const int kRangeSites = 2;
+const UInt32 kRangeSite[kRangeSites] = { 0x009D0CA2, 0x009D3C88 };
+const UInt32 kRangeFrom[kRangeSites] = { 0x009D0C94, 0x009D3C7D };
+const UInt8 kRangeBytes0[22] = { 0x8B, 0x45, 0xA8, 0x50, 0x8B, 0x8D, 0x00, 0xFF, 0xFF, 0xFF, 0x8B, 0x51, 0x04, 0x52, 0xE8,
+	0xD9, 0x84, 0xFD, 0xFF, 0x83, 0xC4, 0x14 };
+const UInt8 kRangeBytes1[19] = { 0x50, 0x8B, 0x8D, 0xD4, 0xFA, 0xFF, 0xFF, 0x8B, 0x51, 0x04, 0x52, 0xE8, 0xF3, 0x54, 0xFD,
+	0xFF, 0x83, 0xC4, 0x14 };
+// The ground (version 44; docs/feature-plan.md, F13, "What goes in before the play, decided", items 4 and 5; read on
+// 2026-12-22 in the same image: reference/wildcard/f13/build44/reads.md, sites.txt). Three engine functions the hide place's
+// handler calls (FleePlaceAt), each only while its first bytes are as below; no call site is patched for them.
+// The view test. 0x9A7940, cdecl (looker, target actor or 0, const float* from, const float* to, an argument it does not
+// read, layer or -1 for 37), the caller removes 0x18 bytes, a bool in al: 1 when nothing is hit or the target himself is.
+// It adds 0.75 x the looker's height to `from`, and with a target actor 0.75 x his height to `to`. With a target actor the
+// ray passes his body by; without one it stops at any body but the looker's. The looker's cell (+0x40) must not be 0.
+const UInt32 kViewTest = 0x009A7940;
+const UInt8 kViewTestBytes[16] = { 0x53, 0x8B, 0xDC, 0x83, 0xEC, 0x08, 0x83, 0xE4, 0xF0, 0x83, 0xC4, 0x04, 0x55, 0x8B, 0x6B,
+	0x04 };
+// The terrain's height. 0x4572E0, thiscall on the TES object (its pointer at 0x11DEA10): (const float* xy, float* height),
+// ret 8, a bool in al. It takes the cell from the grid of loaded cells, else from the worldspace's map (which it does not
+// load from), gives 0 for a cell that is not loaded, and asks the cell for its land. 0x546FB0 makes a land record and
+// writes it into the cell when an outdoor cell has none: the one write and allocation on the way. So the plugin looks
+// first (GroundHeight) that the point's cell is in the grid, outdoors, loaded, and has a land with its data; then the
+// call only reads.
+const UInt32 kTerrainHeight = 0x004572E0;
+const UInt8 kTerrainHeightBytes[16] = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x10, 0x89, 0x4D, 0xF0, 0x8B, 0x45, 0x08, 0x51, 0xD9,
+	0x00, 0xD9 };
+const UInt32 kTesObject = 0x011DEA10;               // TES*
+const UInt32 kTesGrid = 0x08, kTesGridX = 0x24, kTesGridY = 0x28;   // the grid of loaded cells, its middle cell's x and y
+const UInt32 kGridSize = 0x0C, kGridCells = 0x10;   // cells a side (uGridsToLoad), the cells [x * size + y]
+const UInt32 kCellState = 0x26, kCellLand = 0x4C;   // UInt8, 2 to 6 loaded (0x4511E0); TESObjectLAND*
+const UInt32 kCellNoLand = 0x400;                   // of the form flags (+8): 0x546FB0 gives no land
+const UInt32 kLandData = 0x28;                      // of the land: its loaded data, 0 without
+// The cover search. 0x99B8E0, thiscall on the combat state: (weapon or 0, state + 0xEC, path object, place, type), ret
+// 0x14, a bool in al. The flight place search calls it at 0x99F338 with 0 for the weapon. On success the place gets the
+// cover's point, and the path object the type (+4), the target's point (+8), the cover's location (+0x14), the edge (+0x68),
+// its stamp (+0x6C) and six bytes at +0x70; on failure only the type and the target's point.
+const UInt32 kCoverSearch = 0x0099B8E0;
+const UInt8 kCoverSearchBytes[16] = { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68, 0x53, 0xA1, 0xF1, 0x00, 0x64, 0xA1, 0x00, 0x00, 0x00,
+	0x00 };
+const UInt32 kStateCoverQuery = 0xEC;
+const int kGoalAmbush = 9, kGoalHide = 15;          // the two goals whose Hide asks for a place of type 10
+// The shooter's place (version 45; docs/feature-plan.md, F13, "What goes in before the play, decided", item 6; read on
+// 2026-12-22 in the same image: reference/wildcard/f13/build45/reads.md, sites.txt). Two call sites.
+// The place. In FindCombatLocation the call 0x99AF40 asks the cover search for types 2, 4 and 5 (cover, flank, fall back). Its
+// answer goes to [ebp-0x25]: 0 fails the location; with 1 the place must pass the path test, and a path object whose cover
+// edge (+0x68) is 0 is freed. For type 4 the place and that edge can come in with the man's earlier location of the type.
+const UInt32 kSiteCoverFind = 0x0099AF40;
+const UInt32 kCoverFindFrom = 0x0099AF0F;
+const UInt8 kCoverFindBytes[62] = { 0x8B, 0x4D, 0x08, 0x51, 0x8B, 0x55, 0xEC, 0x52, 0x8B, 0x45, 0xE0, 0x50, 0x8B, 0x8D, 0x60,
+	0xFF, 0xFF, 0xFF, 0x81, 0xC1, 0xEC, 0x00, 0x00, 0x00, 0x51, 0x8B, 0x95, 0x60, 0xFF, 0xFF, 0xFF, 0x8B, 0x8A, 0xC4, 0x01,
+	0x00, 0x00, 0xE8, 0x87, 0x82, 0xD6, 0xFF, 0x50, 0x8B, 0x8D, 0x60, 0xFF, 0xFF, 0xFF, 0xE8, 0x9B, 0x09, 0x00, 0x00, 0x88,
+	0x45, 0xDB, 0xE9, 0xD5, 0x03, 0x00, 0x00 };
+const UInt32 kPathCoverEdge = 0x68;
+const int kPlaceTypeFlank = 4, kGoalFlank = 11;
+// The role. The planner's world state is cleared and built anew at each planning (0x9AA4E0). With a group strategy running
+// (0x9AAC30, its answer at [ebp-0x48]) property 0x13 gets the man's role; without one it stays 0. Then both ways meet at the
+// call 0x9AAC5B of 0x516BF0 (thiscall on the state, no argument). There [ebp-4] is the actor and [ebp-0x9C] the world state.
+const UInt32 kSiteRole = 0x009AAC5B;
+const UInt32 kStateItem90 = 0x00516BF0;            // returns the state's +0x90
+const UInt32 kRoleFrom = 0x009AAC30;
+const UInt8 kRoleBytes[54] = { 0xE8, 0x2B, 0x21, 0xAB, 0xFF, 0x89, 0x45, 0xB8, 0x83, 0x7D, 0xB8, 0x00, 0x74, 0x1A, 0x8B,
+	0x45, 0xFC, 0x50, 0x8B, 0x4D, 0xAC, 0xE8, 0xC6, 0xF6, 0xFD, 0xFF, 0x50, 0x6A, 0x13, 0x8B, 0x8D, 0x64, 0xFF, 0xFF, 0xFF,
+	0xE8, 0xA8, 0x00, 0x00, 0x00, 0x8B, 0x4D, 0xD4, 0xE8, 0x90, 0xBF, 0xB6, 0xFF, 0x89, 0x45, 0xE0, 0x8B, 0x4D, 0xAC };
+const UInt32 kRoleFrameStrategyBelow = 0x48, kRoleFrameActorBelow = 0x4, kRoleFrameWorldBelow = 0x9C;
+const UInt32 kWorldSet = 0x009AAD00;               // thiscall on the world state: (property, value), ret 8
+const UInt8 kWorldSetBytes[25] = { 0x55, 0x8B, 0xEC, 0x51, 0x89, 0x4D, 0xFC, 0x8B, 0x45, 0x08, 0x8B, 0x4D, 0xFC, 0x8B, 0x55,
+	0x0C, 0x89, 0x14, 0x81, 0x8B, 0xE5, 0x5D, 0xC2, 0x08, 0x00 };
+const int kPropertyRole = 0x13, kRoleFlankValue = 1;
+const UInt32 kControllerGroup = 0x80;              // CombatGroup* (0x4FB070)
+// The hop's ask (version 48; docs/feature-plan.md, F13, "After the short start, decided", items 2 and 3; read on 2026-12-22 in
+// the same image: reference/wildcard/f13/build48/reads.md, sites.txt). No call site: one word of data.
+// CombatActionHide's vtable 0x108CDD4 names its execute function at +4, and nothing else names it: thiscall on the action,
+// (CombatController*, int value), ret 8, no answer the step runner reads. The value is the plan step's time in seconds (60 for
+// HideFromTarget, 15 for Ambush). It makes a CombatProcedureHideFromTarget (0x40 bytes, 0x9D6030) with the state's path object,
+// the time, 0 and 0, and stores it at the controller's +0x88 (0x9801B0) before it returns.
+// The procedure: +0x10 its state (0 new, 1 moving, 2 hiding), +0x14 the time, from which its timer (+0x18) is set when the hiding
+// starts, +0x3D read once, when that timer is over (0x9D6516): 1 drops the state's path object, so that the next plan needs a
+// move and asks for a place.
+const UInt32 kSlotHideExecute = 0x0108CDD8;
+const UInt32 kHideExecute = 0x0097D2D0;
+const UInt8 kHideExecuteBytes[16] = { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68, 0x4B, 0xD6, 0xEE, 0x00, 0x64, 0xA1, 0x00, 0x00, 0x00,
+	0x00 };
+const UInt32 kVtblProcHide = 0x01091A64;           // CombatProcedureHideFromTarget
+const UInt32 kProcedureState = 0x10, kHideTime = 0x14, kHideGivesUp = 0x3D;   // UInt32, float, UInt8
 
 // ---- Rumble (version 31; RH, read on 2026-12-04 from the image of 2026-11-25: docs/feature-plan.md, F6, "Rumble, read
 // and designed")
@@ -669,6 +799,19 @@ const UInt32 kGlobalValue = 0x24;                   // float, TESGlobal (xNVSE G
 const UInt32 kGameDaysPassedId = 0x39;              // GLOB GameDaysPassed in FalloutNV.esm
 const UInt32 kNpcBaseFlags = 0x34;                  // TESActorBaseData's flags (+0x30, its +4); bit 0 female
 const UInt32 kActorTeammate = 0x18D;                // byte: a teammate of the player (JIP, xNVSE)
+// Version 47 (reference/wildcard/f7/onsight/reads.md): what 0x8B06D0 (GetShouldAttack) and 0x8B87A0 (GetFactionRelation)
+// read of two actors. A base's factions: a list whose first node stands in the form at +0x5C; a node is { data +0, next +4 },
+// its data { faction +0, rank +4 (signed byte, -1 not a member) }. Changes made in the game: ExtraFactionChanges (type
+// 0x5E), a pointer to such a list at +0xC. A faction's entries for other factions: a list at +0x28, its data { faction +0,
+// change +4, relation +8 }. Its flags +0x34, 0x10: "the player is an enemy", set by a crime too.
+const UInt32 kBaseFactions = 0x5C;
+const UInt32 kExtraFactionChanges = 0x5E;
+const UInt32 kExtraFcList = 0x0C;
+const UInt32 kNodeData = 0x0, kNodeNext = 0x4;
+const UInt32 kRankFaction = 0x0, kRankRank = 0x4;
+const UInt32 kFactionEntries = 0x28, kEntryFaction = 0x0, kEntryRelation = 0x8;
+const UInt32 kFactionFlags = 0x34, kFactionPcEnemy = 0x10;
+const UInt32 kAV_Aggression = 0;
 const UInt32 kImMode = 0x0C;                        // UInt32 of the interface manager: 1 the game runs, other a menu (0x702360)
 const UInt8 kControlsLooking = 0x08;   // with kControlsMovement: the bits of kPcControls taken as "the controls are off"
 

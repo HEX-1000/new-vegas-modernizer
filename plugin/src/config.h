@@ -185,6 +185,11 @@ struct Settings {
 		f10::EscapeCfg esc;
 		f10::Cfg c;                  // the verdict's values (f10_math.h)
 	} f10;
+	// [Tactics] (version 42; docs/feature-plan.md, F13, "The first build, designed"): the melee hold and the far shot
+	// (tactics_math.h). Both read F10's record, so they need [F10] bOn. Version 43: bHoldSight, fHoldSightTime, bHoldThrown.
+	// Version 44: the ground and the patterns. Version 45: the shooter's place. Version 48: bHops.
+	// Version 50: bHoldSeen, fFlankFar.
+	tac::Cfg tactics;
 	// [Rumble] (version 31; docs/feature-plan.md, F6, "Rumble, read and designed"): the pad's rumble by kind
 	// (rumble_math.h)
 	rumble::Cfg rumble;
@@ -327,9 +332,10 @@ public:
 	}
 
 private:
-	// kMax: 96 until version 16; 192 until version 29; version 30's file has 155 keys, version 39's 223. kValue: 48 until
-	// version 38; version 39's sGiveWayKinds holds up to 16 names (an Ini is 73 KB since: every Ini of the tests is static).
-	enum { kMax = 256, kName = 48, kValue = 192 };
+	// kMax: 96 until version 16; 192 until version 29; 256 until version 43; version 30's file has 155 keys, version 39's 223,
+	// version 44's 254. kValue: 48 until
+	// version 38; version 39's sGiveWayKinds holds up to 16 names (an Ini is 110 KB: every Ini is static).
+	enum { kMax = 384, kName = 48, kValue = 192 };
 	struct Entry { char section[kName]; char key[kName]; char value[kValue]; };
 	Entry entries_[kMax];
 	int count_ = 0;
@@ -540,6 +546,53 @@ inline Settings Load(const Ini& ini) {
 	e.stay = ini.Int("F10", "iEscapeStay", e.stay, 0, 2);
 	// version 41, fourth build
 	e.cornerNear = ini.Float("F10", "fCornerNear", e.cornerNear, 0.f, 3000.f);
+	// version 42
+	tac::Cfg& tc = s.tactics;
+	tc.hold = ini.Bool("Tactics", "bMeleeHold", tc.hold);
+	tc.rush = ini.Float("Tactics", "fMeleeRush", tc.rush, 800.f, 4000.f);
+	tc.view = ini.Float("Tactics", "fMeleeView", tc.view, 0.f, 180.f);
+	tc.lookAway = ini.Float("Tactics", "fMeleeLookAway", tc.lookAway, 0.f, 30.f);
+	tc.holdTime = ini.Float("Tactics", "fMeleeHoldTime", tc.holdTime, 0.f, 600.f);
+	tc.join = ini.Float("Tactics", "fMeleeJoin", tc.join, 0.f, 20000.f);
+	tc.fireCover = ini.Float("Tactics", "fMeleeFireCover", tc.fireCover, 0.f, 20000.f);
+	tc.coverMax = ini.Float("Tactics", "fMeleeCoverMax", tc.coverMax, 0.f, 20000.f);
+	tc.range = ini.Bool("Tactics", "bRange", tc.range);
+	tc.rangeClose = ini.Float("Tactics", "fRangeClose", tc.rangeClose, 0.5f, 40.f);
+	tc.rangeFire = ini.Float("Tactics", "fRangeFire", tc.rangeFire, tc.rangeClose, 1000.f);
+	tc.log = ini.Bool("Tactics", "bLog", tc.log);
+	// version 43
+	tc.holdSight = ini.Bool("Tactics", "bHoldSight", tc.holdSight);
+	tc.sightTime = ini.Float("Tactics", "fHoldSightTime", tc.sightTime, 0.5f, 30.f);
+	tc.thrown = ini.Bool("Tactics", "bHoldThrown", tc.thrown);
+	// version 44
+	tc.ground = ini.Bool("Tactics", "bGround", tc.ground);
+	tc.groundMax = ini.Float("Tactics", "fGroundMax", tc.groundMax, 300.f, 3000.f);
+	tc.sources = ini.Int("Tactics", "iGroundSources", tc.sources, 0, 7);
+	tc.rays = ini.Int("Tactics", "iGroundRays", tc.rays, 4, 64);
+	tc.head = ini.Float("Tactics", "fGroundHead", tc.head, 20.f, 150.f);
+	tc.patterns = ini.Bool("Tactics", "bPatterns", tc.patterns);
+	tc.hopRest = ini.Float("Tactics", "fHopRest", tc.hopRest, 1.f, 60.f);
+	tc.hopMax = ini.Float("Tactics", "fHopMax", tc.hopMax, 200.f, 3000.f);
+	tc.hopGain = ini.Float("Tactics", "fHopGain", tc.hopGain, 50.f, 1000.f);
+	tc.sideGain = ini.Float("Tactics", "fSideGain", tc.sideGain, 5.f, 90.f);
+	tc.waitNear = ini.Float("Tactics", "fWaitNear", tc.waitNear, tc.rush * tac::kStartFactor, 6000.f);
+	tc.debugPattern = ini.Int("Tactics", "iDebugPattern", tc.debugPattern, -1, 3);
+	// version 45
+	tc.flankPlace = ini.Bool("Tactics", "bFlankPlace", tc.flankPlace);
+	tc.flankShort = ini.Bool("Tactics", "bFlankShort", tc.flankShort);
+	tc.highGround = ini.Bool("Tactics", "bHighGround", tc.highGround);
+	tc.shortGun = ini.Float("Tactics", "fShortGun", tc.shortGun, 300.f, 3000.f);
+	tc.longGun = ini.Float("Tactics", "fLongGun", tc.longGun, tc.shortGun, 20000.f);
+	tc.highMin = ini.Float("Tactics", "fHighMin", tc.highMin, 50.f, 1000.f);
+	tc.highWalk = ini.Float("Tactics", "fHighWalk", tc.highWalk, 300.f, 4000.f);
+	tc.roleTime = ini.Float("Tactics", "fRoleTime", tc.roleTime, 5.f, 120.f);
+	tc.debugRoles = ini.Bool("Tactics", "bDebugRoles", tc.debugRoles);
+	tc.byKind = ini.Bool("Tactics", "bByKind", tc.byKind);   // version 46
+	tc.hops = ini.Bool("Tactics", "bHops", tc.hops);         // version 48
+	tc.roundReach = tac::RoundReach(tc);
+	// version 50
+	tc.holdSeen = ini.Bool("Tactics", "bHoldSeen", tc.holdSeen);
+	tc.flankFar = ini.Float("Tactics", "fFlankFar", tc.flankFar, 1000.f, 20000.f);
 	// version 31: a key below 0 reads as 0 (the call is dropped); above 10 as 10
 	rumble::Cfg& r = s.rumble;
 	r.on = ini.Bool("Rumble", "bOn", r.on);
@@ -571,6 +624,11 @@ inline Settings Load(const Ini& ini) {
 	static const char* const escortKeys[rival::kRankTop] = { "iEscorts1", "iEscorts2", "iEscorts3" };
 	for (int k = 0; k < rival::kRankTop; k++)
 		v7.escorts[k] = ini.Int("Rival", escortKeys[k], v7.escorts[k], 0, rival::kPartyMax - 1);
+	// version 47: a faction's band; the on-sight test
+	static const char* const factionKeys[rival::kRankTop] = { "iEscortsFaction1", "iEscortsFaction2", "iEscortsFaction3" };
+	for (int k = 0; k < rival::kRankTop; k++)
+		v7.escortsFaction[k] = ini.Int("Rival", factionKeys[k], v7.escortsFaction[k], 0, rival::kPartyMax - 1);
+	v7.onSight = ini.Bool("Rival", "bOnSight", v7.onSight);
 	v7.partyOrder = ini.Float("Rival", "fPartyOrder", v7.partyOrder, 10.f, 36000.f);
 	v7.approach = ini.Int("Rival", "iApproach", v7.approach, 0, 1);
 	v7.engage = ini.Float("Rival", "fEngage", v7.engage, 0.f, 100000.f);
@@ -582,6 +640,8 @@ inline Settings Load(const Ini& ini) {
 	v7.debugReturnSeconds = ini.Float("Rival", "fDebugReturnSeconds", v7.debugReturnSeconds, 0.f, 36000.f);
 	v7.debugMake = ini.Int("Rival", "iDebugMake", v7.debugMake, 0, 3);   // version 40: 3 (F11, "Version 40, to build", step 6)
 	v7.parented = ini.Bool("Rival", "bParented", v7.parented);   // version 35
+	v7.parentedAway = ini.Bool("Rival", "bParentedAway", v7.parentedAway);   // version 49
+	v7.parentWorld = ini.Bool("Rival", "bParentWorld", v7.parentWorld);
 	// version 36
 	s.probe.loadWatch = ini.Bool("Probe", "bLoadWatch", s.probe.loadWatch);
 	ini.Text("Probe", "sForm", s.probe.form, sizeof(s.probe.form));

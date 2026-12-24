@@ -78,3 +78,33 @@ Ordered by `docs/feature-plan.md`, F11, "Version 41's play check", item 6 and T9
    `docs/nexus-page.md` ("Update to 0.41.0"). Given 2026-12-21 ("onaylıyorum"), for GitHub and Nexus.
 4. After the yes (light lane): one commit of everything pending since `1c92d4a`, push, `make_release.py --copy-ini`
    again, the byte check, tag `v0.41.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`.
+
+## E. Release 0.50.0 (plugin version 50; versions 42 to 49 not released alone)
+
+Ordered by `docs/feature-plan.md`, F13, "After the second long play, decided" (2026-12-24, heavy lane), items 6 and
+9. Arca's word of that day: nothing more is built, and the GitHub and Nexus pages are brought to the version that
+runs ("güncelleyeceğiz şuan çalışan halle"). That word orders the release. The yes of step 4 is still asked, on
+the finished texts. No step needs a game start, and needs-on is not touched at any step.
+
+1. The tool's two pass lines (middle lane): F13, "The two pass lines, to change". Its checks pass before step 3.
+   Done 2026-12-24; one printed count was 10 where the plan had 9, accepted by Arca.
+2. The new freeze of needs-on, as D 1 (middle lane): `reference/wildcard/modern-into-needs-on/freeze-20261224`.
+   Done 2026-12-24.
+3. The release INI, the texts and the trial zip by `docs/release-plan.md` steps 1 to 4 (middle lane). Done 2026-12-24
+   (`MODLOG.md`).
+   - `plugin/release/NVCombat.ini` by item 6 of the decision. Check: its values differ from 0.41.0's INI in the keys
+     item 6 names and in no other; `tools/release_ini_check.py` against needs-on's INI names only the logs and
+     `[Tactics] bHighGround`. Another difference: stop, to the heavy lane.
+   - The zip's DLL is needs-on's, not a new build: 553,984 bytes, SHA-256 starts BB628A84BC5777A6. The two tables
+     are needs-on's, byte for byte (the rivals table has 20 bands).
+   - The texts: `plugin/release/NVCombat_README.md`, `plugin/release/README.md`, `release-notes-0.50.0.md`,
+     `docs/nexus-page.md` ("Update to 0.50.0"), and what `tools/make_release.py` names of the version. What they
+     say is in item 6: the changes for the player, the limits, what was tried of `bParentedAway`, going back to
+     0.41.0.
+4. Arca's yes on the zip's file list, `NVCombat_README.md`, `release-notes-0.50.0.md` and `docs/nexus-page.md`.
+   One yes covers GitHub and Nexus. Given 2026-12-24, on the condition that nothing in it is illogical or personal ("eğer
+   içinde bir mantıksızlık ya da kişisel dosya yoksa onaylıyorum"); checked the same day (`MODLOG.md`).
+5. After the yes (light lane): one commit of everything pending since `ec48574`, push, `make_release.py --copy-ini`
+   again, the byte check, tag `v0.50.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`, as D 4
+   and the entries of 2026-12-21 in `MODLOG.md` did it. A step whose output differs from 0.41.0's: stop, to the
+   middle lane.

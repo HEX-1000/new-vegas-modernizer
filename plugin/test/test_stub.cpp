@@ -25,6 +25,8 @@
 #include "../src/engine.h"
 #include "../src/rumble_math.h"
 #include "../src/rival_math.h"
+#include "../src/tactics_math.h"
+#include "../src/f10_math.h"
 #include "engine_model.h"
 
 using namespace fnv;
@@ -335,7 +337,7 @@ static void Control() {
 // ---- version 21: a combat group as far as the plugin reads it (engine.h, "the engine's group strategies"):
 // three members with a controller and a combat state each, the engine's strategy update, and the value the two
 // start tests read, which the engine leaves at INT_MIN.
-static char g_group[0xD0], g_groupInfo[0x40], g_strategy[8], g_squadMembers[3 * 0x14];   // 0xD0 since version 24
+static char g_group[0xD0], g_groupInfo[0x40], g_strategy[8], g_squadMembers[6 * 0x14];   // 0xD0 since version 24; six places since 45: TestRivalStub clears six
 // version 26: the actors reach the start's space (+0x170), the controllers the target (+0xC0)
 // version 34: 0x1A0, so the teammate byte at +0x18D (F7's candidate) lies inside the actor
 static char g_squadActor[3][0x1A0], g_squadCtl[3][0x100], g_squadState[3][0x230], g_squadProc[2][8];
@@ -394,7 +396,7 @@ static char g_planFlee[0x18];
 // with the branch the test picks, as the game's ways out write the place. Both call sites hold the game's bytes
 // round the call; the test calls through whatever each site calls (the plugin's hook after the load). A worldspace
 // with two exterior cells, an interior cell, the men's target, an ally, and a path object.
-static char g_world26[0x10], g_cellExt[0xC8], g_cellExt2[0xC8], g_cellIn[0xC8], g_target26[0x80], g_ally26[0x80];
+static char g_world26[0x80], g_worldUp[0x80], g_cellUp[0xC8], g_cellExt[0xC8], g_cellExt2[0xC8], g_cellIn[0xC8], g_target26[0x80], g_ally26[0x80];
 static char g_path26[8];
 static int g_fleeBranchStub = 0, g_fleeCalls = 0, g_fleeTypeSeen = -1;
 static void* g_fleePathSeen = nullptr;
@@ -490,6 +492,125 @@ static char g_costAction[0x20];
 static float CostAt(int site, char* controller) {
 	return reinterpret_cast<CostSite_t>(SiteTarget(kCostSite[site]))(g_costAction, nullptr, controller, nullptr);
 }
+// ---- version 42: the blow's two cost calls and the range function (0x9A9180), which writes what the test set
+static float MeleeCostAt(int site, char* controller) {
+	return reinterpret_cast<CostSite_t>(SiteTarget(kMeleeCostSite[site]))(g_costAction, nullptr, controller, nullptr);
+}
+static float ThrownCostAt(int site, char* controller) {   // version 43
+	return reinterpret_cast<CostSite_t>(SiteTarget(kThrownCostSite[site]))(g_costAction, nullptr, controller, nullptr);
+}
+static float g_rangeGame[3] = { 256.f, 30720.f, 3072000.f };
+static int g_rangeCalls = 0;
+static void __cdecl StubRange(char*, char*, float* mn, float* mx, float* absolute) {
+	g_rangeCalls++;
+	*mn = g_rangeGame[0]; *mx = g_rangeGame[1]; *absolute = g_rangeGame[2];
+}
+typedef void(__cdecl* RangeSite_t)(char* controller, char* weapon, float* mn, float* mx, float* absolute);
+// Through the call at one of the two sites: true when the three values come back as named.
+static bool RangeIs(int site, char* controller, char* weapon, float mn, float mx, float absolute) {
+	float r[3] = { -1.f, -1.f, -1.f };
+	reinterpret_cast<RangeSite_t>(SiteTarget(kRangeSite[site]))(controller, weapon, &r[0], &r[1], &r[2]);
+	return r[0] == mn && r[1] == mx && r[2] == absolute;
+}
+// version 44: the ground's three engine functions. The view test hides every point north of a line, the height is one number,
+// the cover search asked alone writes one point. g_groundFault makes the view test read an address without memory.
+static float g_hideLine = 1e9f, g_groundZ = 10.f, g_cover44[2] = { 500.f, 2800.f };
+static int g_viewCalls = 0, g_heightCalls = 0, g_coverCalls = 0, g_viewBad = 0;
+static bool g_cover44Found = true, g_groundFault = false;
+static char g_tes[0x30], g_grid44[0x14], g_land44[0x2C], g_plan44[0x18], g_state44[2][0x230];
+static char* g_cells44[25];
+static char* g_viewActor = nullptr;            // the target actor of the last view test
+// version 48: CombatActionHide's execute function: it makes the Hide with the step's time and stores it at the controller's +0x88
+static char g_action48[0x10], g_hide48[0x40];
+static UInt32 g_hideVtbl48 = kVtblProcHide, g_hideState48 = 0;
+static int g_hideCalls48 = 0, g_hideBad48 = 0;
+static void __fastcall StubHideExecute(void* action, void*, char* controller, int value) {
+	g_hideCalls48++;
+	if (action != g_action48) g_hideBad48++;
+	memset(g_hide48, 0xCC, sizeof(g_hide48));
+	At<UInt32>(g_hide48, 0) = g_hideVtbl48;
+	At<UInt32>(g_hide48, kProcedureState) = g_hideState48;
+	At<float>(g_hide48, kHideTime) = float(value);
+	At<UInt8>(g_hide48, kHideGivesUp) = 0;
+	At<char*>(controller, kControllerProcedure2) = g_hide48;
+}
+typedef void(__fastcall* HideSlot_t)(void* action, void* edx, char* controller, int value);
+// version 45: the shooter's place. With g_sees45 set the view test is asked for g_shooter45: he looks from a point at the player,
+// or, where his body stands in the way, the player looks at the point with him as the target actor. g_hill45 is the height a unit
+// of x adds. The cover search asked for types 2, 4 and 5 leaves its mark in the place and answers g_find45.
+static bool (*g_sees45)(const float* point) = nullptr;
+static char* g_shooter45 = nullptr;
+static int g_viewTurned = 0, g_find45 = 0, g_findCalls45 = 0;
+static float g_hill45 = 0.f;
+static char g_path45[0x78], g_world45[0x5C], g_plan45[0x18];
+static bool __cdecl StubViewTest(char* looker, char* target, const float* from, const float* to, int, int layer) {
+	g_viewCalls++;
+	g_viewActor = target;
+	if (g_sees45) {
+		const bool turned = looker == g_player;
+		const float* point = turned ? to : from;
+		g_viewTurned += turned;
+		if (memcmp(turned ? from : to, &At<float>(g_player, kRefPos), 12) || target != (turned ? g_shooter45 : g_player) ||
+			(!turned && looker != g_shooter45) || layer != -1) g_viewBad++;
+		return g_groundFault ? At<UInt8>(0x10u) != 0 : g_sees45(point);
+	}
+	if (looker != g_player || layer != -1 || from[1] != At<float>(g_player, kRefPos + 4)) g_viewBad++;
+	if (g_groundFault) return At<UInt8>(0x10u) != 0;
+	return !(to[1] > g_hideLine);
+}
+static bool __fastcall StubTerrainHeight(char* tes, void*, const float* xy, float* height) {
+	g_heightCalls++;
+	*height = g_groundZ + g_hill45 * xy[0];
+	return tes == g_tes;
+}
+static bool __fastcall StubCoverSearch(char* state, void*, void* weapon, char* query, void*, char* place, int type) {
+	if (type != 10) {
+		g_findCalls45++;
+		At<float>(place, 0) = 900.f;
+		At<float>(place, 4) = 800.f;
+		At<char*>(place, kPlaceRef) = g_player;
+		return g_find45 && weapon == reinterpret_cast<void*>(0x1234) && query == state + kStateCoverQuery;
+	}
+	g_coverCalls++;
+	if (weapon || query != state + kStateCoverQuery || type != 10) return false;
+	At<float>(place, 0) = g_cover44[0];
+	At<float>(place, 4) = g_cover44[1];
+	return g_cover44Found;
+}
+// The call at 0x9AAC5B as the world state's builder makes it: ECX the state, EBP the builder's frame; what it returns.
+static __declspec(naked) char* __cdecl RoleSiteCall(char* state, char* frame, UInt32 target) {
+	__asm {
+		push ebp
+		push ebx
+		push esi
+		push edi
+		mov ecx, dword ptr [esp + 20]
+		mov ebp, dword ptr [esp + 24]
+		mov eax, dword ptr [esp + 28]
+		call eax
+		pop edi
+		pop esi
+		pop ebx
+		pop ebp
+		ret
+	}
+}
+// The role in a world state built for the actor with this strategy: property 0x13, or -1 when the call's answer or another
+// property is wrong.
+static int PlannedRole(char* actor, char* state, char* strategy) {
+	static char frame[0x100];
+	char* ebp0 = frame + 0xC0;
+	memset(g_world45, 0, sizeof(g_world45));
+	if (strategy) At<int>(g_world45, 4 * kPropertyRole) = 7;            // the engine wrote the group's role
+	*reinterpret_cast<char**>(ebp0 - kRoleFrameWorldBelow) = g_world45;
+	*reinterpret_cast<char**>(ebp0 - kRoleFrameActorBelow) = actor;
+	*reinterpret_cast<char**>(ebp0 - kRoleFrameStrategyBelow) = strategy;
+	const bool same = RoleSiteCall(state, ebp0, SiteTarget(kSiteRole)) == At<char*>(state, 0x90);
+	for (int i = 0; i < 23; i++) if (i != kPropertyRole && At<int>(g_world45, 4 * i)) return -1;
+	return same ? At<int>(g_world45, 4 * kPropertyRole) : -1;
+}
+typedef bool(__fastcall* CoverSite_t)(char* state, void* edx, void* weapon, char* query, void* path, char* place, int type);
+static char g_tacInfo[2][0x10], g_tacKnife[0x130], g_tacPistol[0x130], g_tacRifle[0x130], g_tacProc[2][0x330], g_tacState[2][0x230];
 static char g_f10Enemy[0x1A0],g_f10EnemyProc[0x120], g_f10Proc0[0x120], g_f10Info[0x10], g_f10Gun[0x130];
 // base forms: 0 the Ranger's (00174084), 1 the entry a leveled list picked (001689CF, a Jackal), 2 a creature that
 // the table does not list (type 6), 3 the base placed for the leveled man (1B000801), 4 his base now (a temporary form)
@@ -537,7 +658,13 @@ static void* __fastcall StubFadeNodeAsFade(void* self, void*) { return self; }
 // version 35: one reference may hold an ExtraEnableStateParent (type 0x37) whose parent, at +0xC, is g_rvParentRef
 static char g_rvParentRef[0x40], g_rvParentExtra[0x10];
 static char* g_rvParentOf = nullptr;
+// version 47: the faction changes (type 0x5E, a list at +0xC) of member 1 and of the player; null: none
+static char* g_rvManFc = nullptr;
+static char* g_rvPlayerFc = nullptr;
+static int g_f10Aggr = 0;                 // member 1's Aggression
 static void* __fastcall StubExtraByType(void* list, void*, UInt32 type) {
+	if (type == kExtraFactionChanges)
+		return list == g_squadActor[1] + kRefExtraList ? g_rvManFc : list == g_player + kRefExtraList ? g_rvPlayerFc : nullptr;
 	if (g_rvParentOf && list == g_rvParentOf + kRefExtraList && type == kExtraEnableParent) return g_rvParentExtra;
 	return g_f10ExtraFor >= 0 && list == g_squadActor[g_f10ExtraFor] + kRefExtraList && type == kExtraLeveledCreature ?
 		g_f10Extra : nullptr;
@@ -547,6 +674,7 @@ static int __fastcall StubOwnerBaseInt(void* owner, void*, UInt32 code) {
 }
 static int __fastcall StubOwnerInt(void* owner, void*, UInt32 code) {
 	int i = OwnerMember(owner);
+	if (i == 1 && code == kAV_Aggression) return g_f10Aggr;   // version 47
 	return i >= 0 && code == kAV_Confidence ? g_f10Conf[i] : 0;
 }
 static float __fastcall StubOwnerFloat(void* owner, void*, UInt32 code) {
@@ -594,7 +722,7 @@ static CommandTable g_cmdTable = { 1, nullptr, nullptr, CmdGetByOpcode, nullptr 
 // of a plugin that is not loaded) and a line that is not understood.
 static const char g_f10TableText[] =
 	"; the stub test's table\n"
-	"K\tncr_ranger\tfull\t0.85\t0.45\t0.4\n"
+	"K\tncr_ranger\tfull\t0.85\t0.45\t0.4\t5\t25\t35\t35\t0.1\t0.9\t1.5\n"   // version 46: the seven by kind
 	"K\tjackal\tfull\t0.25\t0.7\t0.3\n"
 	"K\trobot\tnone\t0.5\t1\t0\n"
 	"K\tby_entry\tentry\t0\t0\t0\n"
@@ -766,12 +894,12 @@ struct RvMapEntry { RvMapEntry* next; UInt32 id; char* form; };
 const UInt32 kRvBuckets = 37;
 static char g_rvMap[0x10], g_rvDays[0x28], g_rvBase2[0x140];
 static RvMapEntry* g_rvBucket[kRvBuckets];
-static RvMapEntry g_rvEntries[64];
+static RvMapEntry g_rvEntries[96];
 static int g_rvEntryCount = 0;
 static void MapPut(UInt32 id, char* form) {
 	for (RvMapEntry* e = g_rvBucket[id % kRvBuckets]; e; e = e->next)
 		if (e->id == id) { e->form = form; return; }
-	if (g_rvEntryCount >= 64) return;
+	if (g_rvEntryCount >= 96) return;
 	RvMapEntry* e = &g_rvEntries[g_rvEntryCount++];
 	e->id = id;
 	e->form = form;
@@ -782,7 +910,7 @@ static void MapPut(UInt32 id, char* form) {
 // in high process with a weapon slot; StartCombat gives one a controller, EquipItem of the test's weapon puts it in his hand
 // version 40: three extra men, three more groups and their member lists (block (11))
 static char g_escX[3][0x1A0], g_escGroups[4][0xD0], g_escMembers[5][6 * 0x14];   // version 41: a fourth group
-const int kRvActors = 9;   // 6 until version 38; version 39's escape block spawns three more
+const int kRvActors = 16;   // 6 until version 38, 9 until version 46; version 47's party of a faction spawns five more
 static char g_rvActor[kRvActors][0x1A0], g_rvProc[kRvActors][0x120], g_rvInfo[kRvActors][0x10], g_rvCtl[kRvActors][0x100];
 static int g_rvSpawned = 0, g_rvCalls = 0, g_rvBadCalls = 0, g_rvCountAnswer = 0, g_rvCountRadius = -1;
 static bool g_rvSpawnFail = false;
@@ -813,6 +941,18 @@ static std::vector<char*> g_rvDisableQueue;
 static int RvIndex(const char* ref) {
 	for (int k = 0; k < kRvActors; k++) if (ref == g_rvActor[k]) return k;
 	return -1;
+}
+// Version 49: the engine's own function behind Disable (0x5AA500): it puts any reference on the list, with a parent or not
+static int g_rvListCalls = 0, g_rvListFade = -1;
+static void* g_rvListRef = nullptr;
+static bool g_rvListRefuse = false, g_rvListFault = false;
+static void __cdecl StubDisableListAdd(void* ref, int fade) {
+	RvProbe();
+	g_rvListCalls++;
+	g_rvListFade = fade;
+	g_rvListRef = ref;
+	if (g_rvListFault) *reinterpret_cast<volatile int*>(4) = 1;
+	if (!g_rvListRefuse) g_rvDisableQueue.push_back(static_cast<char*>(ref));
 }
 static bool RvRunLine2(const char* text, void* ref, bool) {
 	RvProbe();
@@ -917,6 +1057,7 @@ static UInt32 RvRead(void* buf, UInt32 len) {
 static bool RvResolve(UInt32 id, UInt32* out) { *out = id; return true; }   // the same load order
 static RvSer g_rvSer = { 4, RvSetSave, RvSetLoad, RvSetNew, RvWrite, nullptr, nullptr, RvNextInfo, RvRead, RvResolve };
 static void RvSetOpcodeBase(UInt32 base) { g_rvOpcodeBase = base; }
+// Version 47: a second band, ncr, of class f with the Ranger's base: beyond version 41's six, so only with bOnSight.
 // The table's file: one band with two bases, a name of each sex, a gun with its list and a melee weapon of rank 1, the
 // eight texts (version 41: "gone"), a line for any man and one for a hurt man.
 static const char g_rvTableText[] =
@@ -925,6 +1066,9 @@ static const char g_rvTableText[] =
 	"B\tjackal\tJackal\n"
 	"E\tFalloutNV.esm\t1689CF\tjackal\n"
 	"E\tFalloutNV.esm\t1689D0\tjackal\n"
+	"B\tncr\tsoldier\tf\n"
+	"E\tFalloutNV.esm\t174084\tncr\n"
+	"N\tncr\tm\tCole\n"
 	"N\tjackal\tm\tCur\n"
 	"N\tjackal\tf\tVixen\n"
 	"W\tg\t1\tFalloutNV.esm\t0E3778\tFalloutNV.esm\t096C44\n"
@@ -1044,6 +1188,19 @@ static float BehindEye() {   // how far the camera node is behind the eye along 
 // ---- files
 static std::string g_dir;
 
+// Version 49: the test runs in three parts at the same time (plugin\test\run_stub.ps1), each a process of its own in a folder
+// of its own: NVC_STUB_PART is "core" (all but the next two), "rivals" (TestRivalStub) or "tactics" (TestTacticsStub). The two
+// need the load and the squad block round them, so they run these too. Without the variable one process runs everything.
+static bool g_partCore = true, g_partRivals = true, g_partTactics = true;
+static void ReadPart() {
+	char part[16] = "";
+	if (!GetEnvironmentVariableA("NVC_STUB_PART", part, sizeof(part)) || !part[0]) return;
+	g_partCore = !strcmp(part, "core");
+	g_partRivals = !strcmp(part, "rivals");
+	g_partTactics = !strcmp(part, "tactics");
+	printf("part: %s\n", part);
+}
+
 // The numbers of this test are those of the FOV 65 camera and of the first weights (versions 2 to 7). Since
 // version 8 the plugin's built-in values are the FOV 90 camera's and the weights judged in port step S3, so
 // every INI written here names the old ones. iSwapKey = 0: this test presses no key, and a key held on the
@@ -1057,7 +1214,8 @@ static const char* const kFirstWeights = "fAccel = 473\r\nfAccelSprintLow = 242\
 static void WriteIni(const char* camera, const char* aim, const char* debug, const char* move = nullptr,
 	const char* weight = nullptr, const char* agility = nullptr, const char* powerArmor = nullptr,
 	const char* turn = nullptr, const char* dynamic = nullptr, const char* squad = nullptr, const char* sight = nullptr,
-	const char* f10 = nullptr, const char* rumble = nullptr, const char* rival = nullptr) {
+	const char* f10 = nullptr, const char* rumble = nullptr, const char* rival = nullptr,
+	const char* tactics = nullptr) {
 	std::string path = g_dir + "Data\\NVSE\\Plugins\\NVCombat.ini";
 	FILE* f = nullptr;
 	fopen_s(&f, path.c_str(), "wb");
@@ -1073,6 +1231,7 @@ static void WriteIni(const char* camera, const char* aim, const char* debug, con
 	if (f10) fprintf(f, "[F10]\r\n%s\r\n", f10);                        // without the section [F10] is off
 	if (rumble) fprintf(f, "[Rumble]\r\n%s\r\n", rumble);               // without the section the entry is not patched
 	if (rival) fprintf(f, "[Rival]\r\n%s\r\n", rival);                  // version 34: without the section [Rival] is off
+	if (tactics) fprintf(f, "[Tactics]\r\n%s\r\n", tactics);            // version 42: without the section both rules are off
 	fclose(f);
 }
 
@@ -1170,7 +1329,8 @@ static void TestRivalStub(const std::string& f10Values) {
 	};
 	const char* squad = "bEnable = 1\r\nbFlank = 1\r\nbLog = 1\r\nfLogInterval = 0.05";
 	const std::string f10on = f10Values + "\r\nbOn = 1\r\nbLog = 1";
-	const std::string rivalOn = "bOn = 1\r\nbLog = 1\r\nfDebugReturnSeconds = 2\r\nfAwayQuiet = 1\r\nfLostTime = 2";
+	// iEscorts1 1: the value of the versions before 47
+	const std::string rivalOn = "bOn = 1\r\nbLog = 1\r\nfDebugReturnSeconds = 2\r\nfAwayQuiet = 1\r\nfLostTime = 2\r\niEscorts1 = 1";
 	// the player outside at the origin, looking north (+y); a frame of the camera writes the look heading again
 	auto scene = [&]() {
 		At<char*>(g_player, kRefParentCell) = g_cellExt;
@@ -1208,7 +1368,7 @@ static void TestRivalStub(const std::string& f10Values) {
 			Count(g_rvCompiled[1], "set rA to GetFirstRef 200 1") == 1);
 		Check("rival, at the first load: the table is read and the part is ready",
 			Count(log, "rival (after a load): the table ") == 1 && Count(log, "NVCombat_Rivals.txt (") == 1 &&
-			Count(log, " is read: version 1, 1 bands, 2 bases, 2 names, 2 weapons, 8 texts, 2 lines of speech; 18 lines, 0 not "
+			Count(log, " is read: version 1, 2 bands, 3 bases, 3 names, 2 weapons, 8 texts, 2 lines of speech; 21 lines, 0 not "
 				"understood, 0 of plugins that are not loaded") == 1 &&
 			Count(log, "rival: ready: the console, script and serialization interfaces, both functions, the table, the form "
 				"map") == 1 && Count(log, "rival: OFF") == 0);
@@ -1326,8 +1486,8 @@ static void TestRivalStub(const std::string& f10Values) {
 	// ---- (5) save, a load, save again: the same record
 	save();
 	std::vector<unsigned char> first = g_rvRecords.size() == 1 ? g_rvRecords[0].data : std::vector<unsigned char>();
-	Check("save: one record NVRV, version 1, of its full size", g_rvRecords.size() == 1 &&
-		g_rvRecords[0].type == rival::kRecordType && g_rvRecords[0].version == 1 && first.size() == rival::kRecordBytes &&
+	Check("save: one record NVRV, version 2 (since version 47), of its full size", g_rvRecords.size() == 1 &&
+		g_rvRecords[0].type == rival::kRecordType && g_rvRecords[0].version == 2 && first.size() == rival::kRecordBytes &&
 		lines("rival save: 1 rivals, 0 leftovers (") == 1);
 	load();
 	Check("load: the record gives the rival back", lines("rival load: 1 rivals, 0 leftovers; 0 references did not resolve") == 1);
@@ -1493,8 +1653,8 @@ static void TestRivalStub(const std::string& f10Values) {
 	save();
 	std::vector<unsigned char> stays = g_rvRecords.size() == 1 ? g_rvRecords[0].data : std::vector<unsigned char>();
 	const size_t putAt = 4 + 1 + rival::kNameLen + 4 + rival::kBandLen + 1 + 1 + 1 + 4 + 4 + 8 + 8 + 4 + 12 + 1 + 4;
-	Check("(10c) save: one record of version 1 and its full size; slot 0's put is 3", g_rvRecords.size() == 1 &&
-		g_rvRecords[0].version == 1 && stays.size() == rival::kRecordBytes && stays[putAt] == 3);
+	Check("(10c) save: one record of version 2 and its full size; slot 0's put is 3", g_rvRecords.size() == 1 &&
+		g_rvRecords[0].version == 2 && stays.size() == rival::kRecordBytes && stays[putAt] == 3);
 	load();
 	Check("(10c) load: the load's line counts the staying original",
 		lines("rival load: 1 rivals, 0 leftovers; 0 references did not resolve; 1 originals stay in the world") == 1);
@@ -1638,9 +1798,9 @@ static void TestRivalStub(const std::string& f10Values) {
 			for (std::string& line : all) {
 				if (!line.empty() && line.back() == '\r') line.pop_back();
 				std::vector<std::string> c = Split(line, ',');
-				if (c.size() == 56 && c[8] == ref) found = c;
+				if (c.size() == 73 && c[8] == ref) found = c;
 			}
-			if (found.empty()) found.assign(56, "?");
+			if (found.empty()) found.assign(73, "?");
 			return found;
 		};
 		auto ini40 = [&](const std::string& f10Extra, const std::string& rivalExtra) {
@@ -2349,6 +2509,218 @@ static void TestRivalStub(const std::string& f10Values) {
 			"controller (") == targets);
 		tick();
 		tick();
+
+		// ---- (12) version 47 (docs/feature-plan.md, F7, "Version 47, to build: the wider rivals", step 2): [Rival] bOnSight.
+		// The Jackal's base is in faction A, the player (who has no base here) in faction P through a change made in the game.
+		// The answer comes with the next message 20, so an update before it has none.
+		{
+			static char facA[0x50], facP[0x50], dataA[8], dataP[8], entry[12], nodeEntry[8], nodeP[8], changeA[8], nodeChange[8];
+			static char playerFc[0x10], manFc[0x10];
+			static char sight[12][0x230];
+			char* manBase = g_f10Base[4];
+			At<char*>(dataA, kRankFaction) = facA;
+			At<char*>(manBase, kBaseFactions + kNodeData) = dataA;
+			At<char*>(dataP, kRankFaction) = facP;
+			At<char*>(nodeP, kNodeData) = dataP;
+			At<char*>(playerFc, kExtraFcList) = nodeP;
+			g_rvPlayerFc = playerFc;
+			At<char*>(entry, kEntryFaction) = facP;
+			At<char*>(changeA, kRankFaction) = facA;
+			At<signed char>(changeA, kRankRank) = -1;
+			At<char*>(nodeChange, kNodeData) = changeA;
+			At<char*>(manFc, kExtraFcList) = nodeChange;
+			// how faction A sees the player's: its entry for P (0: no entry), its flag "the player is an enemy"
+			auto relation = [&](int r, bool flag) {
+				At<int>(entry, kEntryRelation) = r;
+				At<char*>(nodeEntry, kNodeData) = entry;
+				At<char*>(facA, kFactionEntries + kNodeData) = r ? entry : nullptr;
+				At<UInt32>(facA, kFactionFlags) = flag ? kFactionPcEnemy : 0;
+			};
+			int used = 0;
+			auto next = [&](int aggression, int r, bool flag) { g_f10Aggr = aggression; relation(r, flag); fight(sight[used++]); };
+			const char* cand12 = "rival: candidate 0011AA02 (";
+			const char* asked = "rival on sight: 0011AA02 (";
+			members(g_group, g_squadMembers, { g_squadActor[0], g_squadActor[1], g_squadActor[2] });
+			At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+			put(man1, 800.f, 0.f, 0.f);
+			g_rvCountAnswer = 2;
+			g_rvRecords.clear();
+			ini(rivalOn + "\r\nbOnSight = 1");
+			Check("(12) NVCombat.log: version 47's settings line", lines("settings: rival (version 47): on sight 1 (only a man who "
+				"would attack the player on sight becomes a rival); escorts of a faction's band 4 5 5") >= 1 &&
+				lines("settings: rival (version 47): on sight 0 (not asked; ") >= 1 && lines("rival on sight: ") == 0);
+			load();
+			scene();
+
+			// (12a) aggression 2 against a neutral, as a Fiend: no answer, no candidate; the answer yes; then a candidate
+			int c12 = lines(cand12);
+			next(2, 0, false);
+			update();
+			update();
+			Check("(12a) no answer yet: he gives way and is no candidate", lines(cand12) == c12 && lines(asked) == 0 &&
+				RatioAt(0, sight[0]));
+			Message(20);
+			Check("(12a) the answer, on the main thread: yes, with the man, his kind, his band and both answers",
+				lines("rival on sight: 0011AA02 (jackal, band jackal) at frame ") == 1 && lines(": yes (aggression 2, relation "
+					"neutral); with the player's crimes, as GetFactionRelation: neutral") == 1);
+			update();
+			Check("(12a) yes: his next verdict notes him", lines(cand12) == c12 + 1);
+			update();
+			Message(20);
+			update();
+			Message(20);
+			Check("(12a) once per man and fight: one line, one candidate", lines(asked) == 1 && lines(cand12) == c12 + 1);
+
+			// (12b) a friendly faction's man the player hit: the faction's flag is set, its entries say nothing
+			next(1, 0, true);
+			update();
+			Message(20);
+			update();
+			update();
+			Check("(12b) a new fight asks again: no (aggression 1, neutral), though the player's crime makes him an enemy; no "
+				"candidate", lines(asked) == 2 && lines(cand12) == c12 + 1 && lines(": no (aggression 1, relation neutral); with "
+				"the player's crimes, as GetFactionRelation: enemy") == 1);
+			// (12c) a faction that reputation made hostile: its entry says enemy
+			next(1, rival::kEnemy, false);
+			update();
+			Message(20);
+			update();
+			Check("(12c) aggression 1 against an enemy: yes, a candidate", lines(asked) == 3 && lines(cand12) == c12 + 2 &&
+				lines(": yes (aggression 1, relation enemy); with the player's crimes, as GetFactionRelation: enemy") == 1);
+			// (12d) the same faction, but a change made in the game took him out of it
+			g_rvManFc = manFc;
+			next(1, rival::kEnemy, false);
+			update();
+			Message(20);
+			update();
+			Check("(12d) taken out of that faction in the game: no", lines(asked) == 4 && lines(cand12) == c12 + 2 &&
+				lines(": no (aggression 1, relation neutral); with the player's crimes, as GetFactionRelation: neutral") == 1);
+			g_rvManFc = nullptr;
+			// (12e) iDebugMake 1 takes no man whose answer is no
+			const int nobody = lines("rival debug: iDebugMake 1: no man F10 judged in the last 5 s stands within 4000 units");
+			next(1, 0, false);
+			ini(rivalOn + "\r\nbOnSight = 1\r\niDebugMake = 1");
+			update();
+			tick();
+			Check("(12e) iDebugMake 1: nobody", lines("rival debug: iDebugMake 1: no man F10 judged in the last 5 s stands within "
+				"4000 units") == nobody + 1);
+
+			// (12f) the escape: a group of four that lost two (the Jackal is weaker than the robot). Without an answer its decision stays open; no spends it; yes
+			// starts him
+			ini40("\r\nfEscapeChance = 1", "\r\nbOnSight = 1");
+			load();
+			scene();
+			tick();                                           // the count of free slots
+			int dec = lines(decision);
+			const int began = lines("f10 escape: 0011AA02 (jackal; the weakest man of his group; ");
+			life(x0, 0); life(x1, 0);
+			members(groupB, g_escMembers[1], { man1, man2, x0, x1 });
+			next(1, 0, false);
+			updateOf(groupB);
+			life(x0, 2); life(x1, 2);
+			updateOf(groupB);
+			updateOf(groupB);
+			Check("(12f) no answer yet: no decision of his group", lines(decision) == dec);
+			Message(20);
+			updateOf(groupB);
+			updateOf(groupB);
+			Check("(12f) no: the decision is made, he does not leave", lines(decision) == dec + 1 &&
+				lines("f10 escape: 0011AA02 (jackal; the weakest man of his group; ") == began);
+			load();
+			scene();
+			tick();
+			life(x0, 0); life(x1, 0);
+			members(groupC, g_escMembers[2], { man1, man2, x0, x1 });
+			next(2, 0, false);
+			updateOf(groupC);
+			Message(20);
+			life(x0, 2); life(x1, 2);
+			updateOf(groupC);
+			updateOf(groupC);
+			Check("(12f) yes: his escape starts", lines(decision) == dec + 2 &&
+				lines("f10 escape: 0011AA02 (jackal; the weakest man of his group; ") == began + 1);
+
+			// (12g) a band beyond the six: the leveled list picked the Ranger's base. With bOnSight 0 he is no candidate
+			// (his confidence 3: only the Jackal's line in the test's table reads 4 as 3)
+			At<char*>(g_f10Extra, kExtraLcPicked) = g_f10Base[0];
+			g_f10Conf[1] = g_f10FormConf[4] = 3;
+			ini(rivalOn);
+			load();
+			scene();
+			c12 = lines(cand12);
+			const int asked12 = lines("rival on sight: ");
+			next(2, 0, false);
+			update();
+			Message(20);
+			update();
+			Check("(12g) bOnSight 0: a man of the ncr band gives way and is no candidate, nobody is asked", lines(cand12) == c12 &&
+				RatioAt(0, sight[used - 1]) &&
+				lines("rival on sight: ") == asked12);
+			ini(rivalOn + "\r\nbOnSight = 1");
+			next(1, rival::kEnemy, false);
+			update();
+			Message(20);
+			update();
+			Check("(12g) bOnSight 1 and yes: a candidate of the band ncr", lines(cand12) == c12 + 1 &&
+				lines("rival: candidate 0011AA02 (base 00174084, band ncr, male, guns; ") == 1);
+
+			// (12h) he gets away and returns: a faction's party, four escorts, each on his own trail point; the record
+			ini(rivalOn + "\r\nbOnSight = 1\r\niDebugMake = 2");
+			update();
+			tick();
+			Check("(12h) he gets away: Cole, the message with the band's word", lines(" got away (debug): slot 0, Cole (band ncr, "
+				"male, guns)") == 1 && !strcmp(g_hudText, "A soldier got away from you."));
+			g_rvCountAnswer = 0;
+			const int first12 = g_rvSpawned, bad12 = lines("rival FAILED");
+			walk();
+			for (int i = 0; i < 6 && lines("rival: Cole returns (") < 1; i++) tick();
+			bool places = g_rvSpawned == first12 + 5;
+			for (int i = 0; i < 5 && places; i++) places = at(g_rvActor[first12 + i], 0.f, -3600.f - 450.f * float(i), 0.f);
+			tick();
+			Check("(12h) the return of a faction's man, rank 1: four escorts of four, each at the next older point", places &&
+				lines("; escorts 4 of 4: ") == 1 && lines("rival FAILED") == bad12);
+			save();
+			const std::vector<unsigned char> six = g_rvRecords.size() == 1 ? g_rvRecords[0].data : std::vector<unsigned char>();
+			Check("(12h) save: the slot holds the party of five", six.size() == rival::kRecordBytes && six[4 + 1 + rival::kNameLen +
+				4 + rival::kBandLen + 1 + 1 + 1 + 4 + 4 + 8 + 8 + 4 + 12 + 1 + 4 + 1] == 5);
+			load();
+			save();
+			Check("(12h) loaded and saved again: the same bytes", g_rvRecords.size() == 1 && g_rvRecords[0].data == six);
+			g_rvCountAnswer = 2;
+			g_rvRecords.clear();
+
+			// (12i) the read faults: one OFF line; the ncr band has no rivals any more, the Jackals go on as in version 41
+			ini(rivalOn + "\r\nbOnSight = 1");
+			load();
+			scene();
+			c12 = lines(cand12);
+			next(2, 0, false);
+			At<char*>(manBase, kBaseFactions + kNodeNext) = reinterpret_cast<char*>(0x10);
+			update();
+			Message(20);
+			update();
+			Message(20);
+			update();
+			Check("(12i) the read faults: one \"rival: OFF\" line, no candidate of the ncr band", lines(cand12) == c12 &&
+				lines("rival: OFF for the bands beyond the six gangs' (the on-sight read faulted, 0xC0000005)") == 1);
+			At<char*>(g_f10Extra, kExtraLcPicked) = g_f10Base[1];
+			g_f10Conf[1] = g_f10FormConf[4] = 4;
+			next(0, 0, false);
+			update();
+			Message(20);
+			update();
+			Check("(12i) the Jackal is a candidate without the test, as in version 41; no second OFF line", lines(cand12) == c12 + 1 &&
+				lines("rival: OFF for the bands ") == 1);
+			At<char*>(manBase, kBaseFactions + kNodeNext) = nullptr;
+			At<char*>(manBase, kBaseFactions + kNodeData) = nullptr;
+			g_rvPlayerFc = nullptr;
+			g_f10Aggr = 0;
+			ini(rivalOn);
+			load();
+			Check("version 47 wrote no squad fault", lines("SQUAD FAULT ") == 0 && lines("rival save: FAULT") == 0 &&
+				lines("rival load: FAULT") == 0);
+			g_rvCountAnswer = 0;
+		}
 		g_rvParentOf = nullptr;
 		members(g_group, g_squadMembers, { g_squadActor[0], g_squadActor[1], g_squadActor[2] });
 		At<char*>(g_squadCtl[1], kControllerState) = st1;
@@ -2358,6 +2730,178 @@ static void TestRivalStub(const std::string& f10Values) {
 		if (st2) At<float>(st2, kStateStrength) = strength2;
 		At<char*>(man1, kActorProcess) = proc1;
 		Check("version 40 wrote no squad fault", lines("SQUAD FAULT ") == 0);
+	}
+
+	// ---- (13) version 49 (docs/feature-plan.md, F13, "Version 49, to build", steps 3 and 4): the Jackal's reference has an
+	// enable parent again. The count keeps every return away (2 actors within fClearRadius) until (13g).
+	{
+		const std::string listOn = rivalOn + "\r\nbParentedAway = 1", worldOn = listOn + "\r\nbParentWorld = 1";
+		const size_t putByte = 4 + 1 + rival::kNameLen + 4 + rival::kBandLen + 1 + 1 + 1 + 4 + 4 + 8 + 8 + 4 + 12 + 1 + 4;
+		auto putState = [&]() {
+			save();
+			return g_rvRecords.size() == 1 ? int(g_rvRecords[0].data[putByte]) : -1;
+		};
+		auto isOff = [&]() { return (At<UInt32>(man1, kFormFlags) & kFormFlagDisabled) != 0; };
+		// a new record: no rival, he fights the player 800 units away, then he is 2500 units behind the player's back
+		auto away = [&]() {
+			g_rvRecords.clear();
+			load();
+			At<UInt32>(man1, kFormFlags) = flags1;
+			At<UInt32>(man1, kActorLifeState) = life1;
+			put(man1, 800.f, 0.f, 0.f);
+			update();
+			put(man1, 2500.f, 0.f, 0.f);
+			tick();
+		};
+		g_rvParentOf = man1;
+		g_rvSpawned = 0;
+		g_rvSpawnFail = false;
+		g_rvCountAnswer = 2;
+		g_f10Strength = 600.f;
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		const int disables = sent("0011AA02: Disable"), failed = lines("rival FAILED"), calls = g_rvListCalls;
+		const char* byList = "rival: Cur's original 0011AA02 has the enable parent 16020914; it is put away by the engine's list";
+		const char* isAway = "rival: Cur's original 0011AA02 is put away by the engine's list (2500 units from the player; the bit "
+			"read 1 tick(s) after the call; at ";
+		const char* again = "rival: Cur's original 0011AA02 is put away again by the engine's list (2500 units from the player; the "
+			"bit read 1 tick(s) after the call)";
+		ini(listOn);
+		Check("(13) the settings line: the keys and the engine's list as read", lines("settings: rival (version 49): bParentedAway 1 "
+			"(the engine's disable list, 0x005AA500, is as read; the original of a man with an enable parent is put away and held "
+			"away), bParentWorld 0 (") == 1);
+		g_rvProbe = true;
+		away();
+		g_rvProbe = false;
+		Check("(13a) bParentedAway 1: he gets away and goes on the engine's list in the same second, without a fade; no Disable; "
+			"the squad lock is free at the call", lines(byList) == 1 && g_rvListCalls == calls + 1 && g_rvListRef == man1 &&
+			g_rvListFade == 0 && sent("0011AA02: Disable") == disables && !isOff() && g_rvLockWaits == 0);
+		tick();
+		Check("(13a) a tick later his bit is read: put away and held", isOff() && lines(isAway) == 1 && lines("rival FAILED") == failed);
+
+		// (13b) the record, a load that leaves him switched off, a load that switches him on, in view and out of view
+		Check("(13b) the record holds put 4", putState() == 4);
+		load();
+		tick();
+		Check("(13b) after the load: counted as held away; still switched off, one line; no call", lines("1 originals stay in the "
+			"world or are held away") == 1 && lines("rival: Cur's original 0011AA02 is still switched off after the load") == 1 &&
+			g_rvListCalls == calls + 1);
+		tick();
+		Check("(13b) the line comes once", lines("is still switched off after the load") == 1);
+		save();
+		At<UInt32>(man1, kFormFlags) = flags1;
+		put(man1, 0.f, 800.f, 0.f);
+		load();
+		tick();
+		tick();
+		Check("(13b) a load that switched him on, in view and near: one line, he is not put away", lines("rival: Cur's original "
+			"0011AA02 is switched on again (found so after the load), 800 units from the player") == 1 &&
+			g_rvListCalls == calls + 1 && !isOff());
+		const int cand13 = lines("rival: candidate 0011AA02 (");
+		update();
+		Check("(13b) until then he keeps away, as an original that stays: no candidate", lines("rival: candidate 0011AA02 (") == cand13 &&
+			RatioAt(0, At<char*>(g_squadCtl[1], kControllerState)));
+		put(man1, 2500.f, 0.f, 0.f);
+		tick();
+		tick();
+		Check("(13b) out of view he is put away again", g_rvListCalls == calls + 2 && isOff() && lines(again) == 1 && putState() == 4);
+
+		// (13c) switched on again and again: the sixth put-away within 600 s is not made (one was before the load that
+		// starts the count anew: this game's first is (13b)'s)
+		for (int k = 0; k < 4; k++) {
+			At<UInt32>(man1, kFormFlags) = flags1;
+			tick();
+			tick();
+		}
+		const bool five = g_rvListCalls == calls + 6 && isOff() && lines(again) == 5 && lines("is switched on again (his parent or "
+			"another part of the game), 2500 units") == 4;
+		At<UInt32>(man1, kFormFlags) = flags1;
+		tick();
+		tick();
+		Check("(13c) five put-aways within 600 s, then the hold is given up: one line, put 3, he stays", five &&
+			g_rvListCalls == calls + 6 && !isOff() && putState() == 3 && lines("rival: Cur's original 0011AA02 was put away 5 times "
+				"within 600 s and is switched on again; it stays in the world from now on") == 1);
+
+		// (13d) a held man found switched on and dead: the record ends with the message
+		away();
+		tick();
+		Check("(13d) a new record: put away by the list again", isOff() && lines(isAway) == 2);
+		At<UInt32>(man1, kFormFlags) = flags1;
+		At<UInt32>(man1, kActorLifeState) = 1;
+		hud = g_hudCalls;
+		tick();
+		Check("(13d) found dead, the record ends with the message", lines("rival: Cur's original 0011AA02, which stayed in the world, "
+			"was found dead before his return (life state 1); the record ends") == 2 && g_hudCalls == hud + 1 && putState() == -1);
+
+		// (13e) the bit is not set: today's FAILED line, and he stays
+		g_rvListRefuse = true;
+		away();
+		for (int k = 0; k < 4; k++) tick();
+		g_rvListRefuse = false;
+		Check("(13e) the bit not set 3 ticks after the call: FAILED, put 3", lines("rival FAILED: Cur's original 0011AA02 could not be "
+			"put away (its disabled bit is not set 3 ticks after the engine's list)") == 1 && lines("rival FAILED") == failed + 1 &&
+			putState() == 3);
+
+		// (13f) bParentWorld: the player in the parent of the worldspace he got away in
+		auto walkUp = [&]() {
+			At<char*>(g_player, kRefParentCell) = g_cellUp;
+			walk();
+		};
+		ini(listOn);
+		away();
+		tick();
+		g_rvCountAnswer = 0;
+		const int returns = lines("rival: Cur returns ("), waitsWorld = lines(") and waits for the worldspace");
+		walkUp();
+		tick();
+		tick();
+		Check("(13f) bParentWorld 0: he waits for the worldspace", lines("rival: Cur returns (") == returns &&
+			lines(") and waits for the worldspace") == waitsWorld + 1);
+		ini(worldOn);
+		walkUp();
+		tick();
+		tick();
+		Check("(13f) bParentWorld 1: the parents are read, and he returns in the parent", lines("rival: Cur's worldspace 00F0000A has "
+			"the parents, the nearest first: 00F0000B") == 1 && lines("rival: Cur returns (") == returns + 1 &&
+			lines("rival: Cur got away in the worldspace 00F0000A and returns in its parent 00F0000B") == 1);
+		const int off13 = lines("rival: Cur's party is called off");
+		for (int k = 0; k < 4; k++) tick();
+		Check("(13f) his party is not called off there (fLostTime 2)", lines("rival: Cur's party is called off") == off13);
+		const int calls13 = g_rvListCalls;
+		At<UInt32>(man1, kFormFlags) = flags1;
+		tick();
+		tick();
+		Check("(13f) while his party is out the original is still held away", g_rvListCalls == calls13 + 1 && isOff());
+
+		// (13g) other bytes at the function: not called; he stays, as in version 48
+		g_rvCountAnswer = 2;
+		At<UInt8>(kDisableListAdd) = 0xE9;
+		ini(listOn);
+		const int calls14 = g_rvListCalls;
+		away();
+		tick();
+		Check("(13g) the function not as read: not called, he stays", lines("is NOT as read; it does nothing)") >= 1 &&
+			g_rvListCalls == calls14 && !isOff() && putState() == 3);
+		At<UInt8>(kDisableListAdd) = kDisableListAddBytes[0];
+
+		// (13h) bParented 0 with bParentedAway 1: a note
+		ini(listOn + "\r\nbParented = 0");
+		Check("(13h) bParented 0: the note", lines("note: [Rival] bParentedAway is set, but bParented is not; it does nothing") >= 1);
+
+		// (13i) the call faults three times: OFF for the session, he stays
+		ini(listOn);
+		g_rvListFault = true;
+		away();
+		for (int k = 0; k < 4; k++) tick();
+		g_rvListFault = false;
+		Check("(13i) three faults: the key is off for the session, and he stays", lines("RIVAL LIST FAULT ") == 3 &&
+			lines("[Rival] bParentedAway is OFF after three faults") == 1 && !isOff() && putState() == 3 &&
+			lines("0011AA02 has an enable parent and bParentedAway does not work now; it stays in the world") == 1);
+		Check("version 49 wrote no squad fault; no Disable for him", lines("SQUAD FAULT ") == 0 && lines("rival save: FAULT") == 0 &&
+			lines("rival load: FAULT") == 0 && sent("0011AA02: Disable") == disables);
+		At<UInt32>(man1, kActorLifeState) = life1;
+		At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+		g_rvParentOf = nullptr;
+		g_rvCountAnswer = 0;
 	}
 
 	// ---- the scene back
@@ -2371,6 +2915,1421 @@ static void TestRivalStub(const std::string& f10Values) {
 	At<UInt32>(g_ctrl, kCtrlState) = ctrlState;
 	At<UInt8>(g_player, kPcControls) = controls;
 	At<UInt8>(g_process, kProcSitSleep) = sit;
+}
+
+// ---- version 42: [Tactics] (docs/feature-plan.md, F13, "Version 42, to build", steps 5 to 8), in the F10 scene: member 0
+// (the Ranger) with a knife, 3000 units north of the player, who has a rifle out and looks at him. fMeleeLookAway 0.3 s.
+static void TestTacticsStub(const std::string& f10Values) {
+	const std::string squadPath = g_dir + "NVCombat_squad.csv", logPath = g_dir + "NVCombat.log";
+	const char* none = nullptr;
+	char* man = g_squadActor[0];
+	char* man1 = g_squadActor[1];
+	char* ctl = g_squadCtl[0];
+	auto lines = [&](const char* what) { return Count(ReadAll(logPath), what); };
+	auto put = [](char* ref, float x, float y, float z) {
+		float* p = &At<float>(ref, kRefPos);
+		p[0] = x; p[1] = y; p[2] = z;
+	};
+	auto row = [&](const char* ref) {
+		std::vector<std::string> found, all = Split(ReadAll(squadPath), '\n');
+		for (std::string& line : all) {
+			if (!line.empty() && line.back() == '\r') line.pop_back();
+			std::vector<std::string> c = Split(line, ',');
+			if (c.size() == 73 && c[8] == ref) found = c;
+		}
+		if (found.empty()) found.assign(73, "?");
+		return found;
+	};
+	float look = 0.f;                                          // a camera frame writes the look heading again
+	auto update = [&]() {
+		Sleep(130);
+		At<float>(kLookHeading) = look;
+		g_siteGroupUpdate(g_group, nullptr);
+	};
+	const char* squad = "bEnable = 1\r\nbFlank = 1\r\nbLog = 1\r\nfLogInterval = 0.05";
+	const std::string f10on = f10Values + "\r\nbOn = 1\r\nbLog = 1";
+	auto ini = [&](const std::string& f10, const char* tactics) {
+		WriteIni(off, aimOff, "bLog = 1", none, none, none, none, none, none, squad, none, f10.c_str(), none, none, tactics);
+		Frames(45);
+	};
+	const char* hold = "bMeleeHold = 1\r\nfMeleeLookAway = 0.3\r\nbLog = 1";
+	const char* both = "bMeleeHold = 1\r\nfMeleeLookAway = 0.3\r\nbRange = 1\r\nbLog = 1";
+
+	// what the scene changes, given back at the end
+	struct Kept { char* at; char bytes[4]; };
+	std::vector<Kept> kept;
+	auto set = [&](char* base, UInt32 offset, const void* value, size_t size) {
+		Kept k;
+		k.at = base + offset;
+		memcpy(k.bytes, k.at, 4);
+		kept.push_back(k);
+		memcpy(k.at, value, size);
+	};
+	auto setPtr = [&](char* base, UInt32 offset, const void* value) { set(base, offset, &value, 4); };
+	auto setByte = [&](char* base, UInt32 offset, UInt8 value) { set(base, offset, &value, 1); };
+	char manPos[12], man1Pos[12], playerPos[12];
+	memcpy(manPos, &At<float>(man, kRefPos), 12);
+	memcpy(man1Pos, &At<float>(man1, kRefPos), 12);
+	memcpy(playerPos, &At<float>(g_player, kRefPos), 12);
+	const float lookWas = At<float>(kLookHeading);
+	char* knives[3] = { g_tacKnife, g_tacPistol, g_tacRifle };
+	const UInt32 forms[3] = { 0x00004334, 0x0000434F, 0x00121148 };
+	const UInt8 types[3] = { 1, 3, 5 };
+	const float maxima[3] = { 128.f, 768.f, 3548.f };
+	for (int i = 0; i < 3; i++) {
+		At<UInt8>(knives[i], kFormType) = kFormTypeWeapon;
+		At<UInt32>(knives[i], kFormRefId) = forms[i];
+		At<UInt8>(knives[i], kWeapType) = types[i];
+		At<float>(knives[i], kWeapMaxRange) = maxima[i];
+	}
+	for (int i = 0; i < 2; i++) {
+		At<char*>(g_tacInfo[i], 8) = g_tacKnife;
+		At<char*>(g_tacProc[i], kProcWeaponInfo) = g_tacInfo[i];
+		At<short>(g_tacProc[i], kProcAnimAction) = i == 0 ? 3 : -1;
+		memcpy(g_tacState[i], At<char*>(ctl, kControllerState), sizeof(g_tacState[i]));
+		At<float>(g_tacState[i], kStateHitStamp) = -FLT_MAX;
+		At<UInt8>(g_tacState[i], kStateOut) = 0;
+	}
+	setPtr(man, 0, reinterpret_cast<void*>(kVtblCharacter));
+	setPtr(man, kActorProcess, g_tacProc[0]);
+	setPtr(man, kRefParentCell, g_cellExt);
+	setByte(man, kActorTeammate, 0);
+	setPtr(man1, 0, reinterpret_cast<void*>(kVtblCharacter));
+	setPtr(man1, kRefParentCell, g_cellExt);
+	setPtr(man1, kActorProcess, nullptr);
+	setPtr(g_player, kFormRefId, reinterpret_cast<void*>(kPlayerRefId));
+	setPtr(g_player, kRefParentCell, g_cellExt);
+	setPtr(g_process, kProcWeaponInfo, g_f10Info);              // a rifle of type 5
+	setByte(g_process, kProcWeaponOut, 1);
+	setPtr(ctl, kControllerTarget, g_player);
+	setPtr(ctl, kControllerState, g_tacState[0]);
+	setPtr(ctl, kControllerPlan, nullptr);
+	setPtr(g_f10Enemy, kRefParentCell, g_cellExt);
+	setByte(g_f10EnemyProc, kProcWeaponOut, 1);
+	put(g_player, 0.f, 0.f, 0.f);
+	put(man, 0.f, 3000.f, 0.f);
+	put(man1, 9000.f, 0.f, 0.f);
+	int fight = 0;
+	auto newFight = [&]() {
+		fight = 1 - fight;
+		At<float>(g_tacState[fight], kStateHitStamp) = -FLT_MAX;
+		At<char*>(ctl, kControllerState) = g_tacState[fight];
+	};
+	auto mh = [&]() { std::vector<std::string> r = row("FF000A01"); return r[61] + " " + r[62]; };
+	const std::string kHeldPointed = "1 8";
+	// version 46: the log's last line with this text, from the text on
+	auto lastLine = [&](const char* what) {
+		const std::string log = ReadAll(logPath);
+		const size_t at = log.rfind(what);
+		return at == std::string::npos ? std::string() : log.substr(at, log.find('\n', at) - at);
+	};
+	auto numberAfter = [](const std::string& line, const char* what) {
+		const size_t at = line.rfind(what);
+		return at == std::string::npos ? -999.0 : atof(line.c_str() + at + strlen(what));
+	};
+
+	// ---- both keys at 0
+	ini(f10on, nullptr);
+	update();
+	std::vector<std::string> r = row("FF000A01");
+	Check("[Tactics] off: the four calls stay the game's; the settings line says so", SiteTarget(kMeleeCostSite[0]) ==
+		kActionBaseCost && SiteTarget(kMeleeCostSite[1]) == kActionBaseCost && SiteTarget(kRangeSite[0]) == kWeaponRange &&
+		SiteTarget(kRangeSite[1]) == kWeaponRange &&
+		lines("settings: tactics (version 50): bMeleeHold 0 (fMeleeRush 1200 units, a hold from 1800; fMeleeView 50 degrees, "
+			"fMeleeLookAway 2.0 s, fMeleeHoldTime 40 s times 0.5 + J, fMeleeJoin 3000, fMeleeFireCover 2000, fMeleeCoverMax "
+			"1500), bRange 0 (fRangeClose 2.00, fRangeFire 4.00 times the weapon's range), bLog 0; the calls: the melee attack's "
+			"cost not patched (its key is 0), the hand to hand attack's cost not patched (its key is 0), the range at firing not "
+			"patched (its key is 0), the range at closing in not patched (its key is 0)") >= 1 && lines("tactics melee: ") == 0);
+	Check("squad log 42: with both keys at 0 the target, the distance, the weapon and the action are written; mh, mhw, rcap 0; version 43's two -1; "
+		"version 45's 0, 0 and -1; version 44's -1, 0, -1 and -1, and its settings line: the engine's functions are not looked at",
+		r[56] == "00000014" && r[57] == "3000.0" && r[58] == "1" && r[59] == "128" && r[60] == "3" && r[61] == "0" &&
+		r[62] == "0" && r[63] == "0" && r[64] == "-1.00" && r[65] == "-1.00" &&
+		r[66] == "-1" && r[67] == "0" && r[68] == "-1.0" && r[69] == "-1" &&
+		r[70] == "0" && r[71] == "0" && r[72] == "-1.0" &&
+		lines("settings: tactics, the ground (version 44): bGround 0 (fGroundMax 1500, iGroundSources 7, iGroundRays 24, fGroundHead "
+			"75), bPatterns 0 (fHopRest 4.0 s, fHopMax 900, fHopGain 250, fSideGain 15 degrees, fWaitNear 2500, iDebugPattern -1); "
+			"the engine's functions: the view test not looked at (bGround is 0), ") >= 1);
+
+	// ---- the hold, and the blow's two calls
+	ini(f10on, hold);
+	Check("bMeleeHold: the two melee cost calls are patched at the read of the settings, the range's are not",
+		SiteTarget(kMeleeCostSite[0]) != kActionBaseCost && SiteTarget(kMeleeCostSite[1]) != kActionBaseCost &&
+		SiteTarget(kRangeSite[0]) == kWeaponRange && lines("the melee attack's cost installed, the hand to hand attack's cost "
+			"installed, the range at firing not patched (its key is 0)") == 1);
+	newFight();
+	const bool noRecord = MeleeCostAt(0, ctl) == 1.5f;          // no verdict in this fight yet
+	update();
+	Check("hold: a knife man 3000 units from the player's rifle that points at him is held; one line; the row's mh 1, mhw 8",
+		mh() == kHeldPointed && lines("tactics melee: FF000A01 (ncr_ranger) at frame ") == 1 &&
+		lines(": none -> held: the gun points at him; his target 00000014, 3000 units; held 0.0 s of 60.0") == 1);
+	const int baseCalls = g_baseCostCalls;
+	const bool refused = MeleeCostAt(0, ctl) == FLT_MAX && MeleeCostAt(1, ctl) == FLT_MAX;
+	put(man, 0.f, 1200.f, 0.f);
+	const bool nearBlow = MeleeCostAt(0, ctl) == 1.5f && MeleeCostAt(1, ctl) == 1.5f;
+	put(man, 0.f, 3000.f, 0.f);
+	At<char*>(ctl, kControllerState) = g_tacState[1 - fight];
+	const bool otherFight = MeleeCostAt(0, ctl) == 1.5f;
+	At<char*>(ctl, kControllerState) = g_tacState[fight];
+	Check("the blow: FLT_MAX at both calls for a held man beyond fMeleeRush; the engine's cost before his first verdict, at "
+		"1200 units, in another fight, and for a man of mode none; the engine's cost ran each time", noRecord && refused &&
+		nearBlow && otherFight && MeleeCostAt(0, g_squadCtl[2]) == 1.5f && g_baseCostCalls == baseCalls + 6);
+	{
+		static char bad[0x100];
+		At<UInt32>(bad, kControllerActor) = 0x10;               // no memory there
+		At<char*>(bad, kControllerState) = g_tacState[fight];
+		At<char*>(bad, kControllerTarget) = g_player;
+		const int faults = lines("SQUAD FAULT ");
+		Check("the blow: a fault gives the engine's value and is written down", MeleeCostAt(0, bad) == 1.5f &&
+			lines("SQUAD FAULT ") == faults + 1 && lines(" in the melee hold's cost: exception 0xC0000005") == 1);
+	}
+
+	// ---- where a held man hides (type 10 at FindCombatLocation's call)
+	char place[kPlaceSize];
+	auto hide = [&](int branch) {
+		g_fleeBranchStub = branch;
+		NewPlace(place);
+		return FleeAt(kSiteFleePlaceFind, g_tacState[fight], g_path26, place, 10);
+	};
+	auto stands = [&]() {
+		const float* at = &At<float>(man, kRefPos);
+		return At<float>(place, 0) == at[0] && At<float>(place, 4) == at[1] && !At<char*>(place, kPlaceRef) &&
+			!(At<UInt32>(place, kPlaceFlags) & kPlaceFlagEmpty);
+	};
+	put(man, 1500.f, 2000.f, 0.f);                              // the stub's cover at (1700, 300) is 1712 units away
+	look = atan2f(1500.f, 2000.f);
+	setPtr(man, kActorStartSpace, g_world26);                   // a home that passes the home check
+	const float homeX = 1500.f, homeY = 4000.f;
+	set(man, kActorStartPos, &homeX, 4);
+	set(man, kActorStartPos + 4, &homeY, 4);
+	update();
+	const bool stillHeld = mh() == kHeldPointed;
+	bool farCover = hide(3) && stands();
+	bool nothing = hide(0) && stands();
+	bool ally = hide(1) && stands();
+	bool door = hide(2) && stands();
+	put(man, 1500.f, 1500.f, 0.f);                              // 1217 units away
+	bool cover = hide(3) && At<float>(place, 0) == 1700.f && At<float>(place, 4) == 300.f;
+	Check("the hide place: the engine's cover 1217 units away is taken; cover 1712 away, nothing, an ally and a destination "
+		"give where he stands, home or not", stillHeld && farCover && nothing && ally && door && cover);
+	Check("NVCombat.log: the hide place's lines", lines("tactics hide place: FF000A01 at frame ") >= 2 &&
+		lines("he gets where he stands (the cover is 1712 units from him, fMeleeCoverMax 1500)") == 1 &&
+		lines("he gets the engine's cover, 1217 units from him") == 1);
+	g_fleeBranchStub = 1;
+	NewPlace(place);
+	FleeAt(kSiteFleePlaceFind, g_tacState[fight], g_path26, place, 12);
+	const bool type12 = At<char*>(place, kPlaceRef) == g_ally26;
+	put(man, 0.f, 3000.f, 0.f);
+	look = 3.14159265f;                                        // the player looks south: after 0.3 s he is free
+	update();
+	const std::string waits = mh();
+	Sleep(200);
+	update();
+	Check("the gun turns away: he waits, and is free after fMeleeLookAway", waits == "1 9" && mh() == "2 10" &&
+		lines(": held -> free: the gun does not point at him, he moves on; ") == 1 && MeleeCostAt(0, ctl) == 1.5f);
+	NewPlace(place);
+	FleeAt(kSiteFleePlaceFind, g_tacState[fight], g_path26, place, 10);
+	Check("the hide place: type 12 for a held man and type 10 for a free man keep the engine's ally", type12 &&
+		At<char*>(place, kPlaceRef) == g_ally26);
+	look = 0.f;
+
+	// ---- who is not of the rule
+	auto notHeld = [&](const char* what) {
+		newFight();
+		update();
+		const bool ok = mh() == "0 0" && MeleeCostAt(0, ctl) == 1.5f;
+		Check(what, ok);
+	};
+	At<UInt8>(g_process, kProcWeaponOut) = 0;
+	notHeld("not held: the target's gun is holstered");
+	At<UInt8>(g_process, kProcWeaponOut) = 1;
+	At<char*>(g_process, kProcWeaponInfo) = g_tacInfo[1];
+	notHeld("not held: the target has a knife");
+	At<char*>(g_process, kProcWeaponInfo) = g_f10Info;
+	At<char*>(g_tacInfo[0], 8) = g_tacPistol;
+	notHeld("not held: he has a gun himself");
+	At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+	At<UInt32>(man, 0) = kVtblCreature;
+	const UInt32 creatureWas = At<UInt32>(kVtblCreature + kVirtCombatController);
+	At<UInt32>(kVtblCreature + kVirtCombatController) = At<UInt32>(kVtblCharacter + kVirtCombatController);
+	notHeld("not held: a creature");
+	At<UInt32>(kVtblCreature + kVirtCombatController) = creatureWas;
+	At<UInt32>(man, 0) = kVtblCharacter;
+	At<UInt32>(g_tacProc[0], kProcLevel) = 1;
+	notHeld("not held: not in high process");
+	At<UInt32>(g_tacProc[0], kProcLevel) = 0;
+	At<UInt8>(man, kActorTeammate) = 1;
+	notHeld("not held: the player's teammate");
+	At<UInt8>(man, kActorTeammate) = 0;
+	char* baseWas = At<char*>(man, kRefBaseForm);
+	At<char*>(man, kRefBaseForm) = g_f10Base[2];
+	notHeld("not held: a base of a kind with mode none (the table's type 6)");
+	At<char*>(man, kRefBaseForm) = baseWas;
+	At<char*>(g_player, kRefParentCell) = g_cellIn;
+	notHeld("not held: the target in another space");
+	At<char*>(g_player, kRefParentCell) = g_cellExt;
+
+	// ---- an NPC target (member 1 with a rifle, 3000 units from him): his own controller's target decides
+	At<char*>(g_tacInfo[1], 8) = g_tacRifle;
+	At<char*>(man1, kActorProcess) = g_tacProc[1];
+	At<UInt8>(g_tacProc[1], kProcWeaponOut) = 1;
+	char* target1 = At<char*>(g_squadCtl[1], kControllerTarget);
+	put(man1, 3000.f, 3000.f, 0.f);
+	At<char*>(ctl, kControllerTarget) = man1;
+	At<char*>(g_squadCtl[1], kControllerTarget) = man;
+	newFight(); update();
+	const std::string aims = mh();
+	At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+	newFight(); update();
+	Check("an NPC target: one who targets him holds him, one who targets another man does not", aims == kHeldPointed &&
+		mh() == "2 10");
+	At<char*>(ctl, kControllerTarget) = g_player;
+
+	// ---- the fire cover: member 1 with his rifle, 1500 units from the player
+	put(man1, 1500.f, 0.f, 0.f);
+	newFight(); update();
+	const std::string covered = mh();
+	put(man1, 9000.f, 0.f, 0.f);
+	newFight(); update();
+	Check("fire cover: a gun man of his group within fMeleeFireCover of the target frees him; beyond it he is held",
+		covered == "2 6" && mh() == kHeldPointed &&
+		lines("none -> free: fire cover: a gun man of his group stands near the target; ") == 1);
+
+	// ---- a and b; a new fight starts the held seconds again
+	put(man, 0.f, 1200.f, 0.f);
+	update();
+	const std::string near1 = mh();
+	put(man, 0.f, 3000.f, 0.f);
+	update();
+	const std::string rushOn = mh();
+	newFight();
+	At<float>(g_tacState[fight], kStateHitStamp) = At<float>(kGameClock) - 2.f;
+	update();
+	const std::string hurt = mh();
+	Check("rules a and b: 1200 units from the target he rushes and rushes on; hit 2 s ago he rushes; the lines give the reason",
+		near1 == "3 2" && rushOn == "3 5" && hurt == "3 3" && lines(": held -> rush: he rushes: the target is near; ") == 1 &&
+		lines(" -> rush: he rushes: a hit damaged him; ") == 1);
+	ini(f10on, "bMeleeHold = 1\r\nfMeleeHoldTime = 0.2\r\nbLog = 1");   // J 1: 0.3 s
+	newFight();
+	update(); update();
+	const std::string first = mh();
+	Sleep(200);
+	update();
+	const std::string over = mh();
+	update();
+	const std::string stays = mh();
+	newFight(); update();
+	Check("patience: held, then free for the fight; a new combat state starts the held seconds at 0", first == kHeldPointed &&
+		over == "2 1" && stays == "2 1" && mh() == kHeldPointed);
+	ini((f10on + "\r\nfFresh = 0.2").c_str(), hold);
+	newFight(); update();
+	const bool freshBlow = MeleeCostAt(0, ctl) == FLT_MAX;
+	Sleep(260);
+	Check("the blow: a record older than fFresh is taken as no hold", freshBlow && MeleeCostAt(0, ctl) == 1.5f);
+
+	// ---- c: member 1 with a knife, 1000 units from the player
+	ini(f10on, hold);
+	newFight(); update();
+	const std::string alone = mh();
+	At<char*>(g_tacInfo[1], 8) = g_tacKnife;
+	At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+	put(man1, 1000.f, 0.f, 0.f);
+	update(); update();
+	Check("rule c: another knife man of his group near the same target: he joins the rush", alone == kHeldPointed &&
+		mh() == "3 4" && lines(": held -> rush: he rushes: he joins another melee man of his group who is near the target; ") == 1);
+	put(man1, 9000.f, 0.f, 0.f);
+	At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+
+	// ---- the range
+	g_rangeGame[0] = 256.f; g_rangeGame[1] = 30720.f; g_rangeGame[2] = 3072000.f;
+	At<char*>(g_tacInfo[0], 8) = g_tacPistol;
+	const int rangeCalls = g_rangeCalls;
+	ini(f10on, both);
+	Check("bRange: the range's two calls are patched at the read of the settings, each after its bytes are checked",
+		SiteTarget(kRangeSite[0]) != kWeaponRange && SiteTarget(kRangeSite[1]) != kWeaponRange &&
+		lines("site 0x009D0CA2 (the weapon's range in the ranged attack): owned by the game (0x009A9180); patched") == 1 &&
+		lines("site 0x009D3C88 (the weapon's range in the approach): owned by the game (0x009A9180); patched") == 1 &&
+		lines("the range at firing installed, the range at closing in installed") == 1);
+	newFight();
+	const bool before = RangeIs(0, ctl, g_tacPistol, 256.f, 30720.f, 3072000.f);   // no verdict in this fight yet
+	update();
+	const bool pistol = RangeIs(0, ctl, g_tacPistol, 256.f, 1536.f, 3072.f) && RangeIs(1, ctl, g_tacPistol, 256.f, 1536.f, 3072.f);
+	g_rangeGame[1] = g_rangeGame[2] = 1000.f;
+	const bool reach = RangeIs(1, ctl, g_tacPistol, 256.f, 1000.f, 1000.f);
+	g_rangeGame[1] = 30720.f; g_rangeGame[2] = 3072000.f;
+	const bool melee = RangeIs(0, ctl, g_tacKnife, 256.f, 30720.f, 3072000.f);
+	At<UInt8>(g_tacPistol, kWeapType) = 10;
+	const bool thrown = RangeIs(0, ctl, g_tacPistol, 256.f, 30720.f, 3072000.f);
+	At<UInt8>(g_tacPistol, kWeapType) = 3;
+	const bool noWeapon = RangeIs(0, ctl, nullptr, 256.f, 30720.f, 3072000.f);
+	const bool robot = RangeIs(0, g_squadCtl[2], g_tacPistol, 256.f, 30720.f, 3072000.f);
+	update();
+	r = row("FF000A01");
+	g_rangeGame[1] = 141920.f; g_rangeGame[2] = 14192000.f;
+	const bool rifle = RangeIs(0, ctl, g_tacRifle, 256.f, 7096.f, 14192.f) && RangeIs(1, ctl, g_tacRifle, 256.f, 7096.f, 14192.f);
+	Check("range: a 9 mm pistol gets 256, 1536 and 3072 at both calls, a service rifle 7096 and 14192; a projectile's reach of "
+		"1000 stays; the row's rcap", pistol && rifle && reach && r[58] == "3" && r[59] == "768" && r[63] == "1000");
+	Check("range: before his first verdict, a knife, a thrown weapon, no weapon and a robot leave the engine's values; the "
+		"engine's function ran each time", before && melee && thrown && noWeapon && robot && g_rangeCalls == rangeCalls + 10);
+	Check("NVCombat.log: the range's lines, once per weapon form and call",
+		lines("tactics range: weapon 0000434F (type 3, record maximum 768) at the firing call, first for FF000A01 at frame ") == 1 &&
+		lines("tactics range: weapon 0000434F (type 3, record maximum 768) at the closing in call, ") == 1 &&
+		lines("tactics range: ") == 4 && lines("the engine's minimum 256, maximum 30720, absolute maximum 3072000; given 256, "
+			"1536, 3072") == 2);
+	At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+
+	// ---- version 43 (F13, "Version 43, to build", steps 5 to 7). A look: one call of the sight formula for a pair, through
+	// the game's call; true when the formula gets the game's arguments and the caller the formula's value.
+	char* frame = g_sightStack + 0x100;
+	auto looks = [&](char* looker, char* target, unsigned los) {
+		*reinterpret_cast<char**>(frame - kSightFrameLookerBelow) = looker;
+		At<char*>(frame, kSightFrameTarget) = target;
+		At<UInt32>(frame, kSightFrameReturn) = 0x008A0A3B;
+		float got[3] = {}, want[3] = {};
+		sight::Args a = model::SightPair(3000.f, 80);
+		a.los = a.seen = los;
+		a.soundOut = &got[0]; a.sightOut = &got[1]; a.perceptionOut = &got[2];
+		const int v = CallSightSite(&a, frame);
+		const bool same = memcmp(&g_sightGot, &a, sizeof(a)) == 0;
+		a.soundOut = &want[0]; a.sightOut = &want[1]; a.perceptionOut = &want[2];
+		return same && v == model::SightV(a, g_sightGs);
+	};
+	auto num = [](const std::string& text) { return atof(text.c_str()); };
+	const char* closed = "bMeleeHold = 1\r\nfMeleeLookAway = 0.3\r\nbHoldSight = 1\r\nfHoldSightTime = 0.5\r\n"
+		"bHoldThrown = 1\r\nbLog = 1";
+	// both keys at 0: version 42. First the 8 s of rule c's stamp above run out, or he would join that rush
+	Sleep(8200);
+	ini(f10on, hold);
+	newFight(); update();
+	const bool quiet = looks(man, g_player, 0);
+	Sleep(600);
+	looks(man, g_player, 0);
+	update();
+	r = row("FF000A01");
+	Check("bHoldSight 0: nothing is noted, and a man out of sight with the gun's direction on him is held", quiet &&
+		mh() == kHeldPointed && r[64] == "-1.00" && r[65] == "-1.00");
+	const bool gameCalls = SiteTarget(kThrownCostSite[0]) == kActionBaseCost && SiteTarget(kThrownCostSite[1]) ==
+		kActionBaseCost && SiteTarget(kThrownCostSite[2]) == kActionBaseCost;
+	At<UInt8>(g_tacKnife, kWeapType) = 10;
+	newFight(); update();
+	Check("bHoldThrown 0: a man with dynamite in hand is not of the rule; the grenade costs' calls stay the game's", gameCalls &&
+		mh() == "0 0" && lines("settings: tactics, the hold closed (version 43): bHoldSight 0 (fHoldSightTime 3.0 s), "
+			"bHoldThrown 0; the calls: the grenade attack's cost not patched (its key is 0), the grenade attack that flushes a "
+			"target's cost not patched (its key is 0), the move with a grenade attack's cost not patched (its key is 0)") >= 1);
+
+	// the sight rows
+	ini(f10on, closed);
+	Check("both keys at 1: the three grenade cost calls are patched, each after its bytes are checked", SiteTarget(
+		kThrownCostSite[0]) != kActionBaseCost && SiteTarget(kThrownCostSite[1]) != kActionBaseCost &&
+		SiteTarget(kThrownCostSite[2]) != kActionBaseCost && lines("bHoldSight 1 (fHoldSightTime 0.5 s), bHoldThrown 1; the "
+			"calls: the grenade attack's cost installed, the grenade attack that flushes a target's cost installed, the move "
+			"with a grenade attack's cost installed") == 1);
+	newFight(); update();
+	Check("a man with dynamite in hand against the drawn gun on him is held", mh() == kHeldPointed);
+	At<UInt8>(g_tacKnife, kWeapType) = 13;
+	newFight(); update();
+	const std::string throwing = mh();
+	At<UInt8>(g_tacKnife, kWeapType) = 11;
+	newFight(); update();
+	const std::string mine = mh();
+	At<UInt8>(g_tacKnife, kWeapType) = 12;
+	newFight(); update();
+	Check("a thrown weapon (13) holds him, a mine (11, 12) in hand does not", throwing == kHeldPointed && mine == "0 0" &&
+		mh() == "0 0");
+	At<UInt8>(g_tacKnife, kWeapType) = 1;
+	newFight(); update();
+	r = row("FF000A01");
+	const bool noRow = mh() == kHeldPointed && r[64] == "-1.00" && r[65] == "-1.00";
+	const bool answer = looks(man, g_player, 1);
+	Sleep(200);
+	const bool answer0 = looks(man, g_player, 0);
+	update();
+	r = row("FF000A01");
+	Check("sight rows: none yet, the direction alone holds him; one with a line of sight sets both times, one without it the "
+		"row's; the formula's arguments and answer stay with [Sight] off", noRow && answer && answer0 && mh() == kHeldPointed &&
+		num(r[64]) >= 0.1 && num(r[64]) < 0.32 && num(r[65]) >= num(r[64]) + 0.19 && num(r[65]) < 0.7);
+	newFight(); update();
+	r = row("FF000A01");
+	const bool again = r[64] == "-1.00" && r[65] == "-1.00";
+	looks(g_player, man, 1);
+	update();
+	r = row("FF000A01");
+	const bool backSet = num(r[64]) >= 0.1 && num(r[64]) < 0.32 && r[64] == r[65];
+	looks(g_player, man, 0);
+	update();
+	r = row("FF000A01");
+	Check("sight rows: a new fight starts them again; the target's rows of him count the same", again && backSet &&
+		num(r[64]) < num(r[65]));
+	newFight(); update();
+	looks(man, man1, 1);
+	looks(man1, man, 1);
+	looks(g_npc2, g_player, 1);
+	looks(g_player, g_npc2, 1);
+	update();
+	r = row("FF000A01");
+	Check("sight rows: another pair, or a man without a record, changes nothing", r[64] == "-1.00" && r[65] == "-1.00");
+	newFight(); update();
+	looks(man, g_player, 1);
+	Sleep(600);
+	looks(man, g_player, 0);
+	const int unseenLines = lines(": held -> free: the target cannot see him, he moves on; ");
+	update();
+	const std::string unseen = mh();
+	const bool freeBlow = MeleeCostAt(0, ctl) == 1.5f && ThrownCostAt(0, ctl) == 1.5f;
+	looks(g_player, man, 1);
+	update();
+	Check("out of sight for fHoldSightTime with the direction on him: free at that verdict; a row with a line of sight holds "
+		"him again; the line names the reason and the last line of sight", unseen == "2 11" && freeBlow && mh() == kHeldPointed &&
+		unseenLines == 0 && lines(": held -> free: the target cannot see him, he moves on; ") == 1 &&
+		lines("; the last line of sight 0.") >= 1 && lines("; no line of sight noted") >= 1);
+
+	// the grenade attacks' cost: he has his knife in hand
+	newFight();
+	auto all3 = [&](float want) { return ThrownCostAt(0, ctl) == want && ThrownCostAt(1, ctl) == want && ThrownCostAt(2, ctl) == want; };
+	const int calls3 = g_baseCostCalls;
+	const bool noRecord3 = all3(1.5f);
+	update();
+	const bool refused3 = all3(FLT_MAX);
+	put(man, 0.f, 1200.f, 0.f);
+	const bool near3 = all3(1.5f);
+	put(man, 0.f, 3000.f, 0.f);
+	At<char*>(ctl, kControllerState) = g_tacState[1 - fight];
+	const bool other3 = all3(1.5f);
+	At<char*>(ctl, kControllerState) = g_tacState[fight];
+	Check("the grenade attacks: FLT_MAX at the three calls for a held man beyond fMeleeRush; the engine's cost before his "
+		"first verdict, at 1200 units, in another fight, and for a man of mode none; the engine's cost ran each time",
+		noRecord3 && refused3 && near3 && other3 && ThrownCostAt(2, g_squadCtl[2]) == 1.5f && g_baseCostCalls == calls3 + 13);
+	{
+		static char bad3[0x100];
+		At<UInt32>(bad3, kControllerActor) = 0x10;              // no memory there
+		At<char*>(bad3, kControllerState) = g_tacState[fight];
+		At<char*>(bad3, kControllerTarget) = g_player;
+		const int faults = lines("SQUAD FAULT ");
+		Check("the grenade attacks: a fault gives the engine's value and is written down", ThrownCostAt(2, bad3) == 1.5f &&
+			lines("SQUAD FAULT ") == faults + 1 && lines(" in the melee hold's grenade cost: exception 0xC0000005") == 1);
+	}
+	ini((f10on + "\r\nfFresh = 0.2").c_str(), closed);
+	newFight(); update();
+	const bool fresh3 = all3(FLT_MAX);
+	Sleep(260);
+	Check("the grenade attacks: a record older than fFresh is taken as no hold", fresh3 && all3(1.5f));
+	ini(f10on, hold);
+	newFight(); update();
+	Check("bHoldThrown back at 0: a held man with a knife has the engine's grenade costs, and his blow is refused", mh() ==
+		kHeldPointed && all3(1.5f) && MeleeCostAt(0, ctl) == FLT_MAX);
+
+	// a thrower near the target takes his comrade with him, as in rule c
+	ini(f10on, closed);
+	newFight(); update();
+	const std::string alone3 = mh();
+	At<UInt8>(g_tacKnife, kWeapType) = 10;
+	At<char*>(g_tacInfo[1], 8) = g_tacKnife;
+	At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+	put(man1, 1000.f, 0.f, 0.f);
+	update(); update();
+	Check("a thrower counts for the group's rush", alone3 == kHeldPointed && mh() == "3 4");
+	put(man1, 9000.f, 0.f, 0.f);
+	At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+	At<UInt8>(g_tacKnife, kWeapType) = 1;
+	ini(f10on, "bHoldSight = 1\r\nbHoldThrown = 1");
+	newFight(); update();
+	Check("the two keys without bMeleeHold do nothing; a note says so", mh() == "0 0" && all3(1.5f) &&
+		lines("note: [Tactics] bHoldSight or bHoldThrown is set, but bMeleeHold is not; ") == 1);
+	At<char*>(g_tacInfo[0], 8) = g_tacPistol;
+
+	ini(f10on, hold);
+	update();
+	const bool key0 = RangeIs(0, ctl, g_tacPistol, 256.f, 141920.f, 14192000.f);
+	At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+	ini(f10on, none);
+	newFight(); update();
+	const bool holdOff = MeleeCostAt(0, ctl) == 1.5f && mh() == "0 0";
+	ini(f10Values + "\r\nbLog = 1", both);
+	newFight(); update();
+	Check("the keys back at 0, and [F10] bOn 0: the calls pass through; a note names [F10] bOn", key0 && holdOff &&
+		MeleeCostAt(0, ctl) == 1.5f && mh() == "0 0" && lines("note: [Tactics] is set, but [F10] bOn is not; ") == 1);
+	Message(2);          // kMessage_ExitToMainMenu
+	Check("NVCombat.log: the exit line counts blows, hide places, ranges and grenade attacks", lines("tactics: 4 blows refused, 5 hide places "
+		"given, 4 ranges cut, 6 grenade attacks refused; ") == 1);
+
+	// ---- version 44 (F13, "Version 44, to build", steps 4 to 7): the ground and the patterns. The player stands at the origin
+	// and looks north, the man 3000 units north of him; the view test hides what lies north of g_hideLine
+	{
+		Check("bGround 0: none of the ground's three functions was called", g_viewCalls + g_heightCalls + g_coverCalls == 0);
+		const std::string f44 = f10on + "\r\nfInterval = 0.1";
+		const std::string base = "bMeleeHold = 1\r\nfMeleeLookAway = 0.3\r\nbLog = 1\r\nbGround = 1\r\n";
+		auto ground = [&](const std::string& more) { ini(f44, (base + more).c_str()); };
+		auto cols = [&]() { std::vector<std::string> c = row("FF000A01"); return c[66] + " " + c[67] + " " + c[68] + " " + c[69]; };
+		auto isAt = [&](float px, float py) {
+			return fabs(At<float>(place, 0) - px) < 0.5f && fabs(At<float>(place, 4) - py) < 0.5f && !At<char*>(place, kPlaceRef);
+		};
+		auto home44 = [&]() {
+			put(g_player, 0.f, 0.f, 0.f);
+			put(man, 0.f, 3000.f, 0.f);
+			put(man1, 9000.f, 0.f, 0.f);
+			look = 0.f;
+			At<char*>(ctl, kControllerPlan) = nullptr;
+		};
+		At<char*>(g_plan44, kPlanGoal) = At<char*>(kGoalTable + 4 * kGoalHide);
+		At<char*>(ctl, kControllerTarget) = g_player;
+		At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+		home44();
+		Sleep(8200);                                           // rule c's stamp of the thrower above runs out
+
+		// the nearest hidden point of the ring; it stays the same point; a seen place ends
+		ground("");
+		Check("bGround: the settings line names the three functions as read", lines("the ground (version 44): bGround 1 (") == 1 &&
+			lines("the engine's functions: the view test as read, the terrain's height as read, the cover search as read; a ring "
+				"point's height: the terrain function") == 1);
+		newFight(); update();
+		g_hideLine = 3600.f;
+		int views = g_viewCalls;
+		const bool first = hide(0) && isAt(0.f, 3750.f) && At<float>(place, 8) == 10.f && At<char*>(place, kPlaceSpace) == g_world26 &&
+			g_viewCalls == views + 9;
+		update();
+		const std::string given = cols();
+		const bool stays44 = hide(3) && isAt(0.f, 3750.f) && g_viewCalls == views + 9;
+		Check("the ground: the nearest hidden ring point, nine view tests, the terrain's height; the next ask gives the same point "
+			"without a test, whatever the engine answers; the row's four columns", first && stays44 && given == "0 3 750.1 1" &&
+			g_viewBad == 0);
+		Check("NVCombat.log: the search's line", lines("tactics ground: FF000A01 at frame ") == 1 && lines(": a search for a first place: "
+			"tried 0 of his unseen places, 0 of his comrades', 9 ring points; 9 view tests: he gets a ring point, 750 units from him, "
+			"3750 from his target") == 1 && lines("; he gets a ring point, 750 units from him") >= 1);
+		Sleep(1000);
+		update();
+		g_hideLine = 3900.f;
+		views = g_viewCalls;
+		const bool ends = hide(0) && stands() && g_viewCalls == views + 1;
+		update();
+		const std::string ended = cols();
+		Sleep(2000);
+		update();
+		const bool next = hide(0) && isAt(0.f, 4350.f);
+		Check("the ground: a second later one view test; the place his target sees ends, and the next search after 3 s finds another",
+			ends && ended == "0 0 -1.0 0" && next && lines(": a ring point: seen by his target, it ends; ") == 1);
+
+		// a plan that does not hide him: failed after 3 s, not offered again, and three failures give him up
+		Sleep(3100);
+		update();
+		const bool fail1 = lines(": a ring point: failed, his plan does not hide him; ") == 1;
+		const bool other = hide(0) && !isAt(0.f, 4350.f) && At<float>(place, 4) > 3900.f;
+		Sleep(3100);
+		update();
+		const bool third = hide(0) && !stands();
+		Sleep(3100);
+		update();
+		const int searches = lines(": a search for ");
+		const bool gaveUp = hide(0) && stands();
+		newFight(); update();
+		const bool anew = hide(0) && isAt(0.f, 4350.f);
+		Check("the ground: a place his plan does not take in 3 s fails and is not offered again; three failures: where he stands, no "
+			"search, until the next fight", fail1 && other && third && gaveUp && lines("; given up: three places failed, version 43's "
+			"rules for the rest of this fight") == 1 && searches + 1 == lines(": a search for ") && anew);
+
+		// taken, arrived, held out of sight, seen at the place
+		ground("bHoldSight = 1\r\nfHoldSightTime = 0.5\r\n");
+		At<char*>(ctl, kControllerPlan) = g_plan44;
+		newFight(); update();
+		looks(man, g_player, 1);                               // version 48: seen in this hold
+		update();
+		hide(0);
+		Sleep(500);
+		update();
+		const bool taken = lines(": a ring point: taken, his plan hides him; ") == 1;
+		put(man, 0.f, 4300.f, 0.f);
+		update();
+		const bool arrived = lines(": a ring point: arrived; ") == 1;
+		Sleep(1100);
+		looks(man, g_player, 0);
+		update();
+		const std::string hidden = mh();
+		looks(man, g_player, 1);
+		update();
+		const bool seen = lines(": a ring point: seen by his target, it ends; ") == 2;
+		Sleep(600);
+		looks(man, g_player, 0);
+		update();
+		Check("the ground: taken when the plan hides him, arrived; there the target's lack of sight does not free him (reason 14, he was "
+			"seen in this hold); a line of sight ends the place, and without one reason 11 frees him", taken && arrived && hidden ==
+			"1 14" && seen && mh() == "2 11");
+		// version 48: held by the direction alone, he gets a place; a row without a line of sight frees him, place or not
+		put(man, 0.f, 3000.f, 0.f);
+		Sleep(600);                                            // no row in the window
+		newFight(); update();
+		const std::string byLook = mh();
+		const bool gets48 = hide(0) && !stands();
+		looks(man, g_player, 0);
+		update();
+		Check("the ground: a man held by the direction alone and never seen has a place and is free at his next verdict, reason 11; his "
+			"place ends with the hold", byLook == kHeldPointed && gets48 && mh() == "2 11" && cols().substr(0, 4) == "0 0 ");
+
+		// the unseen places, his own and a comrade's
+		home44();
+		ground("");
+		At<char*>(ctl, kControllerPlan) = g_plan44;
+		newFight(); update();
+		put(man, 200.f, 3500.f, 5.f);
+		looks(man, g_player, 1);
+		put(man, 0.f, 3400.f, 5.f);
+		looks(man, g_player, 0);
+		put(man, 0.f, 3000.f, 0.f);
+		g_hideLine = 3300.f;
+		views = g_viewCalls;
+		const bool own44 = hide(0) && isAt(0.f, 3400.f) && At<float>(place, 8) == 5.f && g_viewCalls == views + 1;
+		update();
+		Check("the unseen places: where he stood without a line of sight goes before the ring; a row with one notes nothing", own44 &&
+			row("FF000A01")[67] == "1" && lines("tried 1 of his unseen places, 0 of his comrades', 0 ring points; 1 view tests: he gets his "
+			"unseen place, 400 units from him, 3400 from his target") == 1);
+		At<char*>(g_tacInfo[1], 8) = g_tacKnife;
+		At<char*>(man1, kActorProcess) = g_tacProc[1];
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		put(man1, 400.f, 3500.f, 0.f);
+		newFight(); update();
+		looks(g_player, man1, 0);
+		const bool mate = hide(0) && isAt(400.f, 3500.f);
+		update();
+		const bool mateRow = row("FF000A01")[67] == "2";
+		put(man1, 9000.f, 0.f, 0.f);
+		ground("iGroundSources = 6\r\n");
+		newFight(); update();
+		put(man, 0.f, 3400.f, 5.f);
+		looks(man, g_player, 0);
+		put(man, 0.f, 3000.f, 0.f);
+		g_hideLine = 3300.f;
+		const bool bit1 = hide(0) && isAt(0.f, 3375.f);
+		Check("the unseen places: a comrade's with the same target; with bit 1 off none is noted", mate && mateRow && bit1);
+
+		// the ring only outdoors and only over cells whose land is loaded
+		ground("iGroundSources = 4\r\n");                       // the comrade's unseen place would be found first
+		auto noRing = [&]() {
+			newFight(); update();
+			const int heights = g_heightCalls, tests = g_viewCalls;
+			return hide(0) && stands() && g_heightCalls == heights && g_viewCalls == tests;
+		};
+		At<char*>(man, kRefParentCell) = g_cellIn;
+		At<char*>(g_player, kRefParentCell) = g_cellIn;
+		const bool indoors = noRing();
+		At<char*>(man, kRefParentCell) = g_cellExt;
+		At<char*>(g_player, kRefParentCell) = g_cellExt;
+		At<UInt8>(g_cellExt, kCellState) = 1;
+		const bool unloaded = noRing();
+		At<UInt8>(g_cellExt, kCellState) = 6;
+		At<char*>(g_cellExt, kCellLand) = nullptr;
+		const bool noLand = noRing();
+		At<char*>(g_cellExt, kCellLand) = g_land44;
+		At<char*>(g_land44, kLandData) = nullptr;
+		const bool noData = noRing();
+		At<char*>(g_land44, kLandData) = g_land44;
+		const UInt32 cellFlags = At<UInt32>(g_cellExt, kFormFlags);
+		At<UInt32>(g_cellExt, kFormFlags) = cellFlags | kCellNoLand;
+		const bool flagged = noRing();
+		At<UInt32>(g_cellExt, kFormFlags) = cellFlags;
+		At<int>(g_tes, kTesGridX) = 9;
+		const bool outside = noRing();
+		At<int>(g_tes, kTesGridX) = 0;
+		g_groundZ = 500.f;
+		newFight(); update();
+		views = g_viewCalls;
+		const bool climb = hide(0) && stands() && g_viewCalls == views;
+		g_groundZ = 10.f;
+		Check("the ring: not indoors; the height is not asked for a cell that is not loaded, has no land, no land data or the flag "
+			"0x400, or lies outside the grid; a point 500 above him is left out", indoors && unloaded && noLand && noData && flagged &&
+			outside && climb);
+
+		// the engine's cover alone
+		ground("iGroundSources = 2\r\n");
+		newFight(); update();
+		int covers = g_coverCalls;
+		const bool alone44 = hide(1) && isAt(500.f, 2800.f) && g_coverCalls == covers + 1;
+		update();
+		const bool coverRow = row("FF000A01")[67] == "4";
+		g_cover44[1] = 1000.f;
+		newFight(); update();
+		const bool farCover44 = hide(1) && stands();
+		g_cover44[1] = 2800.f;
+		g_cover44Found = false;
+		newFight(); update();
+		const bool noCover = hide(1) && stands();
+		g_cover44Found = true;
+		put(man, 1500.f, 1900.f, 0.f);
+		look = atan2f(1500.f, 1900.f);
+		newFight(); update();
+		covers = g_coverCalls;
+		const bool engines = hide(3) && isAt(1700.f, 300.f) && g_coverCalls == covers;
+		home44();
+		Check("bit 2 alone: with the engine's ally the cover search is asked alone and its cover within fGroundMax taken; 2,062 units "
+			"away, or none, where he stands; the engine's own cover (1,612 away) stays out, 1,500 is the limit", alone44 && coverRow &&
+			farCover44 && noCover && !engines && g_coverCalls == covers);
+
+		// the budgets: 4 an ask by the key, 200 a second for all
+		ground("iGroundRays = 4\r\niGroundSources = 5\r\n");
+		g_hideLine = 1e9f;
+		newFight(); update();
+		views = g_viewCalls;
+		const bool four = hide(0) && stands() && g_viewCalls == views + 4 && lines("; 4 view tests (the budget is used up): nothing hidden "
+			"within fGroundMax 1500, he stays where he stands") == 1;
+		ground("iGroundSources = 5\r\n");
+		newFight(); update();
+		views = g_viewCalls;
+		const bool all24r = hide(0) && stands() && g_viewCalls == views + 24;
+		for (int i = 0; i < 2; i++) {
+			memcpy(g_state44[i], At<char*>(g_squadCtl[1], kControllerState), sizeof(g_state44[i]));
+			At<float>(g_state44[i], kStateHitStamp) = -FLT_MAX;
+			At<UInt8>(g_state44[i], kStateOut) = 0;
+		}
+		setPtr(g_squadCtl[1], kControllerState, g_state44[0]);
+		put(man1, 300.f, 3000.f, 0.f);
+		int worst = 0, most = 0, stamp44[64] = {}, count44[64] = {}, asks = 0;
+		for (int k = 0; k < 16; k++) {               // two men with a new fight each time, about 0.12 s apart
+			newFight();
+			At<char*>(g_squadCtl[1], kControllerState) = g_state44[k & 1];
+			Sleep(110);
+			At<float>(kLookHeading) = look;
+			g_siteGroupUpdate(g_group, nullptr);
+			char other44[kPlaceSize];
+			views = g_viewCalls;
+			hide(0);
+			NewPlace(other44);
+			FleeAt(kSiteFleePlaceFind, g_state44[k & 1], g_path26, other44, 10);
+			stamp44[asks] = int(GetTickCount());
+			count44[asks++] = g_viewCalls - views;
+		}
+		for (int a = 0; a < asks; a++) {              // no window of 0.9 s holds more than two seconds' budgets; some ask was cut
+			int sum = 0;
+			for (int b = a; b < asks && stamp44[b] - stamp44[a] < 900; b++) sum += count44[b];
+			worst = sum > worst ? sum : worst;
+			most = count44[a] > most ? count44[a] : most;
+		}
+		int least = 1000;
+		for (int a = 0; a < asks; a++) least = count44[a] < least ? count44[a] : least;
+		Check("the budgets: 4 tests with iGroundRays 4, 24 as built; two men who search at each verdict are cut at 200 a second", four &&
+			all24r && most == 48 && least < 48 && worst <= 400);
+		put(man1, 9000.f, 0.f, 0.f);
+
+		// the patterns: one per gang; Wait's ambush and its go
+		ground("bPatterns = 1\r\niDebugPattern = 3\r\n");
+		g_hideLine = 0.f;
+		put(man, 0.f, 2400.f, 0.f);
+		put(man1, 300.f, 2400.f, 0.f);
+		look = 3.14159265f;                                    // the gun points away
+		Sleep(1000);
+		At<char*>(g_squadCtl[1], kControllerState) = g_state44[0];   // a new fight: his last search found nothing
+		newFight(); update();
+		const std::string waits44 = mh();
+		std::vector<std::string> r1 = row("FF000A02");
+		const bool both44 = row("FF000A01")[66] == "3" && r1[66] == "3" && r1[61] == "1" && r1[62] == "12";
+		const int drawn = lines("tactics pattern: group ");
+		At<float>(g_state44[0], kStateHitStamp) = At<float>(kGameClock) - 1.f;
+		update();                                              // member 1 was hit: he rushes and the gang goes
+		update();
+		const std::string goes = mh();
+		Check("Wait: one draw for the two men of the gang; both held in the band without the gun on them; one is hit, the other rushes "
+			"with reason 13 at his next verdict, and the gang runs from then on", waits44 == "1 12" && both44 && drawn == 1 &&
+			goes == "3 13" && row("FF000A01")[66] == "0" && lines(": Wait (iDebugPattern; the draw ") == 1 &&
+			lines(" goes in together at frame ") == 1);
+		put(man1, 9000.f, 0.f, 0.f);
+		At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+
+		// Creep: a hop after the rest; Round likewise; without bPatterns none
+		auto hopFrom = [&](const std::string& keys, float from, float toX, float toY) {
+			home44();
+			put(man, 0.f, from, 0.f);
+			g_hideLine = 0.f;
+			ground("iGroundSources = 5\r\nfHopRest = 1\r\n" + keys);
+			At<char*>(ctl, kControllerPlan) = g_plan44;
+			Sleep(100);
+			newFight(); update();
+			hide(0);
+			const bool there = isAt(0.f, from + 375.f);
+			put(man, 0.f, from + 375.f, 0.f);
+			Sleep(500);
+			update(); update();
+			const bool rests = hide(0) && isAt(0.f, from + 375.f);
+			Sleep(2600);
+			update();
+			hide(0);
+			return there && rests && isAt(toX, toY);
+		};
+		const std::string target2 = "bPatterns = 1\r\niDebugPattern = ";
+		const bool noHop = hopFrom("", 3000.f, 0.f, 3375.f);
+		Message(6); Message(8);                                // a load: the gangs start anew
+		Frames(2);
+		const bool creep = hopFrom(target2 + "1\r\n", 3000.f, 0.f, 3375.f - 450.f);
+		Check("the hops: none in Run; Creep goes 450 units nearer after its rest, one hop line", noHop && creep &&
+			lines(" (Creep): from (0, 3375, 10) to (") == 1 && lines(", 2925, 10), gain 450 units nearer to his target") == 1);
+		Message(6); Message(8);
+		Frames(2);
+		const float side44 = tac::SideOf(0xFF000A01u);
+		// the ring's farthest points (810 units) turn a man 15 degrees without taking him over 100 units farther off only up to
+		// about 2,710 units from his target: a Round man beyond that hops as Creep since version 48
+		const bool tooFar44 = hopFrom(target2 + "2\r\n", 3000.f, 0.f, 2925.f) && lines(": a search for a Round hop: ") == 0 &&
+			lines(" (Round, beyond its reach): from (0, 3375, 10) to (") == 1;
+		hopFrom(target2 + "2\r\n", 2200.f, 0.f, 0.f);
+		Check("the hops: Round goes to his side from 2,575 units; from 3,375 no ring point turns him 15 degrees and he hops as Creep", tooFar44 && At<float>(place, 0) * side44 > 500.f && lines("tactics hop: FF000A01 at frame ") == 3 &&
+			lines(" (Round): from (0, 2575, 10) to (") == 1 && lines(" degrees round his target") == 1);
+
+		// version 46: by kind. The table's Ranger (FF000A01) has 5, 25, 35, 35 and the patience factor 1.5, its jackal (FF000A02)
+		// has none. Six gangs' draws each: the line's weights, and the pattern the draw gives with them
+		auto draws46 = [&](const char* who, const char* from, bool table) {
+			bool ok = true;
+			for (int k = 0; k < 6; k++) {
+				Message(6); Message(8);                        // a load: the gangs start anew
+				Frames(2);
+				const int before = lines("tactics pattern: group ");
+				newFight(); update();
+				const std::string line = lastLine("tactics pattern: group ");
+				const double J = numberAfter(line, ", J "), Jf = numberAfter(line, " at J ");
+				float w[tac::kPatterns], got[tac::kPatterns] = { float(numberAfter(line, "Run ")), float(numberAfter(line, "Creep ")),
+					float(numberAfter(line, "Round ")), float(numberAfter(line, "Wait ")) };
+				tac::PatternWeights(float(Jf), w);
+				if (table) { w[0] = 5.f; w[1] = 25.f; w[2] = 35.f; w[3] = 35.f; }
+				for (int i = 0; i < tac::kPatterns; i++) ok = ok && fabs(got[i] - w[i]) < 0.011f;
+				const double u = numberAfter(line, "the draw ");   // three decimals
+				auto named = [&](double at) {
+					return line.find(std::string(": ") + tac::PatternName(tac::PatternDraw(got, at)) + " (drawn; ") != std::string::npos;
+				};
+				ok = ok && lines("tactics pattern: group ") == before + 1 && line.find(who) != std::string::npos &&
+					line.find(from) != std::string::npos && (table ? J : Jf) >= 0.0 && u >= 0.0 && (named(u - 0.0006) || named(u + 0.0006));
+			}
+			return ok;
+		};
+		home44();
+		g_hideLine = 1e9f;
+		ground("bPatterns = 1\r\nbByKind = 1\r\n");
+		const bool settings46 = lines("settings: tactics, by kind (version 46): bByKind 1 (the patterns' weights, the roles' chances and "
+			"the patience from NVCombat_F10.txt); the table has them for 1 of 6 kinds") == 1;
+		const bool ranger46 = draws46(" first man FF000A01 (ncr_ranger) at ", ", from the table, J ", true);
+		const std::string held46 = lastLine("tactics melee: FF000A01 (");
+		// the jackal, unhurt again: the Ranger holds a gun and is no man of the rule
+		At<float>(g_state44[0], kStateHitStamp) = -FLT_MAX;
+		At<char*>(g_tacInfo[0], 8) = g_tacPistol;
+		At<char*>(g_squadCtl[1], kControllerTarget) = g_player;
+		put(man, 0.f, 9000.f, 0.f);
+		put(man1, 0.f, 3000.f, 0.f);
+		const bool jackal46 = draws46(" first man FF000A02 (jackal) at ", ", from the formula at J ", false);
+		const double J1 = numberAfter(lastLine("tactics pattern: group "), " at J ");
+		const std::string heldJackal = lastLine("tactics melee: FF000A02 (");
+		At<char*>(g_squadCtl[1], kControllerTarget) = target1;
+		At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+		home44();
+		ground("bPatterns = 1\r\n");
+		const bool off46 = draws46(" first man FF000A01 (ncr_ranger) at ", ", from the formula at J ", false);
+		const double J0 = numberAfter(lastLine("tactics pattern: group "), " at J ");
+		const std::string heldOff = lastLine("tactics melee: FF000A01 (");
+		Check("by kind: the settings line; the Ranger's gang draws by the table's weights with bByKind 1 and by the formula's with it at 0; "
+			"the jackal, whose kind has none, by the formula's with it at 1", settings46 && ranger46 && jackal46 && off46);
+		const double with46 = numberAfter(held46, " s of "), without46 = numberAfter(heldOff, " s of "), other46 = numberAfter(heldJackal,
+			" s of ");
+		Check("by kind: the Ranger's patience is 1.5 times the formula's, the jackal's the formula's", held46.find("-> held: ") !=
+			std::string::npos && heldOff.find("-> held: ") != std::string::npos && heldJackal.find("-> held: ") != std::string::npos &&
+			fabs(without46 - 40.0 * (0.5 + J0)) < 0.3 && fabs(with46 - 1.5 * without46) < 0.11 && fabs(other46 - 40.0 * (0.5 + J1)) < 0.3);
+
+		// version 48 (F13, "Version 48, to build", steps 3 to 6): the slot's handler. The stub makes the Hide as the engine does
+		auto load48 = [&]() { Message(6); Message(8); Frames(2); };     // a load: the gangs start anew
+		auto keys48 = [&](int pattern, const char* more) {
+			home44();
+			g_hideLine = 0.f;
+			load48();
+			ground("bPatterns = 1\r\niGroundSources = 5\r\niDebugPattern = " + std::to_string(pattern) + "\r\n" + more);
+		};
+		auto slot = []() { return At<UInt32>(kSlotHideExecute); };
+		setPtr(ctl, kControllerProcedure2, nullptr);
+		auto hide48 = [&](int value) {                          // through the slot, as the step runner calls it: the time and the byte
+			const int calls = g_hideCalls48;
+			reinterpret_cast<HideSlot_t>(slot())(g_action48, nullptr, ctl, value);
+			char text[32];
+			_snprintf_s(text, sizeof(text), _TRUNCATE, "%g %d", At<float>(g_hide48, kHideTime), At<UInt8>(g_hide48, kHideGivesUp));
+			return g_hideCalls48 == calls + 1 && At<char*>(ctl, kControllerProcedure2) == g_hide48 ? std::string(text) : "not called once";
+		};
+		const std::string kRest48 = "4 1", kGame48 = "60 0";
+		const bool never48 = slot() == kHideExecute && lines("the slot of the Hide action's execute function not written (its key is 0), "
+			"the function not looked at") >= 1;
+		home44();
+		ground("bHops = 1\r\n");
+		const bool alone48 = slot() == kHideExecute && lines("note: [Tactics] bHops needs bPatterns, bGround and bMeleeHold; without them "
+			"it is off") == 1;
+		At<UInt32>(kSlotHideExecute) = 0x0097CDB0;              // another function of the game's
+		keys48(1, "bHops = 1\r\n");
+		const bool foreign48 = slot() == 0x0097CDB0 && lines("the slot of the Hide action's execute function NOT written (left alone), the "
+			"function as read") == 1;
+		At<UInt32>(kSlotHideExecute) = kHideExecute;
+		keys48(1, "bHops = 1\r\n");
+		Check("bHops: with the key at 0 the slot is not written; with bPatterns 0 it is off and a note says so; a slot that holds "
+			"another address is not written; else it is, and the settings line says installed and as read", never48 && alone48 &&
+			foreign48 && slot() != kHideExecute && lines("settings: tactics, the hops (version 48): bHops 1 (the Hide of a man who hops "
+			"lasts fHopRest 4.0 s and gives its place up; a Round man hops as Creep beyond 2710 units); the slot of the Hide action's "
+			"execute function installed, the function as read") == 1);
+		newFight();
+		const std::string before48 = hide48(60);                // no verdict in this fight yet
+		update();
+		const std::string creep48 = hide48(60), ambush48 = hide48(15);
+		g_hideVtbl48 = 0x01091BB4;
+		const std::string vtbl48 = hide48(60);
+		g_hideVtbl48 = kVtblProcHide;
+		g_hideState48 = 1;
+		const std::string state48 = hide48(60);
+		g_hideState48 = 0;
+		Check("bHops: a held Creep man's new Hide has fHopRest and the byte 1, whatever the engine's time; before his first verdict the "
+			"engine's 60 and 0; a procedure with another vtable or in another state is not written", mh() == kHeldPointed && before48 ==
+			kGame48 && creep48 == kRest48 && ambush48 == kRest48 && vtbl48 == kGame48 && state48 == kGame48 &&
+			lines("tactics rest: FF000A01 at frame ") == 2 && lines(" (Creep), 3000 units from his target: his Hide lasts 4.0 s (the "
+			"engine's 60) and gives its place up at the end") == 1);
+		look = 3.14159265f;
+		newFight(); update();
+		const std::string free48 = mh() + " " + hide48(60);
+		look = 0.f;
+		auto as48 = [&](int pattern, float y) {
+			keys48(pattern, "bHops = 1\r\n");
+			put(man, 0.f, y, 0.f);
+			newFight(); update();
+			return mh().substr(0, 1) + " " + row("FF000A01")[66] + " " + hide48(60);
+		};
+		const std::string round48 = as48(2, 2600.f), far48 = as48(2, 3000.f), wait48 = as48(3, 2600.f), band48 = as48(3, 2400.f),
+			run48 = as48(0, 3000.f);
+		Check("bHops: so have a held Round man's, within the reach and beyond it, and a Wait man's at 2,600 units; a Wait man's at 2,400, a "
+			"Run man's and a free man's keep the engine's", round48 == "1 2 4 1" && far48 == "1 2 4 1" && wait48 == "1 3 4 1" && band48 ==
+			"1 3 60 0" && run48 == "1 0 60 0" && free48 == "2 10 60 0");
+		keys48(1, "bHops = 0\r\n");
+		newFight(); update();
+		const std::string off48 = mh() + " " + hide48(60);
+		// the rest is over 2.5 s after the arrival, 3 s after the search
+		keys48(1, "bHops = 1\r\n");
+		At<char*>(ctl, kControllerPlan) = g_plan44;
+		newFight(); update();
+		hide(0);
+		const bool first48 = isAt(0.f, 3375.f);
+		put(man, 0.f, 3375.f, 0.f);
+		update();
+		Sleep(1500);
+		update();
+		const bool rests48 = hide(0) && isAt(0.f, 3375.f);
+		Sleep(1300);
+		update();
+		const bool hop48 = hide(0) && isAt(0.f, 2925.f);
+		Check("bHops 0 again: the handler leaves the Hide alone; with 1 the ask 3 s after the arrival gives the hop, though fHopRest is 4",
+			off48 == kHeldPointed + " 60 0" && first48 && rests48 && hop48);
+		// version 50 (F13, "Version 50, to build", steps 1 and 2): the hold by sight. The player looks the other way the whole time
+		{
+			auto keys50 = [&](const std::string& more) {
+				home44();
+				g_hideLine = 0.f;
+				load48();
+				ground("iGroundSources = 4\r\nfHoldSightTime = 0.5\r\n" + more);
+				look = 3.14159265f;
+			};
+			auto seen50 = [&]() {                               // the first verdict has no sight row, the second has one
+				newFight(); update();
+				const bool free = mh() == "2 10";
+				looks(man, g_player, 1);
+				update();
+				return free ? mh() : "not free without a line of sight";
+			};
+			const std::string creep50 = "bPatterns = 1\r\niDebugPattern = 1\r\n";
+			const int notes50 = lines("note: [Tactics] bHoldSeen needs ");
+			keys50("bHoldSeen = 1\r\n");
+			const std::string alone50 = seen50();
+			const bool note50 = notes50 == 0 && lines("note: [Tactics] bHoldSeen needs bPatterns, bGround and bMeleeHold; ") == 1;
+			keys50(creep50);
+			const std::string off50 = seen50();
+			keys50("bPatterns = 1\r\niDebugPattern = 0\r\nbHoldSeen = 1\r\n");
+			const std::string run50 = seen50();
+			Check("bHoldSeen: a man the gun does not point at stays free with the key at 0, in a Run gang, and without bPatterns, where a "
+				"note says so", alone50 == "2 10" && note50 && off50 == "2 10" && run50 == "2 10");
+			keys50(creep50 + "bHoldSeen = 1\r\nbHops = 1\r\n");
+			const std::string on50 = seen50();
+			const bool blow50 = MeleeCostAt(0, ctl) == FLT_MAX, rest50 = hide48(60) == kRest48, place50 = hide(0) && isAt(0.f, 3375.f);
+			Sleep(600);
+			update();
+			const std::string hidden50 = mh();
+			looks(g_player, man, 1);
+			update();
+			Check("bHoldSeen: a Creep man in the target's sight is held with reason 15 without bHoldSight; no blow, his Hide has fHopRest, "
+				"he gets hidden ground; out of sight there reason 14, seen again 15; the line and the settings line", on50 == "1 15" && blow50 &&
+				rest50 && place50 && hidden50 == "1 14" && mh() == "1 15" && lines(": free -> held: his gang keeps to hidden ground: the "
+				"target has a line on him; his target 00000014, 3000 units; ") == 1 && lines("settings: tactics, the hold by sight (version "
+				"50): bHoldSeen 1 (") == 3 && lines("fHoldSightTime 0.5 s), fFlankFar 3500 units") >= 4);
+			keys50(creep50 + "bHoldSeen = 1\r\n");
+			g_hideLine = 1e9f;
+			const std::string bare50 = seen50();
+			const bool stands50 = hide(0) && stands();
+			looks(man, g_player, 1);
+			update();
+			Check("bHoldSeen: a search that finds nothing frees him at the next verdict, though he is seen", bare50 == "1 15" && stands50 &&
+				mh() == "2 10" && MeleeCostAt(0, ctl) == 1.5f);
+			keys48(1, "bHops = 1\r\n");                       // back to the scene of the check before
+		}
+		// the guard
+		{
+			At<char*>(ctl, kControllerPlan) = nullptr;
+			put(man, 0.f, 3000.f, 0.f);
+			newFight(); update();
+			const std::string on48 = hide48(60);
+			static char bad48[0x100];
+			At<UInt32>(bad48, kControllerActor) = 0x10;           // no memory there
+			At<char*>(bad48, kControllerState) = g_tacState[fight];
+			At<char*>(bad48, kControllerTarget) = g_player;
+			const int calls = g_hideCalls48;
+			for (int k = 0; k < 3; k++) reinterpret_cast<HideSlot_t>(slot())(g_action48, nullptr, bad48, 60);
+			Check("the guard: the engine's function is called also when the handler's own code faults; the third fault turns bHops off", on48 ==
+				kRest48 && g_hideCalls48 == calls + 3 && lines("HOP FAULT ") == 3 && lines(" in the Hide's rest: exception 0xC0000005") ==
+				3 && lines("[Tactics] bHops is OFF after three faults") == 1 && hide48(60) == kGame48 && mh() == kHeldPointed &&
+				g_hideBad48 == 0);
+		}
+
+		// the guard: three faults end the rule
+		home44();
+		ground("");
+		At<char*>(ctl, kControllerPlan) = nullptr;
+		g_groundFault = true;
+		bool faulted = true;
+		for (int k = 0; k < 3; k++) {
+			newFight(); update();
+			faulted = faulted && hide(0) && stands();
+		}
+		g_groundFault = false;
+		const int squadFaults = lines("SQUAD FAULT ");
+		newFight(); update();
+		views = g_viewCalls;
+		const bool offNow = hide(0) && stands() && g_viewCalls == views;
+		Check("the guard: a fault at the view test gives version 43's answer; the third turns bGround off for the session; [Squad] "
+			"goes on", faulted && offNow && lines("GROUND FAULT ") == 3 && lines(" in the view test: exception 0xC0000005") == 3 &&
+			lines("[Tactics] bGround is OFF after three faults") == 1 && squadFaults == lines("SQUAD FAULT ") && mh() == kHeldPointed);
+		Message(2);
+		char exit44[128];                                      // version 46's draws came by chance: counted from their lines
+		_snprintf_s(exit44, sizeof(exit44), _TRUNCATE, " men given up; 4 hops; patterns: %d Run, %d Creep, %d Round, %d Wait, 1 goes; 3 "
+			"ground faults", lines(": Run (drawn; ") + lines(": Run (iDebugPattern; "), lines(": Creep (drawn; ") + lines(": Creep "
+			"(iDebugPattern; "), lines(": Round (drawn; ") + lines(": Round (iDebugPattern; "), lines(": Wait (drawn; ") +
+			lines(": Wait (iDebugPattern; "));
+		char exit48[64];
+		_snprintf_s(exit48, sizeof(exit48), _TRUNCATE, "tactics hops: %d Hides set to fHopRest; 3 hop faults", lines("tactics rest: "));
+		Check("NVCombat.log: the hops' exit line", lines("tactics rest: ") == 7 && lines(exit48) == 1);
+		Check("NVCombat.log: the ground's exit line", lines("tactics ground: ") > 20 && lines(exit44) == 1 && lines(" (drawn; the draw ") == 18);
+	}
+
+	// ---- version 45 (F13, "Version 45, to build", steps 4 to 6): the shooter's place. The player stands at the origin, the man
+	// 3000 units north of him with a 9 mm pistol (768, closing 1,536) or a rifle (3,548); no strategy runs
+	{
+		char* pistol = g_tacPistol;
+		const float strength45 = g_f10Strength;
+		const std::string f45 = f10on + "\r\nfInterval = 0.1\r\nfFresh = 1";
+		const std::string on45 = "bLog = 1\r\nbFlankPlace = 1\r\nbFlankShort = 1\r\nbHighGround = 1\r\nfRoleTime = 5\r\nfFlankFar = 5000\r\n";
+		const std::string all45 = on45 + "bDebugRoles = 1\r\n";
+		auto keys45 = [&](const std::string& text) { ini(f45, text.c_str()); };
+		auto ask45 = [&](int type, int engine) {
+			g_find45 = engine;
+			NewPlace(place);
+			At<float>(place, kPlaceRadius) = 10.f;
+			char* st = At<char*>(ctl, kControllerState);
+			return reinterpret_cast<CoverSite_t>(SiteTarget(kSiteCoverFind))(st, nullptr, reinterpret_cast<void*>(0x1234),
+				st + kStateCoverQuery, g_path45, place, type);
+		};
+		auto isAt = [&](float px, float py, float pz) {              // the plugin's plain point
+			return fabs(At<float>(place, 0) - px) < 0.5f && fabs(At<float>(place, 4) - py) < 0.5f && fabs(At<float>(place, 8) - pz) <
+				0.5f && !At<char*>(place, kPlaceRef) && At<char*>(place, kPlaceSpace) == g_world26 && At<float>(place, kPlaceRadius) == 10.f;
+		};
+		auto engines45 = [&]() { return At<float>(place, 0) == 900.f && At<float>(place, 4) == 800.f && At<char*>(place, kPlaceRef) ==
+			g_player; };
+		auto cols = [&]() { std::vector<std::string> c = row("FF000A01"); return c[70] + " " + c[71] + " " + c[72]; };
+		auto planned = [&]() { return PlannedRole(man, At<char*>(ctl, kControllerState), nullptr); };
+		const float side = tac::SideOf(0xFF000A01u), kD = 0.8f * 1536.f;
+		auto sideAt = [&](float degrees) {
+			const float a = degrees * side * 3.14159265f / 180.f;
+			return isAt(kD * sinf(a), kD * cosf(a), 10.f);
+		};
+		setPtr(ctl, kControllerGroup, g_group);
+		setPtr(g_group, kGroupStrategy, nullptr);
+		setPtr(g_squadMembers, kMemberRole, nullptr);
+		setPtr(g_group, kGroupTargets + kArrayCount, reinterpret_cast<void*>(2));   // the enemy is in the list, the player is left out
+		At<char*>(ctl, kControllerTarget) = g_player;
+		At<char*>(ctl, kControllerPlan) = nullptr;
+		At<char*>(g_plan45, kPlanGoal) = At<char*>(kGoalTable + 4 * kGoalFlank);
+		for (char* state : { g_tacState[0], g_tacState[1] }) At<char*>(state, 0x90) = g_plan45;
+		At<char*>(g_tacInfo[0], 8) = pistol;
+		g_shooter45 = man;
+		g_viewBad = g_viewTurned = 0;
+		static float limit, sign;
+		g_sees45 = [](const float* point) { return point[0] * sign > limit; };
+		limit = 0.f; sign = side;
+		g_groundZ = 10.f;
+		look = 0.f;
+		put(man, 0.f, 3000.f, 0.f);
+		put(man1, 9000.f, 0.f, 0.f);
+
+		// the keys at 0
+		Check("[Tactics] version 45's keys at 0: the two calls stay the game's; the settings line says so", SiteTarget(kSiteCoverFind) ==
+			kCoverSearch && SiteTarget(kSiteRole) == kStateItem90 && lines("settings: tactics, the shooter's place (version 45): "
+			"bFlankPlace 0, bFlankShort 0 (fShortGun 1024), bHighGround 0 (fLongGun 1500, fHighMin 150, fHighWalk 1500), fRoleTime 25 s, "
+			"bDebugRoles 0; the calls: the cover search in FindCombatLocation not patched (its key is 0), the role in the planner's world "
+			"state not patched (its key is 0); the world state's setter not looked at (its keys are 0)") >= 1 && lines("tactics role: ") == 0);
+
+		// the role: given at the verdict, read by the planner
+		keys45(all45);
+		Check("the keys on, without bMeleeHold: the two calls are patched and the setter is as read", SiteTarget(kSiteCoverFind) !=
+			kCoverSearch && SiteTarget(kSiteRole) != kStateItem90 && lines("bDebugRoles 1; the calls: the cover search in "
+			"FindCombatLocation installed, the role in the planner's world state installed; the world state's setter as read") == 1);
+		newFight();
+		update();
+		const bool givesWay = row("FF000A01")[43] == "1" && planned() == 0;
+		g_f10Strength = 100.f;                                       // from here on his verdict is to fight
+		newFight();
+		const int before45 = planned();
+		update();
+		const int with45 = planned(), other45 = PlannedRole(man1, g_state44[0], nullptr), strat45 = PlannedRole(man,
+			At<char*>(ctl, kControllerState), g_strategy);
+		Check("the role: a pistol man of the group gets it at his verdict to fight and the planner reads 1; not before it, not "
+			"another man, not one who gives way, and a group with a strategy keeps the engine's value; the row's prole 1", givesWay && before45 == 0 && with45 == 1 && other45 == 0 &&
+			strat45 == 7 && cols() == "1 0 -1.0" && lines("tactics role: FF000A01 (ncr_ranger) at frame ") == 1 && lines(": gets the flank "
+			"for a short gun: weapon 0000434F (type 3, record maximum 768), 3000 units from his target 00000014; the draw ") == 1 &&
+			lines(" (bDebugRoles: every draw passes)") == 1);
+
+		// the place: his side first, the same at the next ask, types 2 and 5 and the engine's own answers left alone
+		int views = g_viewCalls;
+		const bool first45 = ask45(4, 0) && sideAt(70.f) && g_viewCalls == views + 1;
+		const bool same45 = ask45(4, 0) && sideAt(70.f) && g_viewCalls == views + 1;
+		const bool types45 = !ask45(2, 0) && engines45() && !ask45(5, 0) && engines45() && ask45(2, 1) && engines45() && g_viewCalls ==
+			views + 1;
+		update();
+		const std::string given45 = cols();
+		Check("the flank place: the point 70 degrees to his side, one view test, the same at the next ask without one; types 2 and 5 "
+			"are never changed; the row's fpsrc 1 and fpdist", first45 && same45 && types45 && given45.substr(0, 4) == "1 1 " &&
+			g_viewBad == 0 && lines("tactics flank place: FF000A01 at frame ") == 1 && lines(" (the flank for a short gun): the engine's "
+			"answer none; he gets a side point, turned 70 degrees, 1229 units from his target, ") == 1);
+		put(g_player, 0.f, -599.f, 0.f);
+		const bool moved599 = ask45(4, 0) && sideAt(70.f) && g_viewCalls == views + 1;
+		put(g_player, 0.f, -601.f, 0.f);
+		const bool moved601 = ask45(4, 0) && !sideAt(70.f) && g_viewCalls == views + 2;
+		put(g_player, 0.f, 0.f, 0.f);
+		Check("the flank place: kept while the target is within 600 units of where it stood, then searched anew", moved599 && moved601);
+		At<char*>(ctl, kControllerPlan) = g_plan45;
+		Sleep(500);
+		update();
+		const bool taken45 = lines(": the flank for a short gun: the place is taken, his plan is Flank, ") == 1;
+		put(man, At<float>(place, 0) + 190.f, At<float>(place, 4), 0.f);
+		update();
+		Check("the role: the place taken when his plan is Flank; within 200 units of it the role ends and the planner reads 0", taken45 &&
+			planned() == 0 && cols() == "0 0 -1.0" && lines(": the flank for a short gun ends after ") == 1 && lines(" s: he is at his "
+			"place; turned ") == 1);
+		update();
+		const bool rests45 = planned() == 0;
+		put(man, 0.f, 3000.f, 0.f);                                  // more than 500 units away
+		update();
+		Check("the role: none right after the last one; again when he has moved 500 units", rests45 && planned() == 1);
+
+		// the other side, no point with a view, an old cover in the path object, an engine's place
+		auto fresh45 = [&](float from) {
+			At<char*>(ctl, kControllerPlan) = nullptr;
+			put(man, 0.f, from, 0.f);
+			newFight();
+			update();
+			return planned() == 1;
+		};
+		sign = -side;
+		views = g_viewCalls;
+		const bool otherSide = fresh45(3000.f) && ask45(4, 0) && sideAt(-70.f) && g_viewCalls == views + 4;
+		limit = 1e9f;
+		views = g_viewCalls;
+		const bool none45 = fresh45(3000.f) && !ask45(4, 0) && engines45() && g_viewCalls == views + 6 && planned() == 1;
+		limit = 0.f;
+		At<char*>(g_path45, kPathCoverEdge) = g_plan45;
+		views = g_viewCalls;
+		const bool edge45 = !ask45(4, 0) && engines45() && g_viewCalls == views;
+		At<char*>(g_path45, kPathCoverEdge) = nullptr;
+		const bool own45 = ask45(4, 1) && engines45() && g_viewCalls == views;
+		update();
+		Check("the flank place: the other side after his own three points; no point with a view leaves the answer 0; none beside an old "
+			"cover in the path object; the engine's own cover stays and is his place (fpsrc 3)", otherSide && none45 && edge45 && own45 &&
+			cols().substr(0, 4) == "1 3 " && lines("none; he gets nothing; 6 points tested, 6 view tests") == 1 &&
+			lines("a cover; he keeps it, ") == 1);
+		sign = side;
+
+		// the ends
+		auto endsWith = [&](const char* why) {
+			const std::string text = std::string(": the flank for a short gun ends after ");
+			return planned() == 0 && lines(text.c_str()) > 0 && lines(why) >= 1;
+		};
+		const bool given1 = fresh45(3000.f);
+		At<char*>(g_tacInfo[0], 8) = g_tacRifle;
+		update();
+		const bool gun45 = given1 && endsWith(" s: he holds another weapon; ");
+		At<char*>(g_tacInfo[0], 8) = pistol;
+		const bool given2 = fresh45(3000.f);
+		put(man, 0.f, 380.f, 0.f);
+		At<UInt32>(g_group, kGroupTargets + kArrayCount) = 0;       // his own target counts without the group's list
+		update();
+		At<UInt32>(g_group, kGroupTargets + kArrayCount) = 2;
+		const bool near45 = given2 && endsWith(" s: an enemy is near; ");
+		const bool given3 = fresh45(3000.f);
+		At<char*>(g_group, kGroupStrategy) = g_strategy;
+		update();
+		const bool strategy45 = given3 && endsWith(" s: his group runs a strategy of the engine's; ");
+		At<char*>(g_group, kGroupStrategy) = nullptr;
+		const bool given4 = fresh45(3000.f);
+		At<char*>(ctl, kControllerTarget) = nullptr;
+		update();
+		const bool scope45 = given4 && endsWith(" s: the rule does not take him now ");
+		At<char*>(ctl, kControllerTarget) = g_player;
+		Check("the role ends with another weapon, an enemy within 384, a strategy of the group's, and without a target", gun45 && near45 &&
+			strategy45 && scope45);
+		const bool given5 = fresh45(3000.f);
+		Sleep(1100);
+		Check("the role: a verdict older than fFresh does not hold for the planner", given5 && planned() == 0);
+
+		// no Flank plan: a place without one 3 s later; after the second role of the fight none
+		bool first3 = fresh45(3000.f) && ask45(4, 0);
+		for (int k = 0; k < 6; k++) { Sleep(400); update(); }
+		Sleep(100);
+		update();
+		first3 = first3 && endsWith(" s: no Flank plan; ") && lines(": the place is without a Flank plan, ") == 1;
+		put(man, 0.f, 3600.f, 0.f);
+		update();
+		bool second3 = planned() == 1;
+		for (int k = 0; k < 6; k++) { Sleep(400); update(); }        // no place asked for: 3 s after the role
+		update();
+		second3 = second3 && lines(" s: no Flank plan; ") == 2;
+		put(man, 0.f, 4400.f, 0.f);
+		update();
+		Check("the role: a place without a Flank plan for 3 s, or no place, ends it; after two in one fight he gets none", first3 &&
+			second3 && planned() == 0);
+
+		// fRoleTime 5
+		bool time45 = fresh45(3000.f) && ask45(4, 0);
+		At<char*>(ctl, kControllerPlan) = g_plan45;
+		for (int k = 0; k < 11; k++) { Sleep(350); update(); }
+		Check("the role ends after fRoleTime", time45 && lines(" s: fRoleTime is over; ") == 1);
+
+		// the draw against 0.3 + 0.5 J
+		keys45(on45);
+		bool draws = true;
+		int passed45 = 0;
+		for (int k = 0; k < 2; k++) {
+			fresh45(3000.f);
+			const double J = atof(row("FF000A01")[51].c_str()), u = f10::RoleDraw(0xFF000A01u, reinterpret_cast<UInt32>(At<char*>(ctl,
+				kControllerState)));
+			draws = draws && (planned() == 1) == (u < 0.3 + 0.5 * J);
+			passed45 += u < 0.3 + 0.5 * J;
+		}
+		Check("the draw: his fixed draw of the fight against 0.3 + 0.5 J; one that does not pass gets one line", draws &&
+			lines("not drawn in this fight, the flank for a short gun: ") == 2 - passed45 && lines(", from the formula at J ") >= 2);
+
+		// version 50: the draw waits until he is within fFlankFar
+		keys45("bLog = 1\r\nbFlankPlace = 1\r\nbFlankShort = 1\r\nbDebugRoles = 1\r\n");
+		const int roles50 = lines("tactics role: ");
+		const bool far50 = !fresh45(3600.f) && lines("tactics role: ") == roles50;
+		put(man, 0.f, 3400.f, 0.f);
+		update();
+		Check("fFlankFar: 3,600 units from his target a pistol man gets no role and no line; at 3,400, in the same fight, he gets it", far50 &&
+			planned() == 1 && lines("tactics role: ") == roles50 + 1);
+
+		// version 46: the table's chances, 0.1 for the flank and 0.9 for high ground, in the formulas' place
+		keys45(on45 + "bByKind = 1\r\n");
+		bool table46 = true;
+		for (int k = 0; k < 4; k++) {
+			At<char*>(g_tacInfo[0], 8) = k < 2 ? pistol : g_tacRifle;
+			const bool has = fresh45(3000.f);
+			const double u = f10::RoleDraw(0xFF000A01u, reinterpret_cast<UInt32>(At<char*>(ctl, kControllerState)));
+			const std::string line = lastLine("tactics role: FF000A01 (ncr_ranger) at frame ");
+			table46 = table46 && has == (u < (k < 2 ? 0.1 : 0.9)) && line.find(k < 2 ? "the flank for a short gun: " : "high ground for a "
+				"rifle: ") != std::string::npos && line.find(k < 2 ? " against 0.10, from the table, J " : " against 0.90, from the table, J ") !=
+				std::string::npos;
+		}
+		At<char*>(g_tacInfo[0], 8) = pistol;
+		Check("by kind: the Ranger's draws for the two roles are against the table's 0.1 and 0.9", table46);
+
+		// the engine's flank role, with bFlankPlace alone
+		keys45("bLog = 1\r\nbFlankPlace = 1\r\n");
+		At<char*>(ctl, kControllerPlan) = nullptr;
+		put(man, 0.f, 3000.f, 0.f);
+		newFight(); update();
+		const bool noRole = !ask45(4, 0) && engines45() && planned() == 0;
+		At<char*>(g_group, kGroupStrategy) = g_strategy;
+		At<int>(g_squadMembers, kMemberRole) = 1;
+		update();
+		const bool engine1 = ask45(4, 0) && sideAt(70.f);
+		At<int>(g_squadMembers, kMemberRole) = 2;
+		update();
+		const bool engine2 = !ask45(4, 0) && engines45();
+		At<int>(g_squadMembers, kMemberRole) = 1;
+		At<char*>(g_tacInfo[0], 8) = g_tacKnife;
+		update();
+		const bool knife45 = !ask45(4, 0) && engines45();
+		At<int>(g_squadMembers, kMemberRole) = 0;
+		At<char*>(g_group, kGroupStrategy) = nullptr;
+		Check("the engine's flank role gets the side point with bFlankPlace alone; no role, another role and a melee man get the "
+			"engine's answer", noRole && engine1 && engine2 && knife45 && lines(" (the engine's flank role): the engine's answer none; he gets "
+			"a side point, ") == 1);
+
+		// high ground: the land rises 0.2 a unit to the east (270 at the farthest ring point, 0.9 of fHighWalk)
+		keys45(all45);
+		At<char*>(g_tacInfo[0], 8) = g_tacRifle;
+		const int rifles45 = lines(": gets high ground for a rifle: weapon 00121148 (type 5, record maximum 3548), ");   // version 46's
+		g_groundZ = 0.f;
+		g_hill45 = 0.2f;
+		sign = 1.f;
+		views = g_viewCalls;
+		const bool rifle45 = fresh45(3000.f) && ask45(4, 0) && isAt(1350.f, 3000.f, 270.f) && g_viewCalls == views + 1;
+		update();
+		const std::string high45 = cols();
+		g_sees45 = [](const float* point) { return point[0] < 1300.f; };
+		views = g_viewCalls;
+		const bool second45 = fresh45(3000.f) && ask45(4, 0) && fabs(At<float>(place, 8) - 190.9f) < 0.5f && g_viewCalls == views + 2;
+		g_sees45 = [](const float* point) { return point[0] * sign > limit; };
+		Check("high ground: a rifleman gets the highest ring point with a view of the target; the next highest when it has none; prole 2, "
+			"fpsrc 2", rifle45 && second45 && high45 == "2 2 1376.7" && lines(": gets high ground for a rifle: weapon 00121148 (type 5, "
+			"record maximum 3548), ") == rifles45 + 2 && lines("none; he gets high ground, 270 units over his target, 3301 from it, 1377 from him; 1 "
+			"points tested") == 1);
+		g_hill45 = 0.115f;                                           // the point (155 high) lies behind him, seen from the target
+		put(g_player, -500.f, 3000.f, 0.f);
+		const int turned = g_viewTurned;
+		const bool behind45 = fresh45(3000.f) && ask45(4, 0) && isAt(1350.f, 3000.f, 155.25f) && g_viewTurned == turned + 1;
+		put(g_player, 0.f, 0.f, 0.f);
+		Check("the view test: where the man's own body is in the way it is asked from the target with him as the target actor", behind45 &&
+			turned == 0 && g_viewBad == 0);
+		g_hill45 = 0.09f;                                            // 122 at the highest
+		views = g_viewCalls;
+		const bool low45 = fresh45(3000.f) && !ask45(4, 0) && engines45() && g_viewCalls == views && planned() == 0;
+		update();
+		At<char*>(man, kRefParentCell) = g_cellIn;
+		At<char*>(g_player, kRefParentCell) = g_cellIn;
+		newFight(); update();
+		const bool indoors45 = planned() == 0;
+		At<char*>(man, kRefParentCell) = g_cellExt;
+		At<char*>(g_player, kRefParentCell) = g_cellExt;
+		Check("high ground: nothing 150 units over the target leaves the answer 0 and ends the role; no such role indoors", low45 &&
+			indoors45 && cols() == "0 0 -1.0" && lines(": high ground for a rifle ends after ") == 1 && lines(" s: no high ground with a "
+			"view") == 1);
+		Check("version 50: the search's line has each of the 24 points under the first test it did not pass", lines("none; he gets nothing; 0 "
+			"points tested, 0 view tests; high ground, of 24 points: 24 too low over his target, 0 too low over him, 0 nearer to the target "
+			"than 1500, 0 beyond his closing distance 7096, 0 without a view; 0 without a height, 0 near a failed place, 0 not tested") ==
+			1 && lines(" beyond his closing distance 7096, 1 without a view; 0 without a height, 0 near a failed place, ") == 1);
+		g_hill45 = 0.f;
+		g_groundZ = 10.f;
+		At<char*>(g_tacInfo[0], 8) = pistol;
+
+		// a fault leaves the engine's answer; the third ends the rule
+		const int squadFaults = lines("SQUAD FAULT "), groundFaults = lines("GROUND FAULT ");
+		bool faulted45 = true;
+		g_groundFault = true;
+		for (int k = 0; k < 3; k++) faulted45 = fresh45(3000.f) && !ask45(4, 0) && engines45() && faulted45;
+		g_groundFault = false;
+		views = g_viewCalls;
+		const bool off45 = !ask45(4, 0) && engines45() && g_viewCalls == views && planned() == 0;
+		newFight(); update();
+		Check("the guard: a fault leaves the engine's answer; the third turns the three keys off for the session; [Squad] and the "
+			"ground count none", faulted45 && off45 && planned() == 0 && cols() == "0 0 -1.0" && lines("SHOOTER FAULT ") == 3 &&
+			lines("[Tactics] bFlankPlace, bFlankShort and bHighGround are OFF after three faults") == 1 && squadFaults ==
+			lines("SQUAD FAULT ") && groundFaults == lines("GROUND FAULT ") && g_viewBad == 0);
+		Message(2);
+		Check("NVCombat.log: the shooter's exit line", lines("tactics roles: ") == 1 && lines(" ended: 1 at the place, 1 an enemy near, 1 by "
+			"time, 1 another weapon, 2 no Flank plan, 1 no high ground, 1 a strategy, 1 out of the rule; places: ") == 1 &&
+			lines(" 3 high ground, 1 the engine's, 2 asks without one; ") == 1 && lines(" view tests; 3 shooter faults") == 1);
+		g_sees45 = nullptr;
+		g_f10Strength = strength45;
+	}
+
+	while (!kept.empty()) { memcpy(kept.back().at, kept.back().bytes, 4); kept.pop_back(); }
+	memcpy(&At<float>(man, kRefPos), manPos, 12);
+	memcpy(&At<float>(man1, kRefPos), man1Pos, 12);
+	memcpy(&At<float>(g_player, kRefPos), playerPos, 12);
+	At<float>(kLookHeading) = lookWas;
 }
 
 static void TestF10Stub() {
@@ -2401,9 +4360,9 @@ static void TestF10Stub() {
 		for (std::string& line : all) {
 			if (!line.empty() && line.back() == '\r') line.pop_back();
 			std::vector<std::string> c = Split(line, ',');
-			if (c.size() == 56 && c[8] == ref) found = c;      // version 33: 56 columns
+			if (c.size() == 73 && c[8] == ref) found = c;      // 66 columns since version 43, 70 since 44, 73 since 45
 		}
-		if (found.empty()) found.assign(56, "?");
+		if (found.empty()) found.assign(73, "?");
 		return found;
 	};
 	auto ini = [&](const char* squadText, const char* f10Text) {
@@ -2437,6 +4396,8 @@ static void TestF10Stub() {
 			Count(log, " bytes) is read: 6 kinds, 3 bases, 1 classes, 1 creature types for 2 loaded plugins; 14 lines, 1 not "
 				"understood, 1 of plugins that are not loaded, 0 with a kind the table does not have; the fallbacks npc_default "
 				"and creature_default") == 1);
+		Check("NVCombat.log: version 46: how many kinds have the seven values of by kind", Count(log, "f10: 1 of the 6 kinds have the seven "
+			"values of by kind (version 46)") == 1);
 		Check("NVCombat.log: the first line not understood and the first plugin that is not loaded are named",
 			Count(log, "f10: the first line not understood: X\twhat") == 1 &&
 			Count(log, "f10: the first plugin that is not loaded: Missing.esp") == 1);
@@ -2915,7 +4876,8 @@ static void TestF10Stub() {
 	}
 	Check("version 30 wrote no squad fault", lines("SQUAD FAULT ") == 0);
 	// version 34: the rivals, in this scene
-	TestRivalStub(values);
+	if (g_partRivals) TestRivalStub(values);
+	if (g_partTactics) TestTacticsStub(values);   // version 42
 
 	// ---- back to the squad block's scene
 	for (int i = 0; i < 3; i++) {
@@ -2947,6 +4909,7 @@ static void TestF10Stub() {
 extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 	g_image = image;
 	g_imageSize = size;
+	ReadPart();
 	// the fake image must hold every address the plugin touches
 	UInt32 lo = reinterpret_cast<UInt32>(g_image), hi = lo + g_imageSize;
 	printf("fake image 0x%08X to 0x%08X\n", lo, hi);
@@ -3220,6 +5183,12 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		At<int>(kSiteFleePlaceDirect + 1) = int(kFleePlace - (kSiteFleePlaceDirect + 5));
 		memcpy(reinterpret_cast<void*>(kActorStartGetter), kActorStartGetterBytes, sizeof(kActorStartGetterBytes));
 		At<UInt32>(g_world26, kFormRefId) = 0x00F0000A;
+		// version 49: that world is a yard whose parent is 00F0000B, with a cell of its own
+		At<UInt8>(g_world26, kFormType) = At<UInt8>(g_worldUp, kFormType) = kFormTypeWorldspace;
+		At<UInt32>(g_worldUp, kFormRefId) = 0x00F0000B;
+		At<char*>(g_world26, kWorldParent) = g_worldUp;
+		At<UInt32>(g_cellUp, kFormRefId) = 0x00F0000F;
+		At<char*>(g_cellUp, kCellWorld) = g_worldUp;
 		At<UInt32>(g_cellExt, kFormRefId) = 0x00F0000C;
 		At<char*>(g_cellExt, kCellWorld) = g_world26;
 		At<UInt32>(g_cellExt2, kFormRefId) = 0x00F0000D;
@@ -3338,6 +5307,9 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		MapPut(kGameDaysPassedId, g_rvDays);
 		MapPut(0x001689CF, g_f10Base[1]);
 		MapPut(0x001689D0, g_rvBase2);
+		MapPut(0x00174084, g_f10Base[0]);   // version 47: the ncr band's base
+		MapPut(0x00F0000A, g_world26);      // version 49
+		MapPut(0x00F0000B, g_worldUp);
 		At<const char*>(g_cmdStartCombat, 0) = g_cmdStartCombatName;
 		At<UInt32>(g_cmdStartCombat, kCmdExecute) = kStartCombatExecute;
 		PutJmp(kStartCombatExecute, reinterpret_cast<void*>(&StubStartCombat));
@@ -3349,6 +5321,50 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		memcpy(reinterpret_cast<void*>(kCostFrom[0]), kCostBytes0, sizeof(kCostBytes0));
 		memcpy(reinterpret_cast<void*>(kCostFrom[1]), kCostBytes1, sizeof(kCostBytes1));
 		PutJmp(kActionBaseCost, reinterpret_cast<void*>(&StubBaseCost));
+		// version 42: the blow's two cost calls (likewise 0x979E40) and the range's two calls with the function's stub
+		memcpy(reinterpret_cast<void*>(kMeleeCostFrom[0]), kMeleeCostBytes0, sizeof(kMeleeCostBytes0));
+		memcpy(reinterpret_cast<void*>(kMeleeCostFrom[1]), kMeleeCostBytes1, sizeof(kMeleeCostBytes1));
+		// version 43: the grenade attacks' three cost calls, likewise
+		memcpy(reinterpret_cast<void*>(kThrownCostFrom[0]), kThrownCostBytes0, sizeof(kThrownCostBytes0));
+		memcpy(reinterpret_cast<void*>(kThrownCostFrom[1]), kThrownCostBytes1, sizeof(kThrownCostBytes1));
+		memcpy(reinterpret_cast<void*>(kThrownCostFrom[2]), kThrownCostBytes2, sizeof(kThrownCostBytes2));
+		memcpy(reinterpret_cast<void*>(kRangeFrom[0]), kRangeBytes0, sizeof(kRangeBytes0));
+		memcpy(reinterpret_cast<void*>(kRangeFrom[1]), kRangeBytes1, sizeof(kRangeBytes1));
+		PutJmp(kWeaponRange, reinterpret_cast<void*>(&StubRange));
+		// version 44: the first bytes of the ground's three functions, what gives their stack back (the height's first bytes end
+		// inside "fstp dword ptr [esp]", whose last two bytes come first), and the way on into the stubs
+		const UInt8 viewLeave[] = { 0x5D, 0x8B, 0xE3, 0x5B }, heightLeave[] = { 0x1C, 0x24, 0x8B, 0xE5, 0x5D },
+			coverLeave[] = { 0x8B, 0xE5, 0x5D };
+		auto entry = [](UInt32 at, const UInt8* first, const UInt8* leave, UInt32 size, void* stub) {
+			memcpy(reinterpret_cast<void*>(at), first, 16);
+			memcpy(reinterpret_cast<void*>(at + 16), leave, size);
+			PutJmp(at + 16 + size, stub);
+		};
+		entry(kViewTest, kViewTestBytes, viewLeave, sizeof(viewLeave), reinterpret_cast<void*>(&StubViewTest));
+		entry(kTerrainHeight, kTerrainHeightBytes, heightLeave, sizeof(heightLeave), reinterpret_cast<void*>(&StubTerrainHeight));
+		entry(kCoverSearch, kCoverSearchBytes, coverLeave, sizeof(coverLeave), reinterpret_cast<void*>(&StubCoverSearch));
+		// version 48: the Hide action's execute function and its word in the vtable
+		entry(kHideExecute, kHideExecuteBytes, coverLeave, sizeof(coverLeave), reinterpret_cast<void*>(&StubHideExecute));
+		At<UInt32>(kSlotHideExecute) = kHideExecute;
+		// version 49: the first bytes of the disable list's function, what gives their stack back, and the way on into the stub
+		memcpy(reinterpret_cast<void*>(kDisableListAdd), kDisableListAddBytes, sizeof(kDisableListAddBytes));
+		memcpy(reinterpret_cast<void*>(kDisableListAdd + 10), coverLeave, sizeof(coverLeave));
+		PutJmp(kDisableListAdd + 13, reinterpret_cast<void*>(&StubDisableListAdd));
+		// version 45: the code round the two calls, the setter and the getter, all as read (they run)
+		const UInt8 item90[] = { 0x55, 0x8B, 0xEC, 0x51, 0x89, 0x4D, 0xFC, 0x8B, 0x45, 0xFC, 0x8B, 0x80, 0x90, 0x00, 0x00, 0x00,
+			0x8B, 0xE5, 0x5D, 0xC3 };
+		memcpy(reinterpret_cast<void*>(kCoverFindFrom), kCoverFindBytes, sizeof(kCoverFindBytes));
+		memcpy(reinterpret_cast<void*>(kRoleFrom), kRoleBytes, sizeof(kRoleBytes));
+		memcpy(reinterpret_cast<void*>(kWorldSet), kWorldSetBytes, sizeof(kWorldSetBytes));
+		memcpy(reinterpret_cast<void*>(kStateItem90), item90, sizeof(item90));
+		At<char*>(kTesObject) = g_tes;
+		At<char*>(g_tes, kTesGrid) = g_grid44;
+		At<int>(g_grid44, kGridSize) = 5;
+		At<char**>(g_grid44, kGridCells) = g_cells44;
+		for (char*& cell : g_cells44) cell = g_cellExt;
+		At<UInt8>(g_cellExt, kCellState) = 6;
+		At<char*>(g_cellExt, kCellLand) = g_land44;
+		At<char*>(g_land44, kLandData) = g_land44;
 	}
 	// version 31: the rumble function's first bytes and its way on into the stub; the call places (all but 0x78FC36, which
 	// stays no-ops until after the patch) and a place no kind names
@@ -3578,6 +5594,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 	Check("squad: with no [Squad] section the engine's setting stays as the exe built it, 1",
 		At<UInt32>(kIniNoGroupStrategies + kIniValue) == 1);
 
+	if (g_partCore) {   // version 49: to the squad block; its lines are not set in
 	// ---- movement with no [Move] section and no movement log: every hook passes on unchanged
 	{
 		Near("layer off: walk holstered is the engine's", WalkOf(g_player, g_weapon, true), 84.7, 0.001);
@@ -5912,7 +7929,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		log.find("weight: first call after a break at frame") != std::string::npos &&
 		log.find("weight: seated at frame") != std::string::npos);
 	// version 11
-	Check("log: version 41", log.find("NVCombat 41, built") != std::string::npos);
+	Check("log: version 50", log.find("NVCombat 50, built") != std::string::npos);
 	// version 28: the five code places are logged, both sight hooks are in, and the setting's name was read
 	Check("log: the sight formula's call installed, its frame read, the radius patched",
 		log.find("sight: the formula's call installed; the looker and the target are read from its caller's frame") !=
@@ -6470,6 +8487,8 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		Check("frame log: mv_base holds the run speed without the sprint", baseRows > 500);
 	}
 
+	}   // g_partCore
+
 	// ---- version 21: [Squad], the engine's group strategies (engine.h, "the engine's group strategies").
 	// After the frame log's checks, so its frames are not in their counts. The INI is read in a camera frame,
 	// at most half a second after it was written: 45 frames.
@@ -6590,9 +8609,13 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 				cFtgt = col("ftgt"), cFR = col("fR"), cFthr = col("fthr"), cFJ = col("fJ"), cFkind = col("fkind"), cFh = col("fh");
 			// version 33: two more, after version 30's 54
 			int cFlvl = col("flvl"), cFhold = col("fhold");
-			Check("squad log: the header names every column the checks use (56 columns; version 23's 24, version 24's 14, "
-				"version 25's 2 and version 26's 3 first, in their places, then F10's 11 and version 33's 2)", all && all24 &&
-				head.size() == 56 && cFlvl == 54 && cFhold == 55 &&
+			Check("squad log: the header names every column the checks use (73 columns; version 23's 24, version 24's 14, "
+				"version 25's 2 and version 26's 3 first, in their places, then F10's 11, version 33's 2, version 42's 8, version 43's 2, version 44's 4 and version 45's 3)", all && all24 &&
+				head.size() == 73 && cFlvl == 54 && cFhold == 55 && col("tref") == 56 && col("tdist") == 57 &&
+				col("wtype") == 58 && col("wmax") == 59 && col("act") == 60 && col("mh") == 61 && col("mhw") == 62 &&
+				col("rcap") == 63 && col("tlook") == 64 && col("tsee") == 65 &&
+				col("pat") == 66 && col("gsrc") == 67 && col("gdist") == 68 && col("ghid") == 69 &&
+				col("prole") == 70 && col("fpsrc") == 71 && col("fpdist") == 72 &&
 				cPx == 21 && cStrategy == 3 && cHurt == 38 && cFled == 39 && cFplace == 40 && cFpx == 41 && cFpy == 42 &&
 				cF10 == 43 && cFown == 44 && cFest == 45 && cFtrue == 46 && cFknown == 47 && cFtgt == 48 && cFR == 49 &&
 				cFthr == 50 && cFJ == 51 && cFkind == 52 && cFh == 53);
@@ -6867,7 +8890,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "squad: Advance's go-on test for group") == 1 &&
 					Count(log, "the group has 3 now (2 with a gun, the highest detection level 80)") == 1);
 				Check("NVCombat.log: version 23's lines at load and after all plugins loaded",
-					Count(log, "NVCombat 41,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
+					Count(log, "NVCombat 50,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
 					Count(log, "after all plugins loaded: Advance's go-on test still points at NVCombat") == 1 &&
 					Count(log, "Advance's start test is not the plugin's") == 0);
 			}
@@ -7042,7 +9065,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 				std::vector<std::vector<std::string>> rows;
 				for (size_t i = 1; i < lines2.size(); i++) {
 					std::vector<std::string> c = Split(lines2[i], ',');
-					if (c.size() == 56) rows.push_back(c);   // 43 since version 26, 54 since version 30, 56 since 33
+					if (c.size() == 73) rows.push_back(c);   // 43 since version 26, 54 since version 30, 56 since 33, 64 since 42, 66 since 43, 70 since 44, 73 since 45
 				}
 				bool ok = rows.size() >= 3;
 				if (ok) {
@@ -7064,7 +9087,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "clock: t ") >= 1 && Count(log, " = unix ms ") == Count(log, "clock: t ") &&
 					Count(log, " local (read within ") == Count(log, "clock: t "));
 				Check("NVCombat.log: version 25 at load: the gate's code as read, the call installed, the settings line",
-					Count(log, "NVCombat 41,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
+					Count(log, "NVCombat 50,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
 					Count(log, "settings: weigh on sight 1, men who fled stay weighed 0") >= 1 &&
 					Count(log, "settings: weigh on sight 0, men who fled stay weighed 1 (for 2.0 s") >= 1);
 			}
@@ -7220,7 +9243,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 				std::vector<std::vector<std::string>> rows;
 				for (size_t i = 1; i < rowLines.size(); i++) {
 					std::vector<std::string> c = Split(rowLines[i], ',');
-					if (c.size() == 56) rows.push_back(c);
+					if (c.size() == 73) rows.push_back(c);
 				}
 				bool ok = rows.size() >= 3;
 				if (ok) {
@@ -7384,7 +9407,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					for (std::string& line : rowLines) {
 						if (!line.empty() && line.back() == '\r') line.pop_back();
 						std::vector<std::string> c = Split(line, ',');
-						if (c.size() == 56 && c[8] == "FF000A01") fplace = c[40];
+						if (c.size() == 73 && c[8] == "FF000A01") fplace = c[40];
 					}
 					Check("squad log 27: member 0's fplace 8 (no place, he fights on)", fplace == "8");
 				}
@@ -7486,6 +9509,11 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		Check("after three squad faults the camera's calls still run", g_fovCalls > fovCalls);
 		WriteIni(off, aimOff, "bLog = 1");
 		Frames(45);
+	}
+
+	if (!g_partCore) {
+		printf("\n%s\n", g_failed ? "STUB TEST FAILED" : "STUB TEST PASSED");
+		return g_failed ? 1 : 0;
 	}
 
 	// ---- version 28: NPC sight (docs/feature-plan.md, F8). The call 0x8A152D with the formula's model behind it, a fake

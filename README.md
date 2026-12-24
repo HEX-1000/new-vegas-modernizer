@@ -8,7 +8,7 @@ third and first person. Other games (Mafia: Definitive Edition among them) were 
 single mechanics; none is copied.
 
 Everything here was made for and tested in that one modlist copy. NVCombat, the xNVSE plugin in `plugin/`, is
-packaged: [NVCombat 0.41.0](https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.41.0), also on
+packaged: [NVCombat 0.50.0](https://github.com/HEX-1000/new-vegas-modernizer/releases/tag/v0.50.0), also on
 [Nexus Mods](https://www.nexusmods.com/newvegas/mods/100983) (the DLL, its
 INI and tables; install notes in the zip's `NVCombat_README.md`). The other parts are source only: several patch
 other authors' mods that you need to own and install yourself.
@@ -72,7 +72,7 @@ Before and after, the device raised:
 
 | Folder | What it is |
 |---|---|
-| `plugin/` | NVCombat, an xNVSE plugin (C++): third-person camera, aim and action camera, power armor camera, movement weight and turning, squad and flight behaviour of NPCs (F10), rumble filter, rivals, a load-crash guard. Settings in `NVCombat.ini`. Build and install notes in `plugin/README.md`. Also the separate plugin `zMUAnimList.dll`, the remedy for the fault above. |
+| `plugin/` | NVCombat, an xNVSE plugin (C++): third-person camera, aim and action camera, power armor camera, movement weight and turning, squad and flight behaviour of NPCs (F10), knife men who hide from a drawn gun (F13), rumble filter, rivals, a load-crash guard. Settings in `NVCombat.ini`. Build and install notes in `plugin/README.md`. Also the separate plugin `zMUAnimList.dll`, the remedy for the fault above. |
 | `aim-assist/` | MU Aim Assist: pad aim that takes the hostile nearest the crosshair and follows it while aim is held. |
 | `pad-tap/` | MU Pad Tap: on the pad, a tap of RB gives JAM's bullet time, a hold gives B42 Bash's melee hit. |
 | `flashlight/` | MU Flashlight: a reach light added to Pointlight Pip-Light, so the light reaches far walls and open ground. |
@@ -105,7 +105,7 @@ Built DLLs are not in the repository either.
 ## How it was made
 
 The code, the tools and the documents were written by Claude (Anthropic) in Claude Code, models Fable 5.2,
-Opus 5.5 and Sonnet 5.5, working under the author's direction. The author set the goals, made the decisions,
+Opus 5.5 and 5.6, and Sonnet 5.5 and 5.6, working under the author's direction. The author set the goals, made the decisions,
 and played every in-game test; the measurements and verdicts are recorded in `MODLOG.md` and `reference/`.
 
 ## Credits

@@ -9,6 +9,8 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "tactics_math.h"
+
 namespace f10 {
 
 // ---- the kinds and the base table (NVCombat_F10.txt, written by tools/f10_table.py)
@@ -29,7 +31,7 @@ inline int ModeOf(const char* text) {
 }
 
 const int kKindName = 32;
-struct Kind { char name[kKindName]; int mode; float judgement, nerve, recover; };
+struct Kind { char name[kKindName]; int mode; float judgement, nerve, recover; tac::Doctrine doctrine; };   // doctrine: version 46
 
 // A base's flags: a named line of the roster; its game confidence 4 is read as 3 (`as3`, the user's choice B with
 // Claude's guard, F10, "The roster, step 2, done", item 6); it is guarded (it has a script of its own, or a quest,
@@ -95,12 +97,37 @@ inline int SplitTabs(char* line, char** fields, int max) {
 	return n;
 }
 
+// Version 46: one of a K line's last seven values: the whole field a number from lo to hi.
+inline bool FieldIn(const char* text, double lo, double hi, float& out) {
+	char* end;
+	const double v = strtod(text, &end);
+	out = float(v);
+	return end != text && !*end && v >= lo && v <= hi;   // false for a NaN too
+}
+// Their seven fields: the weights of Run, Creep, Round and Wait, the flank's chance, high ground's, the patience's factor.
+inline bool ReadDoctrine(char* const* f, tac::Doctrine& d) {
+	double sum = 0.0;
+	for (int i = 0; i < tac::kPatterns; i++) {
+		if (!FieldIn(f[i], 0.0, 1e9, d.weight[i])) return false;
+		sum += d.weight[i];
+	}
+	d.set = sum > 0.0 && FieldIn(f[4], 0.0, 1.0, d.flank) && FieldIn(f[5], 0.0, 1.0, d.high) && FieldIn(f[6], 0.25, 4.0, d.patience);
+	return d.set;
+}
+// How many kinds have them.
+inline int DoctrineKinds(const Table& t) {
+	int n = 0;
+	for (int i = 0; i < t.kindCount; i++) n += t.kinds[i].doctrine.set ? 1 : 0;
+	return n;
+}
+
 inline void NoteBad(Table& t, const char* line) {
 	if (!t.badLines++) strncpy_s(t.firstBad, sizeof(t.firstBad), line, _TRUNCATE);
 }
 
 // Parses the table (tools/f10_table.py writes it; its head says the format):
-//   K <tab> kind <tab> mode <tab> judgement <tab> nerve <tab> recover
+//   K <tab> kind <tab> mode <tab> judgement <tab> nerve <tab> recover, and since version 46 seven fields more or none:
+//     run <tab> creep <tab> round <tab> wait <tab> flank <tab> high <tab> patience (tools/f13_bykind.py writes them)
 //   B <tab> plugin <tab> form ID (6 hex digits, the plugin's own) <tab> kind <tab> flags (n named, 3 as3, g guard; - none)
 //   C <tab> plugin <tab> class form ID <tab> kind
 //   T <tab> creature type (0 to 7) <tab> kind
@@ -135,12 +162,12 @@ inline bool ParseTable(char* text, size_t len, ModIndexFn modIndex, void* contex
 		t.lines++;
 		char copy[96];
 		strncpy_s(copy, sizeof(copy), line, _TRUNCATE);
-		char* f[8];
-		int count = SplitTabs(line, f, 8);
+		char* f[14];                   // one more than the longest line has, so that a longer one shows
+		int count = SplitTabs(line, f, 14);
 		char type = f[0][0];
 		if (f[0][1] != 0) { NoteBad(t, copy); continue; }
 		if (type == 'K') {
-			if (count < 6 || t.kindCount >= kMaxKinds) { NoteBad(t, copy); continue; }
+			if ((count != 6 && count != 13) || t.kindCount >= kMaxKinds) { NoteBad(t, copy); continue; }
 			Kind& k = t.kinds[t.kindCount];
 			strncpy_s(k.name, sizeof(k.name), f[1], _TRUNCATE);
 			k.mode = ModeOf(f[2]);
@@ -149,6 +176,8 @@ inline bool ParseTable(char* text, size_t len, ModIndexFn modIndex, void* contex
 			k.nerve = float(strtod(f[4], &e2));
 			k.recover = float(strtod(f[5], &e3));
 			if (k.mode < 0 || e1 == f[3] || e2 == f[4] || e3 == f[5]) { NoteBad(t, copy); continue; }
+			memset(&k.doctrine, 0, sizeof(k.doctrine));
+			if (count == 13 && !ReadDoctrine(f + 6, k.doctrine)) { NoteBad(t, copy); continue; }
 			t.kindCount++;
 		} else if (type == 'B' || type == 'C') {
 			if (count < 4) { NoteBad(t, copy); continue; }
@@ -319,6 +348,8 @@ inline float NormalOf(unsigned man, unsigned enemy, unsigned fight) {
 }
 // A draw from -1 to 1 for the man in this fight.
 inline float SpreadOf(unsigned man, unsigned fight) { return float(2.0 * Unit(Hash3(man, fight, 0xA511E9B3u)) - 1.0); }
+// Version 45: his draw for the shooter's role in this fight, in (0, 1).
+inline double RoleDraw(unsigned man, unsigned fight) { return Unit(Hash3(man, fight, 0x45F1A9C3u)); }
 
 // ---- the verdict (F10, "The design", items 4 to 9, and "The design, changed", items 2 and 3)
 
@@ -527,6 +558,12 @@ struct Man {
 	// version 41, fourth build (F11, "After the stopped sitting, decided", item 2): he stayed out and was cornered in this
 	// fight; he fights for the rest of it (EscapeCornered)
 	bool escCornered;
+	// version 47: whether he would attack the player on sight (rival_math.h, Sight), asked once per fight on the main thread;
+	// he gave way before the answer was there, so he is noted as a candidate when it comes
+	int sight;
+	bool sightWait;
+	// version 42 (F13, "The first build, designed"): the melee hold of this fight and what the range calls need
+	tac::Man tac;
 };
 // He stays out (the escape's verdict and place without a running escape): version 40's "got away, stays out" for the
 // rest of the fight he left, or version 41's original that keeps away. Version 41, fourth build: not once he is cornered.
@@ -593,6 +630,7 @@ inline void ManReset(Man& m, unsigned ref) {
 	m.targetLevel = -1;
 	m.hold = kHoldUndecided;
 	m.escStart = m.escTurnAt = m.escPlaceLineAt = -1e9;
+	tac::Reset(m.tac);
 }
 inline Man* ManFind(Man* list, int n, unsigned ref) {
 	for (int i = 0; i < n; i++)
@@ -629,6 +667,8 @@ inline void ManNewFight(Man& m, const void* state, bool fled, double carryUntil)
 	m.holdMoves = m.holdAttacks = 0;
 	m.escStart = -1e9;                  // version 39: the escape is decided again in the new fight
 	m.escHad = false;
+	m.sight = 0;   // version 47
+	m.sightWait = false;
 	m.escEnd = 0;
 	m.escTurn = 0;                      // version 40
 	m.escTurnAt = m.escPlaceLineAt = -1e9;
@@ -637,6 +677,7 @@ inline void ManNewFight(Man& m, const void* state, bool fled, double carryUntil)
 	m.escTry = 0;                       // version 41, third build: a new fight starts at the straight point again
 	m.escAwayLast = false;
 	m.escCornered = false;              // version 41, fourth build: a new fight, he keeps away again
+	tac::Reset(m.tac);                  // version 42: the held seconds start again
 	for (Seen& s : m.seen) {
 		if (!s.ref) continue;
 		if (fled) s.carried = true;

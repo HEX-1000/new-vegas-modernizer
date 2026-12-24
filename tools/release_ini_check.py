@@ -3,8 +3,8 @@
     python tools/release_ini_check.py <the copy's NVCombat.ini>
 
 Reads the release INI and the INI the user played with by the rules of the plugin's reader (plugin/src/config.h,
-cfg::Ini: ';' and '#' start a comment, names without case, at most 256 keys, lines of at most 255 characters,
-values of at most 47). Prints:
+cfg::Ini: ';' and '#' start a comment, names without case, at most 384 keys, lines of at most 255 characters,
+values of at most 191). Prints:
 - every key of the release INI that the plugin does not read (an unknown key), and the reader's limits it breaks;
 - every key whose value differs from the copy's, or that only one of the two files has.
 The keys that decision 3 of the plan turns off (OFF_KEYS) and the keys the copy leaves to the code's start value
@@ -35,10 +35,21 @@ START_VALUES = {
     ("squad", "fnoticecooldown"): "20", ("squad", "snoticetext"): "They are moving to flank you.",
     # version 41 (plugin/src/f10_math.h, EscapeCfg): the copy has no line; 0.41.0's play check ran with these
     ("f10", "iescapestay"): "1", ("f10", "fcornernear"): "1000",
+    # versions 42 to 50 (plugin/src/tactics_math.h Cfg, rival_math.h Cfg): needs-on has no line; both long plays ran with these
+    ("tactics", "fmeleerush"): "1200", ("tactics", "fmeleeview"): "50", ("tactics", "fmeleelookaway"): "2",
+    ("tactics", "fmeleeholdtime"): "40", ("tactics", "fmeleejoin"): "3000", ("tactics", "fmeleefirecover"): "2000",
+    ("tactics", "fmeleecovermax"): "1500", ("tactics", "fholdsighttime"): "3", ("tactics", "fgroundmax"): "1500",
+    ("tactics", "igroundsources"): "7", ("tactics", "igroundrays"): "24", ("tactics", "fgroundhead"): "75",
+    ("tactics", "fhoprest"): "4", ("tactics", "fhopmax"): "900", ("tactics", "fhopgain"): "250",
+    ("tactics", "fsidegain"): "15", ("tactics", "fwaitnear"): "2500", ("tactics", "fshortgun"): "1024",
+    ("tactics", "flonggun"): "1500", ("tactics", "fhighmin"): "150", ("tactics", "fhighwalk"): "1500",
+    ("tactics", "froletime"): "25", ("tactics", "frangeclose"): "2", ("tactics", "frangefire"): "4",
+    ("rival", "iescortsfaction1"): "4", ("rival", "iescortsfaction2"): "5", ("rival", "iescortsfaction3"): "5",
 }
-# Decision 3: switches on in the copy that the release turns off, as (section, key): release value. Empty on
-# 2026-12-10: every switch on in the copy has its record (plugin/release/README.md).
-OFF_KEYS = {}
+# Decision 3: switches on in the copy that the release turns off, as (section, key): release value. Empty until
+# 0.41.0. 0.50.0 (docs/feature-plan.md, F13, "After the second long play, decided", item 6): bHighGround, which found no
+# place in two plays, and the logs, which needs-on keeps on.
+OFF_KEYS = {("tactics", "bhighground"): "0", **{(s, "blog"): "0" for s in ("squad", "f10", "sight", "rival", "tactics")}}
 
 
 def parse(path: Path):
@@ -58,11 +69,11 @@ def parse(path: Path):
         key, value = (part.strip(" \t\r") for part in line.split("=", 1))
         if not key or not value:
             continue
-        if len(value) > 47:
-            problems.append(f"line {number}: the value of {key} is longer than 47 characters")
+        if len(value) > 191:
+            problems.append(f"line {number}: the value of {key} is longer than 191 characters")
         entries.append((section.lower(), key.lower(), value))
-    if len(entries) > 256:
-        problems.append(f"{len(entries)} keys; the reader keeps 256")
+    if len(entries) > 384:
+        problems.append(f"{len(entries)} keys; the reader keeps 384")
     return entries, problems
 
 
@@ -75,7 +86,7 @@ def known_keys():
         keys.add(("dynamic", name.lower()))
     for name in re.findall(r'"(fConf\d)"', load):
         keys.add(("f10", name.lower()))
-    for name in re.findall(r'"(iEscorts\d)"', load):
+    for name in re.findall(r'"(iEscorts(?:Faction)?\d)"', load):
         keys.add(("rival", name.lower()))
     rumble = (SRC / "rumble_math.h").read_text(encoding="utf-8")
     found = re.search(r"kKeys\[kKinds\] = \{([^}]*)\}", rumble)

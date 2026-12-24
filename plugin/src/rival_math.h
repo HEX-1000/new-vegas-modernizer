@@ -17,11 +17,12 @@ namespace rival {
 typedef int (*ModIndexFn)(const char* name, void* context);
 
 const int kBandLen = 16, kWordLen = 24, kNameLen = 24, kTextLen = 160;
-const int kMaxBands = 16, kMaxNames = 256, kMaxWeapons = 64, kMaxLines = 64;
+const int kMaxBands = 48, kMaxNames = 1024, kMaxWeapons = 64, kMaxLines = 64;   // version 47: 16 and 256 before
 const int kSlots = 8;            // rival records ([Rival] iMax is at most this)
 const int kCandidates = 8;       // men who gave way, watched until they get away (the oldest gives way to a new one)
-const int kLeftovers = 16;       // references to put away once they are found
-const int kPartyMax = 4;         // the rival and up to three escorts
+const int kLeftovers = 24;       // references to put away once they are found (version 47; 16 before)
+const int kPartyMax = 6;         // the rival and up to five escorts (version 47; 4 before)
+const float kSideStep = 120.f;   // version 47: members who share a trail point stand this far apart
 const int kTrailMax = 64;        // the player's trail
 const float kTrailStep = 400.f;  // units between two trail points
 const float kTrailJump = 2000.f; // a move of more than this in one frame is a door, fast travel or a console move
@@ -47,7 +48,8 @@ inline int TextKeyOf(const char* s) {
 }
 
 struct EBase { unsigned key; int band; };                 // key: the form ID as the game has it (load index on top)
-struct Band { char id[kBandLen]; char word[kWordLen]; };
+// Version 47: `faction`, the band's class (f; g, a gang, without it): it picks the party's size.
+struct Band { char id[kBandLen]; char word[kWordLen]; bool faction; };
 struct Name { int band; int sex; char text[kNameLen]; };  // sex 0 m, 1 f
 struct Weapon { bool melee; int rank; unsigned weapon, list; };   // list 0 for melee: the weapon alone is added
 struct Line { int rank; bool hurt; char text[kTextLen]; };
@@ -86,6 +88,14 @@ inline int BandIndex(const Table& t, const char* id) {
 	for (int i = 0; i < t.bandCount; i++)
 		if (!strcmp(t.bands[i].id, id)) return i;
 	return -1;
+}
+
+// Version 47: a band beyond version 41's six gang bands. Such a band works only with the on-sight test ([Rival] bOnSight).
+inline bool WiderBand(const char* id) {
+	static const char* const first[] = { "pg", "fiend", "jackal", "viper", "raider", "scorpion" };
+	for (const char* f : first)
+		if (!strcmp(id, f)) return false;
+	return true;
 }
 
 inline int CompareE(const void* a, const void* b) {
@@ -184,10 +194,13 @@ inline bool ParseTable(char* text, size_t len, ModIndexFn modIndex, void* contex
 			if (count < 2) { NoteBad(t, copy); continue; }
 			t.version = atoi(f[1]);
 		} else if (type == 'B') {
-			if (count < 3 || t.bandCount >= kMaxBands || !f[1][0] || BandIndex(t, f[1]) >= 0) { NoteBad(t, copy); continue; }
+			bool faction = count >= 4 && !strcmp(f[3], "f");   // version 47: the class, g without the field
+			if (count < 3 || t.bandCount >= kMaxBands || !f[1][0] || BandIndex(t, f[1]) >= 0 ||
+				(count >= 4 && !faction && strcmp(f[3], "g"))) { NoteBad(t, copy); continue; }
 			Band& b = t.bands[t.bandCount++];
 			strncpy_s(b.id, sizeof(b.id), f[1], _TRUNCATE);
 			strncpy_s(b.word, sizeof(b.word), f[2], _TRUNCATE);
+			b.faction = faction;
 		} else if (type == 'E') {
 			unsigned local;
 			int band = count >= 4 ? BandIndex(t, f[3]) : -1;
@@ -280,7 +293,9 @@ struct Cfg {
 	float viewAngle = 75.f;        // fViewAngle: degrees off the look heading from which a place is out of view
 	float spawnMin = 3500.f, spawnMax = 7000.f;       // fSpawnMin, fSpawnMax: the return's point from the player
 	float clearRadius = 3000.f;    // fClearRadius: no other living actor this near the player; 0 off
-	int escorts[kRankTop] = { 1, 2, 3 };              // iEscorts1 to iEscorts3
+	int escorts[kRankTop] = { 2, 3, 3 };              // iEscorts1 to iEscorts3: a gang's band (1, 2, 3 until version 46)
+	int escortsFaction[kRankTop] = { 4, 5, 5 };       // version 47: iEscortsFaction1 to iEscortsFaction3
+	bool onSight = false;          // version 47: bOnSight: only a man who would attack the player on sight becomes a rival
 	float partyOrder = 1800.f;     // fPartyOrder: the StartCombat order's window for the party
 	int approach = 1;              // iApproach: 1 TravelToRef then StartCombat within fEngage; 0 StartCombat at once
 	float engage = 2200.f;         // fEngage
@@ -294,6 +309,10 @@ struct Cfg {
 	// version 35 (F7, "A man with an enable parent, decided"): bParented. 1: a man whose reference has an enable state
 	// parent can become a rival; his original is not put away and stays in the world. 0: such a man cannot become one.
 	bool parented = true;
+	// version 49 (F13, "After the long play, decided", items 4 and 5). bParentedAway 1 (it needs bParented 1): the original
+	// of such a man is put away by the engine's disable list and held away while his record lives. bParentWorld 1: a rival
+	// returns also in a parent of the worldspace he got away in.
+	bool parentedAway = false, parentWorld = false;
 };
 
 // ---- the candidate (the design's items 2 and 3)
@@ -311,6 +330,29 @@ inline bool CanBeRival(const CandIn& c, bool parentedOk) {
 inline bool CanBeCandidate(const CandIn& c, bool parentedOk) {
 	return CanBeRival(c, parentedOk) && (c.targetPlayer || c.targetTeammate);
 }
+
+// ---- on sight (version 47; docs/feature-plan.md, F7, "Version 47, to build: the wider rivals", step 2, and
+// reference/wildcard/f7/onsight/reads.md): the last rule of the game's own test (0x8B06D0), the man's aggression against
+// what his factions say about the player's. Left out on purpose: the player's crimes against him, the faction's flag "the
+// player is an enemy" that a hit sets, and the present fight. So a friendly faction's man the player hit gives no.
+
+enum Relation { kNeutral = 0, kEnemy = 1, kAlly = 2, kFriend = 3 };
+inline const char* RelationName(int r) {
+	static const char* const names[] = { "neutral", "enemy", "ally", "friend" };
+	return r >= 0 && r <= 3 ? names[r] : "?";
+}
+// Adds one faction pair's entry to what the pairs before it gave (0x8B8740). An ally's entry is the last word.
+inline int RelationAdd(int before, int entry) {
+	if (before == kNeutral) return entry;
+	if (before == kEnemy) return entry ? entry : before;
+	return entry == kAlly ? entry : before;
+}
+inline bool AttacksOnSight(int aggression, int relation) {
+	if (aggression >= 3) return true;
+	if (aggression == 2) return relation == kNeutral || relation == kEnemy;
+	return aggression == 1 && relation == kEnemy;
+}
+enum Sight { kSightNone = 0, kSightNo = 1, kSightYes = 2 };   // the answer for a man in one fight; none: not asked yet
 
 struct Candidate {
 	unsigned ref;                   // 0: a free place
@@ -404,7 +446,11 @@ enum SlotState { kFree = 0, kAway = 1, kOut = 2 };
 inline const char* SlotStateName(int s) { return s == kFree ? "free" : s == kAway ? "away" : s == kOut ? "out" : "?"; }
 // kPutStays (version 35; version 34 wrote 3 as "refused"): the original is not put away and stays in the world, because
 // his reference has an enable state parent or the engine refused Disable.
-enum PutState { kPutNone = 0, kPutPending = 1, kPutDone = 2, kPutStays = 3 };
+// kPutHeld (version 49): an original with an enable state parent, put away by the engine's disable list and held away while
+// the record lives. While something has switched it on again it is treated as one that stays (Stays). Version 48 and older
+// ones do not understand a record that holds a 4 and read no rival from it.
+enum PutState { kPutNone = 0, kPutPending = 1, kPutDone = 2, kPutStays = 3, kPutHeld = 4 };
+inline bool Stays(int put) { return put == kPutStays || put == kPutHeld; }
 struct Slot {
 	int state;
 	char name[kNameLen];
@@ -544,8 +590,9 @@ inline bool Forgotten(const Slot& s, double day, float forgetDays) {
 
 // He got away: a free slot (the caller found it) becomes his record. `name` is the picked name. `world`: his
 // worldspace's form ID (0 for an interior: the first exterior worldspace the player stands in afterwards).
+// `listAway` (version 49): bParentedAway works, so an original with an enable parent is put away too.
 inline void Escape(Slot& s, const Candidate& c, const char* bandId, const char* name, double day, double now,
-	unsigned world, const Cfg& cfg) {
+	unsigned world, const Cfg& cfg, bool listAway = false) {
 	SlotClear(s);
 	s.state = kAway;
 	strncpy_s(s.name, sizeof(s.name), name, _TRUNCATE);
@@ -565,26 +612,59 @@ inline void Escape(Slot& s, const Candidate& c, const char* bandId, const char* 
 	if (world && c.homeSpace == world) { memcpy(s.ground, c.home, sizeof(s.ground)); s.haveGround = true; }
 	else if (world && !c.interior) { memcpy(s.ground, c.pos, sizeof(s.ground)); s.haveGround = true; }
 	s.original = c.ref;
-	s.put = c.parent ? kPutStays : kPutPending;   // version 35: a man with an enable parent stays in the world
+	s.put = c.parent && !listAway ? kPutStays : kPutPending;   // version 35: a man with an enable parent stays in the world
 }
 // Version 35: the slot of a living record (away or out) whose original stays in the world and is `ref`; -1 none.
 inline int StaysOriginal(const Store& st, unsigned ref) {
 	for (int i = 0; ref && i < kSlots; i++) {
 		const Slot& s = st.slots[i];
-		if ((s.state == kAway || s.state == kOut) && s.put == kPutStays && s.original == ref) return i;
+		if ((s.state == kAway || s.state == kOut) && Stays(s.put) && s.original == ref) return i;
 	}
 	return -1;
 }
 // Version 35: a record whose original stays ends when that original is found dying or dead (life state 1 or 2) before
 // the return. Not IsDead's "not 0": the watch lasts days, and other states are not death.
 inline bool StayEnds(const Slot& s, bool inMemory, unsigned lifeState) {
-	return s.state == kAway && s.put == kPutStays && s.original && inMemory && (lifeState == 1 || lifeState == 2);
+	return s.state == kAway && Stays(s.put) && s.original && inMemory && (lifeState == 1 || lifeState == 2);
 }
 // Version 35: the living records whose original stays in the world (for the load's line).
 inline int StayingCount(const Store& st) {
 	int n = 0;
-	for (const Slot& s : st.slots) n += s.state != kFree && s.put == kPutStays && s.original ? 1 : 0;
+	for (const Slot& s : st.slots) n += s.state != kFree && Stays(s.put) && s.original ? 1 : 0;
 	return n;
+}
+// Version 49: those of them that are held away (kPutHeld).
+inline int HeldCount(const Store& st) {
+	int n = 0;
+	for (const Slot& s : st.slots) n += s.state != kFree && s.put == kPutHeld && s.original ? 1 : 0;
+	return n;
+}
+// Version 49: the hold of one slot's original, not saved. At most kHoldPuts put-aways of one original in kHoldTime seconds:
+// something that switches him on again and again wins.
+const int kHoldPuts = 5;
+const double kHoldTime = 600.0;
+struct Hold {
+	unsigned ref;                   // the original the rest is about
+	double at[kHoldPuts];           // the last put-aways' times, the oldest first
+	int puts;
+	bool read;                      // his bit was read in this game (false after a load, until he is found in memory)
+	bool back;                      // he was found switched on, and the line about it is written
+};
+inline void HoldFor(Hold& h, unsigned ref) {
+	if (h.ref == ref) return;
+	memset(&h, 0, sizeof(h));
+	h.ref = ref;
+}
+// He is to be put away at `t`: noted and true, or false when that is one too many (the hold is given up).
+inline bool HoldPut(Hold& h, unsigned ref, double t) {
+	HoldFor(h, ref);
+	if (h.puts == kHoldPuts) {
+		if (t - h.at[0] <= kHoldTime) return false;
+		for (int k = 1; k < kHoldPuts; k++) h.at[k - 1] = h.at[k];
+		h.puts--;
+	}
+	h.at[h.puts++] = t;
+	return true;
 }
 // A rival who gave way in an interior gets the first exterior worldspace the player stands in, and that place as ground.
 inline bool NoteWorld(Slot& s, unsigned playerWorld, const float* pos) {
@@ -592,6 +672,21 @@ inline bool NoteWorld(Slot& s, unsigned playerWorld, const float* pos) {
 	s.world = playerWorld;
 	if (!s.haveGround) { memcpy(s.ground, pos, sizeof(s.ground)); s.haveGround = true; }
 	return true;
+}
+
+// ---- the worldspace he returns in (version 49)
+
+const int kParentSteps = 4;
+// The parents of a rival's worldspace, the nearest first; read from the game when his worldspace is set, not saved.
+struct Parents { unsigned world; unsigned up[kParentSteps]; int n; };
+// The player's worldspace is the rival's or, with `parents` (bParentWorld), one of its parents. Never one of its children.
+inline bool WorldFits(unsigned world, unsigned playerWorld, const Parents* parents) {
+	if (!world || !playerWorld) return false;
+	if (playerWorld == world) return true;
+	if (!parents || parents->world != world) return false;
+	for (int k = 0; k < parents->n && k < kParentSteps; k++)
+		if (parents->up[k] == playerWorld) return true;
+	return false;
 }
 
 // ---- when he returns (item 6)
@@ -611,12 +706,13 @@ struct ReturnIn {
 	unsigned playerWorld;
 	float playerPos[3];
 	bool quiet, menu, controls;     // controls: the player's controls are disabled or he is seated
+	const Parents* parents;         // version 49: of the rival's worldspace; null with bParentWorld 0
 };
 // What a due rival waits for before the trail and the place are looked at (kGo: those two are next).
 inline int ReturnWait(const Slot& s, const ReturnIn& in, const Cfg& c) {
 	if (in.partyOut) return kWaitParty;
 	if (c.debugReturnSeconds <= 0.f && in.day - in.lastReturnDay < double(c.gapDays)) return kWaitGap;
-	if (!in.exterior || !s.world || in.playerWorld != s.world) return kWaitWorld;
+	if (!in.exterior || !WorldFits(s.world, in.playerWorld, in.parents)) return kWaitWorld;
 	if (c.territory > 0.f && s.haveGround && Dist(in.playerPos, s.ground) > c.territory) return kWaitTerritory;
 	if (!in.quiet) return kWaitFight;
 	if (in.menu) return kWaitMenu;
@@ -677,17 +773,36 @@ inline int PickPoint(const Trail& tr, const float* player, float look, float lo,
 	}
 	return -1;
 }
-// Escort i (0 first) takes the next older point after the rival's; the oldest point when the trail ends.
-inline int EscortPoint(const Trail& tr, int rivalAge, int i) {
-	int a = rivalAge + 1 + i;
-	return a < tr.count ? a : tr.count - 1;
+// Version 47: escort i (0 first) takes the next older point after the rival's while the points stay between `lo` and `hi`
+// from the player; when they run out, the escorts left share the last one, each kSideStep to the side of the one before
+// (square to the line from the player). Nobody stands beyond `hi`: a place past it is pulled in on its line to the player.
+inline void EscortPlace(const Trail& tr, int rivalAge, int i, const float* player, float lo, float hi, float* out) {
+	int last = rivalAge, taken = 0;
+	while (taken <= i) {
+		const float* p = TrailAt(tr, last + 1);
+		float d = p ? Dist(player, p) : -1.f;
+		if (!p || d < lo || d > hi) break;
+		last++;
+		taken++;
+	}
+	const float* p = TrailAt(tr, last);
+	memcpy(out, p, sizeof(float) * 3);
+	if (taken > i) return;
+	float side = kSideStep * float(i - taken + 1);
+	float dx = p[0] - player[0], dy = p[1] - player[1], len = std::sqrt(dx * dx + dy * dy);
+	if (len < 1.f) { dx = 0.f; dy = 1.f; len = 1.f; }
+	out[0] += dy / len * side;
+	out[1] -= dx / len * side;
+	float d = Dist(player, out);
+	if (d > hi)
+		for (int k = 0; k < 3; k++) out[k] = player[k] + (out[k] - player[k]) * (hi - 1.f) / d;
 }
 
 // ---- the party (item 7)
 
 inline int RankOf(int returns) { return returns < 1 ? 1 : returns > kRankTop ? kRankTop : returns; }
-inline int EscortsFor(int returns, const Cfg& c) {
-	int n = c.escorts[RankOf(returns) - 1];
+inline int EscortsFor(int returns, bool faction, const Cfg& c) {
+	int n = (faction ? c.escortsFaction : c.escorts)[RankOf(returns) - 1];
 	return n < 0 ? 0 : n > kPartyMax - 1 ? kPartyMax - 1 : n;
 }
 // One weapon of his class and rank, by his seed; a rank the table lacks takes the next lower one; -1 none.
@@ -844,8 +959,10 @@ inline int Withdraw(Slot& s, Store& st, double day, double now, const Cfg& c) {
 	s.state = kAway;
 	s.dueDay = day + double(c.retryDays);
 	s.dueReal = DueReal(now, c.debugReturnSeconds);
-	s.original = 0;
-	s.put = kPutNone;
+	if (s.put != kPutHeld) {        // version 49: an original held away stays held, the record lives on
+		s.original = 0;
+		s.put = kPutNone;
+	}
 	s.partyCount = 0;
 	memset(s.party, 0, sizeof(s.party));
 	s.messageShown = s.lineShown = false;
@@ -891,10 +1008,12 @@ inline const char* LookupKind(const unsigned char* at, const unsigned char* lab,
 	return "other";
 }
 
-// ---- the co-save record (item 12): type NVRV, version 1
+// ---- the co-save record (item 12): type NVRV. Version 1 (plugin versions 34 to 46): 4 party references per slot, 16
+// leftovers. Version 2 (plugin version 47): 6 and 24. Both are read, 2 is written; an older plugin drops a version 2 record.
 
 const unsigned kRecordType = ('N' << 24) | ('V' << 16) | ('R' << 8) | 'V';
-const unsigned kRecordVersion = 1;
+const unsigned kRecordVersion = 2;
+const int kPartyV1 = 4, kLeftoversV1 = 16;
 
 struct Writer {
 	unsigned char* p;
@@ -924,7 +1043,7 @@ struct Reader {
 	float F32() { float v = 0.f; Bytes(&v, 4); return v; }
 	double F64() { double v = 0.0; Bytes(&v, 8); return v; }
 };
-// The record's size for version 1.
+// The record's size for version 2.
 const size_t kSlotBytes = 1 + kNameLen + 4 + kBandLen + 1 + 1 + 1 + 4 + 4 + 8 + 8 + 4 + 12 + 1 + 4 + 1 + 1 + 4 * kPartyMax + 1 + 1;
 const size_t kRecordBytes = 4 + kSlots * kSlotBytes + 8 + 4 + 4 * kLeftovers;
 
@@ -968,7 +1087,8 @@ struct UnpackOut { bool ok; int rivals, dropped, leftovers, lostRefs; };
 inline UnpackOut Unpack(Store& st, const unsigned char* buf, size_t len, unsigned version, ResolveFn resolve, void* ctx) {
 	UnpackOut o = { false, 0, 0, 0, 0 };
 	StoreClear(st);
-	if (version != kRecordVersion) return o;
+	if (version != 1 && version != kRecordVersion) return o;
+	const int party = version == 1 ? kPartyV1 : kPartyMax, leftovers = version == 1 ? kLeftoversV1 : kLeftovers;
 	Reader r = { buf, len, 0, true };
 	if (r.U32() != unsigned(kSlots)) return o;
 	auto fix = [&](unsigned id) -> unsigned {
@@ -997,17 +1117,17 @@ inline UnpackOut Unpack(Store& st, const unsigned char* buf, size_t len, unsigne
 		s.original = r.U32();
 		s.put = int(r.U8());
 		s.partyCount = int(r.U8());
-		for (int k = 0; k < kPartyMax; k++) s.party[k] = r.U32();
+		for (int k = 0; k < party; k++) s.party[k] = r.U32();
 		s.messageShown = r.U8() != 0;
 		s.lineShown = r.U8() != 0;
 		s.dueReal = 0.0;
-		if (s.state < kFree || s.state > kOut || s.partyCount < 0 || s.partyCount > kPartyMax || s.put < kPutNone ||
-			s.put > kPutStays) r.ok = false;
+		if (s.state < kFree || s.state > kOut || s.partyCount < 0 || s.partyCount > party || s.put < kPutNone ||
+			s.put > kPutHeld) r.ok = false;
 	}
 	st.lastReturnDay = r.F64();
 	st.leftCount = int(r.U32());
-	for (int k = 0; k < kLeftovers; k++) st.left[k] = r.U32();
-	if (st.leftCount < 0 || st.leftCount > kLeftovers) r.ok = false;
+	for (int k = 0; k < leftovers; k++) st.left[k] = r.U32();
+	if (st.leftCount < 0 || st.leftCount > leftovers) r.ok = false;
 	if (!r.ok || r.n != len) { StoreClear(st); return o; }
 	for (Slot& s : st.slots) {
 		if (s.state == kFree) { SlotClear(s); continue; }
@@ -1016,7 +1136,7 @@ inline UnpackOut Unpack(Store& st, const unsigned char* buf, size_t len, unsigne
 		if (resolve) s.base = base;
 		s.world = fix(s.world);
 		s.original = fix(s.original);
-		if (!s.original && s.put == kPutPending) s.put = kPutNone;
+		if (!s.original && (s.put == kPutPending || s.put == kPutHeld)) s.put = kPutNone;
 		int kept = 0;
 		for (int k = 0; k < s.partyCount; k++) {
 			unsigned id = fix(s.party[k]);
