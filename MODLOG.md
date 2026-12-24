@@ -13493,3 +13493,18 @@ After Arca's yes on the zip's file list and the texts (publish-order D 3), and A
   personal file. Checked: the zip's 8 files, the lines added to 26 tracked files and the 22 new files. No e-mail address, user folder,
   key, binary, save or log among them; the release notes and the changed README sections read again, no contradiction found.
   Next: the light lane, publish-order E 5 (`.claude/handoffs/20261224-middle-to-light-publish-050.md`).
+
+### 2026-12-24 (light lane, Sonnet 5.6): NVCombat 0.50.0 published on GitHub and Nexus
+
+After Arca's yes (publish-order E 4), by `docs/publish-order.md` E 5.
+- Commit `68242fe` (48 files: 26 changed, 22 new), pushed to `main`.
+- `tools/make_release.py --copy-ini <the copy's NVCombat.ini>`: 0 lines not understood, `release_ini_check` passed
+  (0 problems), DLL sha256 `bb628a84bc5777a6...`, zip 344904 bytes, sha256 `394fcbfc68b8879f...`.
+- Tag `v0.50.0` pushed; GitHub Release "NVCombat 0.50.0" with the zip; the downloaded zip has the same sha256.
+- Nexus (mod 100983), in Arca's logged-in browser, by `docs/nexus-page.md` "Update to 0.50.0": the zip as an update of
+  "NVCombat 0.41.0" with "Archive existing file"; mod version 0.50.0; the changelog lines; summary and the changed
+  parts of the description. The xNVSE file requirement (min 6.3.10b) carried over to the new file.
+- Form trap: a value set in the description's textarea while the editor shows the formatted view is not saved (the
+  summary saved, the description did not). Switch to the BBCode source first, set the text, switch back, save.
+- Checked: not logged in (fetch without cookies), the new "What changed" text and "Safe to use"; logged in, version
+  0.50.0, the file, the requirement card and the changelog.

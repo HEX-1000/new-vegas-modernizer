@@ -5,8 +5,8 @@ Draft of 2026-12-10 for step 3 of `docs/release-plan.md`; the page went live fro
 on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for release 0.38.0 (`docs/publish-order.md`,
 C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0, published the same day.
 Changed on 2026-12-24 for release 0.50.0: the section "Update to 0.50.0" says what to do on the form, and the
-description below is the new text. Nothing of 0.50.0 is uploaded yet; the form is filled after the GitHub release and
-the user's yes.
+description below is the new text. 0.50.0 was uploaded on 2026-12-24
+(`MODLOG.md`).
 
 ## Update to 0.50.0 (on the live page's edit form)
 
@@ -61,7 +61,7 @@ As 0.41.0's update was done (`MODLOG.md`, 2026-12-21, "NVCombat 0.41.0 published
 | Version | 0.50.0 (0.41.0 until the update) |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
-| Main file | `NVCombat-0.50.0.zip` from the GitHub release `v0.50.0`, name "NVCombat 0.50.0" ("Update to 0.50.0", step 1). Until then `NVCombat-0.41.0.zip` from `v0.41.0`, name "NVCombat 0.41.0". |
+| Main file | `NVCombat-0.50.0.zip` from the GitHub release `v0.50.0`, name "NVCombat 0.50.0" ("Update to 0.50.0", step 1). |
 | Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
 | AI content tag | AI-Generated Content (AI wrote most of the code); AI Media (AI wrote the page text and the README) |
 | AI training / tool use permission | Allowed (decision 9) |
