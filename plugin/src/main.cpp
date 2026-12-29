@@ -443,6 +443,13 @@
 //   [Tactics] fFlankFar    the short gun's flank (bFlankShort) is drawn only within this of the target.
 // The line of a search for high ground says how many of the ring's points each test dropped. With bHoldSeen at 0 and fFlankFar
 // at 20000 version 50 does what version 49 does.
+// Version 51: camera sliders on the pause menu's Tweaks page (docs/player-presets-camera-health.md, Part 2). lStewieAl's
+// Tweaks shows Tweaks\MenuConfig\NVCombat.json and writes changed values into [NVCombat Camera] of
+// nvse_stewie_tweaks.ini when its menu closes. The plugin reads that section when the file's write time changes; while
+// its bEnable is 1 the values take the place of their NVCombat.ini keys (config.h, WithMenu). After all plugins loaded
+// the plugin writes the keys the file lacks, with bEnable 0 and the values of now, because the menu shows a missing key
+// as 0. New with it: the world FOV in first person (camera_math.h, FirstFov). With bEnable 0 version 51 does what
+// version 50 does.
 
 #include <windows.h>
 #include <intrin.h>
@@ -464,7 +471,7 @@
 
 using namespace fnv;
 
-static const UInt32 kVersion = 50;
+static const UInt32 kVersion = 51;
 static_assert(sizeof(sight::Args) == 0x64, "the sight formula's 25 arguments take 0x64 bytes on the stack");
 
 // ---- the part of the xNVSE plugin interface used here (layout from xNVSE PluginAPI.h)
@@ -655,6 +662,12 @@ static cfg::Ini g_ini;
 static char g_iniText[65536];                        // 16384 until version 16; version 17's file is 13,426 bytes
 static char g_dir[MAX_PATH], g_iniPath[MAX_PATH];
 static FILETIME g_iniTime = {};
+// version 51: g_fileSet is NVCombat.ini alone, g_menu the sliders; g_set is both together
+static cfg::Settings g_fileSet;
+static cfg::Menu g_menu;
+static char g_menuPath[MAX_PATH];
+static FILETIME g_menuTime = {};
+static bool g_menuSeen = false;
 static bool g_iniSeen = false, g_iniMissingLogged = false;
 static int g_lastProbeWrite = 0, g_probeWritePending = 0;
 static FILE* g_log = nullptr;
@@ -1281,9 +1294,74 @@ static void OpenCsv() {
 
 static void GiveWayResolve(const char* when);   // version 39: [F10] sGiveWayKinds as the table's kind indexes
 
+// ---- version 51: the sliders on the pause menu's Tweaks page
+static void LogMenu(const char* when) {
+	const cfg::Menu& m = g_menu;
+	char text[256] = "";
+	for (int i = 0; i < cfg::kMenuValues; i++) {
+		size_t n = strlen(text);
+		if (m.have[i]) _snprintf_s(text + n, sizeof(text) - n, _TRUNCATE, " %s %.2f", cfg::kMenuKeys[i].key, m.v[i]);
+		else _snprintf_s(text + n, sizeof(text) - n, _TRUNCATE, " %s missing", cfg::kMenuKeys[i].key);
+	}
+	Log("settings: menu sliders %d (%s):%s; %s", m.on, when, text, m.on ? "they take the place of NVCombat.ini's keys" :
+		"off, NVCombat.ini's keys are used");
+	if (m.on) Log("settings: with the sliders: FOV %.2f side %.2f height %.2f distance %.2f, zoom pistol %.3f rifle %.3f, "
+		"dynamic strength %.2f, drawn distance %.2f, first-person FOV %.2f (0: the engine's)", g_set.restFov, g_set.restSide,
+		g_set.restHeight, g_set.restDistance, g_set.zoomPistol, g_set.zoomRifle, g_set.dyn.strength,
+		g_set.dyn.drawn.distance, g_set.firstFov);
+}
+
+// Reads the menu's file when its write time changed. True when a value of the sliders differs. A file that is missing
+// is a game without lStewieAl's Tweaks: no sliders.
+static bool ReadMenu() {
+	WIN32_FILE_ATTRIBUTE_DATA data;
+	cfg::Menu fresh;
+	if (GetFileAttributesExA(g_menuPath, GetFileExInfoStandard, &data)) {
+		if (g_menuSeen && CompareFileTime(&data.ftLastWriteTime, &g_menuTime) == 0) return false;
+		FILE* file = _fsopen(g_menuPath, "rb", _SH_DENYNO);
+		if (!file) return false;
+		size_t size = data.nFileSizeHigh || data.nFileSizeLow > 0x1000000 ? 0 : data.nFileSizeLow;
+		char* text = size ? static_cast<char*>(malloc(size)) : nullptr;
+		size_t len = text ? fread(text, 1, size, file) : 0;
+		fclose(file);
+		if (!len) { free(text); return false; }   // caught while it is written: read again at the next check
+		static cfg::Ini ini;
+		fresh = cfg::LoadMenu(text, len, ini);
+		free(text);
+		g_menuTime = data.ftLastWriteTime;
+		g_menuSeen = true;
+	}
+	else g_menuSeen = false;
+	if (!cfg::MenuDiffers(fresh, g_menu)) return false;
+	g_menu = fresh;
+	return true;
+}
+
+// After all plugins loaded (lStewieAl's Tweaks has written its own file by then): the keys the file lacks.
+static void SeedMenu() {
+	if (!g_menuSeen) { Log("menu sliders: no %s, so there is no page for them", g_menuPath); return; }
+	int wrote = 0;
+	bool failed = false;
+	auto put = [&](const char* key, const char* value) {
+		if (WritePrivateProfileStringA(cfg::kMenuSection, key, value, g_menuPath)) wrote++;
+		else failed = true;
+	};
+	if (!g_menu.haveOn) put("bEnable", " 0");
+	for (int i = 0; i < cfg::kMenuValues; i++) {
+		if (g_menu.have[i]) continue;
+		char value[32];
+		_snprintf_s(value, sizeof(value), _TRUNCATE, " %.6f", cfg::MenuStart(g_fileSet, i, Setting(kGS_DefaultWorldFOV)));
+		put(cfg::kMenuKeys[i].key, value);
+	}
+	if (failed) Log("note: menu sliders: %s cannot be written (error %lu); the page shows 0 for a key that is missing",
+		g_menuPath, GetLastError());
+	if (wrote) Log("menu sliders: %d missing keys written into [%s] of %s", wrote, cfg::kMenuSection, g_menuPath);
+}
+
 // Reads the INI when its write time changed. A file that is missing gives the built-in values, with both
 // layers off. A file caught half written (no section in it) is read again at the next check.
 static void CheckSettings() {
+	bool menuNew = ReadMenu();   // version 51
 	WIN32_FILE_ATTRIBUTE_DATA data;
 	if (!GetFileAttributesExA(g_iniPath, GetFileExInfoStandard, &data)) {
 		if (!g_iniMissingLogged) {
@@ -1296,7 +1374,13 @@ static void CheckSettings() {
 		}
 		return;
 	}
-	if (g_iniSeen && CompareFileTime(&data.ftLastWriteTime, &g_iniTime) == 0) return;
+	if (g_iniSeen && CompareFileTime(&data.ftLastWriteTime, &g_iniTime) == 0) {
+		if (menuNew) {   // version 51: only the camera's values can differ, which are read from g_set in every frame
+			g_set = cfg::WithMenu(g_fileSet, g_menu);
+			LogMenu("the menu's file changed");
+		}
+		return;
+	}
 	FILE* file = _fsopen(g_iniPath, "rb", _SH_DENYNO);
 	if (!file) return;
 	size_t len = fread(g_iniText, 1, sizeof(g_iniText), file);
@@ -1309,7 +1393,8 @@ static void CheckSettings() {
 	g_iniSeen = true;
 	g_iniMissingLogged = false;
 	g_iniTime = data.ftLastWriteTime;
-	cfg::Settings fresh = cfg::Load(ini);
+	g_fileSet = cfg::Load(ini);
+	cfg::Settings fresh = cfg::WithMenu(g_fileSet, g_menu);   // version 51
 	// The engine keeps each actor's walk and run speed until something clears them. After a change of the
 	// [Move] values the player's are cleared at the next camera frame; other people follow when the engine
 	// calculates theirs again (a load does it for everyone).
@@ -1319,6 +1404,7 @@ static void CheckSettings() {
 	InterlockedExchange(&guard::g_guard.logMax, g_set.fix.set3dGuardLog);
 	InterlockedExchange(&guard::g_guard.on, g_set.fix.set3dGuard ? 1 : 0);
 	LogSettings(g_set);
+	if (g_menuSeen) LogMenu("the settings were read");   // version 51
 	GiveWayResolve("the settings were read");   // version 39
 	char notes[512];
 	if (cfg::DesignNotes(ini, notes, sizeof(notes))) Log("note: %s", notes);
@@ -2165,12 +2251,19 @@ static void UpdateState(Frame& f, float fov, bool haveFov) {
 	if (haveFov) {
 		float out = fov;
 		bool sane = s.baseFov > 10.f && s.baseFov < 170.f && fov > 1.f && fov < 179.f;
-		if (fovLayer && sane && !s.vats) {
-			// version 17: the dynamic camera widens the rest FOV; nothing of it is left at full aim (DynamicApply)
-			float rest = c.restFov + f.dynFov;
-			float third = aimLayer && (g_latch || f.a > 0.f) ? cam::AimFov(rest, g_zoom, f.a)
-				: cam::RestScaled(fov, rest, s.baseFov);
-			out = fov + (third - fov) * cam::Smoothstep(g_viewW);
+		if (sane && !s.vats) {
+			// version 51: the first-person side of the picture is the slider's. A scope's view and a dialogue keep the
+			// engine's FOV; the Pip-Boy, which raises the scope flag too, does not change what is seen behind it.
+			float first = c.firstFov > 0.f && !s.dialog && (!s.scope || s.pip)
+				? cam::FirstFov(fov, s.baseFov, c.firstFov, s.wpnSightFov) : fov;
+			float third = fov;
+			if (fovLayer) {
+				// version 17: the dynamic camera widens the rest FOV; nothing of it is left at full aim (DynamicApply)
+				float rest = c.restFov + f.dynFov;
+				third = aimLayer && (g_latch || f.a > 0.f) ? cam::AimFov(rest, g_zoom, f.a)
+					: cam::RestScaled(fov, rest, s.baseFov);
+			}
+			out = first + (third - first) * cam::Smoothstep(g_viewW);
 		}
 		if (!(out > 1.f && out < 179.f)) out = fov;
 		f.haveFov = true;
@@ -9496,6 +9589,7 @@ static void MessageHandler(NVSEMessage* msg) {
 		ChainStartCombat();
 		LoadRivalTable("after all plugins loaded");   // version 34
 		RivalSetup();
+		SeedMenu();   // version 51
 		break;
 	case kMessage_ExitGame:
 	case kMessage_ExitGame_Console:
@@ -9577,6 +9671,7 @@ __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse) {
 	char* slash = strrchr(g_dir, '\\');
 	if (slash) slash[1] = 0;
 	_snprintf_s(g_iniPath, MAX_PATH, _TRUNCATE, "%sData\\NVSE\\Plugins\\NVCombat.ini", g_dir);
+	_snprintf_s(g_menuPath, MAX_PATH, _TRUNCATE, "%sData\\NVSE\\Plugins\\nvse_stewie_tweaks.ini", g_dir);
 	char logPath[MAX_PATH];
 	_snprintf_s(logPath, MAX_PATH, _TRUNCATE, "%sNVCombat.log", g_dir);
 	g_log = _fsopen(logPath, "w", _SH_DENYNO);

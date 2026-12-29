@@ -1235,6 +1235,16 @@ static void WriteIni(const char* camera, const char* aim, const char* debug, con
 	fclose(f);
 }
 
+// version 51: the file of lStewieAl's Tweaks, with other sections round the sliders'
+static void WriteMenu(const char* section) {
+	FILE* f = nullptr;
+	fopen_s(&f, (g_dir + "Data\\NVSE\\Plugins\\nvse_stewie_tweaks.ini").c_str(), "wb");
+	fprintf(f, "[Tweaks]\r\nbMultiINISupport = 1\r\n");
+	if (section) fprintf(f, "\r\n[NVCombat Camera]\r\n%s\r\n", section);
+	fprintf(f, "\r\n[VATS]\r\nfDistance = 77\r\n");
+	fclose(f);
+}
+
 static int Count(const std::string& text, const char* what) {
 	int n = 0;
 	for (size_t at = text.find(what); at != std::string::npos; at = text.find(what, at + 1)) n++;
@@ -5384,6 +5394,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 
 	// ---- load
 	WriteIni(off, aimOff, "bLog = 1");
+	WriteMenu("fDistance = 120.000000");   // version 51: one slider's key is there, the switch and six are not
 	HMODULE dll = LoadLibraryA((g_dir + "..\\NVCombat.dll").c_str());
 	if (!dll) { printf("FAIL cannot load ..\\NVCombat.dll (error %lu)\n", GetLastError()); return 1; }
 	typedef bool (*Query_t)(const NVSEInterface*, PluginInfo*);
@@ -5588,6 +5599,25 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 	At<UInt32>(kIniNoGroupStrategies + kIniValue) = 1;
 	At<const char*>(kIniNoGroupStrategies + kIniName) = g_iniNoStrategiesName;
 	Message(18);   // kMessage_DeferredInit
+	{
+		// version 51: the keys the menu's file lacks are written with the values of now; the switch is off, so every check
+		// below that says nothing of the sliders runs with them off
+		const std::string menu = g_dir + "Data\\NVSE\\Plugins\\nvse_stewie_tweaks.ini";
+		auto value = [&](const char* section, const char* key) {
+			char text[64] = "";
+			GetPrivateProfileStringA(section, key, "none", text, sizeof(text), menu.c_str());
+			return std::string(text);
+		};
+		Check("menu: the missing keys are written at the start, the one that is there stays", value("NVCombat Camera", "bEnable") == "0" &&
+			value("NVCombat Camera", "fDistance") == "120.000000" && value("NVCombat Camera", "fDrawnDistance") == "-15.000000" &&
+			value("NVCombat Camera", "fStrength") == "1.000000" && value("NVCombat Camera", "fFOV") == "65.000000" &&
+			value("NVCombat Camera", "fFirstFOV") == "75.000000" && value("NVCombat Camera", "fSide") == "38.000000" &&
+			value("NVCombat Camera", "fHeight") == "-15.000000");
+		Check("menu: the other sections of the file are left alone", value("Tweaks", "bMultiINISupport") == "1" &&
+			value("VATS", "fDistance") == "77");
+		Check("menu: one line for the keys written", Count(ReadAll(g_dir + "NVCombat.log"),
+			"menu sliders: 7 missing keys written into [NVCombat Camera]") == 1);
+	}
 	// version 30: from here on the DataHandler lists its two plugins, so F10's table is read at the first load message
 	At<UInt32>(g_f10Dh, kDhModCount) = 2;
 	Check("mover entry replaced after all plugins have loaded", At<UInt32>(kVtblPlayerMover + kVirtSetMovementFlags) != kMoverFn);
@@ -6589,6 +6619,100 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 	// a value the plugin did not expect at a later FOV call passes unchanged
 	g_siteFovLate(g_graph, nullptr, 33.f, 0, nullptr, 1);
 	Near("another source's FOV passes unchanged", g_lastFov, 33.0, 0.0);
+
+	// ---- version 51: the sliders of the pause menu's Tweaks page
+	const int sliderFrom = g_frame;   // its rows are left out of the frame log's checks of the INI's camera (below)
+	{
+		auto side = []() { return Setting(kGS_OverShoulderPosX); };
+		auto height = []() { return Setting(kGS_OverShoulderPosZ); };
+		const UInt8 outBefore = At<UInt8>(g_process, kProcWeaponOut);
+		const char* sliders = "bEnable = 1\r\nfDistance = 100.000000\r\nfDrawnDistance = 15.000000\r\nfStrength = 2.000000\r\n"
+			"fFOV = 81.000000\r\nfFirstFOV = 100.000000\r\nfSide = 55.000000\r\nfHeight = -22.000000";
+		Frames(3);
+		Check("sliders off: the INI's camera", At<float>(kChaseDistance) == 215.f && side() == 38.f && height() == -15.f &&
+			fabsf(g_lastFov - 65.f) < 0.001f);
+		WriteMenu(sliders);
+		Frames(45);
+		Check("sliders on: distance, side and height", At<float>(kChaseDistance) == 100.f && side() == 55.f && height() == -22.f);
+		Near("sliders on: the third-person FOV", g_lastFov, 81.0, 0.001);
+		At<UInt8>(g_process, kProcWeaponOut) = 1;
+		At<UInt8>(g_process, kProcAiming) = 1;
+		g_engineFov = 65.f;
+		Frames(30);
+		Near("sliders on: the pistol's aim FOV is the INI's", g_lastFov, 48.63, 0.01);
+		Near("sliders on: the aim distance is the INI's", BehindEye(), 54.0, 0.01);
+		At<UInt8>(g_process, kProcAiming) = 0;
+		g_engineFov = 75.f;
+		Frames(30);
+		// the drawn weapon's row: the slider's distance times the slider's movement effect
+		WriteIni(on, aimOn, "bLog = 1", nullptr, nullptr, nullptr, nullptr, nullptr,
+			"bEnable = 1\r\nfStrength = 1\r\nfDrawnSide = 0\r\nfDrawnHeight = 0\r\nfDrawnDistance = -20\r\nfDrawnFOV = 0");
+		Frames(150);
+		Near("sliders on, weapon drawn: 100 and 2 times 15", At<float>(kChaseDistance), 130.0, 0.01);
+		WriteIni(on, aimOn, "bLog = 1");
+		Frames(60);
+		At<UInt8>(g_process, kProcWeaponOut) = outBefore;
+		// first person
+		At<UInt8>(g_player, kPcThird) = 0;
+		At<UInt8>(g_player, kPcWantThird) = 0;
+		Frames(3);
+		Near("sliders on, first person: the slider's FOV", g_lastFov, 100.0, 0.001);
+		Near("sliders on, first person: the player's FOV field is the engine's again after the call",
+			At<float>(g_player, kPcWorldFov), 75.0, 0.0);
+		g_engineFov = 70.f;
+		Frame();
+		Near("first person, halfway into the aim", g_lastFov, 82.5, 0.001);
+		g_engineFov = 65.f;
+		Frame();
+		Near("first person, aimed: the weapon's sight FOV, as without the slider", g_lastFov, 65.0, 0.0);
+		g_engineFov = 20.f;
+		At<UInt8>(g_player, kPcScope) = 1;
+		Frame();
+		Near("first person, a scope: the engine's FOV", g_lastFov, 20.0, 0.0);
+		g_engineFov = 75.f;
+		Frame();
+		Near("the scope flag without the Pip-Boy: the engine's FOV", g_lastFov, 75.0, 0.0);
+		At<UInt32>(g_im, kPipBoyMode) = 5;
+		Frame();
+		Near("the Pip-Boy in first person: the picture behind it does not change", g_lastFov, 100.0, 0.001);
+		At<UInt32>(g_im, kPipBoyMode) = 0;
+		At<UInt8>(g_player, kPcScope) = 0;
+		At<UInt8>(kMenuVisible + kMenuDialog) = 1;
+		Frame();
+		Near("a dialogue: the engine's FOV", g_lastFov, 75.0, 0.0);
+		At<UInt8>(kMenuVisible + kMenuDialog) = 0;
+		At<UInt32>(kVatsMode) = 1;
+		Frame();
+		Near("VATS: the engine's FOV", g_lastFov, 75.0, 0.0);
+		At<UInt32>(kVatsMode) = 0;
+		Frames(3);
+		Near("first person again: the slider's FOV", g_lastFov, 100.0, 0.001);
+		WriteMenu("bEnable = 0\r\nfDistance = 100.000000\r\nfFOV = 81.000000\r\nfFirstFOV = 100.000000\r\nfSide = 55.000000");
+		Frames(45);
+		Near("switched off in first person: the engine's FOV", g_lastFov, 75.0, 0.0);
+		At<UInt8>(g_player, kPcWantThird) = 1;
+		Frame();
+		At<UInt8>(g_player, kPcThird) = 1;
+		Frames(30);
+		Check("switched off: the INI's camera is back", At<float>(kChaseDistance) == 215.f && side() == 38.f && height() == -15.f &&
+			fabsf(g_lastFov - 65.f) < 0.001f);
+		WriteMenu(sliders);
+		Frames(45);
+		Check("switched on again", At<float>(kChaseDistance) == 100.f && side() == 55.f);
+		WriteMenu(nullptr);
+		Frames(45);
+		Check("the section gone: the INI's camera", At<float>(kChaseDistance) == 215.f && side() == 38.f);
+		WriteMenu(sliders);
+		Frames(45);
+		DeleteFileA((g_dir + "Data\\NVSE\\Plugins\\nvse_stewie_tweaks.ini").c_str());
+		Frames(45);
+		Check("the file gone: the INI's camera", At<float>(kChaseDistance) == 215.f && side() == 38.f);
+		std::string log = ReadAll(g_dir + "NVCombat.log");
+		Check("log: the sliders' values and what they give", Count(log, "settings: menu sliders 1 (the menu's file changed): fDistance "
+			"100.00 fDrawnDistance 15.00 fStrength 2.00 fFOV 81.00 fFirstFOV 100.00 fSide 55.00 fHeight -22.00; they take") == 3 &&
+			Count(log, "settings: with the sliders: FOV 81.00 side 55.00 height -22.00 distance 100.00, zoom pistol 1.890 rifle 2.386") >= 3);
+	}
+	const int sliderTo = g_frame;
 
 	// ---- movement log on, [Move] off: nothing changes, the player's formula calls are written down
 	const UInt32 kOtherFlags = 0x41;   // cached values that are not speeds
@@ -7929,7 +8053,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		log.find("weight: first call after a break at frame") != std::string::npos &&
 		log.find("weight: seated at frame") != std::string::npos);
 	// version 11
-	Check("log: version 50", log.find("NVCombat 50, built") != std::string::npos);
+	Check("log: version 51", log.find("NVCombat 51, built") != std::string::npos);
 	// version 28: the five code places are logged, both sight hooks are in, and the setting's name was read
 	Check("log: the sight formula's call installed, its frame read, the radius patched",
 		log.find("sight: the formula's call installed; the looker and the target are read from its caller's frame") !=
@@ -8098,6 +8222,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		if (head[i] == "fov_sites_replaced") colReplaced = int(i);
 	}
 	Check("frame log: columns found by name", colFrame == 0 && colAdvance > 0 && colAimOn > 0 && colSceneEnd > 0 && colReplaced > 0);
+	auto sliderRow = [&](size_t i) { return int(i) > sliderFrom && int(i) <= sliderTo; };   // version 51's scene
 	double maxAdvance = 0.0;
 	int aimRows = 0, replacedRows = 0;
 	for (size_t i = 1; i < lines.size() && colAdvance > 0; i++) {
@@ -8105,7 +8230,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 		if (cells.size() != head.size()) { sameWidth = false; continue; }
 		if (atoi(cells[colFrame].c_str()) != int(i)) numbered = false;
 		maxAdvance = max(maxAdvance, atof(cells[colAdvance].c_str()));
-		aimRows += atoi(cells[colAimOn].c_str());
+		if (!sliderRow(i)) aimRows += atoi(cells[colAimOn].c_str());
 		if (cells[colReplaced] == "0x0008") replacedRows++;   // bit 3 is the call at 0x86EB8B
 	}
 	Check("frame log: every row has the header's width", sameWidth);
@@ -8228,6 +8353,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 			int rightRows = 0, leftRows17 = 0, fast = 0, offWrong = 0, handedBack = 0, getUpRows = 0, getUpWrong = 0;
 			int heldRows = 0, heldWrong = 0, heldOff = 0;
 			for (size_t i = 1; i < lines.size() && last && cA >= 0 && cOwned >= 0; i++) {
+				if (sliderRow(i)) continue;
 				std::vector<std::string> c = Split(lines[i], ',');
 				if (c.size() != head.size()) continue;
 				double fwd = atof(c[cFwd].c_str()), right = atof(c[cRight].c_str()), camDist = atof(c[cCamDist].c_str());
@@ -8436,6 +8562,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 			shot10 > 100 && shot60 > 1000 && shot25 > 10 && shot25 < 90 && shotOther > 0 && shotOther < 60);
 		int paRows = 0, paWrong = 0, paAimed = 0, paOther = 0, paSeenOff = 0, plainWrong = 0, t45Rows = 0, wideRows = 0;
 		for (size_t i = 1; i < lines.size() && all && cScale >= 0 && cSide >= 0; i++) {
+			if (sliderRow(i)) continue;
 			std::vector<std::string> c = Split(lines[i], ',');
 			if (c.size() != head.size()) continue;
 			double sideValue = atof(c[cSide].c_str());
@@ -8890,7 +9017,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "squad: Advance's go-on test for group") == 1 &&
 					Count(log, "the group has 3 now (2 with a gun, the highest detection level 80)") == 1);
 				Check("NVCombat.log: version 23's lines at load and after all plugins loaded",
-					Count(log, "NVCombat 50,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
+					Count(log, "NVCombat 51,") == 1 && Count(log, "squad order: Advance's go-on test installed") == 1 &&
 					Count(log, "after all plugins loaded: Advance's go-on test still points at NVCombat") == 1 &&
 					Count(log, "Advance's start test is not the plugin's") == 0);
 			}
@@ -9087,7 +9214,7 @@ extern "C" __declspec(dllexport) int RunStubTest(char* image, unsigned size) {
 					Count(log, "clock: t ") >= 1 && Count(log, " = unix ms ") == Count(log, "clock: t ") &&
 					Count(log, " local (read within ") == Count(log, "clock: t "));
 				Check("NVCombat.log: version 25 at load: the gate's code as read, the call installed, the settings line",
-					Count(log, "NVCombat 50,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
+					Count(log, "NVCombat 51,") == 1 && Count(log, "squad weigh: the ratio gate's call installed") == 1 &&
 					Count(log, "settings: weigh on sight 1, men who fled stay weighed 0") >= 1 &&
 					Count(log, "settings: weigh on sight 0, men who fled stay weighed 1 (for 2.0 s") >= 1);
 			}

@@ -1,4 +1,4 @@
-# NVCombat 0.50.0
+# NVCombat 0.51.0
 
 An xNVSE plugin (one DLL) for Fallout: New Vegas 1.4.0.525. It adds an over-the-shoulder third-person camera with
 an aim camera, movement with weight and turning, NPC group tactics, fighters who fight to the end, knife men who
@@ -9,10 +9,36 @@ Source, designs and the full work log: https://github.com/HEX-1000/new-vegas-mod
 
 ## Where it was played
 
-NVCombat was built for and played only inside the author's copy of the FNV Wild Card modlist (239 plugins). It
+NVCombat was built for and played only inside the author's copy of the FNV Wild Card modlist (240 plugins). It
 has not been run without that list. By its source it needs only the game at 1.4.0.525 and xNVSE; the parts below
 that also use another mod say so. If you run it in another setup, `NVCombat.log` (below) shows what it found and
 what it patched; a report with that log helps.
+
+## Changes in 0.51.0
+
+The DLL is version 51. Nothing in the fights, the rivals or the movement changed, and with the new switch off the
+camera is 0.50.0's.
+
+- Camera sliders in the pause menu: Settings, Tweaks, "NVCombat camera". They need lStewieAl's Tweaks, whose menu
+  shows them (tried with 9.70 only). The switch starts off. Turn it on, and seven sliders set the third-person distance,
+  the distance with a weapon drawn, the movement effect, the third-person FOV, the first-person FOV, the side and the
+  height. A change acts when the game goes on after the pause menu. The Tweaks menu says that the game must be restarted;
+  for these sliders that is not needed.
+- If the camera stands too close behind your character in a fight, raise "Distance with weapon drawn". The value of
+  `NVCombat.ini`, -15 times a movement effect of 2, brings the camera 30 units closer when a weapon is out.
+- The first-person FOV is new and has no key in `NVCombat.ini`. The view while aiming, the arms and the Pip-Boy stay as
+  they are.
+- While the switch is on, the sliders take the place of `[Camera] fRestDistance`, `fRestFOV`, `fRestSide`, `fRestHeight`
+  and `[Dynamic] fStrength`, `fDrawnDistance` in `NVCombat.ini`. `[Camera]` and `[Dynamic]` must be on for them. The view
+  while aiming stays the one of `NVCombat.ini`: its FOV, side and height are not on the page.
+- The slider values are in the section `[NVCombat Camera]` of `nvse_stewie_tweaks.ini`. NVCombat adds that section at the
+  first start with the values of `NVCombat.ini`, and writes nothing else into that file.
+
+With B42 Optics' scopes the first-person FOV also holds around the lens. The game's own full-screen scope was not tried
+with the slider.
+
+Saves: 0.51.0 reads and writes the same rival record as 0.50.0, so you can change between the two in both directions.
+To go back to an older release, see "Saves, and going back to 0.41.0" below.
 
 ## Changes in 0.50.0
 
@@ -104,8 +130,9 @@ https://github.com/HEX-1000/new-vegas-modernizer/blob/main/docs/findings/list-em
   - JIP LN NVSE: rivals get their names and their order to walk toward you through two JIP commands
     (`SetRefName`, `TravelToRef`). Without JIP the rivals still come back, without a name and without that order.
   - Stewie's Tweaks: reads `NVSE/Plugins/tweaks/inis/NVCombat_Tweaks.ini`, which stops the mouse wheel from
-    changing the camera distance or the view. Without it the file does nothing. Since 0.38.0 no other part of
-    NVCombat depends on Stewie's Tweaks.
+    changing the camera distance or the view. It also shows the camera sliders in the pause menu
+    (`NVSE/Plugins/tweaks/MenuConfig/NVCombat.json`). Without it both files do nothing and there are no sliders. No other
+    part of NVCombat depends on Stewie's Tweaks.
   - A sprint mod (Enhanced Movement in the author's list): the dynamic camera's sprint pose reads speeds above
     the run speed, which the game alone does not reach.
   - A gamepad, for the rumble filter and the turn by the stick's angle.
@@ -117,7 +144,8 @@ most values can be tuned while the game runs. Set a section's `bEnable` (or `bOn
 
 - `[Camera]`: the third-person camera over the right shoulder (FOV 81, side 55, height -22, distance 100).
   `fShotMaxDegrees` 60 lets the game turn a shot from the weapon to the point under the crosshair, so shots land
-  on the crosshair at close range.
+  on the crosshair at close range. These four values, and two of `[Dynamic]`, can also be set by the sliders ("Changes in
+  0.51.0").
 - `[Aim]`: the aim camera. Aiming in third person brings the camera close behind the shoulder and zooms, with
   heights by weapon class (pistol or rifle) and stance (standing, sneaking, sneak walk). Needs `[Camera]`.
 - `[PowerArmor]`: in power armor the aim camera moves further out and back, so the shoulder plate does not cover
@@ -199,7 +227,8 @@ settings, each patched place and any fault.
 
 ## Uninstall
 
-Remove the mod (MO2) or the files of the zip.
+Remove the mod (MO2) or the files of the zip. The section `[NVCombat Camera]` stays in `nvse_stewie_tweaks.ini`; without
+NVCombat nothing reads it, and you can delete it.
 
 Rivals: NVCombat keeps its rivals in its own record in the save's co-save (the `.nvse` file); with the DLL gone
 nothing reads that record. A man who had been put away after his escape stays disabled in saves made before

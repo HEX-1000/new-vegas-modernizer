@@ -1,0 +1,21 @@
+; Guns that B42 Optics gives a lens, but that still carry the game's own full-screen scope picture from their record.
+; The game loads that picture when the gun is taken up, and B42 Optics clears it only after the first aim: until the gun is
+; taken up again both scopes are seen, one inside the other (docs/b42-lens-plan.md, fact 19). This clears it at game start.
+ref rMuScopeGun0 = EditorIDToFormID "WeapNVMarksmanCarbine"
+if eval IsFormValid rMuScopeGun0
+	SetWeaponHasFlag 21 0 rMuScopeGun0
+	SetWeaponHasFlag 2 1 rMuScopeGun0
+	RemoveScopeModelPath rMuScopeGun0
+endif
+ref rMuScopeGun1 = EditorIDToFormID "WeapNVMarksmanCarbineUnique"
+if eval IsFormValid rMuScopeGun1
+	SetWeaponHasFlag 21 0 rMuScopeGun1
+	SetWeaponHasFlag 2 1 rMuScopeGun1
+	RemoveScopeModelPath rMuScopeGun1
+endif
+ref rMuScopeGun2 = EditorIDToFormID "NVDLC05WeapNVLightMachineGunUnique"
+if eval IsFormValid rMuScopeGun2
+	SetWeaponHasFlag 21 0 rMuScopeGun2
+	SetWeaponHasFlag 2 1 rMuScopeGun2
+	RemoveScopeModelPath rMuScopeGun2
+endif

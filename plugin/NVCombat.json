@@ -1,0 +1,75 @@
+[
+  {
+    "name": "NVCombat camera",
+    "internalName": "bEnable",
+    "internalCategory": "NVCombat Camera",
+    "description": "Use the sliders below in place of the same values in NVCombat.ini. A change is taken over when the game goes on after the pause menu; no restart is needed.",
+    "category": "Gameplay",
+    "external": "",
+    "subsettings": [
+      {
+        "type": "slider",
+        "name": "Camera distance",
+        "internalName": "fDistance",
+        "internalCategory": "NVCombat Camera",
+        "description": "Third person: how far the camera stands behind the character, weapon holstered.",
+        "minValue": 60,
+        "maxValue": 215
+      },
+      {
+        "type": "slider",
+        "name": "Distance with weapon drawn",
+        "internalName": "fDrawnDistance",
+        "internalCategory": "NVCombat Camera",
+        "description": "Third person: added to the camera distance while a weapon is out, times the movement effect. Below 0 the camera comes closer.",
+        "minValue": -30,
+        "maxValue": 60
+      },
+      {
+        "type": "slider",
+        "name": "Movement effect",
+        "internalName": "fStrength",
+        "internalCategory": "NVCombat Camera",
+        "description": "Third person: how much the camera moves with a jog, a sprint, a drawn weapon and sneaking. 0 is a camera that keeps its place.",
+        "minValue": 0,
+        "maxValue": 3
+      },
+      {
+        "type": "slider",
+        "name": "Third-person FOV",
+        "internalName": "fFOV",
+        "internalCategory": "NVCombat Camera",
+        "description": "Field of view in third person. The view while aiming stays the same.",
+        "minValue": 65,
+        "maxValue": 100
+      },
+      {
+        "type": "slider",
+        "name": "First-person FOV",
+        "internalName": "fFirstFOV",
+        "internalCategory": "NVCombat Camera",
+        "description": "Field of view in first person. The view while aiming, the arms and the Pip-Boy stay the same. With B42 Optics' scopes this value also holds around the lens.",
+        "minValue": 60,
+        "maxValue": 110
+      },
+      {
+        "type": "slider",
+        "name": "Side",
+        "internalName": "fSide",
+        "internalCategory": "NVCombat Camera",
+        "description": "Third person: how far the camera stands to the side of the character. The view while aiming stays the same.",
+        "minValue": 20,
+        "maxValue": 80
+      },
+      {
+        "type": "slider",
+        "name": "Height",
+        "internalName": "fHeight",
+        "internalCategory": "NVCombat Camera",
+        "description": "Third person: the camera's height against the character's eyes. Lower values lower the camera.",
+        "minValue": -35,
+        "maxValue": 0
+      }
+    ]
+  }
+]

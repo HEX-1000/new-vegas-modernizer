@@ -108,3 +108,16 @@ the finished texts. No step needs a game start, and needs-on is not touched at a
    again, the byte check, tag `v0.50.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`, as D 4
    and the entries of 2026-12-21 in `MODLOG.md` did it. A step whose output differs from 0.41.0's: stop, to the
    middle lane.
+
+## F. Release 0.51.0 (plugin version 51: the camera sliders)
+
+Asked by Arca on 2026-12-29. The profile is frozen (`reference/wildcard/modern-into-needs-on/freeze-20261229`); no step
+needs a game start or touches needs-on.
+
+1. The texts, the release INI (0.50.0's values, new comments) and the trial zip by `docs/release-plan.md` steps 1 to 4
+   (middle lane). Done 2026-12-29 (`MODLOG.md`). The slider page ships in the zip at
+   `NVSE/Plugins/tweaks/MenuConfig/NVCombat.json`; Stewie's Tweaks stays optional.
+2. Arca's yes on the zip's file list and the texts, for GitHub and Nexus. Given 2026-12-29.
+3. After the yes: one commit of everything pending since `98ce45d` except `reference/wildcard/player-faces/faces.md` (a table
+   made from Dragbody's files; that plan's decision 5), push, `make_release.py --copy-ini` again, the byte check, tag
+   `v0.51.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`.

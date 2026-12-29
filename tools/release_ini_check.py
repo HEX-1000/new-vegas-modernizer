@@ -7,8 +7,8 @@ cfg::Ini: ';' and '#' start a comment, names without case, at most 384 keys, lin
 values of at most 191). Prints:
 - every key of the release INI that the plugin does not read (an unknown key), and the reader's limits it breaks;
 - every key whose value differs from the copy's, or that only one of the two files has.
-The keys that decision 3 of the plan turns off (OFF_KEYS) and the keys the copy leaves to the code's start value
-(START_VALUES) are allowed; any other difference is printed as UNEXPECTED. Exit code 0 when there is no unknown key, no limit
+The keys that decision 3 of the plan turns off (OFF_KEYS), the keys the copy leaves to the code's start value
+(START_VALUES) and the camera values the author has set since (OWN_CAMERA) are allowed; any other difference is printed as UNEXPECTED. Exit code 0 when there is no unknown key, no limit
 broken and no UNEXPECTED line.
 """
 import re
@@ -50,6 +50,18 @@ START_VALUES = {
 # 0.41.0. 0.50.0 (docs/feature-plan.md, F13, "After the second long play, decided", item 6): bHighGround, which found no
 # place in two plays, and the logs, which needs-on keeps on.
 OFF_KEYS = {("tactics", "bhighground"): "0", **{(s, "blog"): "0" for s in ("squad", "f10", "sight", "rival", "tactics")}}
+
+# 0.51.0 (docs/player-presets-camera-health.md, Part 2, "Not to be touched"): the author's own camera and aim framing of
+# 2026-12-28 and 29 are not the release's. (section, key): the release value, which stays 0.50.0's.
+OWN_CAMERA = {
+    ("camera", "frestfov"): "81", ("camera", "frestside"): "55", ("camera", "frestheight"): "-22",
+    ("camera", "frestdistance"): "100",
+    ("aim", "fside"): "38", ("aim", "fheight"): "-10", ("aim", "fheightpistol"): "-15", ("aim", "fheightrifle"): "-10",
+    ("aim", "fsneakheightpistol"): "-15", ("aim", "fsneakheightrifle"): "-15",
+    ("aim", "fzoompistol"): "1.823", ("aim", "fzoomrifle"): "2.320",
+    ("dynamic", "fstrength"): "2", ("dynamic", "fdrawnside"): "6", ("dynamic", "fdrawnheight"): "-3",
+    ("dynamic", "fdrawndistance"): "-15", ("dynamic", "fsneakside"): "4", ("dynamic", "fsneakdistance"): "-15",
+}
 
 
 def parse(path: Path):
@@ -131,6 +143,8 @@ def main():
         name = f"[{k[0]}] {k[1]}: release {r if r is not None else '(no line)'}, copy {c if c is not None else '(no line)'}"
         if k in OFF_KEYS and r == OFF_KEYS[k] and c is not None:
             print("off (decision 3)    ", name)
+        elif k in OWN_CAMERA and r == OWN_CAMERA[k] and c is not None:
+            print("author's own camera ", name)
         elif c is None and k in START_VALUES and r == START_VALUES[k]:
             print("start value         ", name)
         else:

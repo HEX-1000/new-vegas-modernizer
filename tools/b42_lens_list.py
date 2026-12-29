@@ -25,11 +25,15 @@ Writes:
                B42 file's holder (mod name, "overwrite" or empty)
   scope_mods.csv  every playable weapon with a mod slot of effect 14 and no gun file, with the scope mod item
                (IMOD) to attach before the editor can open
+  script_scopes.csv  every line in the enabled mods' NVSE scripts that sets a weapon's scope flag (2), its "scope from
+               mod" flag (21), its scope model or a mod slot's effect, with the B42 file's holder. The records do not
+               show these guns: Annabelle and the Missile Launcher get their scope this way
   summary.txt  counts by defining plugin, with and without a B42 file; the first-person groups without one
 """
 import argparse
 import collections
 import csv
+import re
 import struct
 import sys
 from pathlib import Path
@@ -38,6 +42,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import esp_records as er  # noqa: E402
 
 GUNS = Path("Config") / "B42Optics" / "Guns"
+SCRIPT_DIRS = ("nvse/plugins/scripts", "nvse/user_defined_functions")
+SCRIPT_CALL = re.compile(r"^\s*(?:SetWeapon(?:Has)?Flag\s+(?P<flag>2|21)\s+(?P<on>[01])\s+(?P<w1>\w+)"
+                         r"|SetScopeModelPath\s+\"[^\"]*\"\s*,?\s*(?P<w2>\w+)"
+                         r"|SetWeaponItemModEffect\s+(?P<w3>\w+)\s+\d\s+14\b)", re.I)
 
 
 def u32(v, off=0):
@@ -54,6 +62,28 @@ def b42_files(mo2: Path, mods: list[str]) -> dict[str, str]:
         for f in g.glob("*.ini"):
             out.setdefault(f.stem.lower(), holder)
     return out
+
+
+def script_scopes(mo2: Path, mods: list[str], have: dict[str, str]) -> list[dict]:
+    """The scope calls on a named weapon in the winning NVSE script files (highest-priority mod per path)."""
+    rows, seen = [], set()
+    for m, root in [("overwrite", mo2 / "overwrite")] + [(m, mo2 / "mods" / m) for m in mods]:
+        for sub in SCRIPT_DIRS:
+            d = root / sub
+            if not d.is_dir():
+                continue
+            for f in sorted(d.rglob("*")):
+                key = f"{sub}/{f.relative_to(d)}".lower()
+                if f.suffix.lower() not in (".txt", ".gek") or key in seen:
+                    continue
+                seen.add(key)
+                for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                    c = SCRIPT_CALL.match(line)
+                    if c:
+                        w = c["w1"] or c["w2"] or c["w3"]
+                        rows.append({"edid": w, "b42": have.get(w.lower(), ""), "mod": m, "file": f.name, "line": i,
+                                     "call": line.strip()})
+    return sorted(rows, key=lambda r: (r["edid"].lower(), r["mod"], r["file"], r["line"]))
 
 
 def main():
@@ -175,6 +205,13 @@ def main():
         wr = csv.DictWriter(f, fieldnames=list(sm[0].keys()) if sm else ["formid"])
         wr.writeheader()
         wr.writerows(sm)
+    ss = script_scopes(mo2, mods, have)
+    with open(out / "script_scopes.csv", "w", encoding="utf-8", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=["edid", "b42", "mod", "file", "line", "call"])
+        wr.writeheader()
+        wr.writerows(ss)
+    lines += ["", "weapons whose scope a script changes (script_scopes.csv), with the B42 file's holder:"]
+    lines += [f"  {e}: {have.get(e.lower(), 'no file')}" for e in sorted({r["edid"] for r in ss})]
     lines += ["", f"playable weapons with a scope-mod slot and no gun file (scope_mods.csv): {len(sm)}"]
     (out / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:8]))

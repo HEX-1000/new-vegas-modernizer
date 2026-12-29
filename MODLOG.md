@@ -13764,3 +13764,16 @@ After Arca's yes (publish-order E 4), by `docs/publish-order.md` E 5.
   the four added mods (`MU Lens Model Fixes`, `MU Mags Player Face`, the grab and quick-select fixes), the two unticked preset mods and
   `MU Mags Player Face.esp` in `loadorder.txt` and `plugins.txt`.
 - Profile backup: `C:\Modlists\_backup\20261229-needs-on-after-health` (191 MB, equal to the profile file for file).
+
+## 2026-12-29: NVCombat release 0.51.0 prepared (middle lane, Opus 5.6)
+
+- Version 51 as 0.51.0: the camera sliders. `plugin/NVCombat.json` ships in the zip at `NVSE/Plugins/tweaks/MenuConfig/`; Stewie's Tweaks
+  stays optional. The release INI has 0.50.0's 276 values, only comments changed; Arca's own 18 camera and aim values are not in it
+  (`OWN_CAMERA` in `tools/release_ini_check.py`).
+- Texts: `NVCombat_README.md`, `release-notes-0.51.0.md`, `docs/nexus-page.md` ("Update to 0.51.0"), `plugin/release/README.md`, `README.md`,
+  `plugin/README.md`, `docs/publish-order.md` F. Hidden character scan clean.
+- Trial zip `plugin/dist/NVCombat-0.51.0.zip`, 9 files, 348,542 bytes, sha256 f67d9cb45aa1d000...; `release_ini_check` passed; both tables read with
+  0 lines not understood. DLL, JSON and both tables byte-equal to needs-on's; the fragment differs only in line ends and blank lines. `um
+  publish check`: 0 failures, 1 warning (no README by that name, as before).
+- `reference/wildcard/player-faces/faces.md` stays out of the commit: a table made from Dragbody's files.
+- Not done: nothing committed, pushed, tagged or uploaded; the game not started. Next: Arca's yes, then `docs/publish-order.md` F 3.

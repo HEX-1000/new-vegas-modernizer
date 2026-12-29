@@ -1,0 +1,23 @@
+; B42 Optics lens for guns another mod keeps it from (docs/b42-lens-plan.md, facts 15 and 17).
+; Flag 21 = the scope comes from a weapon mod. B42 Optics stops on such a gun when it has no scope-mod slot.
+ref rMuLensGun0 = EditorIDToFormID "WeapNVMarksmanCarbine"
+if eval IsFormValid rMuLensGun0
+	SetWeaponHasFlag 21 0 rMuLensGun0
+endif
+ref rMuLensGun1 = EditorIDToFormID "WeapNVMarksmanCarbineUnique"
+if eval IsFormValid rMuLensGun1
+	SetWeaponHasFlag 21 0 rMuLensGun1
+endif
+ref rMuLensGun2 = EditorIDToFormID "NVDLC05WeapNVLightMachineGunUnique"
+if eval IsFormValid rMuLensGun2
+	SetWeaponHasFlag 21 0 rMuLensGun2
+endif
+ref rMuLensGun3 = EditorIDToFormID "arcWeapMSRU1"
+if eval IsFormValid rMuLensGun3
+	SetWeaponHasFlag 21 0 rMuLensGun3
+endif
+; its scope is a weapon mod: no lens without it
+ref rMuLensGun4 = EditorIDToFormID "arcWeapL85LSW"
+if eval IsFormValid rMuLensGun4
+	SetWeaponHasFlag 21 1 rMuLensGun4
+endif

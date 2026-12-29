@@ -1,0 +1,102 @@
+; Test only, never released: writes one row per equip, aim and release for the B42 Optics lens, and changes nothing.
+; Rows go to Config\MU_LensProbe.ini, key = row number. Tags: 1 equip, 10 11 12 aim after 0.05 0.4 1.2 s, 2 release,
+; 9 the F8 key ("this is the wrong picture").
+; Row: tag | gun | scoped | flags 2 6 20 21 as bits | scope model | sight FOV | mod flags | B42 gun known, B42 aiming |
+;      ISControl section | node bits | lens scale | sighting node, lens and camera places (x y z each)
+Goo1.AuxVarSetFlt "*MuLpN" (GetINIFloat "0\rows" "MU_LensProbe.ini")
+
+; xNVSE takes at most 512 characters inside one pair of parentheses, so the work is cut into small handlers
+SetEventHandlerAlt "MuLpA" (begin Function {int iMuTag}
+	ref rMuGun = Player.GetEqObj 5
+	if eval IsFormValid rMuGun
+		Goo1.AuxVarSetStr "*MuLpR" ($iMuTag + "|" + (GetEditorID rMuGun))
+		DispatchEventAlt "MuLpF" rMuGun
+		DispatchEventAlt "MuLpG" rMuGun
+		DispatchEventAlt "MuLpB"
+		DispatchEventAlt "MuLpN"
+		DispatchEventAlt "MuLpO"
+		DispatchEventAlt "MuLpP" "##SightingNode"
+		DispatchEventAlt "MuLpP" "B42Lens"
+		DispatchEventAlt "MuLpP" "Camera1st"
+		DispatchEventAlt "MuLpW"
+	endif
+end)
+
+SetEventHandlerAlt "MuLpF" (begin Function {ref rMuGunF}
+	int iMuBits = 0
+	eval WeaponHasFlag 2 rMuGunF && (iMuBits = SetBit iMuBits, 0)
+	eval WeaponHasFlag 6 rMuGunF && (iMuBits = SetBit iMuBits, 1)
+	eval WeaponHasFlag 20 rMuGunF && (iMuBits = SetBit iMuBits, 2)
+	eval WeaponHasFlag 21 rMuGunF && (iMuBits = SetBit iMuBits, 3)
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + "f" + $iMuBits)
+end)
+
+SetEventHandlerAlt "MuLpG" (begin Function {ref rMuGunG}
+	float fMuScoped = Player.IsEquippedWeaponScoped
+	float fMuFov = GetSightFOV rMuGunG
+	float fMuMods = Player.GetEquippedWeaponModFlags
+	string_var sMuPath = GetScopeModelPath rMuGunG
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + "sc" + $fMuScoped + "|" + sMuPath + "|" + $fMuFov + "|m" + $fMuMods)
+end)
+
+SetEventHandlerAlt "MuLpB" (begin Function {}
+	float fMuKnown = Goo1.AuxVarSize "*B42OL"
+	float fMuAim = Goo1.AuxVarGetFlt "*B42OA"
+	float fMuSect = Goo1.AuxVarGetFlt "*ISCMF"
+	float fMuScale = Player.GetNifBlockScale "B42LensS" 2
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + "k" + $fMuKnown + "|a" + $fMuAim + "|i" + $fMuSect + "|s" + $fMuScale)
+end)
+
+SetEventHandlerAlt "MuLpN" (begin Function {}
+	int iMuNodeN = 0
+	eval ModelHasBlock Player "B42Lens" && (iMuNodeN = SetBit iMuNodeN, 0)
+	eval ModelHasBlock Player "NewIS" && (iMuNodeN = SetBit iMuNodeN, 1)
+	eval ModelHasBlock Player "OldIS" && (iMuNodeN = SetBit iMuNodeN, 2)
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + "n" + $iMuNodeN)
+end)
+
+SetEventHandlerAlt "MuLpO" (begin Function {}
+	int iMuNodeO = 0
+	eval ModelHasBlock Player "##SightingNode" && (iMuNodeO = SetBit iMuNodeO, 0)
+	eval ModelHasBlock Player "##ISControl" && (iMuNodeO = SetBit iMuNodeO, 1)
+	eval ModelHasBlock Player "##ISMover" && (iMuNodeO = SetBit iMuNodeO, 2)
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + "o" + $iMuNodeO)
+end)
+
+SetEventHandlerAlt "MuLpP" (begin Function {string_var sMuBlock}
+	float fMuXa
+	float fMuYa
+	float fMuZa
+	Player.GetNifBlockTranslationAlt $sMuBlock (fMuXa) (fMuYa) (fMuZa) 1 2
+	Goo1.AuxVarSetStr "*MuLpR" ((Goo1.AuxVarGetStr "*MuLpR") + "|" + $fMuXa + " " + $fMuYa + " " + $fMuZa)
+end)
+
+SetEventHandlerAlt "MuLpW" (begin Function {}
+	float fMuNum = (Goo1.AuxVarGetFlt "*MuLpN") + 1
+	Goo1.AuxVarSetFlt "*MuLpN" fMuNum
+	SetINIString ("1\" + $fMuNum) (Goo1.AuxVarGetStr "*MuLpR") "MU_LensProbe.ini"
+	SetINIFloat "0\rows" fMuNum "MU_LensProbe.ini"
+end)
+
+SetEventHandlerAlt "OnActorEquip" (begin Function {ref rMuWho, ref rMuWhat}
+	if GetType rMuWhat == 40
+		CallAfter 0.5 ({} => DispatchEventAlt "MuLpA" 1)
+	endif
+end) 1::Player
+
+SetOnControlDownEventHandler (begin function {int iMuCtl}
+	if menumode < 1
+		CallAfter 0.05 ({} => DispatchEventAlt "MuLpA" 10)
+		CallAfter 0.4 ({} => DispatchEventAlt "MuLpA" 11)
+		CallAfter 1.2 ({} => DispatchEventAlt "MuLpA" 12)
+	endif
+end) 1 6
+
+SetOnControlUpEventHandler (begin function {int iMuCtlUp}
+	CallAfter 0.3 ({} => DispatchEventAlt "MuLpA" 2)
+end) 1 6
+
+SetOnKeyDownEventHandler (begin function {int iMuKey}
+	DispatchEventAlt "MuLpA" 9
+	MessageEx "Lens probe: marked"
+end) 1 66

@@ -59,5 +59,8 @@ copy /y NVCombat_F10.txt "%OUT%\NVCombat_F10.txt" >nul
 rem version 34: F7's table of rivals (made by tools\f7_table.py), read beside the F10 table
 copy /y NVCombat_Rivals.txt "%OUT%\NVCombat_Rivals.txt" >nul
 copy /y NVCombat_Tweaks.ini "%OUT%\tweaks\inis\NVCombat_Tweaks.ini" >nul
+rem version 51: the camera sliders' page for lStewieAl's Tweaks (pause menu, Settings, Tweaks)
+if not exist "%OUT%\tweaks\MenuConfig" mkdir "%OUT%\tweaks\MenuConfig"
+copy /y NVCombat.json "%OUT%\tweaks\MenuConfig\NVCombat.json" >nul
 dir /s /b dist\NVCombat
 endlocal

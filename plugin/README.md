@@ -7,10 +7,10 @@ the start and the stop; from version 11 step M3, the turn toward the direction o
 designs, the numbers and the engine facts
 are in those files; this file says how to build, install, switch stages and read the logs.
 
-State (2026-12-24): version 50 (SHA-256 BB628A84...) is the DLL in the frozen needs-on profile
+State (2026-12-29): version 51 (SHA-256 AF5336AC...) is the DLL in the frozen needs-on profile
 (`[NoDelete] MU Hardcore Performance Needs On` of the FNV Wild Card copy; freeze
-`reference/wildcard/modern-into-needs-on/freeze-20261224`) and the DLL of release 0.50.0. Releases 0.37.0, 0.38.0 and
-0.41.0 shipped versions 37, 38 and 41 (its fourth build). The packaged files and their texts are in `release/`.
+`reference/wildcard/modern-into-needs-on/freeze-20261229`) and the DLL of release 0.51.0. Releases 0.37.0, 0.38.0,
+0.41.0 and 0.50.0 shipped versions 37, 38, 41 (its fourth build) and 50. The packaged files and their texts are in `release/`.
 The sections from "Version 7" on record each version as it was built; the newest is at the end.
 
 This folder also holds a second, separate plugin, `zMUAnimList.dll` (`src/animlist.cpp`); see the last section.
@@ -81,7 +81,7 @@ Needs Visual Studio Build Tools 2019 (x86 compiler, Windows SDK). It runs the ho
 
 ## Install
 
-    python plugin/install_mo2.py          DLL, F10 table and tweaks fragment; the INI in MO2 is kept
+    python plugin/install_mo2.py          DLL, tables, tweaks fragment and sliders' page; the INI in MO2 is kept
     python plugin/install_mo2.py --ini    also resets the INI in MO2 to plugin/NVCombat.ini (stage 0)
     python plugin/install_mo2.py --status
 
@@ -2814,6 +2814,36 @@ Why: in the long play the knife men were held in 23 % of their far rows. In 35 %
   (C93C780727C2DD04). Both tables are version 49's.
 - Run in the game once, in the copy (2026-12-23): 0 faults, a man held by sight, put away, put away again after a load, back with two
   men ("Version 50's short start, done" in `docs/feature-plan.md`, F13). A man who escapes while he is held keeps `mh` 1 in the CSV.
+
+## Version 51 (2026-12-28): camera sliders on the pause menu's Tweaks page
+
+Ordered in `docs/player-presets-camera-health.md`, Part 2 (steps C0 and C1).
+
+- `NVCombat.json` is a page of lStewieAl's Tweaks (pause menu, Settings, Tweaks: "NVCombat camera"). It goes to
+  `NVSE\Plugins\Tweaks\MenuConfig\`. One switch and seven sliders; their section in `nvse_stewie_tweaks.ini` is `[NVCombat Camera]`:
+  `bEnable`, `fDistance`, `fDrawnDistance`, `fStrength`, `fFOV`, `fFirstFOV`, `fSide`, `fHeight`. Without lStewieAl's Tweaks there is
+  no page and nothing changes.
+- While `bEnable` is 1 each value takes the place of its key in `NVCombat.ini` (`WithMenu` in `config.h`): `[Camera] fRestDistance`,
+  `[Dynamic] fDrawnDistance`, `[Dynamic] fStrength`, `[Camera] fRestFOV`, `fRestSide` and `fRestHeight`. The two aim zooms are worked out
+  again from the new rest FOV, so the aim FOVs stay those of `NVCombat.ini`. A missing value leaves its key; a value outside the slider's range is cut
+  to it. `NVCombat.ini` stays the source of every other key. `[Camera]` and `[Dynamic]` must be on for their sliders to act.
+- `fFirstFOV` is new: the world FOV in first person (`FirstFov` in `camera_math.h`). It replaces the value only in the engine's SetCameraFOV
+  calls, as the third-person FOV does; `fDefaultWorldFOV` is not written, because the arms' FOV at
+  the sights is worked out from it. The engine zooms to the weapon's sight FOV, an absolute value (0x95DE30), so the slider's share is taken away on the
+  way there: at the sights, under a scope, in VATS and in a dialogue the picture is the engine's. The Pip-Boy's own FOV is not touched.
+  B42 Optics' lenses are the exception: B42 sets the weapon's sight FOV to the world FOV, so the slider's value holds around the lens.
+- The plugin reads the menu's file when its write time changes, at most twice a second, in camera frames. No camera frame runs behind the
+  pause menu, so a new value acts when the game goes on.
+- After all plugins loaded the plugin writes the keys the section lacks, with the values of now and `bEnable` 0, because the menu shows a
+  missing key as 0.
+- Log: "menu sliders: N missing keys written", "settings: menu sliders ..." with the seven values, and "settings: with the
+  sliders: ..." with what they give.
+- Release 0.51.0 ships `NVCombat.json` (`FILES` in `tools/make_release.py`).
+- Built 2026-12-28: 557,056 bytes, SHA-256 starts AF5336AC8E7AC534, no compiler warnings; host test and the stub test's three parts
+  passed (`build/build51.log`). Installed in the needs-on profile.
+- In the game (2026-12-28, two starts): the page, the writing of the values, the switch without a restart, and the first-person FOV at 80, 90
+  and 100 with an SMG and a sniper rifle work as described. Not tried: the engine's own scope picture (scope flag 1); a lens' magnification at
+  two slider values was not measured. One crash while a gun was equipped by console, cause not known. Details in the plan, "State of C0 and C1".
 
 ## The second plugin: `zMUAnimList.dll` (not part of NVCombat)
 

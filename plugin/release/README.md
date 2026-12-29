@@ -36,6 +36,13 @@ version 44 on (384 keys, values of 191 characters). The DLL and both tables are 
 `v0.41.0`: the F10 table has new `K` lines (the ways of fighting by kind) and the same bases; the rivals table is new; the
 fragment, `plugin/THIRD_PARTY.md` and `LICENSE` have no change.
 
+0.51.0 (2026-12-29; `docs/player-presets-camera-health.md`, Part 2): the release INI keeps every value of 0.50.0's; only
+comments changed. The author's own camera and aim framing of 2026-12-28 and 29 are in needs-on's INI and are not the
+release's; `release_ini_check.py` has those 18 keys as `OWN_CAMERA`. The plan names "90 / 38 / -15 / 179" as the release's
+camera; those are the values of `plugin/NVCombat.ini`, the stage 0 file, and the release INI has had 81 / 55 / -22 / 100
+since 0.37.0. New in the zip: `plugin/NVCombat.json`. The DLL, the JSON and both tables are byte-equal to needs-on's; the
+tables, the fragment, `plugin/THIRD_PARTY.md` and `LICENSE` have no change against the tag `v0.50.0`.
+
 ## The rule
 
 A feature is on only if it is on in the copy's INI and `docs/feature-plan.md` or `MODLOG.md` records an in-game
@@ -74,6 +81,7 @@ FP is `docs/feature-plan.md`, ML is `MODLOG.md`.
 | Rivals of 20 groups, on sight only, more escorts; the return in a parent worldspace (0.50.0) | `[Rival] bOnSight`, `iEscorts*`, `bParentWorld` | on | the same table: Hex returned in the Mojave with 2 of 2 escorts; Arca: "2 kişi vardı yanında, doğaldı" |
 | The man with an enable parent is put away (0.50.0) | `[Rival] bParentedAway` | on | not met in the play; FP F13, "Version 50's short start, done" (one start in the copy); the heavy lane's decision in item 5 |
 | The player's look scaled too (0.50.0) | `[Sight] bPlayerLooks` | on | FP F13, "After the long play, decided", item 2; Arca: "Böyle kalsın" |
+| Camera sliders in the pause menu (0.51.0) | `bEnable` in `[NVCombat Camera]` of `nvse_stewie_tweaks.ini` | off (the plugin writes 0 at the first start) | `docs/player-presets-camera-health.md`, Part 2, "In the game"; ML 2026-12-29, "Camera set by Arca, C2 and C3 done": "good now" |
 | Pad rumble by kind | `[Rumble] bOn` | on | FP F6, "Rumble, read and designed (2026-12-04, ...)": "it rumbles, good", then 1.5 |
 | Rivals (F7) | `[Rival] bOn`, `bParented` | on | `reference/wildcard/f7/take35/results.md`, "Sixth sitting, closed (2026-12-06, ...)": "The user's answer ...: `Rival.bOn` 1, `Rival.bParented` 1" |
 | Rival escape note | `[Rival] bNoteEscape` | on | on (the code's start value) in the takes of the line above; no verdict of its own |
@@ -111,7 +119,7 @@ Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and
 |---|---|
 | Game 1.4.0.525 only; the plugin does not load on another runtime | `plugin/src/main.cpp`, `NVSEPlugin_Query` (`runtimeVersion == kRuntime_1_4_0_525`) |
 | xNVSE 6.3.10 or later | `plugin/src/main.cpp` near line 423 (interfaces laid out as 6.3.10's); `docs/release-plan.md` (xNVSE 6.3.10 in the list's game folder) |
-| Played only in the author's copy of FNV Wild Card, 239 plugins; not run without it | `docs/release-plan.md`, "What was read" and decision 6 |
+| Played only in the author's copy of FNV Wild Card, 239 plugins (240 since 0.51.0); not run without it | `docs/release-plan.md`, "What was read" and decision 6 |
 | Rivals use JIP LN's `SetRefName` and `TravelToRef`; without them no name and no walk order | `plugin/src/main.cpp`, `RivalLine` calls (`SetRefName`, `TravelToRef player 1`), return values not used; `docs/feature-plan.md` F7, "Version 34, to build", item 1 |
 | The Stewie's Tweaks fragment stops the wheel from changing distance or view | `plugin/NVCombat_Tweaks.ini`; `docs/camera-design.md` (the fragment) |
 | The sprint pose needs speeds above the run speed (a sprint mod) | `plugin/release/NVCombat.ini`, `[Dynamic]` sprint comment; `plugin/src/camera_math.h` `DynCfg` |
@@ -121,6 +129,9 @@ Step 3's check: each claim of `NVCombat_README.md` and `docs/nexus-page.md`, and
 | Rumble kinds and strengths; the game's Rumble setting | `plugin/release/NVCombat.ini`, `[Rumble]` |
 | The Set3D guard | `plugin/release/NVCombat.ini`, `[Fix]` comment; `plugin/src/set3d_guard.h` |
 | Rows of plugins not loaded are skipped and counted; defaults for the rest | `plugin/src/f10_math.h` and `plugin/src/rival_math.h` `ParseTable`; the table's `D` line |
+| 0.51.0: the page, its switch and sliders, when a change acts, the restart message, the file the values go to, the aim view, B42's lens, the full-screen scope not tried | `docs/player-presets-camera-health.md`, Part 2, "The four answers" and "In the game"; `plugin/NVCombat.json`; `WithMenu` and `MenuStart` in `plugin/src/config.h`, `SeedMenu` in `plugin/src/main.cpp` |
+| 0.51.0: with the switch off the camera is 0.50.0's; fights, rivals and movement unchanged; the same rival record | `git diff v0.50.0 -- plugin/src` (only `camera_math.h`, `config.h` and the camera parts of `main.cpp`; `rival_math.h` has no change) |
+| 0.51.0: tried with Stewie's Tweaks 9.70 only; 240 plugins | `docs/findings/list-empty-test.md` (the list's version); `docs/player-presets-camera-health.md`, H2 |
 | 7135 base rows, 6454 in the game and story DLCs; 726 rows of 21 other plugins (682 and 44; 707 until 0.41.0); their names | `tools/make_release.py` output; `plugin/test/release_tables.cpp` output; `docs/release-plan.md`, "What was read" |
 | A3PC writes the same camera settings | `docs/wildcard-port.md` (the camera row and the rest camera row) |
 | The patched places; chaining to another plugin's hook; not patched when not as expected | `plugin/src/main.cpp` `Chain`; `NVCombat.log` of 2026-12-10 (the "site" lines) |

@@ -4,29 +4,35 @@ Draft of 2026-12-10 for step 3 of `docs/release-plan.md`; the page went live fro
 (https://www.nexusmods.com/newvegas/mods/100983) and the description below matches the live one as changed by hand
 on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for release 0.38.0 (`docs/publish-order.md`,
 C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0, published the same day.
-Changed on 2026-12-24 for release 0.50.0: the section "Update to 0.50.0" says what to do on the form, and the
-description below is the new text. 0.50.0 was uploaded on 2026-12-24
-(`MODLOG.md`).
+Changed on 2026-12-24 for release 0.50.0: the section on the update said what to do on the form, and the
+description below was the new text. 0.50.0 was uploaded on 2026-12-24
+(`MODLOG.md`). Changed on 2026-12-29 for release 0.51.0 in the same way ("Update to 0.51.0").
 
-## Update to 0.50.0 (on the live page's edit form)
+## Update to 0.51.0 (on the live page's edit form)
 
-As 0.41.0's update was done (`MODLOG.md`, 2026-12-21, "NVCombat 0.41.0 published on GitHub and Nexus").
+As 0.50.0's update was done (`MODLOG.md`, 2026-12-24, "NVCombat 0.50.0 published on GitHub and Nexus").
 
-1. Files tab: the zip `NVCombat-0.50.0.zip` downloaded from the GitHub release `v0.50.0` (its sha256 the one
-   `tools/make_release.py` printed) as an update of "NVCombat 0.41.0" with "Archive existing file" (the old file goes
-   to the file archive, not deleted). Name "NVCombat 0.50.0", version 0.50.0, category Main Files, description "The
-   DLL (version 50), the INI, the two tables and the Stewie's Tweaks fragment." File requirement: New Vegas Script
-   Extender (xNVSE), minimum 6.3.10b, as on 0.41.0's file.
-2. The mod's version: 0.50.0 ("Update mod version" ticked).
-3. Changelog, version 0.50.0, the lines of "Changelog" below under 0.50.0.
-4. Summary and description: the text of "Summary" and "Description" below, the description pasted whole through the
-   editor's BBCode source. What changed against the live text: the summary; under NPCs the third and fourth bullets are
-   new, and the bullets on sight and on rivals are changed; "What changed in 0.50.0" stands in place of 0.41.0's; the
-   model names under "How it was made"; one sentence under "Uninstall".
-5. Check on the public page (not logged in): version 0.50.0, the new file "Safe to use" after the virus scan, the
+1. Files tab: the zip `NVCombat-0.51.0.zip` downloaded from the GitHub release `v0.51.0` (its sha256 the one
+   `tools/make_release.py` printed) as an update of "NVCombat 0.50.0" with "Archive existing file" (the old file goes
+   to the file archive, not deleted). Name "NVCombat 0.51.0", version 0.51.0, category Main Files, description "The
+   DLL (version 51), the INI, the two tables, the Stewie's Tweaks fragment and the slider page." File requirement: New
+   Vegas Script Extender (xNVSE), minimum 6.3.10b, as on 0.50.0's file.
+2. The mod's version: 0.51.0 ("Update mod version" ticked).
+3. Changelog, version 0.51.0, the lines of "Changelog" below under 0.51.0.
+4. Description: the text of "Description" below. What changed against the live text: 240 plugins; the last bullet under
+   Camera is new; "What changed in 0.51.0" is new and 0.50.0's paragraph is now "Limits"; Stewie's Tweaks under
+   "Requirements". The summary is not changed. In the editor, switch to the BBCode source first, set the text, switch
+   back, save: text set while the formatted view is shown is not saved.
+5. Check on the public page (not logged in): version 0.51.0, the new file "Safe to use" after the virus scan, the
    requirement card, the changelog tab.
 
 ## Changelog
+
+0.51.0:
+- New: camera sliders in the pause menu (Settings, Tweaks, "NVCombat camera"). They need lStewieAl's Tweaks. The switch starts off; with it off the camera is 0.50.0's.
+- Third person: distance, distance with a weapon drawn, movement effect, FOV, side and height. First person: FOV. The view while aiming stays the same.
+- A change acts when the game goes on after the pause menu; no restart is needed, although the Tweaks menu says so.
+- Nothing in the fights, the rivals or the movement changed. Saves go both ways between 0.50.0 and 0.51.0.
 
 0.50.0:
 - Knife men hide from a drawn gun and come from hidden place to hidden place; they rush when they are near, hit or out of patience. New INI section [Tactics].
@@ -58,11 +64,11 @@ As 0.41.0's update was done (`MODLOG.md`, 2026-12-21, "NVCombat 0.41.0 published
 |---|---|
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
-| Version | 0.50.0 (0.41.0 until the update) |
+| Version | 0.51.0 (0.50.0 until the update) |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
-| Main file | `NVCombat-0.50.0.zip` from the GitHub release `v0.50.0`, name "NVCombat 0.50.0" ("Update to 0.50.0", step 1). |
-| Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the wheel fragment), a sprint mod (the sprint camera) |
+| Main file | `NVCombat-0.51.0.zip` from the GitHub release `v0.51.0`, name "NVCombat 0.51.0" ("Update to 0.51.0", step 1). |
+| Requirements | xNVSE (Nexus mod 67883). Optional, in the description: JIP LN NVSE (rivals' names and approach), Stewie's Tweaks (the camera sliders, the wheel fragment), a sprint mod (the sprint camera) |
 | AI content tag | AI-Generated Content (AI wrote most of the code); AI Media (AI wrote the page text and the README) |
 | AI training / tool use permission | Allowed (decision 9) |
 | Forks and parallel versions | Allowed, with credit (decision 9) |
@@ -85,7 +91,7 @@ NVCombat is one xNVSE plugin (a DLL) for Fallout: New Vegas 1.4.0.525. Every par
 `NVCombat.ini`, and the game reads the file again when it changes, so values can be tuned while you play.
 
 **Where it was played.** NVCombat was built for and played only inside the author's copy of the FNV Wild Card
-modlist (version 5.8 from Wabbajack, the New Vegas list, not the TTW one; 239 plugins). The list is not a
+modlist (version 5.8 from Wabbajack, the New Vegas list, not the TTW one; 240 plugins). The list is not a
 requirement, but NVCombat has not been run without it. By its source it needs only the game at 1.4.0.525
 and xNVSE. If you run it in another setup, `NVCombat.log` in the game folder shows what it found and what it
 patched; please attach it to a bug report.
@@ -96,6 +102,8 @@ patched; please attach it to a bug report.
   weapon class and stance. Shots land on the crosshair at close range.
 - Power armor: the aim camera moves out and back, so the shoulder plate does not cover the picture.
 - Dynamic camera: small changes by state (weapon out, sneaking, sprint) and by travel.
+- Camera sliders in the pause menu (Settings, Tweaks, "NVCombat camera"), with Stewie's Tweaks installed: distance, FOV,
+  side and height in third person, and the FOV in first person.
 
 **Movement**
 - Walk and run speeds of people; your character speeds up and slows down instead of starting and stopping at
@@ -120,13 +128,16 @@ patched; please attach it to a bug report.
   who would attack you on sight becomes a rival. If he dies before his return, a message tells you. JIP LN NVSE
   gives rivals their names and their walk toward you; nothing else is needed.
 
-**What changed in 0.50.0.** In 0.41.0 men with knives ran at you across open ground, and many a man who got away stayed
-crouched at his place. Now knife men hide and come closer unseen, and the man who got away is gone until he returns.
-Limits: on ground without a hidden place a knife man crouches where he stands while your gun points at him; under two of
-the game's own goals a man can still walk toward you while he counts as hiding; the rule that sends riflemen to high
+**What changed in 0.51.0.** The camera sliders are new. The switch on their page starts off, and with it off the camera is
+0.50.0's. If the camera stands too close behind your character in a fight, turn the switch on and raise "Distance with
+weapon drawn". A change acts when you leave the pause menu; the Tweaks menu asks for a restart, but these sliders do not
+need one. Nothing in the fights, the rivals or the movement changed. See the changelog.
+
+**Limits.** On ground without a hidden place a knife man crouches where he stands while your gun points at him; under two
+of the game's own goals a man can still walk toward you while he counts as hiding; the rule that sends riflemen to high
 ground is off, because it found no place in the author's plays. Taking a man off the map whom the game ties to a switch
-was seen to work in one test start only; [Rival] bParentedAway = 0 turns it off. Going back to 0.41.0 loses the rivals
-of saves made with 0.50.0. See the changelog.
+was seen to work in one test start only; [Rival] bParentedAway = 0 turns it off. With B42 Optics' scopes the first-person
+FOV slider also holds around the lens. Going back to 0.41.0 loses the rivals of saves made with 0.50.0 or later.
 
 **Other**
 - Pad rumble by kind (stronger hits, no rumble on every shot, a rumble at your death).
@@ -134,8 +145,8 @@ of saves made with 0.50.0. See the changelog.
 
 **Requirements**
 - Fallout: New Vegas 1.4.0.525, xNVSE 6.3.10 or later.
-- Optional: JIP LN NVSE (rivals' names and their walk toward you), Stewie's Tweaks (keeps the mouse wheel from
-  changing the camera; since 0.38.0 nothing else of NVCombat needs it), a sprint mod (the sprint camera; Enhanced
+- Optional: JIP LN NVSE (rivals' names and their walk toward you), Stewie's Tweaks (shows the camera sliders and
+  keeps the mouse wheel from changing the camera; nothing else of NVCombat needs it), a sprint mod (the sprint camera; Enhanced
   Movement in the author's list), a gamepad (rumble, the stick's turn).
 
 **Players of FNV Wild Card 5.8.** The list ships Stewie's Tweaks 9.70 with `[Inlines] bMisc = 1`, which puts a

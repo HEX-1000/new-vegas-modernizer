@@ -40,6 +40,25 @@ inline float Advance(float a, float b, float aimDistance) {
 // Outside aim the engine's value keeps its ratio to the player's FOV setting.
 inline float RestScaled(float engineFov, float restFov, float baseFov) { return engineFov * restFov / baseFov; }
 
+// Version 51: the zoom that gives the same aim FOV from another rest FOV: tan(new / 2) / zoom' = tan(rest / 2) / zoom.
+inline float ZoomFor(float restFov, float zoom, float newRestFov) {
+	return zoom * tanf(newRestFov * 0.5f * kPi / 180.f) / tanf(restFov * 0.5f * kPi / 180.f);
+}
+
+// Version 51: the world FOV in first person from the menu's slider. The engine zooms from its own FOV (base) to the
+// weapon's sight FOV, an absolute value (0x95DE30). At rest the picture gets `first`; at the sight FOV and below it
+// (a weapon mod's zoom, a scope) it gets the engine's own value, so an aim looks as it does without the slider; between
+// the two it goes evenly. An aim never widens the picture. Above base (another mod's widening) the difference is kept.
+inline float FirstFov(float engineFov, float baseFov, float first, float sightFov) {
+	if (first == baseFov) return engineFov;
+	if (engineFov >= baseFov) return engineFov + (first - baseFov);
+	float out;
+	if (!(sightFov > 1.f && sightFov < baseFov)) out = RestScaled(engineFov, first, baseFov);
+	else if (engineFov <= sightFov) out = engineFov;
+	else out = sightFov + (engineFov - sightFov) * (first - sightFov) / (baseFov - sightFov);
+	return out < first ? out : first;
+}
+
 enum WeaponClass { kClass_None = 0, kClass_Pistol = 1, kClass_Rifle = 2 };
 
 // eWeaponType: 3 one-hand pistol, 4 one-hand energy pistol; 5 rifle, 6 automatic, 7 energy rifle,

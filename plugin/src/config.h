@@ -118,6 +118,7 @@ struct Settings {
 	int probeTurn = 0;
 	float probeTurnDeg = 90.f;
 	float probeTurnRate = 90.f;      // degrees per second
+	float firstFov = 0.f;            // version 51: the world FOV in first person, from the menu only; 0 leaves the engine's
 	int probeSwap = 0;               // a change to another number than 0 while the game runs swaps the shoulder once, as the key does
 	// [Squad] (version 21): the engine's own group strategies (engine.h, "the engine's group strategies")
 	bool squadEnable = false;        // the engine's setting bDisableCombatGroupStrategies is held at 0
@@ -209,6 +210,24 @@ struct Settings {
 		bool set3dGuard = true;      // bSet3DGuard: the reference's address is stored only in a BSFadeNode
 		int set3dGuardLog = 32;      // iSet3DGuardLog: the most guard lines per game start
 	} fix;
+};
+
+// Version 51: the camera sliders on the pause menu's Tweaks page (lStewieAl's Tweaks; plugin/NVCombat.json). Their
+// values live in [NVCombat Camera] of nvse_stewie_tweaks.ini. While bEnable is 1 each value that is there takes the
+// place of its key of NVCombat.ini; a value that is missing leaves the key as it is.
+const char* const kMenuSection = "NVCombat Camera";
+enum MenuValue { kMenu_Distance, kMenu_DrawnDistance, kMenu_Strength, kMenu_Fov, kMenu_FirstFov, kMenu_Side, kMenu_Height,
+	kMenuValues };
+struct MenuKey { const char* key; float lo, hi; };   // the slider's range, the same as in NVCombat.json
+const MenuKey kMenuKeys[kMenuValues] = {
+	{ "fDistance", 60.f, 215.f }, { "fDrawnDistance", -30.f, 60.f }, { "fStrength", 0.f, 3.f }, { "fFOV", 65.f, 100.f },
+	{ "fFirstFOV", 60.f, 110.f }, { "fSide", 20.f, 80.f }, { "fHeight", -35.f, 0.f },
+};
+struct Menu {
+	bool on = false;
+	bool haveOn = false;             // bEnable is in the file
+	bool have[kMenuValues] = {};
+	float v[kMenuValues] = {};
 };
 
 // True when a value the speed hooks use differs: the engine's cached speeds are stale then. [Weight]
@@ -350,6 +369,78 @@ private:
 		strncpy_s(dst, kName, src, _TRUNCATE);
 	}
 };
+
+// Version 51: the lines of one section in an INI text, from its header to the next one. The menu's file has far more
+// keys than an Ini holds, so only the section goes to Parse. False when the section is not there.
+inline bool FindSection(const char* text, size_t len, const char* name, size_t& from, size_t& to) {
+	size_t nameLen = strlen(name);
+	bool in = false;
+	for (size_t pos = 0; pos < len;) {
+		size_t end = pos;
+		while (end < len && text[end] != '\n') end++;
+		size_t s = pos;
+		while (s < end && (text[s] == ' ' || text[s] == '\t')) s++;
+		if (s < end && text[s] == '[') {
+			if (in) { to = pos; return true; }
+			if (end - s >= nameLen + 2 && !_strnicmp(text + s + 1, name, nameLen) && text[s + 1 + nameLen] == ']') {
+				in = true;
+				from = pos;
+			}
+		}
+		pos = end + 1;
+	}
+	to = len;
+	return in;
+}
+
+inline Menu LoadMenu(const char* text, size_t len, Ini& ini) {
+	Menu m;
+	size_t from = 0, to = 0;
+	if (!FindSection(text, len, kMenuSection, from, to) || !ini.Parse(text + from, to - from)) return m;
+	float on = 0.f;
+	m.haveOn = ini.Find(kMenuSection, "bEnable", on);
+	m.on = on != 0.f;
+	for (int i = 0; i < kMenuValues; i++) {
+		float v = 0.f;
+		if (!ini.Find(kMenuSection, kMenuKeys[i].key, v) || !(v == v)) continue;
+		m.have[i] = true;
+		m.v[i] = cam::Clamp(v, kMenuKeys[i].lo, kMenuKeys[i].hi);
+	}
+	return m;
+}
+
+inline bool MenuDiffers(const Menu& a, const Menu& b) {
+	if (a.on != b.on || a.haveOn != b.haveOn) return true;
+	for (int i = 0; i < kMenuValues; i++) if (a.have[i] != b.have[i] || a.v[i] != b.v[i]) return true;
+	return false;
+}
+
+// The settings with the menu's values in place. The zooms are worked out again, so the aim FOVs stay NVCombat.ini's.
+inline Settings WithMenu(const Settings& file, const Menu& m) {
+	Settings s = file;
+	if (!m.on) return s;
+	if (m.have[kMenu_Distance]) s.restDistance = m.v[kMenu_Distance];
+	if (m.have[kMenu_DrawnDistance]) s.dyn.drawn.distance = m.v[kMenu_DrawnDistance];
+	if (m.have[kMenu_Strength]) s.dyn.strength = m.v[kMenu_Strength];
+	if (m.have[kMenu_Fov]) {
+		s.restFov = m.v[kMenu_Fov];
+		s.zoomPistol = cam::Clamp(cam::ZoomFor(file.restFov, file.zoomPistol, s.restFov), 1.f, 8.f);
+		s.zoomRifle = cam::Clamp(cam::ZoomFor(file.restFov, file.zoomRifle, s.restFov), 1.f, 8.f);
+	}
+	if (m.have[kMenu_FirstFov]) s.firstFov = m.v[kMenu_FirstFov];
+	if (m.have[kMenu_Side]) s.restSide = m.v[kMenu_Side];
+	if (m.have[kMenu_Height]) s.restHeight = m.v[kMenu_Height];
+	return s;
+}
+
+// What the settings file gives now for a slider: the value the plugin writes for a key the menu's file lacks. The menu
+// shows a missing key as 0.
+inline float MenuStart(const Settings& file, int i, float baseFov) {
+	float v = i == kMenu_Distance ? file.restDistance : i == kMenu_DrawnDistance ? file.dyn.drawn.distance :
+		i == kMenu_Strength ? file.dyn.strength : i == kMenu_Fov ? file.restFov : i == kMenu_FirstFov ? baseFov :
+		i == kMenu_Side ? file.restSide : file.restHeight;
+	return cam::Clamp(v, kMenuKeys[i].lo, kMenuKeys[i].hi);
+}
 
 // Missing keys keep the start values above. The limits here are what the code can run with, not the
 // design's tuning ranges.

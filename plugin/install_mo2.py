@@ -7,7 +7,8 @@ The DLL comes from plugin/dist/NVCombat. The INI comes from plugin/NVCombat.ini 
 which is the one of the last build). The INI in the MO2 mod folder is the one the game reads and the
 light lane tunes, so it is only written when it is missing or when --ini is given. --no-tweaks leaves
 out the Stewie's Tweaks fragment (tweaks/inis/NVCombat_Tweaks.ini), which changes the mouse wheel; with
-it given, a fragment already in the mod folder is not removed (say so in the output).
+it given, a fragment already in the mod folder is not removed (say so in the output). The camera sliders' page
+(tweaks/MenuConfig/NVCombat.json, version 51) is always installed; it changes nothing while its switch is off.
 
 The mod is put at the top of the profile's modlist.txt (highest priority; MO2 lists the highest
 priority first). A copy of modlist.txt from before goes to <instance dir>/../_backup/. Refuses to run

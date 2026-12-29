@@ -5956,6 +5956,98 @@ int main() {
 		True("[Fix] built in: bSet3DGuard 1, iSet3DGuardLog 32", d.fix.set3dGuard && d.fix.set3dGuardLog == 32);
 	}
 	g_failed += TestGuard();   // version 37
+	{
+		// version 51: the camera sliders of the pause menu's Tweaks page
+		static cfg::Ini iniFile, scratch;
+		const char* itext = "[Camera]\nbEnable = 1\nfRestFOV = 81\nfRestSide = 55\nfRestHeight = -22\nfRestDistance = 100\n[Aim]\n"
+			"bEnable = 1\nfZoomPistol = 1.823\nfZoomRifle = 2.320\n[Dynamic]\nbEnable = 1\nfStrength = 2\nfDrawnDistance = 15\n";
+		True("menu: the INI beside it parses", iniFile.Parse(itext, strlen(itext)));
+		const cfg::Settings file = cfg::Load(iniFile);
+		// a file as lStewieAl's Tweaks writes it: over 384 keys before the section, comments, CRLF, another section after it
+		static char big[65536];
+		size_t n = 0;
+		n += _snprintf_s(big, sizeof(big), _TRUNCATE, "[Tweaks]\r\n");
+		for (int i = 0; i < 1000; i++) n += _snprintf_s(big + n, sizeof(big) - n, _TRUNCATE, "; a note\r\nbKey%d = 1\r\n", i);
+		_snprintf_s(big + n, sizeof(big) - n, _TRUNCATE, "[NVCombat Camera Old]\r\nfSide=33\r\n[nvcombat camera]\r\nbEnable= 1\r\n"
+			"fDistance= 150.000000\r\nfDrawnDistance= -10.5\r\nfStrength= 1\r\nfFOV= 95\r\nfFirstFOV= 105\r\nfSide= 30\r\n"
+			"fHeight= -5\r\n\r\n[Other]\r\nfSide = 77\r\n");
+		cfg::Menu m = cfg::LoadMenu(big, strlen(big), scratch);
+		True("menu: the section behind 1,000 other keys is read, not the sections beside it", m.on && m.haveOn &&
+			m.v[cfg::kMenu_Distance] == 150.f && m.v[cfg::kMenu_DrawnDistance] == -10.5f && m.v[cfg::kMenu_Strength] == 1.f &&
+			m.v[cfg::kMenu_Fov] == 95.f && m.v[cfg::kMenu_FirstFov] == 105.f && m.v[cfg::kMenu_Side] == 30.f &&
+			m.v[cfg::kMenu_Height] == -5.f);
+		cfg::Settings s = cfg::WithMenu(file, m);
+		True("menu on: each value takes the place of its key", s.restDistance == 150.f && s.dyn.drawn.distance == -10.5f &&
+			s.dyn.strength == 1.f && s.restFov == 95.f && s.firstFov == 105.f && s.restSide == 30.f && s.restHeight == -5.f);
+		True("menu on: the other keys stay the file's", s.aimDistance == file.aimDistance && s.aimSide == file.aimSide &&
+			s.dyn.sneak.distance == file.dyn.sneak.distance && s.camEnable && !cfg::MoveDiffers(s, file));
+		for (float fov = 65.f; fov <= 100.f; fov += 5.f) {
+			m.v[cfg::kMenu_Fov] = fov;
+			cfg::Settings z = cfg::WithMenu(file, m);
+			Near("menu: the pistol's aim FOV stays 50.2", cam::AimFov(z.restFov, z.zoomPistol, 1.f), 50.20, 0.03);
+			Near("menu: the rifle's aim FOV stays 40.4", cam::AimFov(z.restFov, z.zoomRifle, 1.f), 40.43, 0.03);
+		}
+		m.on = false;
+		s = cfg::WithMenu(file, m);
+		True("menu off: nothing changes", s.restDistance == 100.f && s.dyn.drawn.distance == 15.f && s.dyn.strength == 2.f &&
+			s.restFov == 81.f && s.zoomPistol == 1.823f && s.zoomRifle == 2.320f && s.firstFov == 0.f && s.restSide == 55.f &&
+			s.restHeight == -22.f);
+		const char* part = "[NVCombat Camera]\nbEnable = 1\nfDistance = 900\nfHeight = -90\n";
+		s = cfg::WithMenu(file, cfg::LoadMenu(part, strlen(part), scratch));
+		True("menu: a missing value leaves its key; one outside the slider's range is cut", s.restDistance == 215.f &&
+			s.restHeight == -35.f && s.restSide == 55.f && s.restFov == 81.f && s.zoomPistol == 1.823f && s.firstFov == 0.f);
+		const char* none = "[Tweaks]\nfDistance = 60\nbEnable = 1\n";
+		cfg::Menu gone = cfg::LoadMenu(none, strlen(none), scratch);
+		True("menu: without the section nothing is on and nothing is there", !gone.on && !gone.haveOn && !gone.have[0] &&
+			!cfg::MenuDiffers(gone, cfg::Menu()));
+		True("menu: the start values are the file's of now, the first-person one is the game's", cfg::MenuStart(file, 0, 90.f) == 100.f &&
+			cfg::MenuStart(file, 1, 90.f) == 15.f && cfg::MenuStart(file, 2, 90.f) == 2.f && cfg::MenuStart(file, 3, 90.f) == 81.f &&
+			cfg::MenuStart(file, 4, 90.f) == 90.f && cfg::MenuStart(file, 5, 90.f) == 55.f && cfg::MenuStart(file, 6, 90.f) == -22.f);
+
+		// the page's file: the same section, keys and ranges as the code's
+		FILE* page = nullptr;
+		fopen_s(&page, "NVCombat.json", "rb");
+		True("plugin\\NVCombat.json opens", page != nullptr);
+		if (page) {
+			static char json[16384];
+			size_t len = fread(json, 1, sizeof(json) - 1, page);
+			fclose(page);
+			json[len] = 0;
+			int sliders = 0, sections = 0;
+			for (const char* at = json; (at = strstr(at, "\"slider\"")) != nullptr; at++) sliders++;
+			for (const char* at = json; (at = strstr(at, "\"internalCategory\": \"NVCombat Camera\"")) != nullptr; at++) sections++;
+			True("the page has seven sliders and its switch, all in the plugin's section", sliders == cfg::kMenuValues &&
+				sections == cfg::kMenuValues + 1 && strstr(json, "\"internalName\": \"bEnable\""));
+			for (const cfg::MenuKey& k : cfg::kMenuKeys) {
+				char name[64];
+				_snprintf_s(name, sizeof(name), _TRUNCATE, "\"internalName\": \"%s\"", k.key);
+				const char* at = strstr(json, name);
+				const char* lo = at ? strstr(at, "\"minValue\": ") : nullptr;
+				const char* hi = at ? strstr(at, "\"maxValue\": ") : nullptr;
+				True(k.key, lo && hi && float(atof(lo + 12)) == k.lo && float(atof(hi + 12)) == k.hi);
+			}
+		}
+
+		// the first-person FOV: base 90, a weapon whose sight FOV is 55
+		Near("first person at rest: the slider's", cam::FirstFov(90.f, 90.f, 100.f, 55.f), 100.0, 0.0);
+		Near("first person, the slider at the game's FOV: nothing changes", cam::FirstFov(71.3f, 90.f, 90.f, 55.f), 71.3f, 0.0);
+		Near("first person at the sight FOV: the engine's", cam::FirstFov(55.f, 90.f, 100.f, 55.f), 55.0, 0.0);
+		Near("first person under the sight FOV (a weapon mod's zoom): the engine's", cam::FirstFov(30.f, 90.f, 100.f, 55.f), 30.0, 0.0);
+		Near("first person halfway into the aim: halfway", cam::FirstFov(72.5f, 90.f, 100.f, 55.f), 77.5, 0.001);
+		Near("first person, another mod widens by 6: so does this", cam::FirstFov(96.f, 90.f, 80.f, 55.f), 86.0, 0.001);
+		Near("first person, no sight FOV known: the ratio", cam::FirstFov(45.f, 90.f, 100.f, 0.f), 50.0, 0.001);
+		bool steady = true, never = true;
+		for (float first = 60.f; first <= 110.f; first += 10.f) {
+			float before = -1.f;
+			for (float fov = 40.f; fov <= 90.f; fov += 0.25f) {
+				float v = cam::FirstFov(fov, 90.f, first, 70.f);
+				if (v < before) steady = false;
+				if (v > first) never = false;
+				before = v;
+			}
+		}
+		True("first person: an aim goes one way and never widens the picture, also with the slider under the sight FOV", steady && never);
+	}
 
 	printf("\n%s\n", g_failed ? "TESTS FAILED" : "ALL TESTS PASSED");
 	return g_failed ? 1 : 0;
