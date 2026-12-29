@@ -13777,3 +13777,16 @@ After Arca's yes (publish-order E 4), by `docs/publish-order.md` E 5.
   publish check`: 0 failures, 1 warning (no README by that name, as before).
 - `reference/wildcard/player-faces/faces.md` stays out of the commit: a table made from Dragbody's files.
 - Not done: nothing committed, pushed, tagged or uploaded; the game not started. Next: Arca's yes, then `docs/publish-order.md` F 3.
+
+## 2026-12-29: NVCombat 0.51.0 published on GitHub and Nexus (middle lane, Opus 5.6)
+
+After Arca's yes, by `docs/publish-order.md` F 3, in the same session as the preparation.
+- Commit `8a256cc`, pushed to `main` with `98ce45d`. `make_release.py --copy-ini` again: passed, the same zip (348,542 bytes, sha256
+  f67d9cb45aa1d000...).
+- Tag `v0.51.0`; GitHub Release "NVCombat 0.51.0" with the zip; the downloaded zip has the same sha256.
+- Nexus (mod 100983), in Arca's logged-in browser: the zip as an update of "NVCombat 0.50.0" with "Archive existing file"; mod version
+  0.51.0; the changelog; the changed parts of the description. The xNVSE file requirement carried over.
+- Form trap: a value set in the file form by script shows, but the character counter keeps the old count. The file description was typed again
+  with the keyboard, after which the counter was right.
+- Checked: not logged in (fetch without cookies), the new description, the changelog and "Safe to use"; logged in, version 0.51.0, the
+  file and its one required file.

@@ -6,7 +6,8 @@ on 2026-12-10 evening (`docs/handoff-publish.md`). Changed on 2026-12-17 for rel
 C 3), published the same day (`MODLOG.md`). Changed on 2026-12-21 for release 0.41.0, published the same day.
 Changed on 2026-12-24 for release 0.50.0: the section on the update said what to do on the form, and the
 description below was the new text. 0.50.0 was uploaded on 2026-12-24
-(`MODLOG.md`). Changed on 2026-12-29 for release 0.51.0 in the same way ("Update to 0.51.0").
+(`MODLOG.md`). Changed on 2026-12-29 for release 0.51.0 in the same way ("Update to 0.51.0"),
+and uploaded the same day.
 
 ## Update to 0.51.0 (on the live page's edit form)
 
@@ -64,7 +65,7 @@ As 0.50.0's update was done (`MODLOG.md`, 2026-12-24, "NVCombat 0.50.0 published
 |---|---|
 | Game | Fallout New Vegas |
 | Name | New Vegas Modernizer - NVCombat |
-| Version | 0.51.0 (0.50.0 until the update) |
+| Version | 0.51.0 |
 | Author | HEX 1000 (set on the live page 2026-12-10 evening; the account is HEX1OOO) |
 | Category | Gameplay Effects and Changes (or the closest camera/gameplay category the form offers) |
 | Main file | `NVCombat-0.51.0.zip` from the GitHub release `v0.51.0`, name "NVCombat 0.51.0" ("Update to 0.51.0", step 1). |

@@ -120,4 +120,4 @@ needs a game start or touches needs-on.
 2. Arca's yes on the zip's file list and the texts, for GitHub and Nexus. Given 2026-12-29.
 3. After the yes: one commit of everything pending since `98ce45d` except `reference/wildcard/player-faces/faces.md` (a table
    made from Dragbody's files; that plan's decision 5), push, `make_release.py --copy-ini` again, the byte check, tag
-   `v0.51.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`.
+   `v0.51.0`, `gh release create`, then the Nexus form by `docs/nexus-page.md`. Done 2026-12-29 (`MODLOG.md`).
