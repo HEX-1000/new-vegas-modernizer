@@ -13508,3 +13508,259 @@ After Arca's yes (publish-order E 4), by `docs/publish-order.md` E 5.
   summary saved, the description did not). Switch to the BBCode source first, set the text, switch back, save.
 - Checked: not logged in (fetch without cookies), the new "What changed" text and "Safe to use"; logged in, version
   0.50.0, the file, the requirement card and the changelog.
+
+### 2026-12-27: Mags' Dragbody face for the player, in needs-on (middle lane, Opus 5.6)
+
+- Arca starts a new character (a woman) and wants the face of Mags (`2CMags`, Dragbody's race `000CustomMags`). Dragbody's faces are whole
+  head models on races that are not playable, so a race menu preset alone cannot give them. Mags' hair and eyes are parts of her helmet
+  model; the hair has no top.
+- New mod `[NoDelete] MU Mags Player Face`, built by `fixes/mags-player-face/build.py`: one playable RACE "Mags" (Caucasian's winning record
+  with Mags' female head model and texture, the female face coefficients zero), a copy of her face texture with the neck's colour
+  brought to the body's (medians 146/113/90 against 148/111/90), and `mags.preset` with the hair "Mullet" (closest to her fringe).
+- Installed first in `modlist.txt` and last in `plugins.txt` and `loadorder.txt`, so every other form ID stays; 240 active plugins. Backup:
+  `C:\Modlists\_backup\20261227-before-mags-face`. `final_freeze.py verify` against `freeze-20261224` will name these files from now on.
+- Checked outside the game only: the record against Caucasian's, the neck's fit (0.07 to 0.14 units, Caucasian's head has 0.08 to 0.11),
+  a drawing (`preview.png`). Not tried in the game. Dragbody's texture is in it: personal use, not to be published.
+- Also: presets `kudlow`, `lineholm`, `ericsen` in `overwrite\RaceMenuPresets`; `mu_perks5.txt` (Arca's 188 perks without Explorer) and
+  `mu_perks_f.txt` (the same for a woman: Black Widow and Action Girl) in the game's root; Arca's old saves copied to
+  `C:\Modlists\_backup\20261227-saves-arca-before-new-character`. Nothing committed.
+- Later the same day: Arca did not want the game's hair ("Mullet" looked bad). `hair.py` makes game hair out of Dragbody's pieces and adds
+  four HAIR records (0x801 to 0x804) to the race: "Dragbody Mags" (her own helmet hair, with Watkins' hair as the missing top and the roots
+  of the front locks moved under it; with a hat on, only her own hair), Marjorie, Veronica, Schuler. `mags.preset` now selects the first.
+  Model files are CharacterKitRemake's `Mullet.nif` with other geometry and texture names; the morph files hold zeros, so face
+  shape sliders do not move this hair. Checked by reading the files back and drawing them; not tried in the game.
+
+### 2026-12-28: Mags' hair stays outside hats and helmets (middle lane, Opus 5.6)
+
+- Arca played with the face and hair without trouble, but with any headgear on the character was bald. By the editor's code (Geck.exe
+  0x570100; the game's exe is encrypted on disk) an item in the hair slot hides the hair's NoHat shape and the ears, an item in the hat
+  slot shows its Hat shape, and an item in the head slot hides the whole head. Head parts (beards, eyebrows) are not touched. Why the Hat
+  shape did not show under the Rattan Cowboy Hat and the Pre-War Hat (hair and hat slots) is not known.
+- The way round it: HAIR 0x805 "Dragbody Mags, for hats" (the top, with the lock roots above 8.8) and HDPT 0x806 `MUMagsHairLow` (her own
+  hair, always on the head, tinted as beards are). Bare-headed the drawing is the same pixel by pixel; drawn under eight hats and helmets,
+  `preview-hats.png`. The old ids 0x800 to 0x804 and their files are unchanged, so the character looks as before until the preset is loaded.
+- `kate.preset`, by `preset_from_save.py` from Autosave - 2 (1:47:36): her own face values, eyes and colour with the new hair and head part.
+  To be loaded once with `showracemenu`. Not tried in the game.
+- Backup: `C:\Modlists\_backup\20261228-before-mags-hat-hair` (the mod's folder, Autosave - 2 and Save 65). Nothing committed.
+
+### 2026-12-28: Crash on the grab key fixed, in needs-on (middle lane, Opus 5.6)
+
+- Crash 13:08:49, 1:02:45 into the game (`[NoDelete] Stock New Vegas\Crash Logs\CrashLogger.2026-12-28-13-08-49.log`): Mod Delivery's
+  `SCPTModDeliveryGrabUDF` runs on every grab press and asks `GetLifeState` of the crosshair's thing before its merchant check.
+  JohnnyGuitar's `GetLifeState` reads offset 0x108 without a type check; on an ashtray (1D007049) that lay in an unmapped page.
+- New mod `[NoDelete] MU Mod Delivery Grab Fix`, built by `fixes/mod-delivery-grab/build.py`: Mod Delivery.esp with that check moved below
+  the merchant check, same size, nothing else changed (sha256 232291f5b0533e5b). Line 3 of needs-on's `modlist.txt`; `plugins.txt` and
+  `loadorder.txt` unchanged. The Sink's main computer is a merchant and no actor, so it is still asked. Not tried in the game.
+- `final_freeze.py verify` against `freeze-20261224`: the same 5 differences before and after (Mags' face, Death Counter); this mod shows
+  only in the `modlist.txt` ones. Backup: `C:\Modlists\_backup\20261228-before-mod-delivery-fix`. Nothing committed.
+- Not looked into: crashes of 2026-12-23 15:56:19 (game code 0x007AF430 under a script) and 2026-12-24 23:22:11 (`MUXAssortedRefWalk`,
+  GetCompassTargets, xNVSE `ArrayVar::SetElementFromAPI`; the same xNVSE function as 2026-12-02 12:09:22).
+
+### 2026-12-28: The crashes of 2026-12-23 and 2026-12-24 read (middle lane, Opus 5.6)
+
+- Nothing changed or installed. Both are a list mod's plugin keeping the raw address of an object the game has freed.
+- 2026-12-23 15:56:19 (first read in `docs/f13-play-report.md`; the mod was not known then): `DIP_ProcessUDF` is Dynamic Interaction
+  Prompts' (1.5). Its `DIP_HandlerUDF.gek` line 272 gives the thing under the crosshair to SUP NVSE's HUD bar (`HudBarSetValueUDF`), SUP
+  keeps the pointer (bar +0xD4) and passes it as the calling reference while the bar shows. The faulting code is
+  `mov eax, [ecx+0x20]` (0x7AF430 as patched in memory) on that pointer, 0x2629DF70: a freed plain reference (not a man: those are at
+  0x333Dxxxx in NVCombat.log). Which object, and what freed it, is not in the log; Arca had just used Vault 3's door panel.
+- A fix that could be made, not made: pass `PlayerRef` at lines 272 and 358 and let `DIP_ProcessUDF.gek` line 9 take its object from
+  `*DIPLastRef` (set at line 38) in place of `GetSelfAlt`. To be confirmed first: that JIP keeps that variable as a form ID. The plan's
+  word (`docs/feature-plan.md`, F13) is that nothing is done and a second one goes to the list's makers.
+- 2026-12-24 23:22:11: M.U.X.'s `MUXAssortedRefWalk` calls ShowOff's `GetCompassTargets` from the main loop. ShowOff (1.80) copies the
+  compass' targets as raw pointers (0x101390ac) and empties them only when the game draws the compass again (hook 0x779F6F), so men
+  freed in between stay in it. xNVSE read the form ID of one of them, 0x333EED20, in the range of the men's addresses. Who the man was is not
+  known: no log of that start is left. NVCombat marks its own rival parties for deletion, so one of them is not ruled out. No safe
+  script fix: the fault is inside the command.
+- 2026-12-02 12:09:22 is the same kind in the same xNVSE function, from the game's teammate list through JIP.
+
+### 2026-12-28: The crash of 18:25:30 read (middle lane, Opus 5.6)
+
+- Nothing changed or installed. Playtime 59:41, log `[NoDelete] Stock New Vegas\Crash Logs\CrashLogger.2026-12-28-18-25-30.log`,
+  dump `FalloutNV.exe.7728.dmp`. First crash of this kind in the logs kept; not the grab key's (13:08:49).
+- The player's equip queue (process +0x230, run by 0x9154B0) equips dynamite (000BA0F3), count 19, with the raw address of its
+  ExtraDataList, 0x17546BA0. At the end of the equip (0x88C830) the OnEquip mark at 0x88D25B reads that list, but the memory now holds a
+  particle object (`NiPSysAgeDeathModifier`, same size, 0x20): the list was freed. Its reference count, 1, is taken as a pointer (0x410286).
+- Who asked: the arguments (whole stack, 1, 0, 1) fit no caller in the game's code that was read; they fit JIP's `EquipItemAlt` with its
+  defaults. xNVSE's equip command and one Stewie function can give the same. In the list, JAM's weapon hotkey menu and Quick Select
+  Throwables use `EquipItemAlt` for throwables. JAM's does not equip what is already in hand; Quick Select's has no such check.
+- Arca's account, the same evening: D-pad up, down and left pressed at the same moment, weapon change and favourites opening together, and
+  the crash right then. What it settles: `JWHEnabled=0` in the settings in use, so JAM's menu is out. Quick Select opens on D-pad left
+  (weapons) and up (throwables) and equips when the button is let go; it filters throwables out of the left menu.
+- Dynamite was very likely in hand already: `NVCombat.log` names it at 3575.052 and no other weapon after it, `NVCombat_squad.csv` has weapon
+  type 10 at 3578.5. So the request was most likely for the stack already worn, whose list can go when it is unequipped.
+- Likely, not proven: a second equip or unequip in the same frame took the dynamite off first, then the waiting request used its old list.
+  Quick Select disables only D-pad left and right (`DisableButton 12`), so up and down still reach the game's own favourites. What
+  sits in those slots was not read, nor whether the second request came from there.
+- NVCombat.dll does not hold the equip function's address and its own EquipItem lines go to rivals, never to the player. MU Pad Tap's Quick
+  Select guard only closes the menu with action 0 (no equip), with LB and D-pad up held.
+- Fixed the same evening, next entry.
+
+### 2026-12-28: Quick Select Throwables repaired, in needs-on (middle lane, Opus 5.6)
+
+- Read in the compiled `QuickSelectCloseMenu` of Quick Select Throwables.esp: seven jump counts are one too high, because the compiler
+  counted the line `ref rEquipSpeedIncrease`, declared inside the blocks, as a statement. By the script runner's rules (0x5E1550), with
+  `OptionalBATHIntegration=0`, a picked throwable gets `EquipItemAlt` and then also `EquipMe`, which is meant for guns. So one key release
+  could ask twice. The plugin's five other scripts and QuickSelect.esp's five have right counts.
+- New mod `[NoDelete] MU Quick Select Throwables Fix`, built by `fixes/quick-select-throwables/build.py` (sha256 97a29f142bd796af): the counts
+  set right, and `EquipItemAlt` only if the throwable is not in hand (`rWepInvRef.IsEquipped == 0`). Guns, aid, drop, cancel and the
+  empty square run the same commands as before. Picking the throwable in hand now does nothing.
+- Line 3 of needs-on's `modlist.txt`; `plugins.txt` and `loadorder.txt` unchanged. Off: untick the mod. Backup:
+  `C:\Modlists\_backup\20261228-before-quick-select-fix`. `final_freeze.py verify` against `freeze-20261224`: exit 1 as before, the only new
+  difference is in the `modlist.txt` lines.
+- Checked outside the game: `test_build.py` runs eleven choices by the runner's rules, before and after. Not tried in the game. The crash was
+  not reproduced, so that this was its cause is likely, not proven. The game's own favourites on D-pad up and down are untouched and could
+  still equip in the same moment. Nothing committed.
+
+### 2026-12-28: Plan for two player presets, camera tuning and a health pass; camera start values (heavy lane, Fable 5.2)
+
+- Plan written: `docs/player-presets-camera-health.md` (Part 1 two player presets from Dragbody heads, Part 2 tuning keys for the
+  third-person camera as plugin version 51, Part 3 the health pass after both).
+- Found: with a weapon out the camera sat 70 units behind the character (rest 100, the drawn row -15 doubled by `fStrength = 2`), 40
+  while sneaking: the character 3.0 times as large as in the first design's pose. Arca's word: nothing can be seen in a fight.
+- Set in the game's `NVCombat.ini` (`tools/nvc_ini.py`): `[Dynamic] fDrawnDistance = 15, fDrawnSide = 0, fDrawnHeight = 0,
+  fSneakDistance = -5, fSneakSide = 2`. The camera now backs off to 130 with a weapon out, 120 sneaking, and stays 100 holstered.
+  Backup: `C:\Modlists\_backup\20261228-before-camera-start-values`. Not tried in the game. `final_freeze.py verify` will name the file.
+- Started: the picture catalogue of every Dragbody head (step P1 of the plan), by a subagent on Opus 5.6; code in
+  `fixes/player-faces/`, pictures in `reference/wildcard/player-faces/` (ignored by git). Nothing committed.
+- Later the same day, after Arca's second message: the plan's Part 2 no longer has tuning keys. Decided: seven sliders on the pause menu's
+  Tweaks page (lStewieAl's Tweaks reads `NVSE\Plugins\Tweaks\MenuConfig\*.json`, sliders with negative minimums, and a key `external` for
+  another plugin's settings, as `lStewieAl's Engine Optimizations` uses it; read from the files, not tried). A probe (step C0) comes
+  before the build. A first-person FOV slider is in if it has no side effect. The characters start without a build preset; one batch file
+  per character at the doctor's house, as for Kate.
+- The catalogue is done (step P1): `reference/wildcard/player-faces/index.html`, 170 heads drawn (34 women, 117 men, 19 others), `faces.md`
+  with the table and the physique finding; code in `fixes/player-faces/`. Finding: a Dragbody face does not bring a build; 141 of the 151
+  women and men have Caucasian's upper body model, 9 men a clothed body. Not compared with the running game. Next: Arca's picks (P2).
+- Arca's picks (step P2), written into the plan under "Picks": the man is Lucius' face (M70) with Paladin Ramos' hair (M86) and Father
+  Elijah's beard and moustache (M46), blond, dark blue eyes, height 1.05; the woman is Apprentice Watkins' face (F03) with Mags' hair,
+  brown, green eyes, the list's Type 4 body at height 1.00. Eight decisions with them (Lucius' painted scalp, brows and stubble in two
+  variants; the fit rule for hair and beard from other heads; eyes). Next: the build, step P3, middle lane.
+
+### 2026-12-28: The two player characters built, not installed (middle lane, Opus 5.6)
+
+- Step P3 of `docs/player-presets-camera-health.md`: `fixes/player-faces/build.py`, `parts.py`, `draw.py` build the race "Courier" (0x810 to
+  0x816 in `MU Mags Player Face.esp`, 0x800 to 0x806 unchanged) and the presets `Arca` and `Dakota` into a stage folder. What was built
+  and measured is in the plan under "P3 as built". Checked by drawings and by reading the files back; the game's mod folder is not
+  touched. Next: Arca picks the face paint (a or b), then the install and the look in the game (P4). Nothing committed.
+
+### 2026-12-28: The first pair refused, a second pair built, not installed (middle lane, Opus 5.6)
+
+- Arca did not like the two characters above; their stage folder and drawings are deleted. New picks: Jack's face (M55), Arcade's hair (M05),
+  Velasco's beard and moustache (M84), black, dark blue eyes; Cassandra Moore's face (F07), Mags' hair (F19), blond, green eyes.
+- Built into the stage folder with the same scripts (0x810 to 0x817, 0x800 to 0x806 unchanged); details in the plan under "P3 as built".
+  Checked by drawings and by reading the files back, not tried in the game. Next: Arca's yes, the install, P4. Nothing committed.
+
+### 2026-12-28: Camera sliders (plugin version 51) built, installed and tried in the game (middle lane, Opus 5.6)
+
+- Steps C0 and C1 of `docs/player-presets-camera-health.md`, Part 2. Version 51 (AF5336AC) and the page `NVCombat.json` (04CA1174) in `[NoDelete] MU
+  NVCombat`; the list's `nvse_stewie_tweaks.ini` copied into `[NoDelete] MU Settings`, where the sliders' values are written.
+- Two starts in needs-on: the page shows seven sliders, values are written when it closes, the switch acts without a restart, the list's own
+  INI is unchanged. First-person FOV at 80, 90 and 100: the view at the sights stays the engine's. Around a B42 Optics lens the slider's value
+  holds; the lens' magnification was not measured. Results and what was not tried: the plan, "State of C0 and C1", "In the game".
+- One crash at 23:07:12 in the game's heap while a rifle was equipped by console (`CrashLogger.2026-12-28-23-07-12.log`); cause not known.
+- `bEnable` = 1 for Arca's tuning (C2). `final_freeze.py verify`: 10 differences, all expected. Backups: `C:\Modlists\_backup\20261228-before-v51`
+  and `20261228-v51-game-runs`. Nothing committed.
+
+### 2026-12-28: B42 Optics lens, second look: scopes set by script (middle lane, Opus 5.6)
+
+- A few special guns were seen in play with the old scope. The 2026-12-19 list read weapon records only; `tools/b42_lens_list.py` now also reads
+  the enabled mods' NVSE scripts (`script_scopes.csv`). Nothing in the game or the mods changed; not tried in the game.
+- Old full-screen scope: Annabelle, and the Missile Launcher with its Guidance System. No B42 lens although a file exists: All-American,
+  Marksman Carbine, Bozar (the WAP mods switch it off, their models have a painted reticle). `docs/b42-lens-plan.md`, facts 15 and 16, sitting 9.
+
+### 2026-12-28: The second pair refused too, a third pair built, not installed (middle lane, Opus 5.6)
+
+- Arca did not like the second pair either; its stage folder and drawings are deleted. New picks: Lucius' face (M70), Silus' hair (M109),
+  Motor-Runner's beard and moustache (M80) clean, black, dark blue eyes; Mags' face and hair (F19) in Jeannie May Crawford's skin tone (F15),
+  blond, green eyes.
+- Built into the stage folder with the same scripts (0x810 to 0x817, 0x800 to 0x806 unchanged), now with a body and a hand texture of the
+  woman's own; details in the plan under "P3 as built". Checked by drawings and by reading the files back, not tried in the game.
+  Next: Arca's yes, the install, P4. Nothing committed.
+
+### 2026-12-29: The woman accepted, the man's hair and brows changed, not installed (middle lane, Opus 5.6)
+
+- Arca accepted Dakota as built. For the man: Arcade's hair (M05) in place of Silus', and thinner, smaller brows. Silus' files are deleted from
+  the stage folder; the woman's files there are byte for byte the same as before.
+- Checked by drawings and by reading the files back, not tried in the game. Next: Arca's yes to the man, the install, P4. Nothing committed.
+
+### 2026-12-29: The race "Courier" installed, presets Wyatt and Dakota (middle lane, Opus 5.6)
+
+- Arca accepted both characters from the drawings. The man's preset is called Wyatt, not Arca (Arca's wish). Installed into
+  "[NoDelete] MU Mags Player Face": 62 new files and the plugin with 0x810 to 0x817; backup
+  `C:\Modlists\_backup\20261229-001548-before-courier-race`. Files read back and equal; not tried in the game yet.
+- Next: P4, Arca looks at both in the game; then P5, the preset clean-up and `bat wyatt`, `bat dakota`. Nothing committed.
+
+### 2026-12-29: Wyatt and Dakota accepted in the game, the old presets removed (middle lane, Opus 5.6)
+
+- P4: Arca looked at both in the game and accepted them.
+- P5, clean-up: `mags`, `kate`, `ericsen`, `kudlow`, `lineholm` presets and the builds `Arca.ini`, `Kate Kennedy.ini` moved to
+  `C:\Modlists\_backup\20261229-002647-presets-removed`; `[VO] Female presets` and `[VO] Male presets` unticked in the needs-on profile only. What is
+  left for the preset menu, read from the files: Wyatt and Dakota.
+- Open: `bat wyatt` and `bat dakota` (P5), and decision 6 of the plan, the Mags race losing its playable flag. Nothing committed.
+
+### 2026-12-29: `bat wyatt` and `bat dakota` (middle lane, Opus 5.6)
+
+- `wyatt.txt` and `dakota.txt` in the game's root: SPECIAL and skills, level 100, 187 perks, items, joined from the `mu_*` files, which stay as they
+  are. All IDs checked against the load order; not run in the game yet.
+- Open from Part 1 of the plan: decision 6, the Mags race losing its playable flag. Nothing committed.
+
+## 2026-12-29: B42 Optics lens, sitting 9 prepared (middle lane, Opus 5.6)
+
+- All guns without a working lens drawn from their models and looked at (327 base models, and the versions with a weapon mod). Ten guns have a
+  real scope and no lens, besides the launchers: All-American, Marksman Carbine, Bozar, Duel, Stalker's Field Rifle, Shitting Thunder, Bitter
+  Memory, Hello Kitty (Launcher), and with their scope mod the Bullpup Marine Rifle and the Bullpup Light Machinegun.
+- Ten gun files in overwrite, `ln_0_MU_LensFlags.txt` in `[NoDelete] MU Settings`. Temporary: console key left of 1, `mu_lens.txt` in the game
+  folder. Not tried in the game. `docs/b42-lens-plan.md`, facts 17 and 18, sitting 9. `final_freeze.py verify` will name the new script.
+
+## 2026-12-29: B42 Optics lens, sitting 9, after the first round (middle lane, Opus 5.6)
+
+- New mod `[NoDelete] MU Lens Model Fixes` in the needs-on profile: ten model copies (`fixes/lens-models/build.py`), painted reticles hidden in six
+  scopes, shoulder strap taken out of the Bullpup Light Machinegun without its scope mod.
+- Lens values of All-American, Marksman Carbine and Shitting Thunder changed. An accidental HIPControl file (all zeros) removed.
+- Not seen in the game yet. The console key is still the one left of 1 and `mu_lens.txt` is still there. `docs/b42-lens-plan.md`, sitting 9.
+
+## 2026-12-29: B42 Optics lens, sitting 9, after the second round (middle lane, Opus 5.6)
+
+- The double image comes at the first taking up of a gun and goes after changing guns and coming back; cause not known. A reading probe is written
+  (`fixes/lens-models/probe`), not installed. Bitter Memory's sighting node moved to the middle of its eyepiece (eleventh model copy).
+
+## 2026-12-29: B42 Optics lens, sitting 9 done (middle lane, Opus 5.6)
+
+- The double scope: All-American, Marksman Carbine and Bozar still carried the game's full-screen picture at their first taking up. New
+  `gr_zzz_MU_LensScopes.txt` in `[NoDelete] MU Settings` clears it at game start. Seen in the game: gone at the first taking up.
+- Bitter Memory's lens at 13.94, scale 0.76; its model copy taken out again (ten copies left). Stripes of the Bullpup Light Machinegun gone.
+- Console key back to Right Ctrl, probe and `mu_lens.txt` deleted, autosaves restored. `docs/b42-lens-plan.md`, facts 19 and 20, sitting 9.
+
+## 2026-12-29: Camera set by Arca, C2 and C3 done (light lane, Sonnet 5.6)
+
+- Arca's slider values, written into the installed `NVCombat.ini` too: distance 75.5, drawn distance -3, movement effect 2.75, third-person
+  FOV 82.75 (aim zooms 1.881 and 2.393, so the aim FOVs stay), side 38, height -23.75. First-person FOV 85 has no key in that file and
+  stays in the menu's file only. The release INI is not changed.
+- At aim the character was still too far left. `[Aim]` in the installed INI: `fSide` 38 to 28; `fHeightPistol` -15 to -11, `fHeightRifle`
+  and `fHeight` -10 to -6, both sneak heights -15 to -11. Arca's word after trying: good now. Power armor's aim side not changed.
+- Not reported: whether the first-person slider changes the magnification in a lens.
+- `final_freeze.py verify` against `freeze-20261224`: the same 12 differences. Backup of the INI:
+  `C:\Modlists\_backup\20261229-before-aim-framing`. No commit.
+
+## 2026-12-29: Health pass, H1 to H3 passed (middle lane, Opus 5.6)
+
+- H1: every form reference of `MU Mags Player Face.esp`, `Mod Delivery.esp` and `Quick Select Throwables.esp` resolves; no other plugin holds
+  their own records. xEdit's check over 230 of the 240 plugins (not the ten official masters), on copies, without MO2: no error in the three, 55
+  lines in 29 records of 13 other plugins, written down and not repaired.
+- H2: 240 plugins, the lists agree, `MU Mags Player Face.esp` last, the two repaired plugins at their old places.
+- H3: `final_freeze.py verify` against `freeze-20261224`: 12 differences, all explained; two of them are the lens scripts of sitting 9.
+- Details: `docs/player-presets-camera-health.md`, "H1 to H3". Nothing in the game or the profile was changed. Next: H4, Arca's ordinary play. No commit.
+
+## 2026-12-29: Health pass, H4 (light lane, Sonnet 5.6)
+
+- Arca tried the two repairs in ordinary play: the grab key and the quick-select throwables both work.
+- No new crash log: the newest in `[NoDelete] Stock New Vegas\Crash Logs` is 2026-12-28 23:07, already read. The session logged after H3
+  is short (12:00 to 12:04; NVCombat's log ends at 363 s), not the hours of play the plan's pass line names; Arca said to go on.
+
+## 2026-12-29: Health pass, H5 (light lane, Sonnet 5.6)
+
+- Freeze `reference/wildcard/modern-into-needs-on/freeze-20261229` (6439 files; `verify`: "frozen set unchanged"). `make` exits 1, as
+  `freeze-20261224` did, on the plugin order line and the logs needs-on keeps on. New lines against that freeze's summary, all expected:
+  the four added mods (`MU Lens Model Fixes`, `MU Mags Player Face`, the grab and quick-select fixes), the two unticked preset mods and
+  `MU Mags Player Face.esp` in `loadorder.txt` and `plugins.txt`.
+- Profile backup: `C:\Modlists\_backup\20261229-needs-on-after-health` (191 MB, equal to the profile file for file).
